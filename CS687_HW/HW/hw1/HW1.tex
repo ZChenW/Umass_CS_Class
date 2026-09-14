@@ -1,0 +1,211 @@
+\documentclass{article}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{amssymb}
+
+\begin{document}
+\begin{center}
+    \begin{Large}
+        COMPSCI 687 Homework 1\\(70 Points)
+    \end{Large}
+\end{center}
+
+\noindent\textbf{Instructions: } Submit your answers as a single typed PDF file in Gradescope. You may use any software to create the PDF, and any reasonable formatting of your answers will suffice. You may collaborate with other students and may use generative AI to complete this assignment without reporting the collaboration or generative AI usage, but you are responsible for the accuracy of your answers.
+
+\section*{Part 1: Course Administration (20 points)}
+
+\begin{enumerate}
+    \item \textbf{(4 Points)} Find and read the course syllabus carefully. If you have any questions, email Prof.~Thomas. Once you understand everything in the syllabus, type your name as the answer to this homework question to sign indicating that you have read and understand the course syllabus.
+    \item \textbf{(4 Points)} Read the following paragraph. Type your name as the answer to this homework question to sign indicating that you have read and understand this statement. If you have any questions about this statement, email Prof.~Thomas.
+    \begin{quote}
+        I understand the late assignment policy described in the syllabus and reviewed during the first lecture. I recognize that, although the policy is lenient, its enforcement will be strict. For example, if I leave the assignment until the deadline for late submissions, and I miss the deadline by a single second, I will get a zero on the assignment. I understand that reasons for submitting after the late deadline like ``Gradescope was down'', ``Print to PDF isn't working'', or ``I was sick after the assignment was due, but before the late submission deadline'' will not result in my receiving a further extension. This is because the assignment was due on the stated due date, and the 7 days given after that date were precisely to cover these kinds of situations.
+    \end{quote}
+    \item \textbf{(4 Points)} Read the following paragraph. Type your name as the answer to this homework question to sign indicating that you have read and understand this statement. If you have any questions about this statement, email Prof.~Thomas.
+    \begin{quote}
+        I understand that submissions emailed to the instructor or TA will not be accepted. Assignments must be submitted through Gradescope. The 7 late days given are meant to provide time to resolve any submission issues I may have.
+    \end{quote}
+    \item \textbf{(4 Points)} Find the dates and times of the first test and final exam on the course webpage or in the syllabus. Enter these dates into your calendar. If you have a conflict, email Prof.~Thomas to let him know. Type your name as the answer to this homework question to sign indicating that you are aware of the dates of the first test and final exam. The date for the second test is still to be determined by the university.
+    \item \textbf{(4 Points)} Read the following paragraph. Type your name as the answer to this homework question to sign indicating that you have read and understand this statement. If you have any questions about this statement, email Prof.~Thomas.
+    \begin{quote}
+        I understand that there will be unannounced pop quizzes at the start of some lectures. I understand that the grading of these quizzes will be particularly strict, with no partial credit given per question and a single incorrect symbol will result in a question being marked wrong, even if a reasonable person would understand what was meant by what I wrote. That is, the pop quizzes are meant to ensure symbol-perfect memorization of certain definitions and concepts. I also read the syllabus and understand the significant weight these pop quizzes have in my final letter grade.
+    \end{quote}
+\end{enumerate}
+
+\section*{Part 2: Background Knowledge}
+
+\noindent All random variables in this part are discrete. For each requested probability or expected value, first write the applicable probability or expectation identity. Expand every requested summation by listing all of its terms before evaluating it numerically. Use complete notation, such as $\Pr(X=x)$ and $\Pr(X=x\mid Y=y)$ rather than $\Pr(X)$ or $\Pr(X\mid Y)$.
+
+\medskip
+
+\noindent The notation $f:\mathcal X\to\mathbb R$ means that $f$ takes one input from $\mathcal X$, while $g:\mathcal X\times\mathcal Y\to\mathbb R$ means that $g$ takes an ordered pair $(x,y)$ with $x\in\mathcal X$ and $y\in\mathcal Y$ as its input.
+
+\medskip
+
+\noindent The following identities are provided for reference. We will use them in class, assuming that you are comfortable with them and that you do not need to pause to think about them. So, study them until they are natural for you to work with. In these identities, all conditioning events are assumed to have non-zero probability. Suppose that $X$ takes values in $\mathcal X$, $Y$ takes values in $\mathcal Y$, and all displayed expectations are finite. If $f:\mathcal X\to\mathbb R$ and $g:\mathcal X\times\mathcal Y\to\mathbb R$, then
+\begin{align*}
+    \mathbf E[f(X)]
+    ={}&
+    \sum_{x\in\operatorname{supp}(X)}
+    f(x)\Pr(X=x),\\
+    \mathbf E[f(X)\mid Y=y]
+    ={}&
+    \sum_{x\in\operatorname{supp}(X)}
+    f(x)\Pr(X=x\mid Y=y).
+\end{align*}
+The product rule can be written as
+\begin{align*}
+    \Pr(X=x,Y=y)
+    ={}&
+    \Pr(Y=y\mid X=x)\Pr(X=x).
+\end{align*}
+The law of total probability can be written as
+\begin{align*}
+    \Pr(X=x)
+    ={}&
+    \sum_{y\in\operatorname{supp}(Y)}
+    \Pr(X=x\mid Y=y)\Pr(Y=y).
+\end{align*}
+The law of total expectation can be written as
+\begin{align*}
+    \mathbf E[f(X)]
+    ={}&
+    \sum_{y\in\operatorname{supp}(Y)}
+    \mathbf E[f(X)\mid Y=y]\Pr(Y=y).
+\end{align*}
+For a function of two random variables, conditional expectation and the preceding rules give
+\begin{align*}
+    \mathbf E[g(X,Y)\mid X=x]
+    ={}&
+    \sum_{y\in\operatorname{supp}(Y)}
+    g(x,y)\Pr(Y=y\mid X=x),\\
+    \mathbf E[g(X,Y)]
+    ={}&
+    \sum_{x\in\operatorname{supp}(X)}
+    \sum_{y\in\operatorname{supp}(Y)}
+    g(x,y)\Pr(Y=y\mid X=x)\Pr(X=x).
+\end{align*}
+
+\begin{enumerate}
+    \setcounter{enumi}{5}
+    \item \textbf{(20 Points)} Let
+    $$
+        \operatorname{supp}(X)=\{0,1,2\},
+        \qquad
+        \operatorname{supp}(Y)=\{a,b\},
+    $$
+    with
+    \begin{align*}
+        \Pr(Y=a)={}&0.40, &
+        \Pr(Y=b)={}&0.60.
+    \end{align*}
+    The conditional probability mass function of $X$ is given below:
+    $$
+    \begin{array}{c|ccc}
+         & x=0 & x=1 & x=2\\
+        \hline
+        Y=a & 0.50 & 0.25 & 0.25\\
+        Y=b & 0.10 & 0.40 & 0.50
+    \end{array}
+    $$
+    Each entry in the table gives $\Pr(X=x\mid Y=y)$, not $\Pr(X=x, Y=y)$.
+
+    \begin{enumerate}
+        \item Use the law of total probability to compute $\Pr(X=0)$. Start with a summation over $y\in\operatorname{supp}(Y)$, then expand the summation by enumerating the values of $y$, and then replace the terms with the numerical values given above to conclude with a real-valued answer.
+
+        \item Using the conditional probabilities given in the table, compute $\mathbf E[X\mid Y=a]$. For this conditional expected value, write out the sum over all $x\in\operatorname{supp}(X)$ before computing its value.
+
+        \item In part~(a) you computed $\Pr(X=0)$. Note that $\Pr(X=1)=0.34$. Using the marginal probabilities $\Pr(X=0)$ (which you computed earlier), $\Pr(X=1)$ (given here as $0.34$), and $\Pr(X=2) = 1-\Pr(X=0)-\Pr(X=1)$, compute $\mathbf E[X]$ directly from the definition
+        $$
+            \mathbf E[X]
+            =
+            \sum_{x\in\operatorname{supp}(X)}
+            x\Pr(X=x).
+        $$
+
+        \item Compute $\mathbf E[X]$ again using the law of total expectation, conditioning on $Y$:
+        $$
+            \mathbf E[X] = \sum_{y\in\operatorname{supp}(Y)}
+            \mathbf E[X\mid Y=y]\Pr(Y=y).
+        $$
+        Use the conditional expected value from part~(b) along with the result that $\mathbf E[X|Y=b] = 1.4$. Verify that your answer is the same as your answer to part~(c).
+    \end{enumerate}
+
+    \item  \textbf{(20 Points)} A student's trip to campus is described by two random variables. First, the weather $W$ is realized. The student then selects a mode of transportation $M$, possibly depending on the weather. Let
+    $$
+        \mathcal W=\{\mathrm{sunny},\mathrm{rainy}\},
+        \qquad
+        \mathcal M=\{\mathrm{walk},\mathrm{bus}\}.
+    $$
+    Suppose that
+    \begin{align*}
+        \Pr(W=\mathrm{sunny})={}&0.70, &
+        \Pr(W=\mathrm{rainy})={}&0.30.
+    \end{align*}
+    Define
+    $$
+        d:\mathcal W\times\mathcal M\to\mathbb R,
+    $$
+    where $d(w,m)$ is the duration of the trip in minutes. In this simplified model, the duration is determined once $w$ and $m$ are specified. The conditional probabilities for $M$ and the values of $d$ are given below:
+    $$
+    \begin{array}{c|c|c|c}
+        w & m & \Pr(M=m\mid W=w) & d(w,m)\\
+        \hline
+        \mathrm{sunny} & \mathrm{walk} & 0.80 & 22\\
+        \mathrm{sunny} & \mathrm{bus}  & 0.20 & 30\\
+        \mathrm{rainy} & \mathrm{walk} & 0.20 & 28\\
+        \mathrm{rainy} & \mathrm{bus}  & 0.80 & 35
+    \end{array}
+    $$
+    The third column gives conditional probabilities, not joint probabilities.
+
+    \begin{enumerate}
+        \item Use the product rule to compute
+        $$
+            \Pr(W=\mathrm{rainy},M=\mathrm{bus}).
+        $$
+        Begin by writing this joint probability as the product of $\Pr(M=\mathrm{bus}\mid W=\mathrm{rainy})$ and $\Pr(W=\mathrm{rainy})$.
+
+        \item Use the law of total probability, summing over all $w\in\mathcal W$, to compute
+        $$
+            \Pr(M=\mathrm{bus}).
+        $$
+        Write a sum containing one term for $W=\mathrm{sunny}$ and one term for $W=\mathrm{rainy}$ before computing the numerical value.
+
+        \item Define
+        $$
+            r:\mathcal W\to\mathbb R
+        $$
+        by
+        $$
+            r(w)=\mathbf E[d(W,M)\mid W=w].
+        $$
+        For an arbitrary $w\in\mathcal W$, write $r(w)$ as a sum over all $m\in\mathcal M$ involving $d(w,m)$ and $\Pr(M=m\mid W=w)$. Then compute both
+        $$
+            r(\mathrm{sunny})
+            \qquad\text{and}\qquad
+            r(\mathrm{rainy}).
+        $$
+        In each calculation, include one term for walking and one term for taking the bus.
+
+        \item Use the law of total expectation, conditioning on $W$, to compute $\mathbf E[d(W,M)]$ from $r(\mathrm{sunny})$ and $r(\mathrm{rainy})$.
+    \end{enumerate}
+\end{enumerate}
+
+\section*{Part 3: Introductory Content}
+
+\begin{enumerate}
+    \setcounter{enumi}{7}
+    \item \textbf{(10 Points)} Describe a problem that could be modeled naturally as a reinforcement learning problem. Include answers to the following questions:
+    \begin{itemize}
+        \item What is the agent?
+        \item What is the environment?
+        \item What is the state?
+        \item What is the action?
+        \item How might the rewards be defined?
+        \item The rewards provide evaluative feedback. Is this a problem where instructive feedback is also available (i.e., could this also be modeled as a supervised learning problem)?
+        \item Is this problem sequential? Note that while RL problems are \emph{usually} sequential, they are not always sequential.
+    \end{itemize}
+\end{enumerate}
+
+\end{document}
