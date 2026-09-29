@@ -10,3 +10,10 @@
 ## Summer 2026
 
 - CS683
+
+## Fall 2026
+
+- CS687
+- CS590OP
+- MATH421
+- MATH481

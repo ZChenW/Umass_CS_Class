@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1789335759.27637 "HW1.tex" "HW1.pdf" "HW1" 1789335759.57908 0
+["pdflatex"] 1789436756.8655 "HW1.tex" "HW1.pdf" "HW1" 1789436757.25974 0
   "/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1775415801 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texmf-dist/fonts/map/fontname/texfonts.map" 1775415801 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1775415801 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -57,8 +57,8 @@
   "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1780276399 5398031 9ff4c9df8bd43dc57ad0660436b2232f ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1780276357 2328342 fbc3846eea1829a4bfa80e54a0f261b0 ""
-  "HW1.aux" 1789335759.54439 32 2d1df76398b3c48c6419a45a7331db2d "pdflatex"
-  "HW1.tex" 1789335639.74769 11505 1d898b900c6c70c84f68f8dfdc073ceb ""
+  "HW1.aux" 1789436757.21279 32 4d1825978335c8847f72f7c473f9edc8 "pdflatex"
+  "HW1.tex" 1789436754.90177 15302 0cadb5ba3a33793355cbec5e183d7a39 ""
   (generated)
   "HW1.aux"
   "HW1.log"
