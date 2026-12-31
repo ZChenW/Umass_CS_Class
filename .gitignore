@@ -1,0 +1,50 @@
+# LaTeX and editor leftovers
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.log
+*.out
+*.toc
+.vscode/
+.~lock*
+.DS_Store
+._*
+__MACOSX/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Build and working folders
+.build/
+.src/
+.codex
+/MATH481/tmp/
+/MATH481/output/
+/MATH481/materials.json
+
+# Large data: download it from the course or the original source
+/CS485_HW/hw1/large_movie_review_dataset/
+/CS590OP_HW/PA/*/data/*.npz
+
+# Hand-in archives (duplicates of files in the repo)
+submission.zip
+/CS589_HW/HW3/HW3.zip
+/CS589_HW/HW4/HW4.zip
+/CS589_HW/HW*_Supporting_Files.zip
+/CS589_HW/Final_Project/*_Supporting_Files.zip
+/MATH481/lecture/*.zip
+
+# Textbooks
+/MATH421/COMPLEX-VARIABLES-AND-APPLICATIONS.pdf
+/MATH534H_HW/partial-differential-equations-by-w-a-s.pdf
+
+# Files with other students' names
+/CS485_HW/hw2/phase1/
+
+# Separate upstream repository (Stanford CS336)
+/CS336_HW/HW/

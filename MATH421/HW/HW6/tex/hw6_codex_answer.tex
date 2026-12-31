@@ -1,0 +1,176 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 421 Homework 6
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{6pt}
+\setlength{\itemsep}{10pt}
+\item Using the formulas $\sin z=(e^{iz}-e^{-iz})/2i$ and $\cos z=(e^{iz}+e^{-iz})/2$, prove the addition formula
+\[
+  \sin(z+w)=\sin z\cos w+\cos z\sin w
+\]
+for $z,w\in\C$.
+\hint Expand the RHS and simplify.]
+\begin{solution}
+Substituting the formulas and cancelling the cross terms, we obtain
+\[
+  \begin{aligned}
+  \sin z\cos w+\cos z\sin w
+  &=\frac{(e^{iz}-e^{-iz})(e^{iw}+e^{-iw})+(e^{iz}+e^{-iz})(e^{iw}-e^{-iw})}{4i}\\
+  &=\frac{2e^{i(z+w)}-2e^{-i(z+w)}}{4i}=\sin(z+w).
+  \end{aligned}
+\]
+\end{solution}
+
+\item Prove that $\sin(x+iy)=\sin x\cosh y+i\cos x\sinh y$.
+\hint First use the addition formula from Q1. Then use the formulas for $\sin z$ and $\cos z$ given in Q1 to write $\cos(iy)$ and $\sin(iy)$ in terms of the hyperbolic functions $\cosh y$ and $\sinh y$.]
+\begin{solution}
+We have
+\[
+  \cos(iy)=\frac{e^{-y}+e^y}{2}=\cosh y,\qquad
+  \sin(iy)=\frac{e^{-y}-e^y}{2i}=i\sinh y.
+\]
+Thus by Q1, $\sin(x+iy)=\sin x\cos(iy)+\cos x\sin(iy)=\sin x\cosh y+i\cos x\sinh y$.
+\end{solution}
+
+\item Find all solutions $z\in\C$ of the equation $\sin z=0$.
+\begin{solution}
+By the exponential formula for $\sin z$,
+\[
+  \sin z=0\ \Longleftrightarrow\ e^{iz}=e^{-iz}\ \Longleftrightarrow\ e^{2iz}=1
+  \ \Longleftrightarrow\ 2iz=2\pi ik\ \Longleftrightarrow\ z=k\pi,\qquad k\in\mathbb Z.
+\]
+\end{solution}
+
+\item Consider the transformation $f\colon\C\to\C$, $f(z)=\sin z$.
+\begin{enumerate}[itemsep=7pt]
+\item Describe the image of the vertical line $x=c$ under the transformation $f$ for (i) $c=0$, (ii) $c=\pi/2$, and (iii) $c=\pi/4$.
+\hint First use Q2 to obtain parametric equations $(u,v)=(g(y),h(y))$, $y\in\mathbb R$, for the image curve in each case. Eliminate the parameter $y$ to obtain the equation of a curve containing the image curve as a subset, and identify this subset.]
+\begin{solution}
+Writing $u+iv=\sin(c+iy)$, we have by Q2
+\[
+  (u,v)=(\sin c\cosh y,\cos c\sinh y),\qquad y\in\mathbb R.
+\]
+(i) For $c=0$, $(u,v)=(0,\sinh y)$. Since $\sinh y$ takes every real value, the image is the imaginary axis.
+
+\smallskip
+(ii) For $c=\pi/2$, $(u,v)=(\cosh y,0)$. Since $\cosh y$ has range $[1,\infty)$, the image is the real ray $[1,\infty)$.
+
+\smallskip
+(iii) For $c=\pi/4$, $(u,v)=(\cosh y/\sqrt2,\sinh y/\sqrt2)$. Thus $u^2-v^2=(\cosh^2 y-\sinh^2 y)/2=1/2$ and $u>0$. Since $v$ takes every real value and $u=\sqrt{v^2+1/2}$, the image is the entire right branch of this hyperbola.
+\end{solution}
+
+\item Describe the image of the horizontal line $y=d$ under the transformation for (i) $d=0$, (ii) $d=\sinh^{-1}(1)=\log(1+\sqrt2)$.
+\begin{solution}
+(i) For $d=0$, $(u,v)=(\sin x,0)$, so the image is the real interval $[-1,1]$.
+
+\smallskip
+(ii) Here $\sinh d=1$ and $\cosh d=\sqrt{1+\sinh^2d}=\sqrt2$. Thus $(u,v)=(\sqrt2\sin x,\cos x)$. As $x$ varies, $(u/\sqrt2,v)$ traces the whole unit circle, so the image is the ellipse $u^2/2+v^2=1$.
+\end{solution}
+
+\item Check that the image curves from part (a)(iii) and (b)(ii) meet at right angles.
+\hint Compute the equations $F(u,v)=0$ and $G(u,v)=0$ of the two curves, and check that $\nabla F\cdot\nabla G=0$ at each intersection point of the two curves.]
+\begin{solution}
+Let $F(u,v)=u^2-v^2-1/2$ and $G(u,v)=u^2/2+v^2-1$. Adding the equations $F=G=0$ gives $3u^2/2=3/2$. Since $u>0$, the intersections are $(1,\pm1/\sqrt2)$. At both points the normals are nonzero and
+\[
+  \nabla F\cdot\nabla G=(2u,-2v)\cdot(u,2v)=2u^2-4v^2=2-2=0.
+\]
+Hence the curves meet at right angles.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\itemsep}{9pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item Let $D=\{x+iy\mid x,y\in\mathbb R\text{ and }0<x<\pi\}$. Show that the function $f\colon D\to\C$, $f(z)=\cos z$ is one-to-one and has range $\C\setminus((-\infty,-1]\cup[1,\infty))$ as follows:
+\begin{enumerate}
+\item Show that $f(z)=h(g(z))$ where $g(z)=e^{iz}$ and $h(s)$ is a function to be determined.
+\begin{solution}
+Since $\cos z=(e^{iz}+e^{-iz})/2$, take $h(s)=(s+1/s)/2$ for $s\ne0$. Then $h(g(z))=\cos z$.
+\end{solution}
+
+\item Show that $g\colon D\to\C$ is one-to-one and its range is the upper half plane $\mathcal H=\{p+iq\mid p,q\in\mathbb R\text{ and }q>0\}$.
+\begin{solution}
+We have $g(x+iy)=e^{-y}e^{ix}\in\mathcal H$ since $0<x<\pi$. Each $s\in\mathcal H$ has a unique polar form $s=re^{i\theta}$ with $r>0$ and $0<\theta<\pi$. Thus its unique preimage in $D$ is $z=\theta-i\log r$.
+\end{solution}
+
+\item Show that $h\colon\mathcal H\to\C$ is one-to-one. Deduce that $f$ is one-to-one.
+\hint Show that $h(s_1)=h(s_2)$ if and only if $s_2=s_1$ or $s_2=1/s_1$ as follows: clear denominators in the equation $h(s_1)=h(s_2)$, to obtain an equation $p(s_1,s_2)=0$ where $p$ is a polynomial in the two variables $s_1$ and $s_2$; now factor $p(s_1,s_2)$ as the product of $(s_1-s_2)$ and another polynomial. If $s\in\mathcal H$ what can you say about $1/s$?]
+\begin{solution}
+For $s_1,s_2\ne0$, clearing denominators gives $h(s_1)=h(s_2)$ if and only if $s_1^2s_2+s_2=s_1s_2^2+s_1$, i.e., $(s_1-s_2)(s_1s_2-1)=0$. For $s_1\in\mathcal H$ we have $1/s_1=\overline{s_1}/|s_1|^2\in-\mathcal H$, so only $s_2=s_1$ is possible in $\mathcal H$. Thus $h$ is one-to-one on $\mathcal H$, and by (b) $f=h\circ g$ is one-to-one on $D$.
+\end{solution}
+
+\item Show that $h\colon\C\setminus\{0\}\to\C$ is onto.
+\hint Use the quadratic formula, cf. HW2Q6a.]
+\begin{solution}
+For any $w\in\C$, the equation $h(s)=w$ gives $s^2-2ws+1=0$, with roots $s=w\pm\sqrt{w^2-1}$. Their product is $1$, so both are nonzero and give preimages of $w$.
+\end{solution}
+
+\item Show that $h(\mathcal H)=\C\setminus((-\infty,-1]\cup[1,\infty))$. Deduce that $f$ has range $\C\setminus((-\infty,-1]\cup[1,\infty))$.
+\hint First compute $h(\mathbb R\setminus\{0\})$, cf. HW2Q6d. Now use the hint for (c) and (d) to show that $h(\mathcal H)=h(-\mathcal H)=\C\setminus h(\mathbb R\setminus\{0\})$. Here $-\mathcal H:=\{p+iq\mid q<0\}$ is the lower half plane.]
+\begin{solution}
+For real $s\ne0$, $h(s)$ is real. For real $w$, both roots in (d) are real if $|w|\ge1$ and neither is real if $|w|<1$. Thus $h(\mathbb R\setminus\{0\})=(-\infty,-1]\cup[1,\infty)$, with only real preimages. Every other $w$ has two nonreal reciprocal preimages, one in each half plane by (c). Hence by (b),
+\[
+  f(D)=h(\mathcal H)=h(-\mathcal H)=\C\setminus((-\infty,-1]\cup[1,\infty)).
+\]
+\end{solution}
+\end{enumerate}
+
+\item Compute the image $f(L)$ of the vertical line $L$ with equation $x=\pi/4$ under the transformation
+\[
+  f\colon\C\setminus\{(2k+1)\pi/2\mid k\in\mathbb Z\}\to\C,\qquad f(z)=\tan z
+\]
+as follows:
+\begin{enumerate}
+\item Write $f(z)=h(g(z))$ where $g(z)=e^{2iz}$ and $h(s)$ is a function to be determined.
+\begin{solution}
+Dividing $\sin z$ by $\cos z$ gives $\tan z=(e^{2iz}-1)/(i(e^{2iz}+1))$. Thus $h(s)=(s-1)/(i(s+1))$ for $s\ne-1$.
+\end{solution}
+
+\item Determine the image $g(L)$ of $L$ under $g$.
+\begin{solution}
+Since $g(\pi/4+iy)=ie^{-2y}$ and $e^{-2y}$ ranges over $(0,\infty)$, we have $g(L)=\{it\mid t>0\}$.
+\end{solution}
+
+\item Determine the image $f(L)=h(g(L))$ of $g(L)$ under $h$. [Hint: First compute the inverse $k$ of $h$, then use $h(g(L))=\{h(s)\mid s\in g(L)\}=\{w\mid k(w)\in g(L)\}$.]
+\begin{solution}
+Solving $w=h(s)$ gives $(1-iw)s=1+iw$. Thus $w=-i$ is impossible, and for $w=u+iv\ne-i$,
+\[
+  k(w)=\frac{1+iw}{1-iw}=\frac{1-u^2-v^2+2iu}{(1+v)^2+u^2}.
+\]
+Thus $k(w)\in g(L)$ if and only if $u^2+v^2=1$ and $u>0$, so $f(L)$ is the open right half of the unit circle.
+\end{solution}
+
+\item (Optional) What are the images of the vertical lines $x=c$ under $f$? (Here $c$ is an arbitrary constant.)
+\begin{solution}
+Since $g(c+iy)=e^{-2y}e^{2ic}$, we need $k(w)=te^{2ic}$ for some $t>0$. If $\sin 2c\ne0$, equating imaginary parts gives $t=2u/((u^2+(1+v)^2)\sin 2c)$. Thus $t>0$ and equality of real parts amount to
+\[
+  u\sin 2c>0,\qquad 1-u^2-v^2=2u\cot 2c.
+\]
+Thus the image is the open arc of $(u+\cot 2c)^2+v^2=\csc^2 2c$ from $-i$ to $i$ on the side $u\sin 2c>0$.
+
+\smallskip
+If $\sin 2c=0$, then $k(w)$ is real, so $u=0$ and $k(iv)=(1-v)/(1+v)$. For $c\in\pi\mathbb Z$, $k(iv)>0$ gives $\{iv\mid |v|<1\}$. For $c\in\pi/2+\pi\mathbb Z$, $k(iv)<0$ gives $\{iv\mid |v|>1\}$ (omit $y=0$ since $g(c)=-1$).
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

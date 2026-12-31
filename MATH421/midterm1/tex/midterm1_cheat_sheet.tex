@@ -1,0 +1,398 @@
+\documentclass[letterpaper]{article}
+\usepackage[left=0.36in,right=0.36in,top=0.33in,bottom=0.45in,footskip=0.2in]{geometry}
+\usepackage{amsmath}
+\usepackage[table]{xcolor}
+\usepackage{unicode-math}
+\setmainfont{Noto Sans}[BoldFont={Noto Sans Bold}]
+\setsansfont{Noto Sans}[BoldFont={Noto Sans Bold}]
+\setmathfont{STIXTwoMath-Regular.otf}
+\usepackage[fontset=none,scheme=plain]{ctex}
+\setCJKmainfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\usepackage{fancyhdr,microtype}
+\usepackage{array,booktabs,tabularx}
+\usepackage[most]{tcolorbox}
+\definecolor{accent}{HTML}{175563}
+\definecolor{keybg}{HTML}{E4EFF1}
+\definecolor{warn}{HTML}{A8431F}
+\definecolor{mute}{HTML}{5F6B6E}
+\renewcommand{\normalsize}{\fontsize{9.5}{11.5}\selectfont}
+\normalsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.8pt}
+\emergencystretch=1em
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\fontsize{7}{8}\selectfont\color{mute} MATH421 · Midterm 1 · v5 \quad \thepage/3}
+\newsavebox{\headbox}\newsavebox{\colA}\newsavebox{\colB}\newsavebox{\stripsave}
+\newlength{\colw}\setlength{\colw}{0.487\textwidth}
+\newif\ifcoltop
+\newcommand{\headskip}[1]{\ifcoltop\global\coltopfalse\else\vspace{#1}\fi}
+\newcommand{\labcolor}{accent}
+\newcommand{\lab}[1]{{\bfseries\color{\labcolor}#1}}
+\newcommand{\en}[1]{{\fontsize{7.8}{9}\selectfont\mdseries\itshape\color{accent!85!black}#1}}
+\newcommand{\aitag}{{\fontsize{7.8}{9}\selectfont\color{mute}（AI 补充）}}
+\newcommand{\srctag}[1]{\,\smash{\raisebox{0.7pt}{\setlength{\fboxsep}{1.3pt}\setlength{\fboxrule}{0.3pt}%
+  \fcolorbox{accent!60}{white}{\fontsize{6.3}{6.3}\selectfont\mdseries\upshape\color{accent}#1}}}\,}
+\newcommand{\badge}[1]{\begingroup\setlength{\fboxsep}{1.5pt}\colorbox{accent}{\makebox[7.5pt]{\fontsize{8.5}{9}\selectfont\bfseries\color{white}#1}}\endgroup}
+\newcommand{\openbadge}[1]{\begingroup\setlength{\fboxsep}{1.1pt}\setlength{\fboxrule}{0.4pt}\fcolorbox{accent}{white}{\makebox[7.5pt]{\fontsize{8.5}{9}\selectfont\bfseries\color{accent}#1}}\endgroup}
+\newcommand{\sect}[4]{\par\headskip{5pt}\noindent\badge{#1}\hspace{4pt}%
+  {\fontsize{10.5}{12}\selectfont\bfseries\color{accent}#2}\hfill
+  {\fontsize{7.4}{9}\selectfont\itshape\color{accent}#3}{\fontsize{7.4}{9}\selectfont\color{mute}\enspace §#4}\par
+  \vspace{1pt}{\color{accent}\hrule height 0.6pt}\vspace{2.5pt}}
+\newcommand{\contsect}[2]{\par\headskip{5pt}\noindent\openbadge{#1}\hspace{4pt}%
+  {\fontsize{9.5}{12}\selectfont\bfseries\color{accent}#2}\hfill{\fontsize{7.4}{9}\selectfont\color{mute}续}\par
+  \vspace{1pt}{\color{accent}\hrule height 0.3pt}\vspace{2.5pt}}
+\newcommand{\subhead}[1]{\par\headskip{3pt}{\bfseries\color{accent}#1}\par}
+\newcommand{\smallnote}{\fontsize{8.2}{9.8}\selectfont\setlength{\jot}{0.5pt}}
+\newcommand{\tablehead}[1]{\leavevmode{\fontsize{7.6}{9}\selectfont\color{mute}#1}}
+\newenvironment{coltable}[1]{\par\vspace{1.5pt}\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{4pt}%
+  \setlength{\aboverulesep}{1pt}\setlength{\belowrulesep}{1.5pt}\arrayrulecolor{accent!50}%
+  \tabularx{\linewidth}{@{\hspace{2pt}}#1@{}}\toprule[0.5pt]}
+  {\bottomrule[0.5pt]\endtabularx\arrayrulecolor{black}\par\vspace{1.5pt}}
+\newcommand{\keyeq}[1]{\begin{keybox}\centering$\displaystyle #1$\end{keybox}}
+\newcommand{\disp}[1]{\par\nobreak\vspace{1.5pt}{\centering$\displaystyle #1$\par}\vspace{1pt}}
+\newcommand{\chk}[1]{\mbox{\raisebox{-0.4pt}{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fbox{\rule{0pt}{5.6pt}\hspace{5.6pt}}}\hspace{3pt}#1}}
+\tcbset{enhanced,boxsep=0pt,boxrule=0pt,arc=0pt,outer arc=0pt,frame hidden,
+  before upper={\setlength{\parskip}{1.8pt}}}
+\newtcolorbox{keybox}{colback=keybg,arc=1.5pt,left=2pt,right=2pt,top=2.5pt,bottom=2.5pt,
+  before skip=2.5pt,after skip=2.5pt}
+\newtcolorbox{ex}{colback=white,left=6pt,right=0pt,top=0.5pt,bottom=0.5pt,
+  before skip=2.5pt,after skip=2.5pt,borderline west={1.5pt}{0pt}{accent!45}}
+\newtcolorbox{warn}{colback=white,left=6pt,right=0pt,top=0.5pt,bottom=0.5pt,
+  before skip=2.5pt,after skip=2.5pt,borderline west={1.5pt}{0pt}{warn!70},
+  before upper={\setlength{\parskip}{1.8pt}\renewcommand{\labcolor}{warn}}}
+\newtcolorbox{notebox}[2]{frame style={draw=none},colback=white,colframe=accent,boxrule=0.5pt,arc=2pt,
+  frame hidden=false,left=4pt,right=4pt,top=2.5pt,bottom=2.5pt,before skip=4pt,after skip=3pt,
+  title={#1\hfill{\mdseries\fontsize{7.2}{8}\selectfont #2}},fonttitle=\bfseries\fontsize{9}{10.5}\selectfont,
+  coltitle=white,colbacktitle=accent,toptitle=1.5pt,bottomtitle=1.5pt,
+  before upper={\setlength{\parskip}{1.8pt}\fontsize{8.8}{10.6}\selectfont}}
+\newtcolorbox{stripbox}{colback=keybg,arc=2pt,left=6pt,right=6pt,top=3.5pt,bottom=3.5pt,before skip=0pt,after skip=0pt}
+\newcommand{\sheettitle}[3]{\noindent{\fontsize{14}{16}\selectfont\bfseries\color{accent}MATH 421 · Midterm 1}%
+  \enspace{\fontsize{9}{11}\selectfont\color{mute}#1}\hfill{\fontsize{8.6}{11}\selectfont #2}\par
+  \vspace{1.5pt}{\color{accent}\hrule height 1pt}\vspace{2.5pt}
+  {\fontsize{7.8}{9.6}\selectfont\color{black!80}#3\par}}
+\begin{document}
+\begin{lrbox}{\headbox}\begin{minipage}{\textwidth}\sheettitle{白话速查 · 正面}{\badge{1}\,复数\quad \badge{2}\,根\quad \badge{3}\,映射\quad \badge{4}\,倒数与球极投影}{先看意思，再看公式和步骤。$z=x+iy$ 是输入，$w=u+iv$ 是输出。\quad{\color{accent!45}\rule[-1.5pt]{1.5pt}{7.5pt}}\,例题\quad\colorbox{keybg}{\rule{0pt}{4pt}\hspace{9pt}}\,核心公式\quad{\color{warn!70}\rule[-1.5pt]{1.5pt}{7.5pt}}\,易错\quad\srctag{H1 Q9}作业题号\quad\srctag{N09/15}课堂笔记日期\quad\en{English}\,考卷用语}\end{minipage}\end{lrbox}
+\begin{lrbox}{\colA}\begin{minipage}[t]{\colw}\coltoptrue
+\sect{1}{复数：点、长度、角度}{Complex numbers}{1.1–1.3}
+\lab{是什么：} $z=x+iy$ 就是平面上的点 $(x,y)$，$i^2=-1$。实部 \en{real part} 是 $x$，虚部 \en{imaginary part} 是 $y$。加法像向量相加；乘法展开后用 $i^2=-1$。\par
+\lab{共轭 \en{conjugate} 与长度 \en{modulus}：} $\bar z=x-iy$，是关于实轴的镜像；$|z|=\sqrt{x^2+y^2}$ 是到原点的距离。$z\bar z=|z|^2$，$\frac1z=\frac{\bar z}{|z|^2}$（$z\ne0$）。\par
+\begin{ex}
+\lab{除法：分子分母同乘分母的共轭。} \srctag{H1 Q1(b)}\par
+\disp{%
+\frac{4+5i}{2+3i}
+=\frac{(4+5i)(2-3i)}{(2+3i)(2-3i)}
+=\frac{23-2i}{13}.%
+}
+\end{ex}
+\lab{极坐标 \en{polar form}：} 用长度 $r$ 和角度 $\theta$ 表示同一个点：$z=re^{i\theta}=r(\cos\theta+i\sin\theta)$。\par
+角度可加 $2\pi k$，$k$ 为整数；主辐角 \en{principal argument} $\operatorname{Arg}z$ 只选 $(-\pi,\pi]$ 中的一个角。$0$ 没有角度。例 \srctag{H1 Q2(c)}：$-3+4i$ 在第二象限，所以 $r=5$，$\theta=\pi-\arctan(4/3)$。\par
+\lab{乘除的意思：} 相乘时长度相乘、角度相加；相除时长度相除、角度相减。乘 $i$ 就是逆时针转 $90^\circ$；$1/i=-i$，除以 $i$ 就是顺时针转 $90^\circ$。\par
+\lab{几何速查：} $|z-a|$ 是到 $a$ 的距离；$|z-a|=R$ 是圆，$|z-a|<R$ 是圆内。两向量 $p,q\ne0$ 的有向夹角为 $\arg(q/p)$。$|zw|=|z||w|$；三角不等式 \en{triangle inequality} $|z+w|\le|z|+|w|$。\par
+\begin{notebox}{sin / cos / tan 怎么算？}{§1.1–1.3 · AI 补充}
+对 $z=x+iy\ne0$，$r=\sqrt{x^2+y^2}$，$\theta$ 是它的辐角：\par
+\disp{%
+\sin\theta=\frac{y}{r},\qquad
+\cos\theta=\frac{x}{r},\qquad
+\tan\theta=\frac{\sin\theta}{\cos\theta}=\frac{y}{x}\ (x\ne0).%
+}
+\disp{%
+\begin{array}{c|ccccc}
+\theta & 0 & \pi/6 & \pi/4 & \pi/3 & \pi/2\\[3pt]
+\tan\theta & 0 & 1/\sqrt3 & 1 & \sqrt3 & \text{无定义}
+\end{array}%
+}
+表中角加 $k\pi$ 仍是同一个 tan 值；负值先把角取负。例：$\tan(2\pi/3)=-\sqrt3$。求辐角再按象限选角（$k$ 为整数）。\par
+\end{notebox}
+\sect{2}{多项式的根与 $n$ 次根}{Roots of polynomials}{1.4–1.5}
+\lab{代数基本定理 \en{Fundamental Theorem of Algebra}：} 非常数复系数多项式至少有一个复根。$n$ 次多项式恰有 $n$ 个根，\textbf{重复的根也要数}（重数 \en{multiplicity}）。例\aitag{}：$(z-1)^2$ 只有一个不同的根 $1$，但它算两次。\par
+\lab{幂：} $(re^{i\theta})^n=r^ne^{in\theta}$，即长度取 $n$ 次方、角度乘 $n$。\srctag{H1 Q4} $1+i=\sqrt2e^{i\pi/4}$，$2025\pi/4=253(2\pi)+\pi/4$，所以 $(1+i)^{2025}=2^{1012}(1+i)$。\par
+\lab{求 $z^n=Re^{i\phi}$，$R>0$：} 长度开 $n$ 次根；第一个角是 $\phi/n$，然后每次加 $2\pi/n$，总共列 $n$ 个。\par
+\keyeq{%
+z_k=R^{1/n}e^{i(\phi+2\pi k)/n},\qquad k=0,\ldots,n-1.%
+}
+这些根均匀排在同一个圆上。$z^n=0$ 只有根 $0$，算 $n$ 次；$z^n=1$ 的根叫单位根 \en{roots of unity}，是 $e^{2\pi ik/n}$。\par
+\begin{ex}
+\lab{作业：四次根} \srctag{H1 Q8} $z^4=-8+8\sqrt3i$。右边长度为 $16$，角为 $2\pi/3$。根的长度为 $16^{1/4}=2$，角为 $\pi/6+k\pi/2$：\par
+\disp{%
+\sqrt3+i,\quad -1+\sqrt3i,\quad -\sqrt3-i,\quad 1-\sqrt3i.%
+}
+\end{ex}
+\begin{ex}
+\lab{作业：复二次方程} \srctag{H1 Q9} $z^2-(5+7i)z-6+17i=0$。照用二次公式：$\Delta=2i$；因为 $(1+i)^2=2i$，所以\par
+\disp{%
+z=\frac{5+7i\pm(1+i)}2=3+4i\ \text{或}\ 2+3i.%
+}
+\end{ex}
+\subhead{课堂补充：Tartaglia–Bombelli 三次方程法}
+\begin{ex}
+\lab{例题} \srctag{N09/15} 解 $x^3-6x+4=0$。令 $x=u+v$，展开后选 $uv=2$，消掉含 $u+v$ 的项：\par
+\disp{%
+\begin{aligned}
+0&=u^3+v^3+4+(3uv-6)(u+v),\\
+uv=2&\ \Longrightarrow\ u^3+v^3=-4,\quad u^3v^3=8,\\
+t=u^3&\ \Longrightarrow\ t^2+4t+8=0,\quad t=-2\pm2i.
+\end{aligned}%
+}
+因为 $(1+i)^3=-2+2i$，取 $u=1+i$；再用 $v=2/u=1-i$，得 $x=2$。原式 $=(x-2)(x^2+2x-2)$，另两根 $-1\pm\sqrt3$。\textbf{立方根须配对，满足 $uv=2$，不能独立乱选。}\par
+\end{ex}
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\colB}\begin{minipage}[t]{\colw}\coltoptrue
+\sect{3}{映射：输入区域变成什么}{Mappings}{2.1–2.3}
+\lab{是什么：} $f(x+iy)=u(x,y)+iv(x,y)$ 把点 $(x,y)$ 送到 $(u,v)$。单射 \en{injective}：不同输入不会撞到同一输出；满射 \en{surjective}：指定输出范围内的点都能到达；双射 \en{bijective}：两者都成立，所以有反函数 \en{inverse}。\par
+\lab{$w=az+b$：} $a\ne0$ 时，先按 $|a|$ 放大、转 $\arg a$，再平移 $b$。反函数是 $z=(w-b)/a$。圆心变为 $az_0+b$，半径变为 $|a|R$；$a=0$ 时所有点都变成 $b$。\par
+\begin{ex}
+\lab{作业：半平面的像 \en{image}} \srctag{H2 Q4} $w=(2+3i)z+4i$。先反解，再找输入的虚部 $y$：\par
+\disp{%
+z=\frac{w-4i}{2+3i},\quad y=\frac{-3u+2v-8}{13}.%
+}
+原条件 $y>0$ 就变成 $2v-3u>8$。同题圆盘 $|z-i|<5$：新圆心 $(2+3i)i+4i=-3+6i$，新半径 $5\sqrt{13}$。\par
+\end{ex}
+\lab{$w=z^n$：} 长度变成 $r^n$，角度变成 $n\theta$。例：第一象限的 $0<\theta<\pi/2$，经 $z^2$ 后变成 $0<2\theta<\pi$，所以像是上半平面。$n>1$ 时整个平面上不同输入会撞点。\par
+\begin{ex}
+\lab{作业：正方形的像} \srctag{H2 Q5} $0\le x,y\le1$，$w=z^2$。先拆成 $u=x^2-y^2$，$v=2xy$。右边 $x=1$：$y=v/2$，故 $u=1-v^2/4$；上边 $y=1$：$u=v^2/4-1$。另两边落在实轴 $[-1,1]$。整个像为\par
+\disp{%
+0\le v\le2,\qquad v^2/4-1\le u\le1-v^2/4.%
+}
+\end{ex}
+\lab{做区域题：} 反解代入条件，或先算每条边再判断内部；最后检查边界是否包含。\par
+\sect{4}{倒数与球极投影}{Reciprocal · stereographic projection}{2.6}
+\lab{三种操作分清：} 对 $z=re^{i\theta}\ne0$，\par
+\keyeq{%
+\bar z=re^{-i\theta},\quad
+\frac1{\bar z}=\frac1r e^{i\theta},\quad
+\frac1z=\frac1r e^{-i\theta}.%
+}
+$\bar z$ 只翻角度；$g(z)=1/\bar z$ 只把长度变成倒数（反演 \en{inversion}）；$1/z$ 两件都做。单位圆上 $g$ 每点不动；$1/z$ 把圆映回自身，但只有 $\pm1$ 两点不动。扩展平面 \en{extended plane} 把 $\infty$ 也当成一个点，倒数交换 $0$ 与 $\infty$。\par
+\lab{圆和直线：} $1/z$ 把圆或直线变成圆或直线。在扩展平面上，原来的圆／直线含 $0$，像就是直线；不含 $0$，像就是圆。普通平面上仍要排除无定义点和遗漏点。\par
+\begin{ex}
+\lab{作业：反演 $g(z)=1/\bar z$ 的像} \srctag{H3 Q2} 输入 $y>1$。因为 $g$ 再做一次回到原来的点，$z=g(w)$，故\par
+\disp{%
+\begin{aligned}
+y=\frac{v}{u^2+v^2}>1&\ \Longrightarrow\ u^2+v^2<v,\\
+&\ \Longrightarrow\ u^2+(v-\tfrac12)^2<\tfrac14.
+\end{aligned}%
+}
+\end{ex}
+\lab{球极投影：} 课堂用球心在原点、半径 $1$ 的球。从北极 $(0,0,1)$ 连到球面点 $(X,Y,Z)$，直线与 $Z=0$ 平面的交点就是 $w=u+iv$。\srctag{H3 Q4}\par
+\keyeq{%
+w=\frac{X+iY}{1-Z},\qquad
+(X,Y,Z)=\frac{(2u,2v,|w|^2-1)}{1+|w|^2}.%
+}
+北极对应 $\infty$，南极对应 $0$，赤道对应单位圆；北半球对应圆外，南半球对应圆内。\par
+\lab{在球上看三个映射：} 球面点 $(X,Y,Z)$ 的哪个坐标变号。\par
+\begin{coltable}{llX}
+\tablehead{平面上的映射} & \tablehead{球面坐标} & \tablehead{球面上的动作} \\ \midrule[0.3pt]
+反演 $g(z)=1/\bar z$ & $Z\to-Z$ & 关于赤道面翻转，南北互换 \\
+共轭 $\bar z$ & $Y\to-Y$ & 关于 $Y=0$ 平面翻转 \\
+倒数 $1/z$ & $Y,Z$ 都变号 & 绕 $X$ 轴转 $180^\circ$ \\
+\end{coltable}
+\begin{ex}
+\lab{作业：球面圆的像} \srctag{H3 Q5} $X+2Z=1$。代入上式：$2u+2(|w|^2-1)=1+|w|^2$，整理成 $(u+1)^2+v^2=4$。\par
+\end{ex}
+\begin{notebox}{实数对数 ln 的运算法则}{$a,b>0$；复数的 Log 不保证成立}\smallnote
+\disp{%
+\begin{gathered}
+\ln(ab)=\ln a+\ln b,\quad \ln(a/b)=\ln a-\ln b,\quad \ln(a^n)=n\ln a,\\
+\ln\sqrt[n]{a}=\tfrac1n\ln a,\quad \log_a b=\ln b/\ln a\ (a\ne1),\quad \ln(e^x)=x,\\
+\ln1=0,\quad \ln e=1,\quad \ln(a+b)\ne\ln a+\ln b\ \text{（加法不能拆）}.
+\end{gathered}%
+}
+\end{notebox}
+\end{minipage}\end{lrbox}
+\typeout{@@HEAD 1 \the\dimexpr\ht\headbox+\dp\headbox\relax}
+\typeout{@@COL 1 \the\dimexpr\ht\colA+\dp\colA\relax}
+\typeout{@@COL 2 \the\dimexpr\ht\colB+\dp\colB\relax}
+\noindent\usebox{\headbox}\par\nointerlineskip\vspace{5pt}
+\hbox to\textwidth{\usebox{\colA}\hfill{\color{accent!30}\vrule width 0.4pt}\hfill\usebox{\colB}}
+\newpage
+\begin{lrbox}{\headbox}\begin{minipage}{\textwidth}\sheettitle{白话速查 · 背面}{\badge{5}\,Möbius\quad \badge{6}\,复导数与 CR\quad \badge{7}\,调和}{开区域 \en{open region}：每个点周围都能放一个小圆盘；连通 \en{connected}：没有分成两块；单连通 \en{simply connected}：区域连通，每个闭圈都能在区域内缩成一点。}\end{minipage}\end{lrbox}
+\begin{lrbox}{\colA}\begin{minipage}[t]{\colw}\coltoptrue
+\sect{5}{Möbius：两个一次式相除}{Möbius transformations}{9.2}
+\lab{定义与条件：} $f(z)=(az+b)/(cz+d)$，必须有 $ad-bc\ne0$。在加上 $\infty$ 的扩展平面上，它是双射，且把圆或直线映成圆或直线。\par
+\keyeq{%
+f^{-1}(w)=\frac{dw-b}{a-cw},\qquad
+f'(z)=\frac{ad-bc}{(cz+d)^2}\quad(cz+d\ne0).%
+}
+\lab{先找哪个点去无穷远：} $c\ne0$ 时，$z=-d/c$ 让分母为零，叫极点 \en{pole}；它去 $\infty$，而 $\infty$ 去 $a/c$。$c=0$ 时就是 $az/d+b/d$，$\infty$ 去 $\infty$。\par
+\lab{判断像：} 在扩展平面上，原圆／直线包含 $f^{-1}(\infty)$，像是直线；否则是圆。算完边界，再用内部一个点判断像在圆内还是圆外。\par
+\begin{ex}
+\lab{作业：为什么能分成简单操作} \srctag{H4 Q6} 当 $c\ne0$：\par
+\disp{%
+f(z)=\frac ac+\frac{bc-ad}{c}\cdot\frac1{cz+d}.%
+}
+依次做 $cz+d$、取倒数、乘常数再加 $a/c$。求导时分子 $a(cz+d)-c(az+b)=ad-bc\ne0$，所以有限且非极点处导数不为零，会保角。\par
+\end{ex}
+\begin{ex}
+\lab{课堂例：上半平面变单位圆盘。} $w=(z-i)/(z+i)$，反函数 $z=i(1+w)/(1-w)$。为什么 $|w|<1$？\par
+\disp{%
+|w|<1\iff|z-i|<|z+i|\iff y>0.%
+}
+意思是：上半平面的点离 $i$ 比离 $-i$ 近。记三个点：$i\mapsto0$，$-i\mapsto\infty$，$\infty\mapsto1$。\par
+\end{ex}
+\sect{6}{复导数与 CR：怎么算}{Complex derivative}{3.1–3.2}
+\lab{复导数 \en{complex derivative}：} $h$ 可以从平面上任何方向趋近 $0$，下面的比值必须都趋向同一个数：\par
+\keyeq{%
+f'(z_0)=\lim_{h\to0}\frac{f(z_0+h)-f(z_0)}h.%
+}
+找到两条路径极限不同，就能说明不可微；只试两条相同的路径，还不能说明可微。例\aitag{}：$f(z)=\bar z$，差商 $\bar h/h$ 沿 $h=t$ 为 $1$，沿 $h=it$ 为 $-1$，所以处处不可微。\par
+\lab{CR 方程 \en{Cauchy–Riemann equations}：} 写 $f=u+iv$，$u_x$ 表示把 $y$ 当常数，对 $x$ 求导。检查这两条：\par
+\keyeq{%
+u_x=v_y,\qquad u_y=-v_x;\qquad f'=u_x+iv_x.%
+}
+\begin{warn}
+\lab{条件别漏：} 复可微一定满足 CR；反过来，若 $u,v$ 的一阶偏导在附近存在且连续，再满足 CR，就能确定复可微。只在一个点满足 CR 不够。实可微 \en{real differentiable} 是把 $f$ 当作普通二维函数时可微；若已知实可微，满足 CR 就等价于复可微。\par
+\end{warn}
+\lab{全纯 \en{holomorphic}：} 在一个开区域里，每一点都有复导数。\textbf{保角 \en{conformal}：} 两条曲线相交的角度不变；在该点复可微且 $f'\ne0$ 就保角，相当于附近统一放大 $|f'|$、旋转 $\arg f'$。导数为零时不能这样判断。\par
+\begin{ex}
+\lab{课堂例：$z^2$。} $u=x^2-y^2$，$v=2xy$；$u_x=2x=v_y$，$u_y=-2y=-v_x$。偏导连续，故全纯，$f'=2x+i2y=2z$；非零点保角。\par
+\end{ex}
+\lab{求导速查：} 乘积、商、链式法则照常用；分母不能为零，Log 要在选好的分支 \en{branch} 内。\par
+\keyeq{%
+\begin{aligned}
+(z^n)'&=nz^{n-1},& (1/z)'&=-1/z^2,\\
+(e^z)'&=e^z,& (\sin z)'&=\cos z,\\
+(\cos z)'&=-\sin z,& (\operatorname{Log}z)'&=1/z.
+\end{aligned}%
+}
+这里 $n$ 为正整数。例\aitag{}：$(e^{z^2})'=e^{z^2}\cdot2z$。含 $\bar z$、$|z|$ 或给出 $u,v$ 的题，优先检查 CR。\par
+\lab{指数与三角：} $e^z$ 的级数对所有 $z$ 都收敛。\srctag{N10/06}\par
+\keyeq{%
+\begin{gathered}
+e^z=\sum_{n=0}^{\infty}\frac{z^n}{n!},\qquad e^{iz}=\cos z+i\sin z,\\
+\sin z=\frac{e^{iz}-e^{-iz}}{2i},\qquad
+\cos z=\frac{e^{iz}+e^{-iz}}{2}.
+\end{gathered}%
+}
+解 $\sin z=c$：令 $w=e^{iz}$，化成 $w$ 的二次方程。\par
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\colB}\begin{minipage}[t]{\colw}\coltoptrue
+\contsect{6}{复导数与 CR：两个作业应用}
+\begin{ex}
+\lab{实可微不代表复可微} \srctag{H4 Q1} $u=x+y^3$，$v=x^2y$。把四个偏导排成 Jacobian 矩阵，上行是 $u$ 的，下行是 $v$ 的：\par
+\disp{%
+J=\begin{pmatrix}u_x&u_y\\ v_x&v_y\end{pmatrix}
+=\begin{pmatrix}1&3y^2\\ 2xy&x^2\end{pmatrix}.%
+}
+偏导连续，作为二维函数它实可微；但在 $(2,1)$，$u_x=1$、$v_y=4$，CR 第一条不成立，所以不复可微。满足 CR 时 $J$ 形如 $\bigl(\begin{smallmatrix}a&-b\\ b&a\end{smallmatrix}\bigr)$：对角相等，另两项差一个负号。\srctag{N10/01}\par
+\end{ex}
+\lab{极坐标 CR} \srctag{H4 Q3–4} 对 $r>0$：\par
+\keyeq{%
+u_r=\frac{v_\theta}{r},\qquad v_r=-\frac{u_\theta}{r},\qquad
+f'=e^{-i\theta}(u_r+iv_r).%
+}
+\lab{Log 为什么要选角度？} 同一点可以有很多个角，要让角度随点连续变化，得选一个分支。常用 $-\pi<\theta<\pi$，切去负实轴和 $0$。此时 $u=\ln r$，$v=\theta$：$u_r=1/r=v_\theta/r$，另两项为零，所以 $\operatorname{Log}z$ 全纯，导数 $e^{-i\theta}/r=1/z$。\par
+\sect{7}{调和：二阶偏导加起来为零}{Harmonic functions}{3.3}
+\lab{定义 \en{harmonic}：} 实值函数 $u$ 在开区域内有连续的二阶偏导，且\par
+\keyeq{%
+\Delta u=u_{xx}+u_{yy}=0.%
+}
+$\Delta u$ 就是这两个二阶偏导的和。例：$u=x^2-y^2$，$u_{xx}=2$、$u_{yy}=-2$，所以调和。调和函数乘实常数、相加，仍调和。\par
+\lab{定理：} $f=u+iv$ 在区域内全纯，实部 $u$ 和虚部 $v$ 都调和。理由：CR 给 $u_{xx}+u_{yy}=v_{yx}-v_{xy}=0$；另一部分同理（使用全纯函数的光滑性，课堂证明延后）。反过来，$u,v$ 各自调和还不够，必须满足 CR。\par
+\lab{调和共轭 \en{harmonic conjugate} 是什么意思？} 已有实部 $u$，找一个虚部 $v$，让 $u+iv$ 全纯；这个 $v$ 就叫 $u$ 的调和共轭。要解\par
+\keyeq{%
+v_y=u_x,\qquad v_x=-u_y.%
+}
+\begin{ex}
+\lab{课堂例：怎么找 $v$。} 给 $u=x^2-y^2$。先由 $v_y=2x$ 对 $y$ 积分，得 $v=2xy+\phi(x)$；这里“积分常数”可以随 $x$ 变。再由 $v_x=2y+\phi'(x)=-u_y=2y$，得 $\phi'=0$。所以 $v=2xy+C$，$f=z^2+iC$。\par
+\end{ex}
+\lab{存在定理：} 调和 $u$ 在每个点附近都能找到共轭；在\textbf{单连通开区域}里能找到整个区域共用的共轭。连通区域上，共轭只差一个实常数。有洞时可能失败，但不是必然失败。\par
+\lab{为什么单连通 \en{simply connected} 有用？} 可以从固定点 $p$ 沿区域内路径积分来定义 $v$：\par
+\keyeq{%
+v(q)=\int_{p\to q}(-u_y\,dx+u_x\,dy)+C.%
+}
+Green 定理配合 $\Delta u=0$，使单连通区域中的闭圈积分为零，所以选不同路径也得同一个值。沿水平、竖直方向移动，正好得到上面的两条 CR。\par
+\begin{ex}
+\lab{有洞的反例：} $u=\ln(x^2+y^2)=2\ln r$ 在去掉 $0$ 的平面上调和。附近共轭为 $v=2\theta+C$；逆时针绕 $0$ 一圈，角度增加 $2\pi$，$v$ 就增加 $4\pi$。回到同一点却不是同一值，因此不能有全局单值共轭。\srctag{N10/08}\par
+\end{ex}
+\lab{最大值原理 \en{maximum principle}（课堂只陈述）：} 在连通开区域内，非常数调和函数没有内部局部最大值或最小值。常数函数例外；鞍点 \en{saddle point} 可以有，就是有些方向升、有些方向降。\par
+\lab{二阶判别法 \en{second derivative test}：} 临界点 \en{critical point} 是 $u_x=u_y=0$ 的点。二阶偏导连续时，在临界点算 $D=u_{xx}u_{yy}-u_{xy}^2$：\par
+\keyeq{%
+D<0\text{：鞍点}\qquad D>0\ \begin{cases}u_{xx}<0\text{：局部最大}\\ u_{xx}>0\text{：局部最小}\end{cases}%
+}
+\begin{ex}
+\lab{作业：鞍点} \srctag{H4 Q7} $f=z^3-6iz$ 的实部 $u=x^3-3xy^2+6y$ 调和。令 $u_x=3x^2-3y^2=0$，$u_y=-6xy+6=0$，得 $x^2=y^2$、$xy=1$，解为 $(1,1)$、$(-1,-1)$。再求 $u_{xx}=6x$，$u_{yy}=-6x$，$u_{xy}=-6y$，所以 $D=-36(x^2+y^2)$。两点都得 $D=-72<0$，所以都是鞍点。\par
+\end{ex}
+\end{minipage}\end{lrbox}
+\typeout{@@HEAD 2 \the\dimexpr\ht\headbox+\dp\headbox\relax}
+\typeout{@@COL 3 \the\dimexpr\ht\colA+\dp\colA\relax}
+\typeout{@@COL 4 \the\dimexpr\ht\colB+\dp\colB\relax}
+\noindent\usebox{\headbox}\par\nointerlineskip\vspace{5pt}
+\hbox to\textwidth{\usebox{\colA}\hfill{\color{accent!30}\vrule width 0.4pt}\hfill\usebox{\colB}}
+\begin{lrbox}{\stripsave}\begin{minipage}{\textwidth}\begin{stripbox}\lab{考场最后看 \en{Final check}}\hfill \chk{分母是否为零？}\hfill \chk{根是否列全？}\hfill \chk{边界是否包含？}\hfill \chk{CR 条件是否齐？}\hfill \chk{保角时导数是否非零？}\end{stripbox}\end{minipage}\end{lrbox}
+\typeout{@@STRIP \the\dimexpr\ht\stripsave+\dp\stripsave\relax}
+\par\nointerlineskip\vfill\noindent\usebox{\stripsave}
+\newpage
+\typeout{@@TEXTHEIGHT \the\textheight}
+\sheettitle{中英术语表 · 复习用}{按正文 \badge{1}–\badge{7} 分组}{节号为 Mathews \& Howell；按 Paul 主题表分组。例：harmonic conjugate = 调和共轭 = 教材 3.3，正文第 7 节。按 10/06 课堂公告，考试只能带一张双面 Letter 纸；这一页供复习时查，不在那张纸上。}
+\vspace{4pt}\begingroup
+\fontsize{8.4}{10}\selectfont
+\setlength{\tabcolsep}{4pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{accent}
+\begin{tabularx}{\textwidth}{@{\hspace{3pt}}>{\raggedright\arraybackslash}p{90pt}>{\raggedright\arraybackslash\leavevmode\color{accent}}p{176pt}>{\centering\arraybackslash\leavevmode\fontsize{7.6}{10}\selectfont\color{mute}}p{52pt}>{\raggedright\arraybackslash}X@{\hspace{3pt}}}
+\toprule[0.8pt]
+\rowcolor{white}\textbf{中文术语} & \textbf{英文对照} & \textbf{教材节号} & \textbf{白话说明／小例子} \\
+\midrule[0.5pt]
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{1}\hspace{4pt}\textbf{\color{accent}复数}\quad\en{Complex numbers}} \\
+实部／虚部 & real part / imaginary part & 1.1–1.3 & $3+4i$ 的实部是 $3$，虚部是 $4$。 \\
+共轭复数 & complex conjugate & 1.1–1.3 & $\overline{3+4i}=3-4i$，翻转虚部符号。 \\
+模／绝对值 & modulus / absolute value & 1.1–1.3 & 到原点的距离，$\lvert3+4i\rvert=5$。 \\
+辐角 & argument & 1.1–1.3 & 点的角度；同一点可以相差 $2\pi k$。 \\
+主辐角 & principal argument & 1.1–1.3 & 常用区间 $(-\pi,\pi]$ 里选一个角。 \\
+极形式／极坐标 & polar form / polar coordinates & 1.1–1.3 & 用长度和角度写 $z=re^{i\theta}$。 \\
+单位圆 & unit circle & 1.1–1.3 & 圆心 $0$、半径 $1$：$\lvert z\rvert=1$。 \\
+三角不等式 & triangle inequality & 1.1–1.3 & $\lvert z+w\rvert\le\lvert z\rvert+\lvert w\rvert$。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{2}\hspace{4pt}\textbf{\color{accent}多项式的根与 $n$ 次根}\quad\en{Roots of polynomials}} \\
+代数基本定理 & Fundamental Theorem of Algebra & 1.4 & 非常数复系数多项式有复根。 \\
+根／零点 & root / zero & 1.4–1.5 & 让 $p(z)=0$ 的输入值。 \\
+重数 & multiplicity & 1.4 & $(z-1)^2$ 的根 $1$ 算两次。 \\
+De Moivre 公式 & De Moivre's formula & 1.1–1.3、1.5 & $(re^{i\theta})^n=r^ne^{in\theta}$。 \\
+$n$ 次根 & $n$th roots & 1.5 & 解 $z^n=\alpha$；非零 $\alpha$ 有 $n$ 个根。 \\
+单位根 & roots of unity & 1.5 & 解 $z^n=1$，根为 $e^{2\pi ik/n}$。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{3}\hspace{4pt}\textbf{\color{accent}映射}\quad\en{Mappings}} \\
+复函数／映射 & complex function / mapping & 2.1–2.3 & 把输入 $z$ 送到输出 $w=f(z)$。 \\
+定义域／陪域 & domain / codomain & 2.1–2.3 & 允许的输入范围／指定的输出范围。 \\
+像／值域 & image / range & 2.1–2.3 & 输入经过映射后实际得到的点。 \\
+单射 & injective / one-to-one & 2.1–2.3 & 不同输入不会得到相同输出。 \\
+满射 & surjective / onto & 2.1–2.3 & 指定输出范围里的点都能取到。 \\
+双射 & bijective / one-to-one and onto & 2.1–2.3 & 同时单射、满射，有反函数。 \\
+反函数／逆映射 & inverse function / inverse map & 2.1–2.3 & 从输出 $w$ 找回唯一输入 $z$。 \\
+仿射映射 & affine map & 2.1–2.3 & $az+b$，$a\ne0$：缩放、旋转、平移。 \\
+幂映射 & power map & 2.1–2.3 & $z^n$：长度取幂，角度乘 $n$。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{4}\hspace{4pt}\textbf{\color{accent}倒数与球极投影}\quad\en{Reciprocal map · stereographic projection}} \\
+倒数映射 & reciprocal map & 2.6 & $1/z$：长度取倒数、角度变负。 \\
+圆反演 & circle inversion & 2.6 & 这里 $g(z)=1/\bar z$，角度不变。 \\
+广义圆 & generalized circle & 2.6、9.2 & 圆或加上无穷远点的直线。 \\
+扩展复平面 & extended complex plane & 2.6、9.2 & $\mathbb C$ 加一个点 $\infty$。 \\
+球极投影 & stereographic projection & 2.6 & 把球面点对应到平面点或 $\infty$。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{5}\hspace{4pt}\textbf{\color{accent}Möbius 变换}\quad\en{Möbius transformations}} \\
+Möbius 变换 & Möbius / linear fractional transformation & 9.2 & $(az+b)/(cz+d)$，$ad-bc\ne0$。 \\
+极点 & pole & 9.2 & Möbius 中使分母为零的点。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{6}\hspace{4pt}\textbf{\color{accent}复导数与 CR}\quad\en{Complex derivative · Cauchy–Riemann}} \\
+复可微 & complex differentiable & 3.1 & 差商从所有方向趋向同一极限。 \\
+复导数 & complex derivative & 3.1 & 上述极限的值，记作 $f'(z)$。 \\
+全纯／解析 & holomorphic / analytic & 3.1–3.2 & 开区域内每一点都有复导数。 \\
+偏导数 & partial derivative & 3.2 & $u_x$：固定 $y$，只对 $x$ 求导。 \\
+实可微 & real differentiable & 3.1–3.2 & 作为普通二维函数可微。 \\
+柯西–黎曼方程 & Cauchy–Riemann equations (CR) & 3.2 & $u_x=v_y$，$u_y=-v_x$。 \\
+保角／保角映射 & conformal / conformal map & 3.1–3.2 & 复可微且 $f'\ne0$ 时，相交角度不变。 \\
+对数分支 & branch of the logarithm & 3.1–3.2 & 给 $\ln r+i\theta$ 选连续的角度。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{7}\hspace{4pt}\textbf{\color{accent}调和函数}\quad\en{Harmonic functions}} \\
+调和函数 & harmonic function & 3.3 & $u_{xx}+u_{yy}=0$，如 $x^2-y^2$。 \\
+拉普拉斯算子 & Laplacian & 3.3 & $\Delta u=u_{xx}+u_{yy}$。 \\
+调和共轭 & harmonic conjugate & 3.3 & $u=x^2-y^2$ 的共轭为 $v=2xy+C$。 \\
+开集／开区域 & open set / open region & 3.1、3.3* & 每一点周围能放一个区域内小圆盘。 \\
+连通区域 & connected region & 3.3* & 区域没有分成互不相连的块。 \\
+单连通区域 & simply connected region & 3.3* & 连通，且每个闭圈都能在区域内缩成一点。 \\
+路径无关 & path independence & 3.3* & 同起点、终点，积分值不随路径改变。 \\
+Green 定理 & Green's theorem & 3.3* & 用来证明共轭构造中的闭圈积分为零。 \\
+最大值原理 & maximum principle & 3.3* & 非常数调和函数内部无局部峰顶／谷底。 \\
+临界点／鞍点 & critical point / saddle point & 3.3* & 临界点：梯度为零；鞍点：有方向升、有方向降。 \\
+\bottomrule[0.8pt]\end{tabularx}\par\endgroup
+\vspace{3pt}\begingroup\fontsize{8}{9.8}\selectfont
+\lab{特别分清：} complex conjugate 是复数 $\bar z$；harmonic conjugate 是与实部 $u$ 配对、让 $u+iv$ 全纯的函数 $v$。\par
+\lab{星号说明：} 单连通、Green 定理、最大值原理等在本次复习中配合 §3.3 课堂内容；临界点与鞍点配合 HW4 Q7。星号表示知识归属，不声称这些都是教材 §3.3 的独立条目，也不新增考试章节。最大值原理课堂只陈述未证。\par\endgroup
+\end{document}

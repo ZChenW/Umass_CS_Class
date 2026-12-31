@@ -1,0 +1,159 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 421 Homework 3
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\itemsep}{9pt}
+\item Let $g(z)=\frac{z}{|z|^2}$ be inversion in the unit circle and $h(z)=\bar z$ be complex conjugation. Show that
+\begin{enumerate}
+\item $|g(z)|=1/|z|$.
+\begin{solution}
+For $z\ne 0$, $\displaystyle |g(z)|=\frac{|z|}{|z|^2}=\frac{1}{|z|}$.
+\end{solution}
+
+\item $g(g(z))=z$. [Hint: Use (a)]
+\begin{solution}
+By (a), $\displaystyle g(g(z))=\frac{g(z)}{|g(z)|^2}=\frac{z/|z|^2}{1/|z|^2}=z$.
+\end{solution}
+
+\item $g(h(z))=h(g(z))=\frac{1}{z}$.
+\begin{solution}
+Since $|\bar z|=|z|$, we have $\displaystyle g(h(z))=\frac{\bar z}{|\bar z|^2}=\frac{\bar z}{|z|^2}=h(g(z))$, and $\displaystyle \frac{\bar z}{|z|^2}=\frac{\bar z}{z\bar z}=\frac1z$.
+\end{solution}
+\end{enumerate}
+
+\item Compute the image of the half-plane $A=\{x+iy\mid y>1\}$ under inversion $g(z)=z/|z|^2$
+\begin{solution}
+Let $w=u+iv\ne 0$. By Q1(b), $w\in g(A)$ if and only if $g(w)\in A$. Thus
+\[
+  w\in g(A)\iff \frac{v}{u^2+v^2}>1
+  \iff u^2+v^2-v<0
+  \iff u^2+\left(v-\frac12\right)^2<\frac14.
+\]
+Hence $g(A)$ is the open disc with center $i/2$ and radius $1/2$. The origin lies on its boundary.
+\end{solution}
+
+\item Compute the image of the lozenge-shaped region bounded by the circles with radius $1$ and centers $(1,0)$ and $(0,1)$ under inversion.
+\begin{solution}
+Let $z\ne 0$ and write $w=g(z)=u+iv$. Squaring and expanding the two inequalities for the interior gives
+\[
+  \begin{aligned}
+  |z-1|<1 &\iff |z|^2<2\operatorname{Re}z \iff u>1/2,\\
+  |z-i|<1 &\iff |z|^2<2\operatorname{Im}z \iff v>1/2.
+  \end{aligned}
+\]
+Since $g$ is its own inverse, the image is exactly the quadrant $\{u+iv\mid u>1/2,\ v>1/2\}$.
+If the boundary is included, omit $z=0$, where $g$ is undefined, and replace both $>$ signs by $\ge$.
+\end{solution}
+
+\item Recall from class the definition of stereographic projection
+\[
+  F\colon S^2\setminus\{N\}\to\mathbb R^2
+\]
+from the sphere $S^2\subset\mathbb R^2$ with center the origin and radius $1$ to the horizontal plane through the origin in $\mathbb R^3$. Here $N=(0,0,1)\in S^2$ is the ''north pole''. (Note: the definition of stereographic projection in the text book is slightly different, using instead the sphere with center $(0,0,1/2)$ and radius $1/2$). We proved the formula $F(x,y,z)=\frac{1}{1-z}(x,y)$. In this question we will determine a formula for the inverse of $F$ by solving the equations $\frac{1}{1-z}(x,y)=(u,v)$ for $x$, $y$, and $z$ in terms of $u$ and $v$.
+\begin{enumerate}
+\item Express $u^2+v^2$ as a function of $z$.
+\hint Use the equation $x^2+y^2+z^2=1$ of the sphere $S^2$ to eliminate $x$ and $y$.]
+\begin{solution}
+On $S^2\subset\mathbb R^3$ with $z\ne 1$, we have $\displaystyle u^2+v^2=\frac{x^2+y^2}{(1-z)^2}=\frac{1-z^2}{(1-z)^2}=\frac{1+z}{1-z}$.
+\end{solution}
+
+\item Deduce a formula for $z$ in terms of $u$ and $v$.
+\begin{solution}
+Put $r^2=u^2+v^2$. Then $r^2(1-z)=1+z$, so $\displaystyle z=\frac{r^2-1}{r^2+1}$.
+\end{solution}
+
+\item Solve for $x$ and $y$ in terms of $u$ and $v$. [Hint: Use (b) to eliminate $z$.]
+\begin{solution}
+By (b), $\displaystyle 1-z=\frac{2}{1+r^2}$, so $\displaystyle x=(1-z)u=\frac{2u}{1+r^2}$ and $\displaystyle y=(1-z)v=\frac{2v}{1+r^2}$.
+\end{solution}
+
+\item Combining (b) and (c) determine the inverse function $G(u,v)$ of $F(x,y,z)$.
+\begin{solution}
+Combining the three coordinates gives
+\[
+   G(u,v)=\frac{1}{1+u^2+v^2}\bigl(2u,2v,u^2+v^2-1\bigr).
+\]
+Since $4r^2+(r^2-1)^2=(1+r^2)^2$ and $1-z>0$, this point lies on $S^2\setminus\{N\}$ and projects to $(u,v)$.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\item Using Q4 or otherwise, determine the image of the \emph{spherical circle} obtained by intersecting the sphere $S^2$ with the plane $x+2z=1$ under stereographic projection.
+\par\nobreak [Remark: In fact, by the same method, one can show that under stereographic projection spherical circles (intersections of the sphere $S^2$ with planes in $\mathbb R^3$) correspond to circles and lines in $\mathbb R^2$.]
+\begin{solution}
+By Q4, $(u,v)$ belongs to the image if and only if $G(u,v)$ lies in the plane. Thus
+\[
+  \frac{2u+2(u^2+v^2-1)}{1+u^2+v^2}=1
+  \iff u^2+2u+v^2=3
+  \iff (u+1)^2+v^2=4.
+\]
+The image is the circle with center $(-1,0)$ and radius $2$.
+\end{solution}
+
+\item Let $T\colon S^2\to S^2$ be the rotation of the sphere about the $x$-axis through angle $\pi/2$ counterclockwise (as viewed from the positive $x$-axis). Let $f\colon\C\setminus\{i\}\to\C$ be the transformation of the complex plane corresponding to $T$ via stereographic projection.
+\begin{enumerate}
+\item Explain why the domain of $f$ is $\C\setminus\{i\}$.
+\begin{solution}
+We have $T(x,y,z)=(x,-z,y)$ and $f=F\circ T\circ G$. The only point carried to $N$ by $T$ is $(0,1,0)$, which projects to $i$. Thus $F(T(G(w)))$ is defined exactly when $w\ne i$.
+\end{solution}
+
+\item Let $\mathbb D=\{w\in\C\mid |w|<1\}$ be the open unit disc and $\mathcal H=\{u+iv\mid v>0\}$ be the upper half plane. Show that $f$ defines a bijection from $\mathbb D$ to $\mathcal H$.
+\hint Argue geometrically using the definition of stereographic projection and the rotation $T$.]
+\begin{solution}
+By Q4(a), $|w|^2=(1+z)/(1-z)$, so $G$ maps $\mathbb D$ bijectively onto the lower hemisphere $z<0$. Since $T(x,y,z)=(x,-z,y)$, it rotates this hemisphere onto $y>0$. Finally $F$ maps $y>0$ bijectively onto $\mathcal H$, since $v=y/(1-z)$ has the same sign as $y$. Thus $f=F\circ T\circ G$ is a bijection from $\mathbb D$ to $\mathcal H$.
+\end{solution}
+
+\item (Optional --- will not be graded) Determine a formula for $f$.
+\hint Use the formula for the inverse of stereographic projection determined in Q4 and the formula for the rotation from MATH 235 to express $f(u+iv)$ in terms of $u$ and $v$. Finally express in terms of $w=u+iv$ and simplify if possible.]
+\begin{solution}
+Write $w=u+iv$ and $r^2=u^2+v^2$. By Q4,
+\[
+   T(G(u,v))=\frac{1}{1+r^2}(2u,1-r^2,2v).
+\]
+Projecting and identifying the plane with $\C$ gives
+\[
+   f(w)=\frac{2u+i(1-r^2)}{1+r^2-2v}
+   =\frac{(w+i)(1-i\bar w)}{(1+iw)(1-i\bar w)}
+   =\frac{w+i}{1+iw},\qquad w\ne i.
+\]
+\end{solution}
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item Let $A,B,C,D$ be 4 points on a circle $\mathcal C$, with $B$ and $C$ lying on the same side of the line $AD$. Show that the angles $ABD$ and $ACD$ are equal.
+\hint Let $O$ be the center of the circle $\mathcal C$. Show that the angle $AOD$ equals twice the angle $ABD$ (use the isosceles triangles $AOB$ and $BOD$).]
+\begin{solution}
+Let $P$ be $B$ or $C$ and draw the diameter $PE$. For $X=A$ or $D$ with $X\ne E$, the triangle $POX$ is isosceles since $OP=OX$. Hence its exterior angle at $O$ is
+\[
+   \angle XOE=\angle OPX+\angle PXO=2\angle XPE.
+\]
+Thus the arc $XE$ avoiding $P$ has measure $2\angle XPE$ (zero if $X=E$). If $E$ lies on the arc $AD$ avoiding $P$, the ray $PE$ lies in $\angle APD$, so we add the two angles and their arc measures. Otherwise we subtract the smaller from the larger. In either case the measure of this arc $AD$ is $2\angle APD$. Since $B$ and $C$ lie on the same side of $AD$, they intercept the same arc. Hence $\angle ABD=\angle ACD$.
+\end{solution}
+
+\item Now suppose $z_1,z_2,z_3,z_4$ are 4 distinct complex numbers lying on a circle $\mathcal C$ in the complex plane $\C$, with $z_2$ and $z_3$ lying on the same side of the line $z_1z_4$. Show that the \emph{cross-ratio} $\frac{z_2-z_4}{z_2-z_1}\Big/\frac{z_3-z_4}{z_3-z_1}$ is a positive real number.
+\hint Review HW1Q5 and use part (a).]
+\begin{solution}
+For $j=2,3$, the argument of $\displaystyle \frac{z_j-z_4}{z_j-z_1}=\frac{z_4-z_j}{z_1-z_j}$ is the directed angle from the ray $z_jz_1$ to the ray $z_jz_4$. By (a) the angles have equal magnitude, and they have the same sign since $z_2$ and $z_3$ lie on the same side of $z_1z_4$. Thus the two nonzero fractions have the same argument, so their quotient is positive real.
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

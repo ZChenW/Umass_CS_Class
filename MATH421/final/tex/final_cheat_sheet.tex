@@ -1,0 +1,553 @@
+\documentclass[letterpaper]{article}
+\usepackage[left=0.36in,right=0.36in,top=0.33in,bottom=0.45in,footskip=0.2in]{geometry}
+\usepackage{amsmath}
+\usepackage[table]{xcolor}
+\usepackage{unicode-math}
+\setmainfont{Noto Sans}[BoldFont={Noto Sans Bold}]
+\setsansfont{Noto Sans}[BoldFont={Noto Sans Bold}]
+\setmathfont{STIXTwoMath-Regular.otf}
+\usepackage[fontset=none,scheme=plain]{ctex}
+\setCJKmainfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\usepackage{fancyhdr,microtype}
+\usepackage{array,booktabs,tabularx}
+\usepackage[most]{tcolorbox}
+\definecolor{accent}{HTML}{A61B1B}
+\definecolor{keybg}{HTML}{FBEAEA}
+\definecolor{warn}{HTML}{B45309}
+\definecolor{mute}{HTML}{6E6363}
+\renewcommand{\normalsize}{\fontsize{9.5}{11.5}\selectfont}
+\normalsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.8pt}
+\emergencystretch=1em
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\fontsize{7}{8}\selectfont\color{mute} MATH421 · Final · v1 \quad \thepage/5}
+\newsavebox{\headbox}\newsavebox{\colA}\newsavebox{\colB}\newsavebox{\stripsave}
+\newlength{\colw}\setlength{\colw}{0.487\textwidth}
+\newif\ifcoltop
+\newcommand{\headskip}[1]{\ifcoltop\global\coltopfalse\else\vspace{#1}\fi}
+\newcommand{\labcolor}{accent}
+\newcommand{\lab}[1]{{\bfseries\color{\labcolor}#1}}
+\newcommand{\en}[1]{{\fontsize{7.8}{9}\selectfont\mdseries\itshape\color{accent!85!black}#1}}
+\newcommand{\aitag}{{\fontsize{7.8}{9}\selectfont\color{mute}（AI 补充）}}
+\newcommand{\srctag}[1]{\,\smash{\raisebox{0.7pt}{\setlength{\fboxsep}{1.3pt}\setlength{\fboxrule}{0.3pt}%
+  \fcolorbox{accent!60}{white}{\fontsize{6.3}{6.3}\selectfont\mdseries\upshape\color{accent}#1}}}\,}
+\newcommand{\badge}[1]{\begingroup\setlength{\fboxsep}{1.5pt}\colorbox{accent}{\makebox[7.5pt]{\fontsize{8.5}{9}\selectfont\bfseries\color{white}#1}}\endgroup}
+\newcommand{\openbadge}[1]{\begingroup\setlength{\fboxsep}{1.1pt}\setlength{\fboxrule}{0.4pt}\fcolorbox{accent}{white}{\makebox[7.5pt]{\fontsize{8.5}{9}\selectfont\bfseries\color{accent}#1}}\endgroup}
+\newcommand{\sect}[4]{\par\headskip{5pt}\noindent\badge{#1}\hspace{4pt}%
+  {\fontsize{10.5}{12}\selectfont\bfseries\color{accent}#2}\hfill
+  {\fontsize{7.4}{9}\selectfont\itshape\color{accent}#3}{\fontsize{7.4}{9}\selectfont\color{mute}\enspace §#4}\par
+  \vspace{1pt}{\color{accent}\hrule height 0.6pt}\vspace{2.5pt}}
+\newcommand{\contsect}[2]{\par\headskip{5pt}\noindent\openbadge{#1}\hspace{4pt}%
+  {\fontsize{9.5}{12}\selectfont\bfseries\color{accent}#2}\hfill{\fontsize{7.4}{9}\selectfont\color{mute}续}\par
+  \vspace{1pt}{\color{accent}\hrule height 0.3pt}\vspace{2.5pt}}
+\newcommand{\subhead}[1]{\par\headskip{3pt}{\bfseries\color{accent}#1}\par}
+\newcommand{\examplefont}{\fontsize{8.4}{10.1}\selectfont\setlength{\parskip}{1.5pt}}
+\newcommand{\smallnote}{\fontsize{8.2}{9.8}\selectfont\setlength{\jot}{0.5pt}}
+\newcommand{\tablehead}[1]{\leavevmode{\fontsize{7.6}{9}\selectfont\color{mute}#1}}
+\newenvironment{coltable}[1]{\par\vspace{1.5pt}\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{4pt}%
+  \setlength{\aboverulesep}{1pt}\setlength{\belowrulesep}{1.5pt}\arrayrulecolor{accent!50}%
+  \tabularx{\linewidth}{@{\hspace{2pt}}#1@{}}\toprule[0.5pt]}
+  {\bottomrule[0.5pt]\endtabularx\arrayrulecolor{black}\par\vspace{1.5pt}}
+\newcommand{\rowpad}{\rule[-9pt]{0pt}{22.5pt}}
+\newcommand{\keyeq}[1]{\begin{keybox}\centering$\displaystyle #1$\end{keybox}}
+\newcommand{\disp}[1]{\par\nobreak\vspace{1.5pt}{\centering$\displaystyle #1$\par}\vspace{1pt}}
+\newcommand{\chk}[1]{\mbox{\raisebox{-0.4pt}{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fbox{\rule{0pt}{5.6pt}\hspace{5.6pt}}}\hspace{3pt}#1}}
+\tcbset{enhanced,boxsep=0pt,boxrule=0pt,arc=0pt,outer arc=0pt,frame hidden,
+  before upper={\setlength{\parskip}{1.8pt}}}
+\newtcolorbox{keybox}{colback=keybg,arc=1.5pt,left=2pt,right=2pt,top=2.5pt,bottom=2.5pt,
+  before skip=2.5pt,after skip=2.5pt}
+\newtcolorbox{ex}{colback=white,left=6pt,right=0pt,top=0.5pt,bottom=0.5pt,
+  before skip=2.5pt,after skip=2.5pt,borderline west={1.5pt}{0pt}{accent!45}}
+\newtcolorbox{warn}{colback=white,left=6pt,right=0pt,top=0.5pt,bottom=0.5pt,
+  before skip=2.5pt,after skip=2.5pt,borderline west={1.5pt}{0pt}{warn!70},
+  before upper={\setlength{\parskip}{1.8pt}\renewcommand{\labcolor}{warn}}}
+\newtcolorbox{notebox}[2]{frame style={draw=none},colback=white,colframe=accent,boxrule=0.5pt,arc=2pt,
+  frame hidden=false,left=4pt,right=4pt,top=2.5pt,bottom=2.5pt,before skip=4pt,after skip=3pt,
+  title={#1\hfill{\mdseries\fontsize{7.2}{8}\selectfont #2}},fonttitle=\bfseries\fontsize{9}{10.5}\selectfont,
+  coltitle=white,colbacktitle=accent,toptitle=1.5pt,bottomtitle=1.5pt,
+  before upper={\setlength{\parskip}{1.8pt}\fontsize{8.8}{10.6}\selectfont}}
+\newtcolorbox{stripbox}{colback=keybg,arc=2pt,left=6pt,right=6pt,top=3.5pt,bottom=3.5pt,before skip=0pt,after skip=0pt}
+\newcommand{\sheettitle}[3]{\noindent{\fontsize{14}{16}\selectfont\bfseries\color{accent}MATH 421 · Final}%
+  \enspace{\fontsize{9}{11}\selectfont\color{mute}#1}\hfill{\fontsize{8.6}{11}\selectfont #2}\par
+  \vspace{1.5pt}{\color{accent}\hrule height 1pt}\vspace{2.5pt}
+  {\fontsize{7.8}{9.6}\selectfont\color{black!80}#3\par}}
+\begin{document}
+\begin{lrbox}{\headbox}\begin{minipage}{\textwidth}\sheettitle{正面 · 级数与留数}{\badge{1}\,Taylor\quad \badge{2}\,Laurent\quad \badge{3}\,留数\quad \badge{4}\,闭曲线积分}{}\end{minipage}\end{lrbox}
+\begin{lrbox}{\colA}\begin{minipage}[t]{\colw}\coltoptrue
+\sect{1}{Taylor 级数：用已知级数拼}{Taylor series}{7.1–7.2}
+\lab{定理：} $f$ 在圆盘 $|z-\alpha|<R$ 内全纯，则在整个圆盘里\par
+\keyeq{%
+f(z)=\sum_{n\ge0}a_n(z-\alpha)^n,\qquad
+a_n=\frac{f^{(n)}(\alpha)}{n!}=\frac1{2\pi i}\oint\frac{f(w)\,dw}{(w-\alpha)^{n+1}}.%
+}
+\lab{半径速判} \srctag{N11/12}：收敛半径 $=$ 从 $\alpha$ 到\textbf{最近奇点}的距离。$\frac1{1+z^2}$ 在 $0$：奇点 $\pm i$，$R=1$。\par
+\lab{必背展开}（中心 $0$；$e^z$、$\sin$、$\cos$、$\sinh$、$\cosh$ 的 $R=\infty$）：\par
+\keyeq{%
+\begin{gathered}
+e^z=\sum_{n\ge0}\frac{z^n}{n!},\qquad \frac1{1-z}=\sum_{n\ge0}z^n\ \ (|z|<1),\\
+\sin z=z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots,\quad
+\cos z=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots,\\
+\sinh z=z+\frac{z^3}{3!}+\cdots,\qquad \cosh z=1+\frac{z^2}{2!}+\cdots,\\
+\operatorname{Log}(1+z)=z-\frac{z^2}2+\frac{z^3}3-\cdots\ \ (|z|<1).
+\end{gathered}%
+}
+\lab{技巧：} 代入（把 $z$ 换成 $z^2$、$2z$、$1/z$）；乘除 $z^k$；逐项求导；换中心用几何级数：\par
+\keyeq{%
+\frac1{a-z}=\frac1a\sum_{n\ge0}\Bigl(\frac za\Bigr)^n\ (|z|<|a|),\qquad
+\frac1{z-a}=\frac1z\sum_{n\ge0}\Bigl(\frac az\Bigr)^n\ (|z|>|a|).%
+}
+\lab{换中心例}\aitag{}：$\frac1z=\frac1{1+(z-1)}=\sum_{n\ge0}(-1)^n(z-1)^n$，$|z-1|<1$（最近奇点 $0$，$R=1$）。\par
+\lab{零点的阶 \en{order of zero}：} $g(\alpha)=\cdots=g^{(k-1)}(\alpha)=0\ne g^{(k)}(\alpha)$，即 $g=(z-\alpha)^kh$，$h(\alpha)\ne0$。$1-\cos z$ 在 $0$ 是 $2$ 阶，$z-\sin z$ 是 $3$ 阶，$\sin z$ 在 $k\pi$ 是 $1$ 阶。\par
+\lab{恒等定理 \en{identity theorem}} \srctag{N11/12}：连通域上两个全纯函数在有聚点的集合上相等，就处处相等（如 $\sin^2z+\cos^2z=1$）。\par
+\sect{2}{Laurent 级数：负幂决定类型}{Laurent series}{7.3–7.4}
+\lab{孤立奇点 \en{isolated singularity}：} $f$ 在去心圆盘 $0<|z-\alpha|<R$ 全纯。在那里\par
+\keyeq{%
+f(z)=\sum_{n=-\infty}^{\infty}a_n(z-\alpha)^n,\qquad
+a_{-1}=\operatorname{Res}_{z=\alpha}f.%
+}
+\begin{coltable}{llX}
+\tablehead{负幂项} & \tablehead{类型} & \tablehead{$z\to\alpha$ 时} \\ \midrule[0.3pt]
+没有 & 可去 \en{removable} & 极限有限 $=a_0$ \\
+有限个，最低 $(z-\alpha)^{-m}$ & $m$ 阶极点 \en{pole} & $\lvert f\rvert\to\infty$ \\
+无穷多个 & 本性 \en{essential} & 无极限；值在 $\mathbb C$ 稠密 \\
+\end{coltable}
+\lab{做题四步} \srctag{复习题 Q1} \srctag{H9 Q1}：(1) 套第 1 节的展开；(2) 合并成 $\sum a_nz^n$，写出含 $z^{-1}$ 的前几项和 $\cdots$；(3) 看最低次幂分类；(4) Res $=z^{-1}$ 的系数。写上有效范围，如 $0<|z|<\frac12$。\par
+\begin{ex}
+\lab{复习题 Q1} (a) $\frac{\sin z}{z^4}=\frac1{z^3}-\frac1{6z}+\frac z{120}-\cdots$：$3$ 阶极点，Res $=-\frac16$。(b) $z^2e^{1/z}=z^2+z+\frac12+\frac1{6z}+\frac1{24z^2}+\cdots$：本性，Res $=\frac16$。(c) $\frac{\cos z-1}{z^2}=-\frac12+\frac{z^2}{24}-\cdots$：可去，Res $=0$。(d) $\frac1{2z^3-z^2}=\frac{-1}{z^2}\cdot\frac1{1-2z}=-\frac1{z^2}-\frac2z-4-8z-\cdots$（$0<|z|<\frac12$）：$2$ 阶极点，Res $=-2$。\par
+\lab{作业} \srctag{H9 Q1} $\frac{e^z}{z^3}$：$3$ 阶，Res $\frac12$。$\frac{z-\sin z}{z^2}=\frac z6-\cdots$：可去。$\cos\frac1z$：本性，Res $0$。$\frac1{z^4(1-z)}$：$4$ 阶，Res $1$。\par
+\end{ex}
+\lab{商的阶数} \srctag{N11/19}：$g_1,g_2$ 在 $\alpha$ 分别有 $k_1,k_2$ 阶零点，$\frac{g_1}{g_2}$ 在 $\alpha$：$k_2>k_1$ 时是 $k_2-k_1$ 阶极点，否则可去。\srctag{N11/17} $\frac{1-\cos z}{z^6+z^4}$：$k_1=2,k_2=4$，$2$ 阶极点。\par
+\lab{环域展开}\aitag{}：$\frac1{(z-1)(z-2)}=\frac1{z-2}-\frac1{z-1}$。在 $1<|z|<2$ 中，$\frac1{z-2}$ 用 $|z|<2$ 的式子、$\frac1{z-1}$ 用 $|z|>1$ 的式子：$-\sum_{n\ge0}\frac{z^n}{2^{n+1}}-\sum_{n\ge1}z^{-n}$。\par
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\colB}\begin{minipage}[t]{\colw}\coltoptrue
+\sect{3}{留数：四种算法}{Residues}{8.1–8.2}
+\begin{coltable}{lX}
+\tablehead{情形} & \tablehead{留数} \\ \midrule[0.3pt]
+简单极点 & $\lim_{z\to\alpha}(z-\alpha)f(z)$ \\
+$f=\dfrac pq$，$q(\alpha)=0\ne q'(\alpha)$ & $\dfrac{p(\alpha)}{q'(\alpha)}$ \\
+$m$ 阶极点，$f=\dfrac{g(z)}{(z-\alpha)^m}$ & $\dfrac{g^{(m-1)}(\alpha)}{(m-1)!}$ \\
+本性奇点／可去 & 展开读 $a_{-1}$ ／ $0$ \\
+实系数 $\dfrac{p}{(z-\alpha)(z-\bar\alpha)}$ & $\dfrac{p(\alpha)}{2i\operatorname{Im}\alpha}$\aitag{} \\
+\end{coltable}
+$m$ 阶极点的公式（$g$ 就是 $f$ 去掉 $(z-\alpha)^{-m}$ 后“剩下的部分”）：\par
+\keyeq{%
+\operatorname{Res}_{z=\alpha}f=\frac1{(m-1)!}\lim_{z\to\alpha}\frac{d^{m-1}}{dz^{m-1}}\Bigl[(z-\alpha)^mf(z)\Bigr].%
+}
+\begin{ex}
+\lab{作业} \srctag{H9 Q2} $\frac z{z^2+1}$ 在 $\pm i$：$\frac{z}{2z}=\frac12$。$\frac{e^{5z}}{(z-1)^3}$：$g=e^{5z}$，$\frac{g''(1)}{2!}=\frac{25e^5}2$。$\cot z$ 在 $k\pi$：$\frac{\cos}{(\sin)'}=1$。$\frac1{z^3(z-1)^2}$：在 $0$ 为 $\frac12\bigl((z-1)^{-2}\bigr)''|_0=3$，在 $1$ 为 $(z^{-3})'|_1=-3$。\par
+\lab{课堂} \srctag{N11/19} $\tan z$ 在 $\frac\pi2$：$\frac{\sin}{-\sin}=-1$。$\frac{z^3}{(z^2+1)^2}$ 在 $i$：$g=\frac{z^3}{(z+i)^2}$，$g'(i)=\frac34-\frac14=\frac12$。\srctag{N12/01} $\frac1{(z^2+1)^3}$ 在 $i$：$g=(z+i)^{-3}$，$\frac{g''(i)}{2}=\frac{6}{(2i)^5}=\frac3{16i}$。\par
+\end{ex}
+\begin{warn}
+\lab{易错：} $\frac{p}{q'}$ 只适用于\textbf{简单}极点。先约掉公共零点再判阶：$\frac{\sin z}{z^4}$ 是 $3$ 阶不是 $4$ 阶。本性奇点没有公式，只能展开。$(2i)^5=32i$，$(2i)^3=-8i$，$\frac1i=-i$。\par
+\end{warn}
+\sect{4}{闭曲线积分：先选工具}{Residue theorem}{8.1–8.2}
+\lab{留数定理：} $C$ 是逆时针简单闭曲线，$f$ 在 $C$ 上及内部除有限个奇点外全纯：\par
+\keyeq{%
+\oint_Cf(z)\,dz=2\pi i\sum_{\alpha_j\ \text{在}\ C\ \text{内部}}\operatorname{Res}_{z=\alpha_j}f.%
+}
+\begin{coltable}{lX}
+\tablehead{看到什么} & \tablehead{用什么} \\ \midrule[0.3pt]
+内部没有奇点（如整函数） & Cauchy 定理：$0$ \\
+曲线不闭合，有原函数 $F$ & FTC：$F(\text{终点})-F(\text{起点})$ \\
+闭曲线，内部有奇点 & 留数定理：$2\pi i\sum\operatorname{Res}$ \\
+\end{coltable}
+\lab{步骤：} (1) 解分母 $=0$ 找全部奇点；(2) 算它到圆心的距离，和半径比，判断在内还是在外（正方形、矩形就看坐标范围）；(3) 只算内部的留数；(4) 乘 $2\pi i$；顺时针再变号。\par
+\lab{两个基本积分}（CIF 就是留数定理的特例）：\par
+\keyeq{%
+\begin{gathered}
+\oint_{|z-\alpha|=r}(z-\alpha)^n\,dz=\begin{cases}2\pi i,&n=-1\\0,&n\ne-1\end{cases}\\
+\oint_C\frac{f(z)\,dz}{(z-\alpha)^{n+1}}=\frac{2\pi i}{n!}f^{(n)}(\alpha)\quad(\alpha\ \text{在}\ C\ \text{内部})
+\end{gathered}%
+}
+\lab{判阶的极限法：} $\lim_{z\to\alpha}(z-\alpha)^mf(z)$ 是有限且非零的数，则 $\alpha$ 是 $m$ 阶极点。\par
+\begin{ex}
+\lab{复习题 Q2} (a) $e^{z^2}\cos z^3$ 是整函数：$0$。(b) $\int_2^{3i}z^{100}dz=\frac{(3i)^{101}-2^{101}}{101}=\frac{3^{101}i-2^{101}}{101}$（$i^{101}=i$）。(c) $z^2-6z+13=0$，$z=3\pm2i$；圆心 $i$、半径 $4$：$|3+i|=\sqrt{10}<4$ 在内，$|3-3i|=\sqrt{18}>4$ 在外；$2\pi i\cdot\frac1{2z-6}\big|_{3+2i}=\frac{2\pi i}{4i}=\frac\pi2$。(d) $z^4e^{1/z}$ 的 $z^{-1}$ 系数是 $\frac1{5!}$：$\frac{2\pi i}{120}=\frac{\pi i}{60}$。(e) $\frac{z^2+1}{z(z-2)^2}$，$0,2$ 都在 $|z|<3$ 内：$\operatorname{Res}_0=\frac14$，$\operatorname{Res}_2=\bigl(z+\frac1z\bigr)'\big|_2=\frac34$，积分 $=2\pi i$。\par
+\lab{作业} \srctag{H9 Q3} $\oint_{|z|=1}z^4\sin\frac1z\,dz$：系数 $\frac1{5!}$，$\frac{\pi i}{60}$。\srctag{H9 Q4} $\oint_{|z|=2}\tan z\,dz$：$\pm\frac\pi2$ 在内，各 $-1$，得 $-4\pi i$。\par
+\end{ex}
+\end{minipage}\end{lrbox}
+\typeout{@@HEAD 1 \the\dimexpr\ht\headbox+\dp\headbox\relax}
+\typeout{@@COL 1 \the\dimexpr\ht\colA+\dp\colA\relax}
+\typeout{@@COL 2 \the\dimexpr\ht\colB+\dp\colB\relax}
+\noindent\usebox{\headbox}\par\nointerlineskip\vspace{5pt}
+\hbox to\textwidth{\usebox{\colA}\hfill{\color{accent!30}\vrule width 0.4pt}\hfill\usebox{\colB}}
+\newpage
+\begin{lrbox}{\headbox}\begin{minipage}{\textwidth}\sheettitle{背面 · 实积分与映射}{\badge{5}\,实积分\quad \badge{6}\,Möbius\quad \badge{7}\,映射构造}{}\end{minipage}\end{lrbox}
+\begin{lrbox}{\colA}\begin{minipage}[t]{\colw}\coltoptrue
+\sect{5}{实积分：三种模板}{Real integrals}{8.3–8.5}
+\subhead{A · 有理函数 $\int_{-\infty}^{\infty}\frac{p(x)}{q(x)}dx$}
+\lab{条件：} $q$ 没有实根，$\deg q\ge\deg p+2$。围道 $C_R=[-R,R]$ 加上半圆弧 $\Gamma_R$，逆时针。\par
+\keyeq{%
+\int_{-\infty}^{\infty}\frac{p(x)}{q(x)}dx=2\pi i\sum_{\operatorname{Im}\alpha>0}\operatorname{Res}_{z=\alpha}\frac{p}{q}.%
+}
+\lab{写出弧积分 $\to0$：} $\bigl|\int_{\Gamma_R}\bigr|\le\pi R\cdot\max_{\Gamma_R}|f|$；分母取下界 $|z^4+4|\ge R^4-4$，得 $\frac{\pi R\cdot R^2}{R^4-4}\to0$。\par
+\lab{找极点：} $z^n=-c$ 用极坐标：$z^4=-4=4e^{i\pi}$，根 $\sqrt2e^{i(\pi/4+k\pi/2)}=\pm1\pm i$。$x^4+5x^2+4$ 看成 $x^2$ 的二次式：$(x^2+1)(x^2+4)$ \srctag{H9 Q5}。$\operatorname{Res}\frac{p}{z^4+c}=\frac{p(\alpha)}{4\alpha^3}=-\frac{\alpha\,p(\alpha)}{4c}$（因 $\alpha^4=-c$）。\par
+\lab{偶函数：} $\int_0^\infty=\frac12\int_{-\infty}^\infty$。只含 $\cos\theta$ 时 $\int_0^\pi=\frac12\int_0^{2\pi}$。\par
+\begin{ex}
+\lab{复习题 Q3} $\int\frac{x^2}{x^4+4}dx$：上半平面 $1+i$、$-1+i$；Res $=\frac{z^2}{4z^3}=\frac1{4z}$，和 $=\frac14\bigl(\frac{1-i}2+\frac{-1-i}2\bigr)=-\frac i4$，答案 $2\pi i\cdot(-\frac i4)=\frac\pi2$。\par
+\lab{其他答案} \srctag{N11/19} $\int\frac{dx}{x^4+4}=\frac\pi4$。\srctag{H9 Q5} $\int\frac{x^2+x+2}{x^4+5x^2+4}dx=\frac{2\pi}3$。\srctag{H9 Q7} $\int\frac{dx}{(x^2+1)^2}=\frac\pi2$。\srctag{N12/01} $\int\frac{dx}{(x^2+1)^3}=\frac{3\pi}8$。\par
+\end{ex}
+\subhead{B · 带 $\cos ax$、$\sin ax$（$a>0$）}
+用 $e^{iaz}$，不用 $\cos z$（$\cos iy=\cosh y$ 无界）。上半平面 $|e^{iaz}|=e^{-ay}\le1$，ML 照样成立。算 $2\pi i\sum\operatorname{Res}\frac{p}{q}e^{iaz}$，取实部得 $\cos$，取虚部得 $\sin$。\srctag{N11/19} \srctag{MT2 复习题 Q12}：$\int\frac{\cos x}{x^2+1}dx=\operatorname{Re}\bigl(2\pi i\cdot\frac{e^{-1}}{2i}\bigr)=\frac\pi e$；一般 $\int\frac{\cos ax}{x^2+b^2}dx=\frac\pi be^{-ab}$。\par
+\subhead{C · 三角积分 $\int_0^{2\pi}F(\cos\theta,\sin\theta)\,d\theta$}
+\keyeq{%
+z=e^{i\theta},\quad d\theta=\frac{dz}{iz},\quad
+\cos\theta=\frac{z+z^{-1}}2,\quad \sin\theta=\frac{z-z^{-1}}{2i}.%
+}
+变成 $\oint_{|z|=1}$ 的有理函数，只算单位圆\textbf{内}的极点。两根之积常为 $1$：一个在内，一个在外。\par
+\begin{ex}
+\lab{复习题 Q4} $\int_0^{2\pi}\frac{d\theta}{5+4\sin\theta}=\oint\frac{dz}{2z^2+5iz-2}$；根 $-\frac i2$（内）、$-2i$（外）；Res $=\frac1{4z+5i}\big|_{-i/2}=\frac1{3i}$，答案 $\frac{2\pi}3$。\par
+\lab{公式核对}（$a>|b|$）：$\int_0^{2\pi}\frac{d\theta}{a+b\cos\theta}=\int_0^{2\pi}\frac{d\theta}{a+b\sin\theta}=\frac{2\pi}{\sqrt{a^2-b^2}}$。\srctag{N11/19} $\frac1{2+\cos\theta}$：$\frac{2\pi}{\sqrt3}$。\srctag{H9 Q6} $\int_0^{2\pi}\sin^{2n}\theta\,d\theta=\frac{2\pi}{4^n}\binom{2n}{n}$。\par
+\lab{$z=0$ 也是极点}\aitag{}$\int_0^{2\pi}\cos^2\theta\,d\theta=\oint\frac{(z+z^{-1})^2}{4}\frac{dz}{iz}=\oint\frac{(z^2+1)^2}{4iz^3}dz$。$0$ 是 $3$ 阶极点，留数 $=$ 分子 $z^2$ 项的系数 $\frac{2}{4i}$，答案 $2\pi i\cdot\frac1{2i}=\pi$。\par
+\end{ex}
+\begin{warn}
+\lab{易错：} 弧长是 $\pi R$ 不是 $2\pi R$；下半平面的极点不算；别丢 $\frac1{iz}$；化简后检查 $z=0$ 是不是极点。\par
+\end{warn}
+\lab{$e^{i\theta}$ 速算：} $e^{i\theta}=\cos\theta+i\sin\theta$，模 $1$，辐角 $\theta$（规则见第 7 节）。\par
+\keyeq{%
+\begin{gathered}
+e^{i\pi/6}=\tfrac{\sqrt3+i}2,\quad e^{i\pi/4}=\tfrac{1+i}{\sqrt2},\quad e^{i\pi/3}=\tfrac{1+\sqrt3\,i}2,\quad e^{i\pi/2}=i,\\
+e^{3i\pi/4}=\tfrac{-1+i}{\sqrt2},\quad e^{i\pi}=-1,\quad e^{3i\pi/2}=e^{-i\pi/2}=-i,\quad e^{2\pi i}=1.
+\end{gathered}%
+}
+\sect{6}{共形映射与 Möbius}{Conformal · Möbius}{9.1–9.2}
+\lab{共形 \en{conformal}：} $f$ 全纯且 $f'(z_0)\ne0$，则在 $z_0$ 保持夹角大小和方向（局部 = 旋转 $\arg f'$ + 伸缩 $|f'|$）。若 $f-f(z_0)$ 在 $z_0$ 是 $m$ 阶零点，夹角乘 $m$（$z^2$ 在 $0$ 把直角变平角）。全纯单射必有 $f'\ne0$ \srctag{N12/08}。例：$\sin z$ 在 $\frac\pi2+k\pi$ 不共形（$\cos z=0$，$\sin z-1$ 是 $2$ 阶零点，夹角 $\times2$）；$e^z$ 处处共形，但不单射。\par
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\colB}\begin{minipage}[t]{\colw}\coltoptrue
+\contsect{6}{Möbius 变换 \en{Möbius transformation}}
+\keyeq{%
+\begin{gathered}
+T(z)=\frac{az+b}{cz+d}\ \ (ad-bc\ne0),\qquad
+T^{-1}(w)=\frac{dw-b}{-cw+a},\\
+T\bigl(-\tfrac dc\bigr)=\infty,\qquad T(\infty)=\tfrac ac\quad(c\ne0).
+\end{gathered}%
+}
+\lab{三条性质：} (1) 圆和直线（广义圆）变成圆或直线；像是直线 $\iff$ 原曲线经过 $-\frac dc$。(2) 三点决定一个变换：$\alpha,\beta,\gamma\mapsto0,1,\infty$ 用 $T(z)=\frac{z-\alpha}{z-\gamma}\cdot\frac{\beta-\gamma}{\beta-\alpha}$。(3) 保角，相切的圆变成相切（或平行）的线。一般三点 $z_1,z_2,z_3\mapsto w_1,w_2,w_3$：解\par
+\keyeq{%
+\frac{(w-w_1)(w_2-w_3)}{(w-w_3)(w_2-w_1)}=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}.%
+}
+\lab{求像 $T(S)$：} (1) 边界上取 $3$ 个点算像，定出像圆/像线；(2) 取一个内部点（如圆心）算像，定是哪一侧。也可用逆映射：$w\in T(S)\iff T^{-1}(w)\in S$，代入不等式化简。\par
+\lab{常用：} $\frac{z-i}{z+i}$：$\mathbb H\to$ 单位圆盘 $\mathbb D$，逆 $i\frac{1+w}{1-w}$。$\frac{1+z}{1-z}$：$-1,0,1\mapsto0,1,\infty$，$\mathbb D\to$ 右半平面，上半圆盘 $\to$ 第一象限。\par
+\sect{7}{映射构造：拼成 $D\to\mathbb H$}{Elementary mappings}{9.3–9.4}
+\begin{coltable}{lX}
+\tablehead{积木} & \tablehead{作用} \\ \midrule[0.3pt]
+$e^{i\phi}z$、$kz+b$ & 旋转、伸缩、平移 \\
+$z^k$ & 角 $0<\theta<\alpha$ 变成 $0<\theta<k\alpha$；半径 $r^k$ \\
+$e^z$ & 条带 $0<y<\pi\to\mathbb H$；半条带 $x<0\to$ 上半圆盘；$x>0\to$ 外部 \\
+$\operatorname{Log}z$ & 角/扇形 $\to$ 条带/半条带（$\ln r+i\theta$） \\
+$\frac1z$ & 模取倒数，角取反 \\
+$\sin z$ & 半条带 $\lvert x\rvert<\frac\pi2,\,y>0\to\mathbb H$ \\
+$\tan z$ & 竖条 $\lvert x\rvert<\frac\pi4\to\mathbb D$ \srctag{H10 Q1} \\
+\end{coltable}
+\lab{旋转方向} \srctag{N9/08}：乘 $e^{i\theta}$ = 绕 $0$ 转 $\theta$，模不变。$\theta>0$ 逆时针，$\theta<0$ 顺时针：$e^{i\pi/4}z$ 逆转 $45^\circ$，$e^{-i\pi/4}z$ 顺转 $45^\circ$，$iz$ 逆转 $90^\circ$，$-iz$ 顺转 $90^\circ$，$-z$ 转 $180^\circ$。角域 $a<\arg z<b$ 乘 $e^{i\phi}$ 变成 $a+\phi<\arg w<b+\phi$。例：$0<x<y$ 即 $\frac\pi4<\theta<\frac\pi2$，乘 $e^{-i\pi/4}$ 得 $0<\theta<\frac\pi4$。\par
+\lab{$e^{i\theta}$ 乘法：} $e^{ia}e^{ib}=e^{i(a+b)}$，$(e^{i\theta})^n=e^{in\theta}$，$\frac1{e^{i\theta}}=e^{-i\theta}$，辐角加减 $2\pi$ 不变。乘方先化成 $re^{i\theta}$：$(1+i)^4=(\sqrt2e^{i\pi/4})^4=4e^{i\pi}=-4$；$(2i)^5=32e^{5i\pi/2}=32i$；$e^{x+iy}=e^xe^{iy}$：模 $e^x$，辐角 $y$。\par
+\lab{策略：} 角域：转正后用 $z^{\pi/\alpha}$。条带：转平、缩成高 $\pi$，用 $e^z$。半条带：$e^{\cdot}$ 到半圆盘，再 $\bigl(\frac{1+z}{1-z}\bigr)^2$。两圆弧交于 $p,q$：Möbius 把 $q\mapsto\infty$、$p\mapsto0$，得角域。两圆相切于 $p$：$p\mapsto\infty$，得平行线条带。\par
+\begin{coltable}{lX}
+\tablehead{区域 $D$} & \tablehead{$f:D\to\mathbb H$} \\ \midrule[0.3pt]
+$0<y<1$ & $e^{\pi z}$ \srctag{复习题 Q6} \\
+$0<x<1$ & $e^{i\pi z}$ \srctag{H10 Q2} \\
+$\lvert z\rvert<1,\ y>0$ & $\Bigl(\dfrac{1+z}{1-z}\Bigr)^2$ \srctag{复习题 Q6} \\
+$0<y<x$ & $z^4$ \srctag{复习题 Q7} \\
+$0<x<y$ & $-z^4=(e^{-i\pi/4}z)^4$ \srctag{H10 Q2} \\
+$\lvert z-1\rvert<1$ & $i\bigl(1/z-1/2\bigr)$ \srctag{H10 Q2} \\
+$0<x<1,\ y>0$ & $\Bigl(\dfrac{1+e^{i\pi z}}{1-e^{i\pi z}}\Bigr)^2$ \srctag{N12/08} \\
+透镜 $\lvert z-1\rvert,\lvert z-i\rvert<1$ & $i\Bigl(\dfrac{z}{1+i-z}\Bigr)^2$ \srctag{H10 Q2} \\
+透镜 $\lvert z\pm1\rvert<2$ & $i\Bigl(\dfrac{i\sqrt3-z}{i\sqrt3+z}\Bigr)^{3/2}$ \srctag{H10 Q2} \\
+新月 $\lvert z\rvert<1,\lvert z-\tfrac12\rvert>\tfrac12$ & $\exp\Bigl(\pi(1-i)\dfrac{z-i}{z-1}\Bigr)$ \srctag{N12/03} \\
+\end{coltable}
+\begin{warn}
+\lab{映射题要写清：} 每一步的区域（画图）；最后用一个内部点验证。答案不唯一，可再复合 $\mathbb H$ 的自同构（实系数、$ad-bc>0$）。$z^{3/2}$ 写成 $e^{\frac32\operatorname{Log}z}$。Riemann 映射定理：单连通且 $\ne\mathbb C$ 才有；$\mathbb C\to\mathbb H$ 的双射不存在（Liouville）\srctag{H10 Q3}。\par
+\end{warn}
+\end{minipage}\end{lrbox}
+\typeout{@@HEAD 2 \the\dimexpr\ht\headbox+\dp\headbox\relax}
+\typeout{@@COL 3 \the\dimexpr\ht\colA+\dp\colA\relax}
+\typeout{@@COL 4 \the\dimexpr\ht\colB+\dp\colB\relax}
+\noindent\usebox{\headbox}\par\nointerlineskip\vspace{5pt}
+\hbox to\textwidth{\usebox{\colA}\hfill{\color{accent!30}\vrule width 0.4pt}\hfill\usebox{\colB}}
+\newpage
+\begin{lrbox}{\headbox}\begin{minipage}{\textwidth}\sheettitle{映射速查 · 原始区域 $\to$ 目标区域}{\badge{8}\,映射速查}{先平移、旋转，把区域摆到表里的标准位置，再查表套公式。$\mathbb H$ 是上半平面，$\mathbb D$ 是单位圆盘。答案不唯一，最后用一个内部点验证。}\end{minipage}\end{lrbox}
+\begin{lrbox}{\colA}\begin{minipage}[t]{\colw}\coltoptrue
+\sect{8}{映射速查：查表套公式}{Mapping lookup}{9.1–9.4}
+\subhead{A · 基本变换：先把区域摆正}
+\begin{coltable}{lX}
+\tablehead{函数} & \tablehead{几何效果} \\ \midrule[0.3pt]
+$z+b$ & 平移 $b$ \\
+$az$（$a>0$） & 放大 $a$ 倍 \\
+$e^{i\theta}z$ & 逆时针转 $\theta$；$e^{-i\theta}z$ 顺时针转 $\theta$ \\
+$iz$，$-iz$，$-z$ & 逆转 $90^\circ$，顺转 $90^\circ$，转 $180^\circ$ \\
+$az+b$（$a$ 复数） & 放大 $\lvert a\rvert$、转 $\arg a$、再平移 $b$ \\
+$\dfrac1z\rowpad$ & 模取倒数，角度取反 \\
+$\dfrac1{z-p}\rowpad$ & $p\mapsto\infty$ \\
+$\dfrac{z-p}{z-q}\rowpad$ & $p\mapsto0$，$q\mapsto\infty$ \\
+\end{coltable}
+\subhead{B · 幂 $z^k$：角度乘 $k$}
+\keyeq{%
+z=re^{i\theta}\ \Longrightarrow\ z^k=r^ke^{ik\theta},\qquad
+k=\frac{\text{目标角度}}{\text{原始角度}}.%
+}
+扇形要从角 $0$ 开始；不是的话先乘 $e^{i\phi}$ 转过去。\par
+\begin{coltable}{llX}
+\tablehead{原始区域} & \tablehead{目标} & \tablehead{公式} \\ \midrule[0.3pt]
+第一象限 & $\mathbb H$ & $z^2$ \\
+第二象限 & $\mathbb H$ & $-z^2$ \\
+第三象限 & $\mathbb H$ & $z^2$ \\
+第四象限 & $\mathbb H$ & $-z^2$ \\
+$\mathbb H$ & 第一象限 & $\sqrt z=e^{\frac12\operatorname{Log}z}$ \\
+扇形 $0<\theta<\pi/4$（$45^\circ$） & $\mathbb H$ & $z^4$ \\
+扇形 $0<\theta<\pi/3$（$60^\circ$） & $\mathbb H$ & $z^3$ \\
+扇形 $0<\theta<3\pi/2$（$270^\circ$） & $\mathbb H$ & $z^{2/3}$（分支 $0<\arg z<2\pi$） \\
+扇形 $0<\theta<\alpha$ & $\mathbb H$ & $z^{\pi/\alpha}$ \\
+\end{coltable}
+\subhead{C · 指数 $e^z$：条带变角域}
+\keyeq{%
+e^{x+iy}=e^x\,e^{iy}:\quad x\ \text{决定模}\ e^x,\quad y\ \text{决定辐角}.%
+}
+\begin{coltable}{lX}
+\tablehead{原始区域} & \tablehead{$e^z$ 之后} \\ \midrule[0.3pt]
+$0<y<\pi$ & $\mathbb H$ \\
+$-\pi<y<0$ & 下半平面 \\
+$0<y<\pi/2$ & 第一象限 \\
+$0<y<\pi$，$x<0$ & 上半单位圆盘 \\
+$0<y<\pi$，$x>0$ & 上半平面里 $\lvert w\rvert>1$ 的部分 \\
+竖线 $x=c$ & 圆 $\lvert w\rvert=e^c$ \\
+横线 $y=c$ & 射线 $\arg w=c$ \\
+\end{coltable}
+\lab{任意条带 $\to\mathbb H$：} 先平移、缩放成 $0<y<\pi$，再取 $e^z$。\par
+\keyeq{%
+\begin{gathered}
+\text{横条}\ a<\operatorname{Im}z<b:\quad f(z)=\exp\Bigl(\frac{\pi(z-ai)}{b-a}\Bigr)\\
+\text{竖条}\ a<\operatorname{Re}z<b:\quad f(z)=\exp\Bigl(\frac{\pi i(z-a)}{b-a}\Bigr)
+\end{gathered}%
+}
+\begin{coltable}{lX}
+\tablehead{原始条带} & \tablehead{公式} \\ \midrule[0.3pt]
+$0<y<\pi$ & $e^z$ \\
+$0<y<1$ & $e^{\pi z}$ \\
+$0<y<2$ & $e^{\pi z/2}$ \\
+$-1<y<1$ & $e^{\pi(z+i)/2}$ \\
+$2<y<5$ & $e^{\pi(z-2i)/3}$ \\
+竖条 $0<x<1$ & $e^{\pi iz}$（乘 $i$ 把竖条转成横条） \\
+\end{coltable}
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\colB}\begin{minipage}[t]{\colw}\coltoptrue
+\subhead{D · 对数 $\operatorname{Log}z$：角域变条带}
+$\operatorname{Log}z=\ln\lvert z\rvert+i\operatorname{Arg}z$，是 $e^z$ 的逆。角域跨过负实轴时要换分支。\par
+\begin{coltable}{lX}
+\tablehead{原始区域} & \tablehead{$\operatorname{Log}$ 之后} \\ \midrule[0.3pt]
+$\mathbb H$ & 横条 $0<\operatorname{Im}w<\pi$ \\
+第一象限 & 横条 $0<\operatorname{Im}w<\pi/2$ \\
+角域 $\alpha<\arg z<\beta$ & 横条 $\alpha<\operatorname{Im}w<\beta$ \\
+上半单位圆盘 & 左半条带 $\operatorname{Re}w<0$，$0<\operatorname{Im}w<\pi$ \\
+上半平面里 $\lvert z\rvert>1$ & 右半条带 $\operatorname{Re}w>0$，$0<\operatorname{Im}w<\pi$ \\
+圆弧 $\lvert z\rvert=R$ & 竖线段 $\operatorname{Re}w=\ln R$ \\
+射线 $\arg z=\theta$ & 横线 $\operatorname{Im}w=\theta$ \\
+\end{coltable}
+\lab{记住：} $\exp$ 把条带变成角域；$\operatorname{Log}$ 把角域变成条带。\par
+\subhead{E · Möbius 标准映射}
+\begin{coltable}{llX}
+\tablehead{原始区域} & \tablehead{目标} & \tablehead{公式} \\ \midrule[0.3pt]
+$\mathbb H$ & $\mathbb D$ & $\dfrac{z-i}{z+i}\rowpad$ \\
+$\mathbb D$ & $\mathbb H$ & $i\,\dfrac{1+z}{1-z}\rowpad$ \\
+右半平面 & $\mathbb D$ & $\dfrac{z-1}{z+1}\rowpad$ \\
+$\mathbb D$ & 右半平面 & $\dfrac{1+z}{1-z}\rowpad$ \\
+右半平面 & $\mathbb H$ & $iz$ \\
+左半平面 & $\mathbb H$ & $-iz$ \\
+下半平面 & $\mathbb H$ & $-z$ \\
+圆盘 $\lvert z-c\rvert<R$ & $\mathbb D$ & $\dfrac{z-c}R\rowpad$ \\
+$\mathbb D$ & 圆盘 $\lvert w-c\rvert<R$ & $Rz+c$ \\
+$\lvert z\rvert>1$ & $\mathbb D$ & $\dfrac1z\rowpad$ \\
+上半单位圆盘 & 第一象限 & $\dfrac{1+z}{1-z}\rowpad$ \\
+上半单位圆盘 & $\mathbb H$ & $\Bigl(\dfrac{1+z}{1-z}\Bigr)^2\rowpad$ \\
+\end{coltable}
+\subhead{F · $\sin$ 和 $\tan$：可直接用}
+\begin{coltable}{llX}
+\tablehead{原始区域} & \tablehead{目标} & \tablehead{公式} \\ \midrule[0.3pt]
+半条带 $\lvert x\rvert<\pi/2$，$y>0$ & $\mathbb H$ & $\sin z$ \\
+竖条 $\lvert x\rvert<\pi/4$ & $\mathbb D$ & $\tan z$ \srctag{H10 Q1} \\
+\end{coltable}
+{\centering\begin{tikzpicture}[x=0.68cm,y=0.68cm,every node/.style={font=\fontsize{7.5}{8}\selectfont}] \draw[gray!55] (-0.3,0)--(1.35,0); \draw[gray!55] (0,-0.3)--(0,1.35); \fill[accent!12] (0,0)--(1,0) arc (0:90:1)--cycle; \draw[accent,thick] (0,0)--(1,0) arc (0:90:1)--cycle; \node at (0.5,-0.55) {$90^\circ$}; \draw[->,thick] (1.45,0.6)--(2.25,0.6) node[midway,above] {$z^2$}; \draw[gray!55] (2.45,0)--(5.05,0); \draw[gray!55] (3.75,-0.3)--(3.75,1.35); \fill[green!12] (2.75,0)--(4.75,0) arc (0:180:1)--cycle; \draw[green!45!black,thick] (2.75,0)--(4.75,0) arc (0:180:1)--cycle; \node at (3.75,-0.55) {$180^\circ$}; \fill[accent!12] (6.1,0) rectangle (7.9,1.4); \draw[gray!55] (5.7,0)--(8.3,0); \draw[gray!55] (7,-0.3)--(7,1.5); \draw[accent,thick] (6.1,1.4)--(6.1,0)--(7.9,0)--(7.9,1.4); \node at (6.1,-0.35) {$-\pi/2$}; \node at (7.9,-0.35) {$\pi/2$}; \node at (7,-0.85) {$\sin z\to\mathbb H$}; \fill[accent!12] (9.4,-0.7) rectangle (10.6,1.4); \draw[gray!55] (8.9,0)--(11.1,0); \draw[gray!55] (10,-0.7)--(10,1.5); \draw[accent,thick] (9.4,-0.7)--(9.4,1.4); \draw[accent,thick] (10.6,-0.7)--(10.6,1.4); \node[fill=white,inner sep=0.5pt] at (9.4,0.3) {$-\pi/4$}; \node[fill=white,inner sep=0.5pt] at (10.6,0.3) {$\pi/4$}; \node at (10,-0.95) {$\tan z\to\mathbb D$}; \end{tikzpicture}\par}\par
+\subhead{G · 组合套路：一步步拼}
+\begin{coltable}{lX}
+\tablehead{原始区域} & \tablehead{步骤} \\ \midrule[0.3pt]
+半条带 $0<x<1$，$y>0$ & $e^{i\pi z}$：上半单位圆盘；$(1+w)/(1-w)$：第一象限；平方 \\
+两圆交于 $p,q$（透镜） & $(z-p)/(z-q)$：角域；旋转；$z^k$ \\
+两圆相切于 $p$（新月） & $1/(z-p)$：平行线条带；平移、旋转、缩放；$e^z$ \\
+扇形不从角 $0$ 开始 & 乘 $e^{-i\alpha}$ 转到从 $0$ 开始；$z^k$ \\
+\end{coltable}
+\begin{warn}
+\lab{写法：} 每一步写出“哪个区域 $\to$ 哪个区域”并画图；最后取一个内部点代入，确认落在目标区域里。\par
+\end{warn}
+\end{minipage}\end{lrbox}
+\typeout{@@HEAD 3 \the\dimexpr\ht\headbox+\dp\headbox\relax}
+\typeout{@@COL 7 \the\dimexpr\ht\colA+\dp\colA\relax}
+\typeout{@@COL 8 \the\dimexpr\ht\colB+\dp\colB\relax}
+\noindent\usebox{\headbox}\par\nointerlineskip\vspace{5pt}
+\hbox to\textwidth{\usebox{\colA}\hfill{\color{accent!30}\vrule width 0.4pt}\hfill\usebox{\colB}}
+\newpage
+\begin{lrbox}{\headbox}\begin{minipage}{\textwidth}\sheettitle{例题页 · 典型题}{}{12 道典型题，每题分\textbf{题目、过程、答案}三段。题号右侧是出处：复习题是 Paul 12/7 的 Final 复习题，H 是作业，N 是课堂笔记。}\end{minipage}\end{lrbox}
+\begin{lrbox}{\colA}\begin{minipage}[t]{\colw}\coltoptrue\examplefont
+\begin{notebox}{题 1 · Laurent 展开与分类}{复习题 Q1d}
+\lab{题目：} 求 $f(z)=\frac1{2z^3-z^2}$ 在 $z=0$ 的 Laurent 展开，判断奇点类型，求留数。\par
+\lab{过程：} (1) 分母因式分解：$2z^3-z^2=z^2(2z-1)$，所以 $f=\frac1{z^2}\cdot\frac{-1}{1-2z}$。\par
+(2) $|2z|<1$ 时 $\frac1{1-2z}=1+2z+4z^2+8z^3+\cdots$。\par
+(3) 乘 $-\frac1{z^2}$：$f=-\frac1{z^2}-\frac2z-4-8z-\cdots$，在 $0<|z|<\frac12$ 有效。\par
+\lab{答案：} 最低次幂 $z^{-2}$：$2$ 阶极点；$\operatorname{Res}_{z=0}f=-2$。\par
+\end{notebox}
+\begin{notebox}{题 2 · 二阶极点与留数定理}{复习题 Q2e}
+\lab{题目：} $C$：$|z|=3$，逆时针。求 $\oint_C\frac{z^2+1}{z^3-4z^2+4z}dz$。\par
+\lab{过程：} (1) $z^3-4z^2+4z=z(z-2)^2$：$0$ 是简单极点，$2$ 是 $2$ 阶极点，都在 $|z|<3$ 内。\par
+(2) $\operatorname{Res}_0=\frac{z^2+1}{(z-2)^2}\big|_0=\frac14$。\par
+(3) $\operatorname{Res}_2=\frac{d}{dz}\frac{z^2+1}{z}\big|_2=\bigl(1-\frac1{z^2}\bigr)\big|_2=\frac34$。\par
+\lab{答案：} $2\pi i\bigl(\frac14+\frac34\bigr)=2\pi i$。\par
+\end{notebox}
+\begin{notebox}{题 3 · 圆心不在原点}{复习题 Q2c}
+\lab{题目：} $C$：圆心 $i$、半径 $4$，逆时针。求 $\oint_C\frac{dz}{z^2-6z+13}$。\par
+\lab{过程：} (1) 求根公式：$z=3\pm2i$。\par
+(2) 到圆心 $i$ 的距离：$|3+i|=\sqrt{10}<4$（内），$|3-3i|=\sqrt{18}>4$（外）。\par
+(3) $\operatorname{Res}_{3+2i}=\frac1{(z^2-6z+13)'}=\frac1{2z-6}\big|_{3+2i}=\frac1{4i}$。\par
+\lab{答案：} $2\pi i\cdot\frac1{4i}=\frac\pi2$。\par
+\end{notebox}
+\begin{notebox}{题 4 · 有理函数实积分}{复习题 Q3}
+\lab{题目：} 求 $\int_{-\infty}^{\infty}\frac{x^2}{x^4+4}dx$。\par
+\lab{过程：} (1) $C_R$ = $[-R,R]$ + 上半圆弧 $\Gamma_R$。$\deg q=\deg p+2$，弧上 $\bigl|\int_{\Gamma_R}\bigr|\le\pi R\frac{R^2}{R^4-4}\to0$。\par
+(2) $z^4=-4=4e^{i\pi}$：$z=\sqrt2e^{i(\pi/4+k\pi/2)}=\pm1\pm i$。上半平面：$1+i$、$-1+i$。\par
+(3) 简单极点：$\operatorname{Res}=\frac{z^2}{4z^3}=\frac1{4z}$。$\frac1{1+i}=\frac{1-i}2$，$\frac1{-1+i}=\frac{-1-i}2$，和 $\times\frac14=-\frac i4$。\par
+\lab{答案：} $2\pi i\cdot(-\frac i4)=\frac\pi2$。\par
+\end{notebox}
+\begin{notebox}{题 5 · 三角积分}{复习题 Q4}
+\lab{题目：} 求 $\int_0^{2\pi}\frac{d\theta}{5+4\sin\theta}$。\par
+\lab{过程：} (1) $z=e^{i\theta}$，$\sin\theta=\frac{z-z^{-1}}{2i}$，$d\theta=\frac{dz}{iz}$。\par
+(2) $iz\bigl(5+\frac{2}{i}(z-z^{-1})\bigr)=5iz+2z^2-2$，积分 $=\oint_{|z|=1}\frac{dz}{2z^2+5iz-2}$。\par
+(3) 根 $z=\frac{-5i\pm3i}4$：$-\frac i2$（内）、$-2i$（外）。Res $=\frac1{4z+5i}\big|_{-i/2}=\frac1{3i}$。\par
+\lab{答案：} $2\pi i\cdot\frac1{3i}=\frac{2\pi}3$（核对：$\frac{2\pi}{\sqrt{25-16}}$）。\par
+\end{notebox}
+\begin{notebox}{题 6 · 带 cos 的实积分}{N11/19}
+\lab{题目：} 求 $\int_{-\infty}^{\infty}\frac{\cos x}{x^2+1}dx$。\par
+\lab{过程：} (1) 用 $f(z)=\frac{e^{iz}}{z^2+1}$；实轴上 $\operatorname{Re}e^{ix}=\cos x$。\par
+(2) 上半平面 $|e^{iz}|=e^{-y}\le1$，弧上 $\le\frac{\pi R}{R^2-1}\to0$。\par
+(3) 只有 $i$ 在上半平面：$\operatorname{Res}_i=\frac{e^{i\cdot i}}{2i}=\frac{1}{2ie}$。\par
+\lab{答案：} $\operatorname{Re}\bigl(2\pi i\cdot\frac1{2ie}\bigr)=\frac\pi e$。\par
+\lab{实部、虚部一起拿}\aitag{}$\frac{e^{iz}}{z^2+2z+2}$ 上半平面只有 $-1+i$：$2\pi i\operatorname{Res}=\frac\pi e(\cos1-i\sin1)$，实部是 $\cos$ 积分，虚部是 $\sin$ 积分。\par
+\end{notebox}
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\colB}\begin{minipage}[t]{\colw}\coltoptrue\examplefont
+\begin{notebox}{题 7 · 用逆映射求像}{复习题 Q5b}
+\lab{题目：} $f(z)=\frac1z$，$S=\{y>1\}$，求 $f(S)$。\par
+\lab{过程：} (1) $w=u+iv\in f(S)\iff z=\frac1w\in S$。$\frac1w=\frac{u-iv}{u^2+v^2}$，虚部 $\frac{-v}{u^2+v^2}$。\par
+(2) $\frac{-v}{u^2+v^2}>1\iff u^2+v^2<-v\iff u^2+(v+\frac12)^2<\frac14$。\par
+\lab{答案：} 开圆盘，圆心 $-\frac i2$，半径 $\frac12$。\par
+\end{notebox}
+\begin{notebox}{题 8 · Möbius 把圆盘变半平面}{复习题 Q5e}
+\lab{题目：} $f(z)=\frac{z-i}{z-1}$，$S=\{|z|<1\}$，求 $f(S)$。\par
+\lab{过程：} (1) 边界单位圆经过 $1$（被送到 $\infty$ 的点），所以像是直线。\par
+(2) 取三点：$1\mapsto\infty$，$i\mapsto0$，$-1\mapsto\frac{-1-i}{-2}=\frac{1+i}2$。直线过 $0$ 和 $\frac{1+i}2$：$v=u$。\par
+(3) 内部点：$f(0)=\frac{-i}{-1}=i$，$v>u$ 那一侧。\par
+\lab{答案：} $f(S)=\{u+iv:v>u\}$。\par
+\end{notebox}
+\begin{notebox}{题 9 · 上半圆盘到上半平面}{复习题 Q6b}
+\lab{题目：} $D=\{|z|<1,\ y>0\}$，求全纯双射 $f:D\to\mathbb H$。\par
+\lab{过程：} (1) 两段边界交于 $\pm1$。取 Möbius $g$：$-1\mapsto0$，$0\mapsto1$，$1\mapsto\infty$，即 $g(z)=\frac{1+z}{1-z}$。\par
+(2) $g$ 把实轴送到实轴，$[-1,1]\to[0,\infty)$；单位圆过 $1$，像是过 $0$ 的直线：$g(i)=\frac{1+i}{1-i}=i$，所以是虚轴。检查 $g(\frac i2)=\frac{3+4i}5$ 在第一象限，所以 $g(D)$ = 第一象限。\par
+(3) $h(\zeta)=\zeta^2$ 把第一象限双射到 $\mathbb H$（角度 $\times2$）。\par
+\lab{答案：} $f(z)=\bigl(\frac{1+z}{1-z}\bigr)^2$。\par
+\end{notebox}
+\begin{notebox}{题 10 · 半条带到第一象限}{复习题 Q7b}
+\lab{题目：} $D=\{0<x<1,\ y>0\}$，$E$ = 第一象限，求全纯双射 $f:D\to E$。\par
+\lab{过程：} (1) $\zeta=i\pi z=-\pi y+i\pi x$：实部 $<0$，虚部 $\in(0,\pi)$，是左半条带。\par
+(2) $e^{\zeta}=e^{-\pi y}e^{i\pi x}$：模 $<1$，辐角 $\in(0,\pi)$，得上半单位圆盘 $F$。\par
+(3) $\frac{1+\zeta}{1-\zeta}$ 把 $F$ 送到第一象限（同题 9）。\par
+\lab{答案：} $f(z)=\frac{1+e^{i\pi z}}{1-e^{i\pi z}}$；再平方就到 $\mathbb H$。\par
+\end{notebox}
+\begin{notebox}{题 11 · 透镜到上半平面}{H10 Q2d}
+\lab{题目：} $D=\{|z-1|<1,\ |z-i|<1\}$，求全纯双射 $f:D\to\mathbb H$。\par
+\lab{过程：} (1) 两圆交于 $0$ 和 $1+i$。$\varphi(z)=\frac{z}{1+i-z}$：$0\mapsto0$，$1+i\mapsto\infty$，两条圆弧变成过 $0$ 的射线。\par
+(2) $\varphi(2)=-1-i$，所以 $|z-1|=1\mapsto v=u$；$\varphi(2i)=-1+i$，所以 $|z-i|=1\mapsto v=-u$。中心点 $\varphi(\frac{1+i}2)=1$，故 $\varphi(D)=\{|\operatorname{Arg}w|<\frac\pi4\}$。\par
+(3) 平方得右半平面，乘 $i$ 转到 $\mathbb H$。\par
+\lab{答案：} $f(z)=i\bigl(\frac{z}{1+i-z}\bigr)^2$。\par
+\end{notebox}
+\begin{notebox}{题 12 · 条带与扇形}{复习题 Q6a, Q7a}
+\lab{题目：} (a) $\{0<y<1\}\to\mathbb H$；(b) $\{0<y<x\}\to\mathbb H$。\par
+\lab{过程：} (a) 乘 $\pi$ 得条带 $0<y<\pi$；$e^{x+iy}=e^xe^{iy}$，模取遍 $(0,\infty)$，辐角取遍 $(0,\pi)$，正好是 $\mathbb H$。\par
+(b) $\{0<y<x\}=\{0<\theta<\frac\pi4\}$；$z^4$ 把角度乘 $4$，得 $0<\theta<\pi$。\par
+\lab{答案：} (a) $e^{\pi z}$；(b) $z^4$。\par
+\end{notebox}
+\begin{notebox}{复习题 Q5 · 求像全部答案}{复习题 Q5}
+(a) $\operatorname{Log}$(四分之一圆盘) $=\{u<0,\,0<v<\frac\pi2\}$。(b) 见题 7。(c) $e^z\{x>0,0<y<\frac\pi2\}=\{|w|>1\}\cap$ 第一象限。(d) $z^3$：$\{r<2,\frac\pi4<\theta<\frac\pi2\}\to\{s<8,\frac{3\pi}4<\phi<\frac{3\pi}2\}$。(e) 见题 8。\par
+\end{notebox}
+\end{minipage}\end{lrbox}
+\typeout{@@HEAD 4 \the\dimexpr\ht\headbox+\dp\headbox\relax}
+\typeout{@@COL 5 \the\dimexpr\ht\colA+\dp\colA\relax}
+\typeout{@@COL 6 \the\dimexpr\ht\colB+\dp\colB\relax}
+\noindent\usebox{\headbox}\par\nointerlineskip\vspace{5pt}
+\hbox to\textwidth{\usebox{\colA}\hfill{\color{accent!30}\vrule width 0.4pt}\hfill\usebox{\colB}}
+\newpage
+\typeout{@@TEXTHEIGHT \the\textheight}
+\sheettitle{中英术语表 · 复习用}{按正文 \badge{1}–\badge{7} 分组}{节号为 Mathews \& Howell；按 Paul 12/14 邮件的主题表分组。期末 12/17（周四）8–10AM，LGRT 171；只能带一张双面 Letter 纸（第 1–2 页）；映射速查页、例题页和这一页供复习时查。}
+\vspace{4pt}\begingroup
+\fontsize{8.4}{10}\selectfont
+\setlength{\tabcolsep}{4pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{accent}
+\begin{tabularx}{\textwidth}{@{\hspace{3pt}}>{\raggedright\arraybackslash}p{90pt}>{\raggedright\arraybackslash\leavevmode\color{accent}}p{176pt}>{\centering\arraybackslash\leavevmode\fontsize{7.6}{10}\selectfont\color{mute}}p{52pt}>{\raggedright\arraybackslash}X@{\hspace{3pt}}}
+\toprule[0.8pt]
+\rowcolor{white}\textbf{中文术语} & \textbf{英文对照} & \textbf{教材节号} & \textbf{白话说明／小例子} \\
+\midrule[0.5pt]
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{1}\hspace{4pt}\textbf{\color{accent}Taylor 级数}\quad\en{Taylor series}} \\
+Taylor 级数 & Taylor series & 7.1–7.2 & 系数 $a_n=f^{(n)}(\alpha)/n!$。 \\
+收敛半径 & radius of convergence & 7.2 & 到最近奇点的距离。 \\
+零点的阶 & zero of order $k$ & 7.2 & $g=(z-\alpha)^kh$，$h(\alpha)\ne0$。 \\
+恒等定理 & identity theorem & 7.2* & 在有聚点的集合上相等就处处相等。 \\
+整函数 & entire function & 7.1 & 在整个 $\mathbb C$ 全纯，如 $e^z$。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{2}\hspace{4pt}\textbf{\color{accent}Laurent 级数}\quad\en{Laurent series}} \\
+Laurent 级数 & Laurent series & 7.3 & 允许负幂的级数，在环域上展开。 \\
+环域 & annulus & 7.3 & $r<\lvert z-\alpha\rvert<R$。 \\
+去心圆盘 & punctured disk & 7.3 & $0<\lvert z-\alpha\rvert<R$。 \\
+孤立奇点 & isolated singularity & 7.4 & 附近去心圆盘内全纯的奇点。 \\
+主部 & principal part & 7.4 & Laurent 级数里全部负幂项。 \\
+可去奇点 & removable singularity & 7.4 & 没有负幂；如 $\sin z/z$ 在 $0$。 \\
+$m$ 阶极点 & pole of order $m$ & 7.4 & 最低次幂 $(z-\alpha)^{-m}$。 \\
+简单极点 & simple pole & 7.4 & $1$ 阶极点。 \\
+本性奇点 & essential singularity & 7.4 & 无穷多负幂；如 $e^{1/z}$ 在 $0$。 \\
+Casorati–Weierstrass 定理 & Casorati–Weierstrass theorem & 7.4* & 本性奇点附近的值在 $\mathbb C$ 稠密。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{3}\hspace{4pt}\textbf{\color{accent}留数}\quad\en{Residues}} \\
+留数 & residue & 8.1 & Laurent 级数里 $(z-\alpha)^{-1}$ 的系数。 \\
+留数公式 & residue formula for poles & 8.1 & $\frac1{(m-1)!}\lim\frac{d^{m-1}}{dz^{m-1}}[(z-\alpha)^mf]$。 \\
+商的留数 & $p/q'$ rule & 8.1 & 简单零点的分母：$p(\alpha)/q'(\alpha)$。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{4}\hspace{4pt}\textbf{\color{accent}留数定理}\quad\en{Residue theorem}} \\
+留数定理 & Cauchy's residue theorem & 8.2 & $\oint_C f=2\pi i\sum$ 内部留数。 \\
+Cauchy 定理 & Cauchy's theorem & 6.3 & 内部全纯则积分为 $0$。 \\
+微积分基本定理 & fundamental theorem of calculus (FTC) & 6.4 & $\int_Cf=F(\text{终})-F(\text{起})$。 \\
+逆时针 & counterclockwise (ccw) & 6.3 & 内部在左手边；顺时针变号。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{5}\hspace{4pt}\textbf{\color{accent}实积分}\quad\en{Real integrals via residues}} \\
+三角积分 & trigonometric integral & 8.3 & $\int_0^{2\pi}$，代 $z=e^{i\theta}$。 \\
+广义积分 & improper integral & 8.4 & $\int_{-\infty}^\infty$，取 $R\to\infty$ 的极限。 \\
+上半圆围道 & upper semicircular contour & 8.4 & $[-R,R]$ 加上半圆弧。 \\
+ML 不等式 & ML inequality / estimate & 8.4 & $\lvert\int_C f\rvert\le$ 长度 × 最大模。 \\
+带三角函数的积分 & integrals involving trig functions & 8.5 & 用 $e^{iaz}$ 代替 $\cos az$。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{6}\hspace{4pt}\textbf{\color{accent}共形映射与 Möbius}\quad\en{Conformal maps · Möbius}} \\
+共形映射 & conformal mapping & 9.1 & 保持夹角大小和方向；$f'\ne0$。 \\
+临界点 & critical point & 9.1 & $f'(z_0)=0$，夹角被放大。 \\
+双全纯／一一且满 & biholomorphic / one-to-one and onto & 9.1 & 全纯双射，逆也全纯。 \\
+Möbius 变换 & Möbius (bilinear, linear fractional) transformation & 9.2 & $\frac{az+b}{cz+d}$，$ad-bc\ne0$。 \\
+广义圆 & generalized circle (circle or line) & 9.2 & Möbius 把它变成广义圆。 \\
+交比／三点公式 & cross ratio / three-point formula & 9.2 & 三点确定唯一 Möbius 变换。 \\
+扩充复平面 & extended complex plane $\widehat{\mathbb C}$ & 9.2 & $\mathbb C\cup\{\infty\}$，即 Riemann 球面。 \\
+Cayley 变换 & Cayley transform & 9.2* & $\frac{z-i}{z+i}$：上半平面 $\to$ 单位圆盘。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{7}\hspace{4pt}\textbf{\color{accent}映射构造}\quad\en{Elementary mappings}} \\
+上半平面 & upper half-plane $\mathbb H$ & 9.3 & $\operatorname{Im}w>0$。 \\
+单位圆盘 & unit disk $\mathbb D$ & 9.3 & $\lvert w\rvert<1$。 \\
+扇形／角域 & sector / wedge & 9.3 & $\alpha<\arg z<\beta$；用 $z^k$ 打开。 \\
+条带／半条带 & strip / half-strip & 9.3 & 用 $e^z$ 变成半平面／半圆盘。 \\
+象限 & quadrant & 9.3 & 第一象限 $x>0,y>0$。 \\
+透镜／新月 & lens / crescent (lune) & 9.2–9.3* & 两圆相交／相切围成的区域。 \\
+三角函数映射 & mapping by trigonometric functions & 9.4 & $\sin z$：半条带 $\to\mathbb H$。 \\
+Riemann 映射定理 & Riemann mapping theorem & 9.3* & 单连通且 $\ne\mathbb C$ 的区域都能映到 $\mathbb H$。 \\
+自同构 & automorphism & 9.2* & $\mathbb H\to\mathbb H$ 的双射：实系数，$ad-bc>0$。 \\
+\bottomrule[0.8pt]\end{tabularx}\par\endgroup
+\vspace{3pt}\begingroup\fontsize{8}{9.8}\selectfont
+\lab{特别分清：} “image of $S$” 是求像集（给定 $f$）；“find $f:D\to E$ one-to-one and onto” 是构造映射（答案不唯一）。“Classify the singularity” 要写类型和阶数；“compute the residue” 只要 $a_{-1}$。\par
+\lab{星号说明：} 恒等定理、Casorati–Weierstrass、Cayley 变换、透镜／新月、Riemann 映射定理、自同构出自课堂笔记（11/12、11/17、12/01、12/03）和 HW10，节号按内容归入最接近的章节。\par\endgroup
+\end{document}

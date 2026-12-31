@@ -1,0 +1,172 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 421 Homework 9
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\itemsep}{10pt}
+\item For each of the following complex differentiable functions $f(z)$ with isolated singularity at $z=0$, (i) compute the Laurent series expansion $f(z)=\sum_{n=-\infty}^{n=\infty}a_nz^n$ of $f(z)$ centered at $z=0$, (ii) classify the singularity $z=0$ as either removable, a pole of order $m$ (for some $m\in\mathbb N$ to be determined), or essential, and (iii) determine the residue of $f(z)$ at $z=0$.
+\hint In each case, use the known power series expansions for the exponential and trigonometric functions and $1/(1-z)$ centered at $z=0$.]
+\begin{enumerate}[itemsep=5pt]
+\item $\frac{e^z}{z^3}$
+\begin{solution}
+For $z\ne 0$, dividing the power series for $e^z$ by $z^3$ gives
+\[
+  \frac{e^z}{z^3}=\sum_{k=0}^\infty\frac{z^{k-3}}{k!}
+  =\frac{1}{z^3}+\frac{1}{z^2}+\frac{1}{2z}+\frac{1}{6}+\cdots.
+\]
+Thus $0$ is a pole of order $3$ and the residue is $1/2$.
+\end{solution}
+
+\item $\frac{z-\sin z}{z^2}$
+\begin{solution}
+The linear term of $\sin z$ cancels, so for $z\ne 0$,
+\[
+  \frac{z-\sin z}{z^2}=\sum_{k=1}^\infty\frac{(-1)^{k+1}z^{2k-1}}{(2k+1)!}
+  =\frac{z}{3!}-\frac{z^3}{5!}+\frac{z^5}{7!}-\cdots.
+\]
+There are no negative powers. Thus the singularity is removable and the residue is $0$.
+\end{solution}
+
+\item $\cos(1/z)$
+\begin{solution}
+For $z\ne 0$, substituting $1/z$ in the power series for the cosine gives
+\[
+  \cos(1/z)=\sum_{k=0}^\infty\frac{(-1)^k}{(2k)!\,z^{2k}}
+  =1-\frac{1}{2!\,z^2}+\frac{1}{4!\,z^4}-\cdots.
+\]
+Infinitely many negative powers occur, so $0$ is an essential singularity. There is no $z^{-1}$ term, so the residue is $0$.
+\end{solution}
+
+\item $\frac{1}{z^4(1-z)}$
+\begin{solution}
+By the geometric series, for $0<|z|<1$,
+\[
+  \frac{1}{z^4(1-z)}=\sum_{k=0}^\infty z^{k-4}
+  =\frac{1}{z^4}+\frac{1}{z^3}+\frac{1}{z^2}+\frac{1}{z}+1+z+\cdots.
+\]
+Thus $0$ is a pole of order $4$ and the residue is $1$.
+\end{solution}
+\end{enumerate}
+
+\item For each of the following complex differentiable functions $f(z)$, determine the residue of $f(z)$ at each isolated singularity.
+\begin{enumerate}[itemsep=5pt]
+\item $\frac{z}{z^2+1}$.
+\begin{solution}
+The denominator has simple zeros at $\alpha=\pm i$. At each pole the residue is $\alpha/(2\alpha)=1/2$.
+\end{solution}
+
+\item $\frac{e^{5z}}{(z-1)^3}$.
+\begin{solution}
+The only singularity is a pole of order $3$ at $1$. Hence
+\[
+  \operatorname{Res}_{z=1} f(z)=\frac{1}{2!}\left.\frac{d^2}{dz^2}e^{5z}\right|_{z=1}
+  =\frac{25e^5}{2}.
+\]
+\end{solution}
+
+\item $\frac{\cos z}{\sin z}$.
+\begin{solution}
+The zeros of $\sin z$ are $k\pi$, $k\in\mathbb Z$. Since $\cos(k\pi)=(-1)^k\ne 0$, each is a simple pole with residue $\cos(k\pi)/\cos(k\pi)=1$.
+\end{solution}
+
+\item $\frac{1}{z^5-2z^4+z^3}$.
+\begin{solution}
+Since $f(z)=1/(z^3(z-1)^2)$, we have a triple pole at $0$ and a double pole at $1$. Thus
+\[
+  \operatorname{Res}_{z=0} f(z)=\frac{1}{2!}\left.\frac{d^2}{dz^2}(z-1)^{-2}\right|_{z=0}
+  =\frac{6}{2}=3,\qquad
+  \operatorname{Res}_{z=1} f(z)=\left.\frac{d}{dz}z^{-3}\right|_{z=1}=-3.
+\]
+\end{solution}
+\end{enumerate}
+
+\newpage
+\item Let $C$ be the circle with center the origin and radius $1$, oriented counterclockwise. Compute $\int_C z^4\sin(1/z)dz$
+\begin{solution}
+The only singularity is at $0$. Since
+\[
+  z^4\sin(1/z)=z^3-\frac{z}{3!}+\frac{1}{5!\,z}-\frac{1}{7!\,z^3}+\cdots,
+\]
+the residue at $0$ is $1/5!$. By the residue theorem,
+\[
+  \int_C z^4\sin(1/z)\,dz=\frac{2\pi i}{5!}=\frac{\pi i}{60}.
+\]
+\end{solution}
+
+\item Let $C$ be the circle with center the origin and radius $2$. Compute $\int_C \tan z\,dz$.
+\begin{solution}
+The simple poles of $\tan z=\sin z/\cos z$ are $\pi/2+k\pi$, $k\in\mathbb Z$. Only $\alpha=\pm\pi/2$ lie inside $C$, and each has residue $\sin\alpha/(-\sin\alpha)=-1$. For $C$ oriented counterclockwise, the residue theorem gives
+\[
+  \int_C \tan z\,dz=2\pi i(-1-1)=-4\pi i.
+\]
+For clockwise orientation the integral is $4\pi i$.
+\end{solution}
+
+\item Use the residue theorem to compute the improper integral $\int_{-\infty}^{\infty}\frac{x^2+x+2}{x^4+5x^2+4}\,dx$.
+\hint Factor the denominator of the integrand by regarding it as a quadratic in $x^2$.]
+\begin{solution}
+Let $f(z)$ be the integrand. Since $z^4+5z^2+4=(z^2+1)(z^2+4)$, the only poles in the upper half-plane are the simple poles $i$ and $2i$. Their residues are
+\[
+  \operatorname{Res}_{z=i} f(z)=\frac{1+i}{2i\cdot 3}=\frac{1+i}{6i},\qquad
+  \operatorname{Res}_{z=2i} f(z)=\frac{-2+2i}{4i\cdot(-3)}=\frac{1-i}{6i}.
+\]
+For $R>2$, follow $[-R,R]$ from $-R$ to $R$, then the upper semicircle $\Gamma_R$ from $R$ to $-R$. On $\Gamma_R$ we have $|z^2+1|\ge R^2-1$ and $|z^2+4|\ge R^2-4$. Thus
+\[
+  \left|\int_{\Gamma_R} f(z)\,dz\right|
+  \le \pi R\,\frac{R^2+R+2}{(R^2-1)(R^2-4)}\longrightarrow 0.
+\]
+Since $f(x)=O(1/x^2)$ as $|x|\to\infty$, the real integral converges absolutely. By the residue theorem,
+\[
+  \int_{-\infty}^\infty f(x)\,dx
+  =\lim_{R\to\infty}\left(\int_{-R}^R f(x)\,dx+\int_{\Gamma_R} f(z)\,dz\right)
+  =2\pi i\left(\frac{1+i}{6i}+\frac{1-i}{6i}\right)=\frac{2\pi}{3}.
+\]
+\end{solution}
+
+\item Let $n$ be a positive integer. Use the residue theorem to compute the trigonometric integral $\int_0^{2\pi}(\sin\theta)^{2n}d\theta$.
+\hint What is the binomial theorem?]
+\begin{solution}
+Let $z=e^{i\theta}$. Then $z$ traverses the unit circle counterclockwise, $d\theta=dz/(iz)$ and $\sin\theta=(z-z^{-1})/(2i)$. Hence
+\[
+  \int_0^{2\pi}(\sin\theta)^{2n}\,d\theta
+  =\frac{(-1)^n}{4^n i}\int_{|z|=1}\frac{(z^2-1)^{2n}}{z^{2n+1}}\,dz.
+\]
+The only pole is at $0$. Its residue is the coefficient of $z^{2n}$ in $(z^2-1)^{2n}$, which is $\binom{2n}{n}(-1)^n$ by the binomial theorem. Thus the residue theorem gives
+\[
+  \int_0^{2\pi}(\sin\theta)^{2n}\,d\theta
+  =\frac{(-1)^n}{4^n i}\,2\pi i\binom{2n}{n}(-1)^n
+  =\frac{2\pi}{4^n}\binom{2n}{n}.
+\]
+\end{solution}
+
+\item Use the residue theorem to compute the improper integral $\int_{-\infty}^\infty\frac{1}{x^4+2x^2+1}\,dx$.
+\begin{solution}
+Use the contour in (5) with $f(z)=1/(z^2+1)^2$. The only pole inside is a double pole at $i$, with residue
+\[
+  \operatorname{Res}_{z=i} f(z)=\left.\frac{d}{dz}\frac{1}{(z+i)^2}\right|_{z=i}
+  =\frac{-2}{(2i)^3}=\frac{1}{4i}.
+\]
+The real integral converges absolutely since $f(x)=O(1/x^4)$ as $|x|\to\infty$, and the integral over $\Gamma_R$ has modulus at most $\pi R/(R^2-1)^2\to 0$. Thus the residue theorem gives
+\[
+  \int_{-\infty}^\infty\frac{dx}{(x^2+1)^2}=2\pi i\cdot\frac{1}{4i}=\frac{\pi}{2}.
+\]
+\end{solution}
+\end{enumerate}
+\end{document}

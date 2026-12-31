@@ -1,0 +1,133 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 421 Homework 10
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{6pt}
+\setlength{\itemsep}{16pt}
+\item For each of the following complex differentiable functions $f\colon D\to\C$ and subsets $S\subset D$, determine the image $f(S)$ of $S$ under $f$.
+\par\nobreak [Hints: It is often helpful to use polar coordinates on the domain or codomain or both. (e) First write $f$ as a composition $f(z)=h(g(z))$ where $g(z)=e^{2iz}$ and $h$ is a Mobius transformation $h(z)=\frac{az+b}{cz+d}$ (to be determined). The image $E=g(S)$ has boundary $C$ a circle or line. The image $h(C)$ of a circle or line $C$ under a Mobius transformation $h$ is always a circle or line (and it is a line iff $C$ contains the point $-d/c$ sent to $\infty$ by $h$). Any circle or line is determined by 3 points on it (why?), so it suffices to compute the images of 3 points on $C$ to determine $h(C)$. The curve $C$ divides the plane into two regions $E=E_1$ and $E_2$, and similarly $h(C)$ divides the plane into two regions $F_1$ and $F_2$, and either $h(E_1)=F_1$ and $h(E_2)=F_2$ or $h(E_1)=F_2$ and $h(E_2)=F_1$ --- we can resolve the ambiguity by either computing the image of a point $\alpha\notin C$ under $h$ or using the fact that $h$ preserves angles. Alternatively, one can compute the inverse of $h$ and use it to determine $h(E)$ as we did earlier in the course.]
+\begin{enumerate}[itemsep=11pt,topsep=9pt]
+\item $f\colon\C\to\C$, $f(z)=e^z$; $S=\{x+iy\mid x<0\text{ and }0<y<\pi\}$.
+\begin{solution}
+Write $e^{x+iy}=e^x e^{iy}$. The modulus $e^x$ and argument $y$ range independently over $(0,1)$ and $(0,\pi)$, respectively. Thus
+\[
+   f(S)=\{w\in\C\mid |w|<1\text{ and }\operatorname{Im}w>0\}.
+\]
+\end{solution}
+
+\item $f\colon\C\setminus(-\infty,0]$, $f(z)=\Log z$; $S=\{x+iy\mid 0<x<y\}$.
+\begin{solution}
+In polar coordinates $0<x<y$ is equivalent to $z=re^{i\theta}$ with $r>0$ and $\pi/4<\theta<\pi/2$. Since $\Log z=\log r+i\theta$ and $\log r$ ranges over $\mathbb R$,
+\[
+   f(S)=\{u+iv\in\C\mid \pi/4<v<\pi/2\}.
+\]
+\end{solution}
+
+\item $f\colon\C\setminus(-\infty,0]\to\C$, $f(z)=z^{1/2}:=e^{\frac12\Log z}$; $S=\{z\mid |z|<4\}\setminus(-4,0]$.
+\begin{solution}
+Write $z=re^{i\theta}$ with $0<r<4$ and $-\pi<\theta<\pi$. Then $z^{1/2}=\sqrt r\,e^{i\theta/2}$, where $0<\sqrt r<2$ and $-\pi/2<\theta/2<\pi/2$. These ranges give the open right half of the disc of radius $2$,
+\[
+   f(S)=\{w\in\C\mid |w|<2\text{ and }\operatorname{Re}w>0\}.
+\]
+\end{solution}
+
+\item $f\colon\C\setminus\{0\}\to\C$, $f(z)=1/z$; $S=\{z=x+iy\mid |z|<1\text{ and }y>0\}$
+\begin{solution}
+For $z=re^{i\theta}$ with $0<r<1$ and $0<\theta<\pi$, we have $1/z=r^{-1}e^{-i\theta}$. The modulus ranges over $(1,\infty)$ and the argument over $(-\pi,0)$. Hence
+\[
+   f(S)=\{w\in\C\mid |w|>1\text{ and }\operatorname{Im}w<0\}.
+\]
+\end{solution}
+
+\item $f\colon\C\setminus\{(2k+1)\pi/2\mid k\in\mathbb Z\}\to\C$, $f(z)=\tan z$; $S=\{x+iy\mid -\pi/4<x<\pi/4\}$.
+\begin{solution}
+Using the exponential formulas for sine and cosine, we obtain
+\[
+  \tan z=-i\,\frac{e^{2iz}-1}{e^{2iz}+1}=h(g(z)),\qquad
+  g(z)=e^{-2y}e^{2ix},\qquad h(\zeta)=-i\,\frac{\zeta-1}{\zeta+1}.
+\]
+Since $e^{-2y}$ ranges over $(0,\infty)$ and $2x$ over $(-\pi/2,\pi/2)$, $g(S)$ is the right half plane. Its boundary $i\mathbb R\cup\{\infty\}$ misses the pole $-1$ of $h$, so its image is a circle through
+\[
+  h(-i)=-1,\qquad h(0)=i,\qquad h(i)=1.
+\]
+The perpendicular bisectors of the chords from $i$ to $\pm1$ meet at $0$, so this is the unit circle. Since $h(1)=0$, the right half plane maps onto its interior. Hence
+\[
+   f(S)=\{w\in\C\mid |w|<1\}.
+\]
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\itemsep}{10pt}
+\item Let $\mathcal H=\{u+iv\in\C\mid v>0\}$ be the upper half plane. For each of the following open subsets $D\subset\C$, determine a complex differentiable function $f\colon D\to\mathcal H$ that is one-to-one and onto.
+\hint (a) The exponential function can be used to map a \emph{horizontal} infinite strip to the upper half plane (how?). (c) Use a Mobius transformation (as in the hint for Q5e). Alternatively one can use $z\mapsto 1/z$ followed by translation and rotation. For (d) and (e), first use a Mobius transformation $g$ to send one of the points of intersection $\beta$ of the two circles to $\infty$ (so that the image of each circle is a line). The two lines divide the plane into 4 regions, and $g(D)$ is equal to one of these regions. In fact, letting $\alpha$ and $\beta$ be the two intersection points of the circles and $\gamma$ a third point on one of the circles, we can send $\alpha,\beta,\gamma$ to $0,\infty,1$ by the Mobius transformation $h(z)=\frac{z-\alpha}{z-\beta}\big/\frac{\gamma-\alpha}{\gamma-\beta}$, then this circle is sent to the real axis and the other circle is sent to a line through the origin. Since $h$ preserves angles (including the sense $=$ ccw/cw), the angle between the lines is equal to the angle between the circles.]
+\begin{enumerate}
+\item $D=\{x+iy\mid 0<x<1\text{ and }y\in\mathbb R\}$
+\begin{solution}
+Take $f(z)=e^{i\pi z}=e^{-\pi y}e^{i\pi x}$. This function is entire. Each $re^{i\theta}\in\mathcal H$ with $r>0$ and $0<\theta<\pi$ has exactly one preimage in $D$, given by $x=\theta/\pi$ and $y=-(\log r)/\pi$.
+\end{solution}
+
+\item $D=\{x+iy\mid 0<x<y\}$.
+\begin{solution}
+Take $f(z)=-z^4$. For $z=re^{i\theta}$ in $D$ we have $r>0$ and $\pi/4<\theta<\pi/2$. Thus $f(z)=r^4 e^{i(4\theta-\pi)}$ takes each value in $\mathcal H$ exactly once, since $r^4$ and $4\theta-\pi$ run once through $(0,\infty)$ and $(0,\pi)$, respectively.
+\end{solution}
+
+\item $D=\{z\mid |z-1|<1\}$
+\begin{solution}
+For $z=x+iy\ne0$, $|z-1|<1$ is equivalent to $|z|^2<2x$, i.e., $\operatorname{Re}(2/z)>1$. Thus $2/z-1$ maps $D$ bijectively onto the right half plane. Rotating by $\pi/2$ gives $f(z)=i(2/z-1)$.
+\end{solution}
+
+\item $D=\{z\mid |z-1|<1\text{ and }|z-i|<1\}$
+\begin{solution}
+Write $2/z=u+iv$. By (c) the first condition is $u>1$. The second is $|z|^2<2y$, or $v<-1$. Thus $g(z)=2/z-1+i$ maps $D$ bijectively onto the fourth quadrant. Squaring doubles the argument from $(-\pi/2,0)$ to $(-\pi,0)$, mapping this quadrant bijectively onto the lower half plane. Negating gives the holomorphic bijection
+\[
+   f(z)=-g(z)^2=-\left(\frac{2}{z}-1+i\right)^2.
+\]
+\end{solution}
+
+\item $D=\{z\mid |z-1|<2\text{ and }|z+1|<2\}$
+\begin{solution}
+The circles meet at $\pm i\sqrt3$. Put $a=\sqrt3$ and send these points to $0$ and $\infty$ by the Mobius transformation
+\[
+   w=g(z)=\frac{a+iz}{a-iz}=\frac{3-|z|^2+2iax}{|a-iz|^2},\qquad z=x+iy.
+\]
+Expanding both inequalities gives
+\[
+  z\in D\ \Longleftrightarrow\ 3-|z|^2>2|x|\ \Longleftrightarrow\
+  |\operatorname{Im}w|<\sqrt3\,\operatorname{Re}w.
+\]
+Thus $g$ maps $D$ bijectively onto the sector $-\pi/3<\arg w<\pi/3$, since its inverse $z=-ia(w-1)/(w+1)$ is defined throughout this sector. The principal power $w^{3/2}$ takes $re^{i\theta}$ to $r^{3/2}e^{3i\theta/2}$, so it maps the sector bijectively onto the right half plane. Rotating by $\pi/2$ gives the holomorphic bijection
+\[
+  f(z)=i\exp\!\left(\frac32\Log\frac{\sqrt3+iz}{\sqrt3-iz}\right).
+\]
+\end{solution}
+\end{enumerate}
+
+\item Does there exist a complex differentiable function $f\colon\C\to\mathcal H$ that is one-to-one and onto?
+\hint Recall that there is a complex differentiable function $g\colon\mathbb D\to\mathcal H$ that is one-to-one and onto, where $\mathbb D$ denotes the open disc with center the origin and radius $1$. So given $f$ as in the question, the composite function $h=g^{-1}\circ f\colon\C\to\mathbb D$ is complex differentiable and one-to-one and onto. What is Liouville's theorem?]
+\begin{solution}
+No. If such an $f$ existed, then $\operatorname{Im}f(z)>0$ would give $|f(z)-i|<|f(z)+i|$. Thus $h(z)=(f(z)-i)/(f(z)+i)$ would be entire with $|h(z)|<1$. By Liouville's theorem $h$ would be constant, so $f=i(1+h)/(1-h)$ would also be constant, a contradiction.
+\end{solution}
+\end{enumerate}
+\end{document}

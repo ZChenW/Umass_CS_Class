@@ -1,0 +1,159 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 421 Homework 7
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\setlength{\itemsep}{16pt}
+\item Let $C$ be the line segment in $\C$ with endpoints $1+i$ and $2+3i$, oriented from $1+i$ to $2+3i$. Let $f\colon\C\to\C$ be the function defined by $f(x+iy)=y+ix^2$. Compute the integral $\int_C f(z)\,dz$.
+\begin{solution}
+On the line segment we have $y=2x-1$, so we may take
+\[
+  z(t)=t+i(2t-1),\qquad 1\le t\le 2.
+\]
+Then $z'(t)=1+2i$ and $f(z(t))=2t-1+it^2$. Thus
+\[
+  \begin{aligned}
+  \int_C f(z)\,dz
+    &=\int_1^2 (2t-1+it^2)(1+2i)\,dt\\
+    &=(1+2i)\left[t^2-t+\frac{it^3}{3}\right]_1^2\\
+    &=(1+2i)\left(2+\frac{7i}{3}\right)
+      =-\frac{8}{3}+\frac{19}{3}i.
+  \end{aligned}
+\]
+\end{solution}
+
+\item Let $C_R$ be the circle with center the origin and radius $R$, oriented counterclockwise. Compute the integral $\int_{C_R}\bar z\,dz$. (Here $\bar z=x-iy$ denotes the complex conjugate of $z=x+iy$.)
+\begin{solution}
+Parametrize $C_R$ by $z(t)=Re^{it}$, $0\le t\le 2\pi$. Then $\overline{z(t)}=Re^{-it}$ and $z'(t)=iRe^{it}$, so
+\[
+  \int_{C_R}\bar z\,dz
+    =\int_0^{2\pi} Re^{-it}\cdot iRe^{it}\,dt
+    =iR^2\int_0^{2\pi}dt=2\pi iR^2.
+\]
+\end{solution}
+
+\item Let $C$ be the portion of the curve $y=\cosh x$ in $\C=\mathbb R^2$ with endpoints $(0,1)$ and $(1,\cosh 1)$.
+\begin{enumerate}[itemsep=12pt]
+\item Compute the length of $C$.
+\hint What is a parametrization of $C$? Recall from 233 the formula for the length of $C$ in terms of a parametrization $z\colon [a,b]\to\C$, $z(t)=x(t)+iy(t)$ : $\operatorname{length}(C)=\int_a^b\sqrt{x'(t)^2+y'(t)^2}\,dt$. What is the identity satisfied by $\cosh t$ and $\sinh t$? What are the derivatives of $\cosh t$ and $\sinh t$?]
+\begin{solution}
+Take $z(t)=t+i\cosh t$, $0\le t\le 1$. Then $z'(t)=1+i\sinh t$. Since $\cosh^2 t-\sinh^2 t=1$ and $\cosh t>0$,
+\[
+  |z'(t)|=\sqrt{1+\sinh^2 t}=\cosh t.
+\]
+Hence
+\[
+  \operatorname{length}(C)=\int_0^1 |z'(t)|\,dt
+    =\int_0^1\cosh t\,dt
+    =\big[\sinh t\big]_0^1=\sinh 1.
+\]
+\end{solution}
+
+\item Consider the function
+\[
+  f\colon\C\setminus\{-i\}\to\C,\qquad f(z)=\frac{e^{iz}}{z+i}.
+\]
+Determine a real number $M$ such that $|f(z)|\le M$ for all $z\in C$, and deduce an upper bound for $\left|\int_C f(z)\,dz\right|$.
+\hint Consider the numerator and denominator $f(z)$ of the integrand separately.]
+\begin{solution}
+For $z=x+iy\in C$ we have $y=\cosh x\ge 1$. Thus
+\[
+  |e^{iz}|=|e^{-y+ix}|=e^{-y}\le e^{-1},
+  \qquad |z+i|=\sqrt{x^2+(y+1)^2}\ge y+1\ge 2.
+\]
+Thus we may take $M=1/(2e)$. By the ML inequality and (a),
+\[
+  \left|\int_C f(z)\,dz\right|\le M\cdot\operatorname{length}(C)=\frac{\sinh 1}{2e}.
+\]
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\itemsep}{9pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\item Let $C_R$ be the circle with center the origin and radius $R$, oriented counterclockwise. For $R>2$, let
+\[
+   I(R)=\int_{C_R}\frac{z^2+1}{z^4+8z}\,dz.
+\]
+Determine an upper bound for $|I(R)|$, that is, a function $M\colon (2,\infty)\to\mathbb R$ such that $|I(R)|\le M(R)$ for all $R>2$, and use it to show that $I(R)\to 0$ as $R\to\infty$.
+\hint Consider the numerator and denominator of the integrand separately.\newline If $z_1,z_2\in\C$ then \mbox{$\big||z_1|-|z_2|\big|\le |z_1+z_2|\le |z_1|+|z_2|$} (the triangle inequality).]
+\begin{solution}
+For $z\in C_R$ the triangle inequality gives
+\[
+  |z^2+1|\le R^2+1,\qquad
+  |z^4+8z|\ge |z|^4-8|z|=R(R^3-8)>0
+\]
+since $R>2$. As $C_R$ has length $2\pi R$, the ML inequality gives
+\[
+  |I(R)|\le 2\pi R\cdot\frac{R^2+1}{R(R^3-8)}
+    =\frac{2\pi(R^2+1)}{R^3-8}=M(R).
+\]
+Dividing numerator and denominator by $R^3$ gives $M(R)=2\pi(R^{-1}+R^{-3})/(1-8R^{-3})\to 0$. Thus $I(R)\to 0$.
+\end{solution}
+
+\item Let $C$ be a simple closed curve in $\C$. Compute the integral $\int_C e^{z^2}\,dz$. Justify your answer carefully.
+\begin{solution}
+The polynomial $z^2$ and the exponential function are entire, so their composition $e^{z^2}$ is entire. In particular, it is holomorphic on and inside $C$. By Cauchy's theorem,
+\[
+  \int_C e^{z^2}\,dz=0.
+\]
+\end{solution}
+
+\item Let $C$ be the circle with center the origin and radius $1$ and $f(z)=\frac{z}{z^2-2z+2}$.
+\begin{enumerate}[itemsep=12pt]
+\item What is the domain $D$ of $f$ (i.e. the largest set $D\subset\C$ on which $f(z)$ is defined)?
+\begin{solution}
+The denominator factors as
+\[
+  z^2-2z+2=(z-1)^2+1=(z-1-i)(z-1+i).
+\]
+Thus $D=\C\setminus\{1+i,1-i\}$.
+\end{solution}
+
+\item Compute the integral $\int_C f(z)\,dz$. Justify your answer carefully.
+\begin{solution}
+Since $|1+i|=|1-i|=\sqrt{2}>1$, both zeros of the denominator lie outside $C$. Thus $f$ is holomorphic on the disk $|z|<\sqrt{2}$, which contains $C$ and its interior. By Cauchy's theorem,
+\[
+  \int_C f(z)\,dz=0.
+\]
+\end{solution}
+\end{enumerate}
+
+\item Recall the function $\Log\colon\C\setminus(-\infty,0]\to\C$, the principal value of the complex logarithm . For $z\in\C\setminus(-\infty,0]$, write $z=re^{i\theta}$ with $r>0$ and $-\pi<\theta<\pi$. Let $C_z$ be the piecewise smooth curve in $\C$ from $1$ to $z$ given by the line segment $C_{z,1}=[1,r]$ followed by the shorter arc $C_{z,2}$ of the circle with center the origin and radius $r$ from $r$ to $z=re^{i\theta}$. Show by direct computation that $\int_{C_z}\frac{1}{w}\,dw=\Log z$.
+\begin{solution}
+On $C_{z,1}$, $w$ is real and positive and runs from $1$ to $r$. Hence
+\[
+   \int_{C_{z,1}}\frac{1}{w}\,dw=\int_1^r\frac{dx}{x}=\ln r.
+\]
+Since $|\theta|<\pi$, the parametrization $w(t)=re^{it\theta}$, $0\le t\le 1$, traces the shorter arc from $r$ to $z$. Thus
+\[
+   \int_{C_{z,2}}\frac{1}{w}\,dw
+    =\int_0^1\frac{i\theta re^{it\theta}}{re^{it\theta}}\,dt=i\theta.
+\]
+Adding the two integrals gives
+\[
+  \int_{C_z}\frac{1}{w}\,dw=\ln r+i\theta=\Log z.
+\]
+\end{solution}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,203 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 421 Homework 8
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\setlength{\itemsep}{16pt}
+\item Let $C$ be an oriented smooth curve from $1+2i$ to $2+3i$. Compute $\int_C z+3\,dz$.
+\hint What is the fundamental theorem of calculus, part 2, for complex path integrals? What is an antiderivative of $f(z)=z+3$?]
+\begin{solution}
+The polynomial $F(z)=z^2/2+3z$ satisfies $F'(z)=z+3$ throughout $\C$. By the fundamental theorem of calculus (FTC), part 2, for path integrals,
+\[
+  \begin{aligned}
+  \int_C (z+3)\,dz&=F(2+3i)-F(1+2i)\\
+  &=\frac{(2+3i)^2-(1+2i)^2}{2}+3(1+i)\\
+  &=(-1+4i)+(3+3i)=2+7i.
+  \end{aligned}
+\]
+\end{solution}
+
+\item Let $n$ be a positive integer, $n\ne 1$. Let $C$ be a closed curve in $\C\setminus\{0\}$. Show that $\int_C \frac{1}{z^n}\,dz=0$.
+\hint What is the fundamental theorem of calculus, part 2, for complex path integrals? What is an antiderivative of $\frac{1}{z^n}$? (What is the power rule?) Note that the result does \emph{not} follow from Cauchy's theorem. What happens if $n=1$?]
+\begin{solution}
+Since $1-n$ is a nonzero integer, the power rule gives a single-valued antiderivative on $\C\setminus\{0\}$,
+\[
+  F(z)=\frac{z^{1-n}}{1-n},\qquad F'(z)=\frac{(1-n)z^{-n}}{1-n}=\frac{1}{z^n}.
+\]
+If $p$ is the common initial and final point of $C$, the FTC, part 2, gives
+\[
+   \int_C \frac{1}{z^n}\,dz=F(p)-F(p)=0.
+\]
+The curve may surround $0$, where the integrand is undefined, so Cauchy's theorem need not apply directly. For $n=1$ the conclusion fails. On the counterclockwise unit circle, Cauchy's integral formula for the entire function $1$ at the interior point $0$ gives
+\[
+  \int_{|z|=1}\frac{dz}{z}=2\pi i.
+\]
+\end{solution}
+
+\item Let $C\subset\C$ be the circle with center $i$ and radius $2$, oriented ccw.\newline Using partial fractions or otherwise, compute the integral $\int_C \frac{2z+8}{z^2+4}\,dz$
+\hint What is $\int_C \frac{1}{z-\alpha}\,dz$ for $C$ a simple closed curve, oriented ccw?]
+\begin{solution}
+Write
+\[
+   \frac{2z+8}{(z-2i)(z+2i)}=\frac{A}{z-2i}+\frac{B}{z+2i}.
+\]
+Clearing denominators gives $2z+8=A(z+2i)+B(z-2i)$. Setting $z=2i$ and $z=-2i$ in this polynomial identity yields $A=(4i+8)/(4i)=1-2i$ and $B=(-4i+8)/(-4i)=1+2i$. Hence
+\[
+   \frac{2z+8}{z^2+4}=\frac{1-2i}{z-2i}+\frac{1+2i}{z+2i}.
+\]
+The distances from the center of $C$ satisfy
+\[
+  |2i-i|=1<2,\qquad |-2i-i|=3>2.
+\]
+Only $2i$ lies inside $C$. For the first term, apply Cauchy's integral formula since $1-2i$ is constant and $C$ is positively oriented. The second term is holomorphic on and inside $C$, so its integral vanishes by Cauchy's theorem. We obtain
+\[
+   \int_C \frac{2z+8}{z^2+4}\,dz=2\pi i(1-2i)=4\pi+2\pi i.
+\]
+\end{solution}
+
+\newpage
+\setlength{\itemsep}{9pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item In this question we will compute the improper real integral $I=\int_{-\infty}^{\infty}\frac{1}{x^2-2x+5}\,dx$ using complex integration.
+\begin{enumerate}
+\item Let $C_R\subset\C$ be the simple closed curve given by the line segment $[-R,R]$, oriented from $-R$ to $R$, followed by the upper half of the circle with center the origin and radius $R$, oriented from $R$ to $-R$. Show that
+\[
+   I=\lim_{R\to\infty}\int_{C_R}\frac{1}{z^2-2z+5}\,dz.
+\]
+\hint Show that the integral over the curved part of $C_R$ converges to zero as $R\to\infty$.]
+\begin{solution}
+Write $q(z)=(z-1)^2+4$. On the real axis $q(x)>0$, and $q(x)\ge x^2/4$ for $|x|\ge 2$. Hence both tails converge absolutely, so the segment integral tends to $I$. On the upper semicircle $\Gamma_R$ with $R>\sqrt5$, each factor $z-(1\pm2i)$ of $q(z)$ has modulus at least $R-\sqrt5$ by the reverse triangle inequality. The ML bound gives
+\[
+   \left|\int_{C_R}\frac{dz}{q(z)}-\int_{-R}^R\frac{dx}{q(x)}\right|
+   =\left|\int_{\Gamma_R}\frac{dz}{q(z)}\right|
+   \le \frac{\pi R}{(R-\sqrt5)^2}\longrightarrow 0.
+\]
+\end{solution}
+
+\item Use partial fractions to express $\frac{1}{z^2-2z+5}$ in the form $\frac{A}{z-\alpha}+\frac{B}{z-\beta}$ for some $\alpha,\beta,A,B\in\C$ (to be determined).
+\begin{solution}
+Take $\alpha=1+2i$ and $\beta=1-2i$. Since $q(z)=(z-\alpha)(z-\beta)$ and $\alpha-\beta=4i$,
+\[
+   \frac{1}{q(z)}=\frac{1}{4i}\left(\frac{1}{z-\alpha}-\frac{1}{z-\beta}\right),
+   \qquad A=\frac{1}{4i},\quad B=-\frac{1}{4i}.
+\]
+\end{solution}
+
+\item Deduce the value of $\int_{C_R}\frac{1}{z^2-2z+5}\,dz$ for $R>\sqrt5$, and so by part (a) the value of $I$.
+\begin{solution}
+For $R>\sqrt5$, only $\alpha$ lies in the open upper half-disk, since $|\alpha|=|\beta|=\sqrt5$ and $\operatorname{Im}\beta<0$. As $C_R$ is positively oriented, Cauchy's integral formula for $1$ at $\alpha$ and Cauchy's theorem for $1/(z-\beta)$ give
+\[
+   \int_{C_R}\frac{dz}{q(z)}=\frac{2\pi i-0}{4i}=\frac{\pi}{2},
+   \qquad\text{so by (a)}\qquad I=\lim_{R\to\infty}\int_{C_R}\frac{dz}{q(z)}=\frac{\pi}{2}.
+\]
+\end{solution}
+\end{enumerate}
+
+\item Let $D\subset\C$ be a simply connected open subset. Let $f\colon D\to\C$ be a complex differentiable function such that $f(z)\ne 0$ for all $z\in D$. Let $z_0\in D$ be a point. Define a function $F\colon D\to\C$ by
+\[
+  F(z)=\int_{C_z}\frac{f'(w)}{f(w)}\,dw
+\]
+where $C_z$ is a path in $D$ from $z_0$ to $z$. Then, by the fundamental theorem of calculus, part 1, for complex path integrals, $F(z)$ is well-defined (it does not depend on the choice of path $C_z$) and $F'(z)=\frac{f'(z)}{f(z)}$.
+\begin{enumerate}
+\item By differentiating $f(z)\cdot e^{-F(z)}$ using the chain rule or otherwise,\newline show that $f(z)=c\cdot e^{F(z)}$ for some constant $c\in\C$, $c\ne 0$.
+\hint For $D\subset\C$ a connected open subset and $g\colon D\to\C$ a complex differentiable function, if $g'(z)=0$ for all $z\in D$ then $g$ is constant, i.e., there is a $c\in\C$ such that $g(z)=c$ for all $z\in D$ (why?).]
+\begin{solution}
+Since $f$ is holomorphic and never zero, $f'/f$ is holomorphic on the simply connected domain $D$. Thus the stated FTC applies, and the product and chain rules give
+\[
+  (fe^{-F})'=e^{-F}(f'-fF')=e^{-F}(f'-ff'/f)=0.
+\]
+Since $D$ is open and connected, join $z_0$ to $z$ by a polygonal path in $D$. Integrating gives $f(z)e^{-F(z)}=f(z_0)e^{-F(z_0)}$ by the FTC, part 2. The constant path gives $F(z_0)=0$, so $f(z)=c e^{F(z)}$ with $c=f(z_0)\ne 0$.
+\end{solution}
+
+\item Using part (a) or otherwise, show that for $n$ a positive integer there is a complex differentiable function $g\colon D\to\C$ such that $g(z)^n=f(z)$ for all $z\in D$.
+\begin{solution}
+Write $c=re^{i\theta}$ with $r>0$ and fix $a=r^{1/n}e^{i\theta/n}$. Then $a^n=c$. The function $g(z)=a e^{F(z)/n}$ is holomorphic on $D$ by the chain rule and satisfies $g(z)^n=c e^{F(z)}=f(z)$.
+\end{solution}
+
+\item (Optional) Show that for $D'=\C\setminus\{0\}$ and $f\colon D'\to\C$, $f(z)=z$, there does \emph{not} exist a complex differentiable function $g\colon D'\to\C$ such that $g(z)^2=f(z)$ for all $z\in D'$. (Note here that $D'$ is \emph{not} simply connected, so this does not contradict part (b).)
+\begin{solution}
+If such a $g$ existed, $h(t)=g(e^{it})e^{-it/2}$ would be continuous on $[0,2\pi]$ and satisfy $h(t)^2=1$. Since the interval is connected, $h$ must be constant in $\{1,-1\}$. But $h(2\pi)=-g(1)=-h(0)$, a contradiction.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\itemsep}{12pt}
+\item Using Cauchy's integral formula or otherwise, compute the path integral $\int_C \frac{\cos z}{z}\,dz$ where $C\subset\C$ is a simple closed curve containing the origin in its interior, oriented ccw.
+\begin{solution}
+Since $\cos z$ is entire and $C$ is positively oriented and encloses $0$, Cauchy's integral formula gives
+\[
+  \int_C\frac{\cos z}{z}\,dz=2\pi i\cos 0=2\pi i.
+\]
+\end{solution}
+
+\item Let $D=\C\setminus[-1,1]$ and $f\colon D\to\C$, $f(z)=\frac{1}{z^2-1}$.
+\begin{enumerate}[itemsep=12pt]
+\item Show that if $C$ is a simple closed curve in $\C$ containing both $1$ and $-1$ in its interior, then $\int_C f(z)dz=0$.
+\hint Use partial fractions.]
+\begin{solution}
+For $f$ as defined, the integral requires $C\subset D$. If $C$ meets $(-1,1)$, use the same rational expression on $\C\setminus\{-1,1\}$. For counterclockwise orientation, both points are interior, so partial fractions and Cauchy's integral formula for the entire function $1$ give
+\[
+  \int_C f(z)\,dz=\frac12\left(\int_C\frac{dz}{z-1}-\int_C\frac{dz}{z+1}\right)
+  =\frac12(2\pi i-2\pi i)=0.
+\]
+Reversing orientation leaves the result zero.
+\end{solution}
+
+\item Explain why (a) implies that the integral of $f(z)$ along a path in $D$ from $\alpha$ to $\beta$ only depends on $\alpha$ and $\beta$ (it does not depend on the choice of path). Deduce that there is an antiderivative $F\colon D\to\C$ of $f$ (even though the domain $D$ is \emph{not} simply connected).
+\hint Review the proof of the fundamental theorem of calculus, part (1), for complex path integrals. The interior of a simple closed curve $C$ in $D$ either contains both $1$ and $-1$ or neither (why?).]
+\begin{solution}
+For a simple closed curve in $D$, the connected segment $[-1,1]$ is disjoint from the curve, so it lies wholly inside or wholly outside. In the first case (a) applies. In the second, $f$ is holomorphic on and inside the curve, so Cauchy's theorem gives zero as well.
+
+\smallskip
+For any closed path in $D$, subdivide it into finitely many arcs each lying in a disk in $D$. This is possible by uniform continuity and the positive distance of the compact path image from the slit. Each disk admits a primitive of $f$ by the FTC, part 1, so replacing each arc by its chord preserves the integral. Split the resulting polygonal walk at all crossings and endpoints of overlaps. Cutting at repeated vertices now decomposes the walk into simple polygons and retraced edges. Each polygon has integral zero, and opposite traversals cancel.
+
+\smallskip
+For paths $P,Q$ in $D$ from $\alpha$ to $\beta$, follow $P$ and then traverse $Q$ in reverse. The resulting closed path gives
+\[
+  0=\int_P f(z)\,dz-\int_Q f(z)\,dz.
+\]
+Thus the integral is path independent. Since $D$ is path connected (one can go around either end of the slit), define $F(z)=\int_2^z f(w)\,dw$ along any path in $D$. In a disk about $p$ contained in $D$, path independence gives \mbox{$F(z)=F(p)+\int_p^z f(w)\,dw$}. Since $f$ is holomorphic there, the FTC, part 1, on the disk gives $F'=f$.
+\end{solution}
+
+\item (Optional) Find an explicit formula for an antiderivative of $f\colon D\to\C$ in terms of the principal value of the \mbox{complex logarithm.}
+\begin{solution}
+To use the principal logarithm, set
+\[
+  u(z)=\frac{z-1}{z+1}=\frac{|z|^2-1+2i\operatorname{Im}z}{|z+1|^2}.
+\]
+For nonreal $z$, the imaginary part of $u(z)$ is nonzero. For real $z\in D$, the numbers $z-1$ and $z+1$ have the same sign, so $u(z)>0$. Thus $u(D)$ avoids the cut $(-\infty,0]$, and
+\[
+  G(z)=\frac12\Log\!\left(\frac{z-1}{z+1}\right)
+\]
+is holomorphic on $D$. By the chain rule,
+\[
+   G'(z)=\frac{u'(z)}{2u(z)}
+        =\frac{1}{2}\cdot\frac{2}{(z+1)^2}\cdot\frac{z+1}{z-1}
+        =\frac{1}{z^2-1}=f(z).
+\]
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

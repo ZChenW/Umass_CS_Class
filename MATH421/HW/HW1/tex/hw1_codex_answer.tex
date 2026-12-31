@@ -1,0 +1,185 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 421 Homework 1
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\itemsep}{8pt}
+\item Compute the following complex numbers (express them in the form $x+iy$ where $x$ and $y$ are real numbers.) These are just a few sample calculations; if needed please do more until you are comfortable with them.
+\begin{enumerate}
+\item $(2+4i)(3+7i)$.
+\begin{solution}
+$(2+4i)(3+7i)=6+14i+12i-28=-22+26i$.
+\end{solution}
+
+\item $(4+5i)/(2+3i)$.
+\begin{solution}
+$\displaystyle \frac{4+5i}{2+3i}=\frac{(4+5i)(2-3i)}{(2+3i)(2-3i)}
+=\frac{8+15+(10-12)i}{4+9}=\frac{23}{13}-\frac{2}{13}i$.
+\end{solution}
+
+\item $(2+3i)^3$.
+\begin{solution}
+$(2+3i)^3=(4+12i-9)(2+3i)=(-5+12i)(2+3i)=-46+9i$.
+\end{solution}
+\end{enumerate}
+
+\item Convert the following complex numbers into polar form $r(\cos\theta+i\sin\theta)=re^{i\theta}$ where $r$ and $\theta$ are real numbers such that $r>0$ and $0\le\theta<2\pi$. Use your knowledge of special values of sine and cosine to express your answer explicitly if possible (avoiding inverse trigonometric functions). For part (c), use the inverse tangent function (which has range $(-\pi/2,\pi/2)$ by definition) and your knowledge of the signs of sine and cosine.
+\begin{enumerate}
+\item $1+i$.
+\begin{solution}
+Here $r=\sqrt{1^2+1^2}=\sqrt2$ and $\cos\theta=\sin\theta=1/\sqrt2$. Thus $1+i=\sqrt2\,e^{i\pi/4}$.
+\end{solution}
+
+\item $\sqrt3-i$.
+\begin{solution}
+Here $r=\sqrt{3+1}=2$, $\cos\theta=\sqrt3/2$ and $\sin\theta=-1/2$. Thus $\theta=2\pi-\pi/6=11\pi/6$ and $\sqrt3-i=2e^{i11\pi/6}$.
+\end{solution}
+
+\item $-3+4i$.
+\begin{solution}
+Here $r=\sqrt{9+16}=5$. The point lies in the second quadrant with $\tan\theta=-4/3$. Thus $-3+4i=5e^{i(\pi-\arctan(4/3))}$.
+\end{solution}
+\end{enumerate}
+
+\item Convert the following complex numbers into cartesian form $x+iy$ (again use your knowledge of special values of sine and cosine where possible).
+\begin{enumerate}
+\item $e^{i3\pi}$.
+\begin{solution}
+$e^{i3\pi}=\cos(3\pi)+i\sin(3\pi)=-1$.
+\end{solution}
+
+\item $e^{i3\pi/4}$.
+\begin{solution}
+$\displaystyle e^{i3\pi/4}=\cos(3\pi/4)+i\sin(3\pi/4)=-\frac{\sqrt2}{2}+\frac{\sqrt2}{2}i$.
+\end{solution}
+
+\item $2e^{i4\pi/3}$.
+\begin{solution}
+$2e^{i4\pi/3}=2\left(\cos(4\pi/3)+i\sin(4\pi/3)\right)=2(-1/2-i\sqrt3/2)=-1-\sqrt3\,i$.
+\end{solution}
+\end{enumerate}
+
+\item Compute $(1+i)^{2025}$ in the form $x+iy$.
+\hint Use polar coordinates.]
+\begin{solution}
+Since $1+i=\sqrt2\,e^{i\pi/4}$ and $2025=8\cdot253+1$, we obtain
+\[
+  (1+i)^{2025}=2^{1012}\sqrt2\,e^{i2025\pi/4}
+  =2^{1012}\sqrt2\,e^{i\pi/4}=2^{1012}+2^{1012}i.
+\]
+\end{solution}
+
+\item Let $z_1,z_2,z_3\in\C$ be the vertices of a triangle in the complex plane, labelled in counterclockwise order. Show that $\arg((z_3-z_1)/(z_2-z_1))$ equals the angle at the vertex $z_1$.
+\hint For nonzero complex numbers $\alpha$ and $\beta$, $\arg(\beta/\alpha)=\arg(\beta)-\arg(\alpha)$ (why?)]
+\begin{solution}
+Let $\phi$ be the angle at $z_1$ and write $z_2-z_1=re^{i\theta}$, $r>0$. By the counterclockwise labelling, $z_3-z_1=se^{i(\theta+\phi)}$ with $s>0$. Hence $(z_3-z_1)/(z_2-z_1)=(s/r)e^{i\phi}$, whose principal argument is $\phi$ since $0<\phi<\pi$.
+\end{solution}
+
+\item Let $z_1$ and $z_2$ be complex numbers. Show that $\overline{z_1z_2}=\overline{z_1}\cdot\overline{z_2}$. Here if $z=x+iy$ then $\overline z=x-iy$ is the \mbox{\emph{complex conjugate} of $z$}.
+\hint Write $z_1=x_1+iy_1$ and $z_2=x_2+iy_2$ and compute.]
+\begin{solution}
+Expanding the product and taking the conjugate gives
+\[
+ \overline{z_1z_2}=\overline{(x_1x_2-y_1y_2)+i(x_1y_2+x_2y_1)}
+ =(x_1x_2-y_1y_2)-i(x_1y_2+x_2y_1)
+ =(x_1-iy_1)(x_2-iy_2)=\overline{z_1}\cdot\overline{z_2}.
+\]
+\end{solution}
+
+\newpage
+\item Find all solutions of the equations (a) $z^6=1$ and (b) $z^8=1$, expressing them explicitly in the form $x+iy$ (without using trigonometric functions).
+\begin{solution}
+Writing $z=re^{i\theta}$ with $r>0$ and $0\le\theta<2\pi$, we have $z^n=1$ if and only if $r^n=1$ and $n\theta$ is an integer multiple of $2\pi$. Thus $r=1$ and $\theta=2\pi k/n$ for $k=0,\ldots,n-1$.
+\begin{enumerate}
+\item For $n=6$ the angles are $k\pi/3$, $k=0,\ldots,5$. The corresponding roots are
+\[
+  1,\quad \frac12+\frac{\sqrt3}{2}i,\quad -\frac12+\frac{\sqrt3}{2}i,\quad
+  -1,\quad -\frac12-\frac{\sqrt3}{2}i,\quad \frac12-\frac{\sqrt3}{2}i.
+\]
+\item For $n=8$ the angles are $k\pi/4$, $k=0,\ldots,7$. The corresponding roots are
+\[
+  1,\quad \frac{\sqrt2}{2}+\frac{\sqrt2}{2}i,\quad i,\quad -\frac{\sqrt2}{2}+\frac{\sqrt2}{2}i,\quad
+  -1,\quad -\frac{\sqrt2}{2}-\frac{\sqrt2}{2}i,\quad -i,\quad \frac{\sqrt2}{2}-\frac{\sqrt2}{2}i.
+\]
+\end{enumerate}
+\end{solution}
+
+\item Find all solutions of the equation $z^4=-8+8\sqrt3i$, expressing them explicitly in the form $x+iy$ (without using trigonometric functions).
+\begin{solution}
+Since $-8+8\sqrt3\,i=16(-1/2+i\sqrt3/2)=16e^{i2\pi/3}$, the fourth roots have modulus $16^{1/4}=2$ and arguments
+\[
+  \frac{2\pi/3+2k\pi}{4}=\frac{\pi}{6}+\frac{k\pi}{2},\qquad k=0,1,2,3.
+\]
+The first root is $2e^{i\pi/6}=\sqrt3+i$. Multiplying successively by $i$ gives the four roots
+\[
+  \sqrt3+i,\qquad -1+\sqrt3\,i,\qquad -\sqrt3-i,\qquad 1-\sqrt3\,i.
+\]
+\end{solution}
+
+\item Find all solutions of the equation $z^2-(5+7i)z+(-6+17i)=0$, expressing them explicitly in the form $x+iy$ (without using trigonometric functions).
+\hint The quadratic formula can be used, but you will need to compute a square root of a complex number.]
+\begin{solution}
+The discriminant is $(5+7i)^2-4(-6+17i)=(-24+70i)-(-24+68i)=2i=(1+i)^2$. By the quadratic formula,
+\[
+  z=\frac{5+7i\pm(1+i)}{2},\qquad\text{so}\qquad z=3+4i\quad\text{or}\quad z=2+3i.
+\]
+\end{solution}
+
+\item In this question, we will derive formulas for the real and imaginary parts of the 5th root of unity $\zeta=e^{i2\pi/5}$ using only square roots. (Geometrically, this implies that the regular pentagon can be constructed with straight edge and compasses).
+\begin{enumerate}
+\item Show that $\zeta^4+\zeta^3+\zeta^2+\zeta+1=0$.
+\hint Recall the formula for a geometric series from MATH 132: $1+z+z^2+\cdots+z^{n-1}=\frac{z^n-1}{z-1}$ for $z\in\C$, $z\ne1$. (The proof in the complex case is the same as the real case.)]
+\begin{solution}
+Since $\zeta^5=e^{i2\pi}=1$ and $\zeta\ne1$, the geometric series formula gives
+\[
+  \zeta^4+\zeta^3+\zeta^2+\zeta+1=\frac{\zeta^5-1}{\zeta-1}=0.
+\]
+\end{solution}
+
+\item Show that $\zeta+\zeta^{-1}=2\cos(2\pi/5)$
+\begin{solution}
+Since $|\zeta|=1$, we have $\zeta^{-1}=\overline\zeta$. Thus $\zeta+\zeta^{-1}=\zeta+\overline\zeta=2\operatorname{Re}\zeta=2\cos(2\pi/5)$.
+\end{solution}
+
+\item Using part (a) or otherwise, show that $x=\zeta+\zeta^{-1}$ is a solution of the equation $x^2+x-1=0$.
+\begin{solution}
+Dividing the equation in (a) by $\zeta^2$ and using $x^2=\zeta^2+2+\zeta^{-2}$ gives
+\[
+  0=(\zeta^2+\zeta^{-2})+(\zeta+\zeta^{-1})+1=(x^2-2)+x+1=x^2+x-1.
+\]
+\end{solution}
+
+\item Deduce an expression for $\cos(2\pi/5)$ using only square roots.
+\begin{solution}
+By (c), $x=(-1\pm\sqrt5)/2$. Since $0<2\pi/5<\pi/2$, (b) gives $x>0$. Thus $\cos(2\pi/5)=x/2=(\sqrt5-1)/4$.
+\end{solution}
+
+\item Deduce an expression for $\zeta$ using only square roots.
+\begin{solution}
+Since $\sin(2\pi/5)>0$, we obtain
+\[
+ \sin(2\pi/5)=\sqrt{1-\left(\frac{\sqrt5-1}{4}\right)^2}=\frac{\sqrt{10+2\sqrt5}}{4},
+ \qquad\text{so}\qquad
+ \zeta=\frac{\sqrt5-1}{4}+\frac{\sqrt{10+2\sqrt5}}{4}i.
+\]
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

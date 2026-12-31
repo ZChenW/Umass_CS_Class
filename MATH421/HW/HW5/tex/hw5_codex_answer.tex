@@ -1,0 +1,218 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 421 Homework 5
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\setlength{\itemsep}{16pt}
+\item Consider the function $u\colon\mathbb R^2\to\mathbb R$, $u(x,y)=e^y\sin x$.
+\begin{enumerate}
+\item Show that $u$ is harmonic.
+\begin{solution}
+Differentiating twice, we obtain
+\[
+  u_{xx}=-e^y\sin x,\qquad u_{yy}=e^y\sin x.
+\]
+Thus $u_{xx}+u_{yy}=0$ on $\mathbb R^2$, so $u$ is harmonic.
+\end{solution}
+
+\item Find a harmonic conjugate $v$ of $u$.
+\begin{solution}
+The Cauchy--Riemann equations give
+\[
+  v_y=u_x=e^y\cos x,\qquad v_x=-u_y=-e^y\sin x.
+\]
+Integrating the first equation with respect to $y$ gives $v=e^y\cos x+h(x)$. Substituting in the second gives $h'(x)=0$, so we may take $v(x,y)=e^y\cos x$.
+\end{solution}
+\end{enumerate}
+
+\item Let $D\subset\C$ be an open connected set and $f\colon D\to\C$ a complex differentiable function. Suppose $f(z)\in\mathbb R$ for all $z\in D$. Show that $f$ is constant.
+\hint Write $f(x+iy)=u(x,y)+iv(x,y)$. Then by our assumption $v=0$. It's enough to show $\nabla u:=(\frac{\partial u}{\partial x},\frac{\partial u}{\partial y})=0$ (why? Recall that if $\gamma$ is a path from $p$ to $q$ then $u(q)-u(p)=\int_\gamma\nabla u\cdot d\mathbf x$). What are the Cauchy--Riemann equations?]
+\begin{solution}
+Since $v=0$, the Cauchy--Riemann equations give $u_x=v_y=0$ and $u_y=-v_x=0$. As $D$ is open and connected, any two points $p,q\in D$ can be joined by a polygonal path $\gamma$ in $D$. Hence
+\[
+   u(q)-u(p)=\int_\gamma\nabla u\cdot d\mathbf x=0.
+\]
+Thus $f=u$ is constant on $D$.
+\end{solution}
+
+\item Let $a,b,c\in\mathbb R$ and consider the function
+\[
+  u\colon\mathbb R^2\to\mathbb R,\qquad u(x,y)=ax^2+bxy+cy^2.
+\]
+For which values of $a,b,c$ is $u$ harmonic?
+\begin{solution}
+Since $u_{xx}+u_{yy}=2a+2c$, $u$ is harmonic if and only if $c=-a$, with $a,b\in\mathbb R$ arbitrary.
+\end{solution}
+
+\item Let $D\subset\C$ be an open set and $f\colon D\to\C$ a complex differentiable function. Write $f(x+iy)=u(x,y)+iv(x,y)$. Suppose $\alpha=a+ib\in\C$ is a point such that $f'(\alpha)\ne 0$. Show that the level curves $u(x,y)=c$ and $v(x,y)=d$ through the point $(a,b)$ meet at right angles. (Here $c=u(a,b)$ and $d=v(a,b)$ are constants.)
+\hint If $D\subset\mathbb R^2$ is an open subset, $g\colon D\to\mathbb R$ is a function with continuous first partial derivatives, and $(a,b)\in D$ is a point such that $\nabla g(a,b)\ne 0$, then the level curve $g(x,y)=c$ through the point $(a,b)$ is smooth and has normal direction $\nabla g(a,b)$ (that is, there is a well-defined tangent line to the curve $g(x,y)=c$ at $(a,b)$ and the vector $\nabla g(a,b)$ is perpendicular to the tangent line). What are the Cauchy--Riemann equations?]
+\begin{solution}
+At $(a,b)$ the Cauchy--Riemann equations give
+\[
+  \nabla u=(u_x,u_y),\qquad \nabla v=(-u_y,u_x),\qquad f'(\alpha)=u_x+iv_x=u_x-iu_y.
+\]
+It follows that
+\[
+  |\nabla u|^2=|\nabla v|^2=u_x^2+u_y^2=|f'(\alpha)|^2\ne 0,\qquad
+  \nabla u\cdot\nabla v=-u_xu_y+u_yu_x=0.
+\]
+The real and imaginary parts of a holomorphic function have continuous first partial derivatives. Hence by the hint the two level curves have perpendicular normals, so their tangent lines are perpendicular as well.
+\end{solution}
+
+\newpage
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\itemsep}{12pt}
+\item
+\begin{enumerate}
+\item Show that the function $u\colon\mathbb R^2\setminus\{(0,0)\}$, $u=\log(x^2+y^2)$ is harmonic.
+\begin{solution}
+Writing $s=x^2+y^2$, we have
+\[
+   u_x=\frac{2x}{s},\qquad u_y=\frac{2y}{s},\qquad
+   u_{xx}=\frac{2}{s}-\frac{4x^2}{s^2},\qquad u_{yy}=\frac{2}{s}-\frac{4y^2}{s^2}.
+\]
+Thus $u_{xx}+u_{yy}=4/s-4s/s^2=0$ away from the origin.
+\end{solution}
+
+\item Let
+\[
+  A=\{(x,y)\mid 1<\sqrt{x^2+y^2}<e\}
+\]
+be the open annulus with inner radius $1$ and outer radius $e$ (Euler's constant) and
+\[
+  \bar A=\{(x,y)\mid 1\le\sqrt{x^2+y^2}\le e\}
+\]
+the closure of $A$. Using part (a) or otherwise, find a continuous function $\varphi\colon\bar A\to\mathbb R$ such that $\varphi$ is harmonic on $A$, $\varphi(x,y)=3$ if $\sqrt{x^2+y^2}=1$, and $\varphi(x,y)=7$ if $\sqrt{x^2+y^2}=e$. (This is a special case of the \emph{Dirichlet problem} for harmonic functions.)
+\hint If $u$ is a harmonic function, then so is $au+b$ for $a,b\in\mathbb R$ (why?).]
+\begin{solution}
+On the inner and outer circles $u$ takes the values $\log 1=0$ and $\log(e^2)=2$, respectively. Thus we take
+\[
+  \varphi(x,y)=3+2\log(x^2+y^2).
+\]
+This is continuous on $\bar A$ and harmonic on $A$ since $\Delta\varphi=2\Delta u=0$ by (a).
+\end{solution}
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item Let $A=\{(x,y)\in\mathbb R^2\mid x>0\}$, the right half plane. Show that the function $u\colon A\to\mathbb R$, $u(x,y)=\tan^{-1}(y/x)$ is harmonic. (Here $\tan^{-1}\colon\mathbb R\to(-\pi/2,\pi/2)$ denotes the inverse of the function $\tan\colon(-\pi/2,\pi/2)\to\mathbb R$, sometimes called $\arctan$.)
+\begin{solution}
+By the chain rule,
+\[
+  u_x=\frac{-y/x^2}{1+(y/x)^2}=\frac{-y}{x^2+y^2},\qquad
+  u_y=\frac{1/x}{1+(y/x)^2}=\frac{x}{x^2+y^2}.
+\]
+Hence $u_{xx}=2xy/(x^2+y^2)^2$ and $u_{yy}=-2xy/(x^2+y^2)^2$, so $u_{xx}+u_{yy}=0$ on $A$.
+\end{solution}
+
+\item Let $\bar A=\{(x,y)\in\mathbb R^2\mid x\ge 0\}$ be the closure of the set $A$ from part (a). Using part (a) or otherwise, find a continuous function $\varphi\colon\bar A\setminus\{(0,0)\}\to\mathbb R$ such that $\varphi$ is harmonic on $A$, $\varphi(0,y)=0$ if $y<0$, and $\varphi(0,y)=1$ if $y>0$.
+\hint First explain why the function $u$ from part (a) extends to a continuous function on $\bar A\setminus\{(0,0)\}$. What are the values of this function on the $y$-axis? Now proceed as in Q5(b).]
+\begin{solution}
+As $(x,y)\to(0,y_0)$ in $A$, $y/x\to+\infty$ if $y_0>0$ and $y/x\to-\infty$ if $y_0<0$. Thus $u$ extends continuously by setting $u(0,y)=\pi/2$ for $y>0$ and $u(0,y)=-\pi/2$ for $y<0$. With this extension,
+\[
+  \varphi(x,y)=\frac12+\frac{1}{\pi}u(x,y)
+\]
+has the required boundary values and is harmonic on $A$ by (a).
+\end{solution}
+\end{enumerate}
+
+\item Given that the power series expansion for $g(z)=\frac{1}{1-z}$ centered at $z=0$ is $\sum_{n=0}^\infty z^n$ with radius of convergence $R=1$, determine the power series expansions for (a) $\frac{1}{(1-z)^2}$ and (b) $\frac{1}{(1-z)^3}$ centered at $z=0$.
+\hint What is the derivative of $g(z)$?]
+\begin{solution}
+Differentiating the geometric series term by term for $|z|<1$ and reindexing, we obtain
+\[
+ \begin{aligned}
+ \text{(a)}\qquad \frac{1}{(1-z)^2}&=g'(z)=\sum_{n=1}^\infty nz^{n-1}=\sum_{n=0}^\infty(n+1)z^n,\\
+ \text{(b)}\qquad \frac{1}{(1-z)^3}&=\frac{g''(z)}{2}=\sum_{n=2}^\infty\frac{n(n-1)}{2}z^{n-2}
+   =\sum_{n=0}^\infty\frac{(n+1)(n+2)}{2}z^n.
+ \end{aligned}
+\]
+Differentiation preserves the radius of convergence, so both series have radius $1$.
+\end{solution}
+
+\newpage
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\setlength{\itemsep}{16pt}
+\item Let $\Log\colon\C\setminus(-\infty,0]\to\C$ be the principal value of the complex logarithm (the inverse of the exponential function $\exp\colon A\to\C$, $\exp(z)=e^z$, where $A=\{x+iy\mid -\pi<y<\pi\}$). We showed in class that $\Log$ is complex differentiable with derivative $\frac{d}{dz}(\Log z)=\frac{1}{z}$. Now, for any $\alpha\in\C$, define a function $f_\alpha\colon\C\setminus(-\infty,0]\to\C$ (the \emph{principal value of $z^\alpha$}) by $f_\alpha(z):=e^{\alpha\Log z}$.
+\begin{enumerate}
+\item Show that if $\alpha=n$ is an integer then $f_n(z)=z^n$.
+\hint First consider the case $n=1$. Second, note that the property $e^{z+w}=e^z\cdot e^w$ implies that $e^{nz}=(e^z)^n$ for all integers $n$ by induction.]
+\begin{solution}
+By definition of $\Log$, $e^{\Log z}=z$. For $n>0$, repeated use of the addition law for the exponential gives
+\[
+  f_n(z)=e^{n\Log z}=(e^{\Log z})^n=z^n.
+\]
+Also $f_0(z)=1=z^0$ and $f_{-n}(z)=1/f_n(z)=z^{-n}$ for $n>0$.
+\end{solution}
+
+\item Show that $f_\alpha$ is complex differentiable and $f_\alpha'(z)=\alpha\cdot f_{\alpha-1}(z)$. (If we use the notation $z^\alpha:=f_\alpha(z)$, this is the power rule $\frac{d}{dz}(z^\alpha)=\alpha z^{\alpha-1}$.)
+\hint What is the chain rule?]
+\begin{solution}
+Since $\Log$ and $\exp$ are complex differentiable on their domains, the chain rule gives
+\[
+   f_\alpha'(z)=e^{\alpha\Log z}\frac{\alpha}{z}
+    =\alpha e^{\alpha\Log z}e^{-\Log z}=\alpha e^{(\alpha-1)\Log z}=\alpha f_{\alpha-1}(z).
+\]
+\end{solution}
+\end{enumerate}
+
+\item Let $g\colon\C\setminus(-\infty,0]\to\C$, $g(z)=\sqrt z:=e^{\frac12\Log z}$ be the principal value of the square root function $z\mapsto z^{1/2}$. (So $g(z)=f_{1/2}(z)$ in the notation of Q8.)
+\begin{enumerate}
+\item Compute the Taylor series
+\[
+  f(z)=\sum_{n=0}^\infty\frac{g^{(n)}(\alpha)}{n!}(z-\alpha)^n
+\]
+for $g(z)$ centered at $\alpha$ for the case $\alpha=1$. Here $g^{(n)}$ denotes the $n$th derivative of $g$.
+\hint Find a formula for $g^{(n)}(z)$ using the power rule and induction, and deduce a formula for the coefficients $a_n=\frac{g^{(n)}(1)}{n!}$ of the Taylor series.]
+\begin{solution}
+Starting with $g(z)=z^{1/2}$, each differentiation multiplies by the current exponent and decreases it by $1$. Thus by Q8(b), for $n\ge 1$,
+\[
+ g^{(n)}(z)=\tfrac12(\tfrac12-1)\cdots(\tfrac12-n+1)z^{1/2-n}.
+\]
+Since $\Log 1=0$, every power of $1$ here is $1$. Thus $a_0=1$ and for $n\ge 1$,
+\[
+  a_n=\frac{g^{(n)}(1)}{n!}=\frac{(1/2)(1/2-1)\cdots(1/2-n+1)}{n!}.
+\]
+The Taylor series is
+\[
+  f(z)=\sum_{n=0}^\infty a_n(z-1)^n
+     =1+\frac{z-1}{2}-\frac{(z-1)^2}{8}+\frac{(z-1)^3}{16}-\frac{5(z-1)^4}{128}+\cdots .
+\]
+\end{solution}
+
+\item Determine the radius of convergence $R$ of the Taylor series $f(z)$.
+\hint Use the ratio test in the form $\lim_{n\to\infty}|a_{n+1}/a_n|=1/R$.]
+\begin{solution}
+Cancelling the common factors in consecutive coefficients gives
+\[
+   \frac{1}{R}=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|
+   =\lim_{n\to\infty}\frac{|1/2-n|}{n+1}=1.
+\]
+Thus $R=1$.
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

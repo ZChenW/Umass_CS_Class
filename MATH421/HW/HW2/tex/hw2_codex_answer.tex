@@ -1,0 +1,215 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\usepackage{tikz}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 421 Homework 2
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item What is the largest domain $D\subset\C$ such that the formula $f(z)=\frac{z}{z^2+1}$ defines a function $f\colon D\to\C$ ?
+\begin{solution}
+The denominator $z^2+1=(z-i)(z+i)$ vanishes precisely at $i$ and $-i$. Thus $D=\C\setminus\{i,-i\}$.
+\end{solution}
+
+\item
+\begin{enumerate}
+\item Given the formula $e^{x+iy}=e^x\cdot e^{iy}=e^x(\cos y+i\sin y)$, show that $e^{z_1}=e^{z_2}$ if and only if $z_2=z_1+(2\pi i)k$ for some integer $k$.
+\begin{solution}
+Write $z_j=x_j+iy_j$ for $j=1,2$. Equality of moduli means $e^{x_1}=e^{x_2}$, i.e., $x_1=x_2$. The factors $e^{iy_1}$ and $e^{iy_2}$ give the same point on the unit circle exactly when $y_2-y_1=2\pi k$ for some $k\in\mathbb Z$. Thus $e^{z_1}=e^{z_2}$ if and only if $z_2=z_1+2\pi i k$ for some $k\in\mathbb Z$.
+\end{solution}
+
+\item Find all complex solutions of the equation $e^z=\sqrt{3}+i$.
+\begin{solution}
+Since $\sqrt{3}+i=2(\cos(\pi/6)+i\sin(\pi/6))=e^{\ln 2+i\pi/6}$, by (a) all solutions are
+\[
+ z=\ln 2+i\left(\frac{\pi}{6}+2\pi k\right),\qquad k\in\mathbb Z.
+\]
+\end{solution}
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item Show that $(e^{ix}+e^{-ix})/2=\cos x$ for all $x\in\mathbb R$.
+\begin{solution}
+By Euler's formula, $e^{ix}+e^{-ix}=(\cos x+i\sin x)+(\cos x-i\sin x)=2\cos x$. Divide by $2$.
+\end{solution}
+
+\item Now define the complex cosine function by $\cos z=(e^{iz}+e^{-iz})/2$ for $z\in\C$. Find all solutions of the equation $\cos z=0$.
+\hint Write the equation in terms of the complex exponential function using the definition. Use the property $e^{z+w}=e^z\cdot e^w$ for all $z,w\in\C$ to rewrite the equation in the form $e^{\alpha z}=\beta$ for some $\alpha,\beta\in\C$.]
+\begin{solution}
+Multiplying by $2e^{iz}\ne 0$ and using (2)(a), we obtain
+\[
+ \cos z=0\quad\Longleftrightarrow\quad e^{2iz}=-1=e^{i\pi}
+ \quad\Longleftrightarrow\quad 2iz=i\pi+2\pi i k
+ \quad\Longleftrightarrow\quad z=\frac{\pi}{2}+\pi k,\qquad k\in\mathbb Z.
+\]
+\end{solution}
+\end{enumerate}
+
+\item Consider the affine linear function $f(z)=(2+3i)z+4i$.
+\begin{enumerate}
+\item Compute the inverse function $g(w)$.
+\begin{solution}
+Solving $w=(2+3i)z+4i$ for $z$ gives $g(w)=\dfrac{w-4i}{2+3i}=\dfrac{(2-3i)(w-4i)}{13}$.
+\end{solution}
+
+\item Determine the image under $f$ of (i) the upper half plane $H=\{x+iy\mid y>0\}$ and (ii) the disc $\Delta=\{z\in\C\mid |z-i|<5\}$ with center $i$ and radius $5$.
+\begin{solution}
+(i) For $w=u+iv$ we have $w\in f(H)$ if and only if $\operatorname{Im}g(w)=(2(v-4)-3u)/13>0$. Thus \mbox{$f(H)=\{u+iv\mid v>\tfrac32u+4\}$}.
+
+\smallskip
+(ii) We have $f(i)=-3+6i$ and $|f(z)-f(i)|=|2+3i|\,|z-i|=\sqrt{13}\,|z-i|$. Since $f$ is bijective,
+\[
+ f(\Delta)=\{w\in\C\mid |w-(-3+6i)|<5\sqrt{13}\}.
+\]
+\end{solution}
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item What is the image of the square $S\subset\C$ with vertices $0,1,i$, and $1+i$ under the function $f(z)=z^2$?
+\hint Compute the image $f(B)$ of the boundary $B$ of the square. Then the square maps onto the region bounded by $f(B)$ (why?).]
+\begin{solution}
+\begin{minipage}[c]{0.74\linewidth}
+Write $w=u+iv=(x+iy)^2$, so $u=x^2-y^2$ and $0\le v=2xy\le 2$. The sides $y=0$ and $x=0$ map onto $[0,1]$ and $[-1,0]$, respectively. The sides $x=1$ and $y=1$ give the arcs
+\[
+ u=1-v^2/4\quad\text{and}\quad u=v^2/4-1,\qquad 0\le v\le 2.
+\]
+For fixed $0<v\le 2$, the points in $S$ with $2xy=v$ have $v/2\le x\le 1$ and $y=v/(2x)$. Then $u=x^2-v^2/(4x^2)$ increases continuously from $v^2/4-1$ to $1-v^2/4$. Thus
+\[
+ f(S)=\{u+iv\mid 0\le v\le 2,\ |u|\le 1-v^2/4\}.
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.25\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.06,blue,font=\small]
+ \draw[->,thin] (-1.43,0)--(1.48,0) node[right] {$u$};
+ \draw[->,thin] (0,-.19)--(0,2.5) node[above] {$v$};
+ \draw[thick] (-1,0)--(1,0);
+ \draw[thick,domain=0:2,samples=51,variable=\t] plot ({1-\t*\t/4},\t);
+ \draw[thick,domain=0:2,samples=51,variable=\t] plot ({\t*\t/4-1},\t);
+ \fill (-1,0) circle (1.15pt) node[below] {$-1$};
+ \fill (1,0) circle (1.15pt) node[below] {$1$};
+ \fill (0,2) circle (1.15pt) node[above right] {$2i$};
+ \node at (.43,.62) {$f(S)$};
+\end{tikzpicture}
+\end{minipage}
+\end{solution}
+
+\item Check that the angle between the two sides of the square meeting at $1+i$ is equal to the angle between their images under $f$.
+\hint To compute the angle between two curves, use calculus to find the slopes of the tangent lines.]
+\begin{solution}
+The arcs meet at $(1+i)^2=2i$. At $v=2$ we have $du/dv=-v/2=-1$ on the first arc and $du/dv=v/2=1$ on the second. Hence the tangents are perpendicular, so the angle is $\pi/2$, as for the original sides.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\itemsep}{14pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\item Consider the function $f\colon\C\setminus\{0\}\to\C$, $f(z)=z+\frac{1}{z}$.
+\begin{enumerate}[itemsep=8pt]
+\item Show that $f$ is onto. Given $w\in\C$, how many solutions are there of the equation $f(z)=w$?
+\hint Solve the equation $f(z)=w$ for $z$ using the quadratic formula. What happens if $w=\pm 2$?]
+\begin{solution}
+For $z\ne 0$ we have
+\[
+ z+\frac1z=w\quad\Longleftrightarrow\quad z^2-wz+1=0
+ \quad\Longleftrightarrow\quad z=\frac{w\pm\sqrt{w^2-4}}{2}.
+\]
+Every complex number has a square root, and $0$ is never a root of the quadratic. Thus $f$ is onto. There are two distinct solutions unless $w^2-4=0$. For $w=2$ the only solution is $z=1$, and for $w=-2$ the only solution is $z=-1$.
+\end{solution}
+
+\item Show that $f(z)=f(1/z)$.
+\begin{solution}
+For $z\ne 0$ we have $f(1/z)=1/z+1/(1/z)=1/z+z=f(z)$.
+\end{solution}
+
+\item Let $A=\{x+iy\mid x,y\in\mathbb R\text{ and }y>0\}\cup(-\infty,-1]\cup[1,\infty)$. Show that the restriction $f\colon A\to\C$ is one-to-one and~onto.
+\hint Show that, for $z\in\C\setminus\{0\}$, exactly one element of the set $\{z,1/z\}$ lies in $A$. Now use (a) and (b).]
+\begin{solution}
+Given $w\in\C$, choose $z$ with $f(z)=w$ by (a). By (b) and the factorization
+\[
+ t^2-wt+1=(t-z)(t-1/z),
+\]
+the set of all solutions is $\{z,1/z\}$. If $z$ is nonreal, then $\operatorname{Im}(1/z)=-\operatorname{Im}(z)/|z|^2$, so exactly one solution lies in the upper half plane. If $z$ is real and $|z|\ne 1$, exactly one of $z,1/z$ has absolute value greater than $1$. Finally, if $z=\pm1$, then $1/z=z\in A$. Thus each $w$ has exactly one preimage in $A$.
+\end{solution}
+
+\item What is the image of $\mathbb R\setminus\{0\}$ under $f$? (This may help you to understand the behaviour of $f$ near the boundary~of~$A$.)
+\hint Use calculus to sketch the graph of the function $f\colon\mathbb R\setminus\{0\}\to\mathbb R$, $f(x)=x+1/x$.]
+\begin{solution}
+\begin{minipage}[c]{0.57\linewidth}
+For $x>0$ we have
+\[
+ f'(x)=1-\frac{1}{x^2}.
+\]
+Thus $f$ decreases on $(0,1]$ and increases on $[1,\infty)$, with minimum~$f(1)=2$. Since $f$ is continuous on $(0,\infty)$ and tends to $+\infty$ as $x\to 0^+$ and as $x\to+\infty$, its range there is $[2,\infty)$. Since $f(-x)=-f(x)$, the range on $(-\infty,0)$ is $(-\infty,-2]$. Thus
+\[
+ f(\mathbb R\setminus\{0\})=(-\infty,-2]\cup[2,\infty).
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=.53,blue,font=\small]
+ \draw[->,thin] (-4.65,0)--(4.65,0) node[right] {$x$};
+ \draw[->,thin] (0,-4.7)--(0,4.7) node[above] {$y$};
+ \draw[dashed,thin] (-4.2,-4.2)--(4.2,4.2) node[below right] {$y=x$};
+ \foreach \s in {-1,1}{
+  \begin{scope}[scale=\s]
+   \draw[<->,thick,domain=.24:4.2,variable=\t,samples=130] plot (\t,{\t+1/\t});
+   \fill (1,2) circle (1.35pt);
+   \draw[densely dotted] (0,2)--(1,2)--(1,0);
+  \end{scope}
+ }
+ \node[below] at (1,0) {$1$};
+ \node[above] at (-1,0) {$-1$};
+ \node[left] at (0,2) {$2$};
+ \node[right] at (0,-2) {$-2$};
+\end{tikzpicture}
+\end{minipage}
+\end{solution}
+\end{enumerate}
+
+\item Consider the cubic equation $z^3+3z+2i=0$.
+\begin{enumerate}[itemsep=8pt]
+\item Find one solution using Tartaglia and Bombelli's method described in class.
+\par\nobreak [Note: The coefficients are complex, but the method still works.]
+\begin{solution}
+Put $z=u+v$. Then
+\[
+ z^3+3z+2i=u^3+v^3+2i+3(uv+1)(u+v).
+\]
+Set $uv=-1$ to cancel the last term. Then we need $u^3+v^3=-2i$ and $u^3v^3=-1$. Thus $u^3,v^3$ are the roots of
+\[
+ t^2+2it-1=(t+i)^2=0.
+\]
+Hence $u^3=v^3=-i$. Taking $u=v=i$ gives $uv=-1$ as required, so one solution is $z=2i$.
+\end{solution}
+
+\item Find all solutions.
+\hint Divide by $(z-\alpha)$ where $\alpha$ is the solution found in (a) and use the quadratic formula.]
+\begin{solution}
+Dividing by $z-2i$ gives
+\[
+ z^3+3z+2i=(z-2i)(z^2+2iz-1)=(z-2i)(z+i)^2.
+\]
+Thus $2i$ is a simple root and $-i$ is a double root.
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

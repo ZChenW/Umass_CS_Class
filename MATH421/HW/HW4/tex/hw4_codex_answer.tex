@@ -1,0 +1,240 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\usepackage{tikz}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 421 Homework 4
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\itemsep}{12pt}
+\item Consider the function $f\colon\mathbb R^2\to\mathbb R^2$ given by the formula $f(x,y)=(x+y^3,x^2y)$.
+\begin{enumerate}
+\item Show that $f$ is differentiable at every point of $\mathbb R^2$ and find a formula for its derivative.
+\hint Writing $f(x,y)=(u(x,y),v(x,y))$, $f$ is differentiable at a point $(a,b)\in\mathbb R^2$ if the partial derivatives $\frac{\partial u}{\partial x}$, $\frac{\partial u}{\partial y}$, $\frac{\partial v}{\partial x}$, and $\frac{\partial v}{\partial y}$ exist and are continuous at $(a,b)$ (this is a theorem from MATH 233). Then the derivative $f'(a,b)$ of $f$ at $(a,b)$ is given by the \emph{Jacobian matrix}
+\[
+  \begin{pmatrix}
+  \frac{\partial u}{\partial x} & \frac{\partial u}{\partial y}\\[2pt]
+  \frac{\partial v}{\partial x} & \frac{\partial v}{\partial y}
+  \end{pmatrix}
+\]
+evaluated at $(a,b)$.]
+\begin{solution}
+We have $u_x=1$, $u_y=3y^2$, $v_x=2xy$ and $v_y=x^2$. All four are continuous, so $f$ is differentiable everywhere with
+\[
+  f'(a,b)=\begin{pmatrix}1&3b^2\\2ab&a^2\end{pmatrix}.
+\]
+\end{solution}
+
+\item The derivative of $f$ at a point $(a,b)$ is a $2\times 2$ matrix $M$. It defines the linear transformation from $\mathbb R^2$ to $\mathbb R^2$ that gives the linear approximation to $f$ at the point $(a,b)$, i.e., writing points of the domain and codomain as column vectors,
+\[
+  f\begin{pmatrix}a+h\\ b+k\end{pmatrix}
+  \approx f\begin{pmatrix}a\\ b\end{pmatrix}+M\cdot\begin{pmatrix}h\\ k\end{pmatrix}
+\]
+for small $h$ and $k$. Compute the derivative of $f$ at $(2,1)$ and sketch the image of the unit square
+\[
+  S=\{(x,y)\mid 0\le x\le 1\text{ and }0\le y\le 1\}
+\]
+under the linear transformation defined by $M=f'(2,1)$.
+\begin{solution}
+By (a),
+\[
+  M=f'(2,1)=\begin{pmatrix}1&3\\4&4\end{pmatrix},
+  \qquad M\begin{pmatrix}x\\y\end{pmatrix}
+  =x\begin{pmatrix}1\\4\end{pmatrix}+y\begin{pmatrix}3\\4\end{pmatrix}.
+\]
+As $x$ and $y$ vary from $0$ to $1$, these sums fill the parallelogram spanned by the columns of $M$.
+\[
+\begin{tikzpicture}[x=0.54cm,y=0.54cm,blue,font=\small]
+  \draw[->] (-0.42,0) -- (5.35,0) node[right] {$u$};
+  \draw[->] (0,-0.38) -- (0,8.95) node[above] {$v$};
+  \draw[thin,densely dashed] (1,4) -- (0,4) node[left] {$(1,4)$};
+  \fill (1,4) circle (1.35pt);
+  \draw[thick] (0,0) -- (1,4) -- (4,8) -- (3,4) -- cycle;
+  \foreach \x/\y/\pos in {0/0/below left,4/8/right,3/4/right}
+    \fill (\x,\y) circle (1.35pt) node[\pos] {$(\x,\y)$};
+\end{tikzpicture}
+\]
+\end{solution}
+
+\item Does $f$ preserve angles at $(2,1)$? Identifying $\mathbb R^2=\C$, is $f$ complex differentiable at $(2,1)$?
+\begin{solution}
+The columns of $M$ have dot product $3+16=19\ne 0$, so the right angle between the coordinate axes is not preserved. Also $u_x(2,1)=1\ne 4=v_y(2,1)$, so $f$ is not complex differentiable there by the Cauchy--Riemann equations.
+\end{solution}
+\end{enumerate}
+
+\item Let $f(z)=e^z$.
+\begin{enumerate}
+\item Let $z=x+iy$ and $f(x+iy)=u(x,y)+iv(x,y)$. Determine the functions $u(x,y)$ and $v(x,y)$.
+\begin{solution}
+Since $e^{x+iy}=e^x(\cos y+i\sin y)$, we have $u(x,y)=e^x\cos y$ and $v(x,y)=e^x\sin y$.
+\end{solution}
+\item Check the Cauchy--Riemann equations hold.
+\begin{solution}
+Differentiating gives $u_x=e^x\cos y=v_y$ and $u_y=-e^x\sin y=-v_x$, as required.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{9pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{6pt}
+\setlength{\itemsep}{16pt}
+\item Let $D\subset\C\setminus\{0\}$ be an open set and $f\colon D\to\C$ be a function. Write $z=re^{i\theta}$ and $f(re^{i\theta})=u(r,\theta)+iv(r,\theta)$. Use the chain rule to rewrite the Cauchy--Riemann equations in terms of the partial derivatives $\frac{\partial u}{\partial r}$, $\frac{\partial u}{\partial\theta}$, $\frac{\partial v}{\partial r}$, $\frac{\partial v}{\partial\theta}$, and $r$ and $\theta$.
+\hint The chain rule gives the matrix equation
+\[
+  \begin{pmatrix}
+  \frac{\partial u}{\partial r}&\frac{\partial u}{\partial\theta}\\[2pt]
+  \frac{\partial v}{\partial r}&\frac{\partial v}{\partial\theta}
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+  \frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[2pt]
+  \frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}
+  \end{pmatrix}
+  \cdot
+  \begin{pmatrix}
+  \frac{\partial x}{\partial r}&\frac{\partial x}{\partial\theta}\\[2pt]
+  \frac{\partial y}{\partial r}&\frac{\partial y}{\partial\theta}
+  \end{pmatrix}
+\]
+Now multiply both sides on the right by the inverse of the matrix
+\[
+  \begin{pmatrix}
+  \frac{\partial x}{\partial r}&\frac{\partial x}{\partial\theta}\\[2pt]
+  \frac{\partial y}{\partial r}&\frac{\partial y}{\partial\theta}
+  \end{pmatrix}
+\]
+Here recall (from MATH 235) that the inverse of a $2\times 2$ matrix is given by
+\[
+  \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}
+  =\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.\,\text{]}
+\]
+\begin{solution}
+At a point where $f$ is differentiable as a real map, write $x=r\cos\theta$ and $y=r\sin\theta$. For $w=u$ or $v$, the chain rule gives
+\[
+   w_r=w_x\cos\theta+w_y\sin\theta,\qquad
+   \frac{w_\theta}{r}=-w_x\sin\theta+w_y\cos\theta,
+\]
+since $r>0$. Hence
+\[
+  \begin{pmatrix}u_r-v_\theta/r\\v_r+u_\theta/r\end{pmatrix}
+  =\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}
+  \begin{pmatrix}u_x-v_y\\u_y+v_x\end{pmatrix}.
+\]
+The rotation matrix is invertible, so the Cauchy--Riemann equations are equivalent to
+\[
+  u_r=\frac{1}{r}v_\theta,\qquad v_r=-\frac{1}{r}u_\theta.
+\]
+\end{solution}
+
+\item Let $f\colon\C\setminus(-\infty,0]\to\C$ be the function $f(z)=\Log z$, the principal branch of the complex logarithm.
+\begin{enumerate}
+\item Write $z=re^{i\theta}$ and $f(re^{i\theta})=u(r,\theta)+iv(r,\theta)$. Determine the functions $u(r,\theta)$ and $v(r,\theta)$
+\begin{solution}
+Take $r>0$ and $-\pi<\theta<\pi$. By definition $\Log(re^{i\theta})=\ln r+i\theta$, so $u(r,\theta)=\ln r$ and $v(r,\theta)=\theta$.
+\end{solution}
+\item Check that $u$ and $v$ satisfy the polar form of the Cauchy--Riemann equations from Q3.
+\begin{solution}
+We have
+\[
+   u_r=\frac1r=\frac{v_\theta}{r},\qquad v_r=0=-\frac{u_\theta}{r}.
+\]
+\end{solution}
+\end{enumerate}
+
+\item Use the chain rule and the formulas $\cos z=\frac{e^{iz}+e^{-iz}}{2}$ and $\sin z=\frac{e^{iz}-e^{-iz}}{2i}$ to show that $\frac{d}{dz}\sin z=\cos z$ and $\frac{d}{dz}\cos z=-\sin z$.
+\begin{solution}
+By the chain rule, $\frac{d}{dz}e^{iz}=ie^{iz}$ and $\frac{d}{dz}e^{-iz}=-ie^{-iz}$. Hence
+\[
+  \begin{aligned}
+    \frac{d}{dz}\sin z&=\frac{ie^{iz}+ie^{-iz}}{2i}=\frac{e^{iz}+e^{-iz}}{2}=\cos z,\\[3pt]
+    \frac{d}{dz}\cos z&=\frac{ie^{iz}-ie^{-iz}}{2}=-\frac{e^{iz}-e^{-iz}}{2i}=-\sin z.
+  \end{aligned}
+\]
+\end{solution}
+
+\newpage
+\item Let $a,b,c,d\in\C$ with $ad-bc\ne 0$ and consider the \emph{Mobius transformation}
+\[
+  f\colon\C\setminus\{-d/c\}\to\C,\quad f(z)=\frac{az+b}{cz+d}.
+\]
+\begin{enumerate}[itemsep=10pt]
+\item Compute the derivative of $f$.
+\begin{solution}
+For $cz+d\ne 0$, the quotient rule gives
+\[
+  f'(z)=\frac{a(cz+d)-c(az+b)}{(cz+d)^2}=\frac{ad-bc}{(cz+d)^2}.
+\]
+If $c=0$, then $ad\ne 0$, so the domain is all of $\C$ and $f'(z)=a/d$.
+\end{solution}
+
+\item Show that $f$ preserves angles at every point in its domain.
+\begin{solution}
+Since $ad-bc\ne 0$, we have $f'(z)\ne 0$ throughout the domain. At each $z$, the derivative multiplies every tangent vector by $f'(z)$. This rotates all directions by the same angle and scales lengths by $|f'(z)|$, so angles are preserved.
+\end{solution}
+
+\item Show that $f$ is a composition of rotations, scalings, translations, and the function $g(z)=1/z$.
+\hint What is $f(z)-a/c$?]
+\begin{solution}
+If $c\ne 0$, then
+\[
+  f(z)-\frac ac
+  =\frac{c(az+b)-a(cz+d)}{c(cz+d)}
+  =\frac{bc-ad}{c^2}\cdot\frac{1}{z+d/c}.
+\]
+Thus we translate by $d/c$, apply $g$, multiply by $(bc-ad)/c^2$, and translate by $a/c$. Multiplication by a nonzero complex number $\rho e^{i\phi}$, $\rho>0$, is a scaling by $\rho$ and a rotation through $\phi$.
+
+\smallskip
+If $c=0$, then $f(z)=(a/d)z+b/d$, so a scaling and rotation followed by a translation suffice.
+\end{solution}
+
+\item What happens if we allow $ad-bc=0$?
+\hint Try to simplify the fraction $\frac{az+b}{cz+d}$.]
+\begin{solution}
+If $ad=bc$ and $c\ne 0$, the calculation in (c) gives $f(z)=a/c$ for $z\ne-d/c$. If $c=0$ and $d\ne 0$, then $a=0$ and $f(z)=b/d$. In either case $f$ is constant on its domain. If $c=d=0$, the fraction is nowhere defined.
+\end{solution}
+\end{enumerate}
+
+\item Let $f(z)=z^3-6iz$.
+\begin{enumerate}[itemsep=10pt]
+\item Compute the real part $u(x,y)$ of $f(x+iy)$.
+\begin{solution}
+Expanding gives
+\[
+  f(x+iy)=x^3+3ix^2y-3xy^2-iy^3-6ix+6y,
+  \qquad u(x,y)=x^3-3xy^2+6y.
+\]
+\end{solution}
+
+\item Find the critical points of $u(x,y)$, and classify them as local minima, local maxima, or saddle points.
+\hint Review the second derivative test for functions of two variables from MATH 233: If the second partial derivatives exist and are continuous near a critical point of u (i.e., a point where $\frac{\partial u}{\partial x}=\frac{\partial u}{\partial y}=0$) then, writing $D=\frac{\partial^2 u}{\partial x^2}\frac{\partial^2 u}{\partial y^2}-\left(\frac{\partial^2 u}{\partial x\partial y}\right)^2$, the critical point is a saddle point if $D<0$, a local maximum if $D>0$ and $\frac{\partial^2 u}{\partial x^2}<0$, and a local minimum if $D>0$ and $\frac{\partial^2 u}{\partial x^2}>0$.]
+\begin{solution}
+At a critical point,
+\[
+   u_x=3(x^2-y^2)=0,\qquad u_y=6(1-xy)=0.
+\]
+Thus $y=\pm x$ and $xy=1$. Since $x$ and $y$ have the same sign, $y=x$ and $x^2=1$. The critical points are $(1,1)$ and $(-1,-1)$. As $u$ is a polynomial, its second partial derivatives are continuous. We have
+\[
+   u_{xx}=6x,\qquad u_{yy}=-6x,\qquad u_{xy}=-6y.
+\]
+Hence $D=(6x)(-6x)-(-6y)^2=-36(x^2+y^2)=-72<0$ at both points. Both are saddle points.
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

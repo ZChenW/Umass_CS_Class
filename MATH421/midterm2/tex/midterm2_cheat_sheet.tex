@@ -1,0 +1,448 @@
+\documentclass[letterpaper]{article}
+\usepackage[left=0.36in,right=0.36in,top=0.33in,bottom=0.45in,footskip=0.2in]{geometry}
+\usepackage{amsmath}
+\usepackage[table]{xcolor}
+\usepackage{unicode-math}
+\setmainfont{Noto Sans}[BoldFont={Noto Sans Bold}]
+\setsansfont{Noto Sans}[BoldFont={Noto Sans Bold}]
+\setmathfont{STIXTwoMath-Regular.otf}
+\usepackage[fontset=none,scheme=plain]{ctex}
+\setCJKmainfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\usepackage{fancyhdr,microtype}
+\usepackage{array,booktabs,tabularx}
+\usepackage[most]{tcolorbox}
+\definecolor{accent}{HTML}{A61B1B}
+\definecolor{keybg}{HTML}{FBEAEA}
+\definecolor{warn}{HTML}{B45309}
+\definecolor{mute}{HTML}{6E6363}
+\renewcommand{\normalsize}{\fontsize{9.5}{11.5}\selectfont}
+\normalsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.8pt}
+\emergencystretch=1em
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\fontsize{7}{8}\selectfont\color{mute} MATH421 · Midterm 2 · v2 \quad \thepage/4}
+\newsavebox{\headbox}\newsavebox{\colA}\newsavebox{\colB}\newsavebox{\stripsave}
+\newlength{\colw}\setlength{\colw}{0.487\textwidth}
+\newif\ifcoltop
+\newcommand{\headskip}[1]{\ifcoltop\global\coltopfalse\else\vspace{#1}\fi}
+\newcommand{\labcolor}{accent}
+\newcommand{\lab}[1]{{\bfseries\color{\labcolor}#1}}
+\newcommand{\en}[1]{{\fontsize{7.8}{9}\selectfont\mdseries\itshape\color{accent!85!black}#1}}
+\newcommand{\aitag}{{\fontsize{7.8}{9}\selectfont\color{mute}（AI 补充）}}
+\newcommand{\srctag}[1]{\,\smash{\raisebox{0.7pt}{\setlength{\fboxsep}{1.3pt}\setlength{\fboxrule}{0.3pt}%
+  \fcolorbox{accent!60}{white}{\fontsize{6.3}{6.3}\selectfont\mdseries\upshape\color{accent}#1}}}\,}
+\newcommand{\badge}[1]{\begingroup\setlength{\fboxsep}{1.5pt}\colorbox{accent}{\makebox[7.5pt]{\fontsize{8.5}{9}\selectfont\bfseries\color{white}#1}}\endgroup}
+\newcommand{\openbadge}[1]{\begingroup\setlength{\fboxsep}{1.1pt}\setlength{\fboxrule}{0.4pt}\fcolorbox{accent}{white}{\makebox[7.5pt]{\fontsize{8.5}{9}\selectfont\bfseries\color{accent}#1}}\endgroup}
+\newcommand{\sect}[4]{\par\headskip{5pt}\noindent\badge{#1}\hspace{4pt}%
+  {\fontsize{10.5}{12}\selectfont\bfseries\color{accent}#2}\hfill
+  {\fontsize{7.4}{9}\selectfont\itshape\color{accent}#3}{\fontsize{7.4}{9}\selectfont\color{mute}\enspace §#4}\par
+  \vspace{1pt}{\color{accent}\hrule height 0.6pt}\vspace{2.5pt}}
+\newcommand{\contsect}[2]{\par\headskip{5pt}\noindent\openbadge{#1}\hspace{4pt}%
+  {\fontsize{9.5}{12}\selectfont\bfseries\color{accent}#2}\hfill{\fontsize{7.4}{9}\selectfont\color{mute}续}\par
+  \vspace{1pt}{\color{accent}\hrule height 0.3pt}\vspace{2.5pt}}
+\newcommand{\subhead}[1]{\par\headskip{3pt}{\bfseries\color{accent}#1}\par}
+\newcommand{\examplefont}{\fontsize{8.4}{10.1}\selectfont\setlength{\parskip}{1.5pt}}
+\newcommand{\smallnote}{\fontsize{8.2}{9.8}\selectfont\setlength{\jot}{0.5pt}}
+\newcommand{\tablehead}[1]{\leavevmode{\fontsize{7.6}{9}\selectfont\color{mute}#1}}
+\newenvironment{coltable}[1]{\par\vspace{1.5pt}\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{4pt}%
+  \setlength{\aboverulesep}{1pt}\setlength{\belowrulesep}{1.5pt}\arrayrulecolor{accent!50}%
+  \tabularx{\linewidth}{@{\hspace{2pt}}#1@{}}\toprule[0.5pt]}
+  {\bottomrule[0.5pt]\endtabularx\arrayrulecolor{black}\par\vspace{1.5pt}}
+\newcommand{\keyeq}[1]{\begin{keybox}\centering$\displaystyle #1$\end{keybox}}
+\newcommand{\disp}[1]{\par\nobreak\vspace{1.5pt}{\centering$\displaystyle #1$\par}\vspace{1pt}}
+\newcommand{\chk}[1]{\mbox{\raisebox{-0.4pt}{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fbox{\rule{0pt}{5.6pt}\hspace{5.6pt}}}\hspace{3pt}#1}}
+\tcbset{enhanced,boxsep=0pt,boxrule=0pt,arc=0pt,outer arc=0pt,frame hidden,
+  before upper={\setlength{\parskip}{1.8pt}}}
+\newtcolorbox{keybox}{colback=keybg,arc=1.5pt,left=2pt,right=2pt,top=2.5pt,bottom=2.5pt,
+  before skip=2.5pt,after skip=2.5pt}
+\newtcolorbox{ex}{colback=white,left=6pt,right=0pt,top=0.5pt,bottom=0.5pt,
+  before skip=2.5pt,after skip=2.5pt,borderline west={1.5pt}{0pt}{accent!45}}
+\newtcolorbox{warn}{colback=white,left=6pt,right=0pt,top=0.5pt,bottom=0.5pt,
+  before skip=2.5pt,after skip=2.5pt,borderline west={1.5pt}{0pt}{warn!70},
+  before upper={\setlength{\parskip}{1.8pt}\renewcommand{\labcolor}{warn}}}
+\newtcolorbox{notebox}[2]{frame style={draw=none},colback=white,colframe=accent,boxrule=0.5pt,arc=2pt,
+  frame hidden=false,left=4pt,right=4pt,top=2.5pt,bottom=2.5pt,before skip=4pt,after skip=3pt,
+  title={#1\hfill{\mdseries\fontsize{7.2}{8}\selectfont #2}},fonttitle=\bfseries\fontsize{9}{10.5}\selectfont,
+  coltitle=white,colbacktitle=accent,toptitle=1.5pt,bottomtitle=1.5pt,
+  before upper={\setlength{\parskip}{1.8pt}\fontsize{8.8}{10.6}\selectfont}}
+\newtcolorbox{stripbox}{colback=keybg,arc=2pt,left=6pt,right=6pt,top=3.5pt,bottom=3.5pt,before skip=0pt,after skip=0pt}
+\newcommand{\sheettitle}[3]{\noindent{\fontsize{14}{16}\selectfont\bfseries\color{accent}MATH 421 · Midterm 2}%
+  \enspace{\fontsize{9}{11}\selectfont\color{mute}#1}\hfill{\fontsize{8.6}{11}\selectfont #2}\par
+  \vspace{1.5pt}{\color{accent}\hrule height 1pt}\vspace{2.5pt}
+  {\fontsize{7.8}{9.6}\selectfont\color{black!80}#3\par}}
+\begin{document}
+\begin{lrbox}{\headbox}\begin{minipage}{\textwidth}\sheettitle{}{\badge{1}\,幂级数\quad \badge{2}\,指数\quad \badge{3}\,对数\quad \badge{4}\,三角}{}\end{minipage}\end{lrbox}
+\begin{lrbox}{\colA}\begin{minipage}[t]{\colw}\coltoptrue
+\sect{1}{幂级数：在圆盘里收敛}{Power series}{4.1–4.2}
+\lab{是什么：} $\sum_{n\ge0}a_n(z-\alpha)^n$，中心 $\alpha$。总有一个收敛半径 \en{radius of convergence} $R\in[0,\infty]$：$|z-\alpha|<R$ 绝对收敛，$|z-\alpha|>R$ 发散，\textbf{圆周 $|z-\alpha|=R$ 上要逐点单独判断}。收敛范围是圆盘，不是区间。\par
+\keyeq{%
+R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|,\qquad
+\frac1R=\limsup_{n\to\infty}|a_n|^{1/n}\quad(\tfrac10=\infty,\ \tfrac1\infty=0).%
+}
+比值法 \en{ratio test} 要求系数最终不为 $0$；$\cos z$ 的奇数项系数是 $0$，改用根值法 \en{root test}。\par
+\lab{圆周上各不相同} \srctag{N10/15}：$\sum z^n$、$\sum z^n/n$、$\sum z^n/n^2$ 的 $R$ 都是 $1$。在 $|z|=1$ 上，第一个处处发散；第二个在 $z=1$ 发散、在 $z=-1$ 收敛；第三个处处绝对收敛。另：$\sum n!z^n$ 的 $R=0$，$\sum z^n/n!$ 的 $R=\infty$。\par
+\lab{Taylor 公式 \en{Taylor series}：} 可逐项求导，半径不变；常取 $\alpha=0$：\par
+\keyeq{%
+\begin{gathered}
+f(z)=\sum_{n\ge0}\frac{f^{(n)}(\alpha)}{n!}(z-\alpha)^n,\qquad a_n=\frac{f^{(n)}(\alpha)}{n!},\\
+f'(z)=\sum_{n\ge1}na_n(z-\alpha)^{n-1}.
+\end{gathered}%
+}
+\begin{ex}
+\lab{作业：几何级数求导} \srctag{H5 Q7} 对 $|z|<1$，$\frac1{1-z}=\sum z^n$。求导一次；再求导一次并除以 $2$：\par
+\disp{%
+\frac1{(1-z)^2}=\sum_{n\ge0}(n+1)z^n,\qquad
+\frac1{(1-z)^3}=\sum_{n\ge0}\frac{(n+1)(n+2)}2z^n.%
+}
+\end{ex}
+\lab{常用展开：} $\operatorname{Log}$ 在 $1$ 展开 \srctag{N10/15}；$e^z$、$\sin z$、$\cos z$ 的 $R=\infty$：\par
+\keyeq{%
+\operatorname{Log}z=\sum_{n\ge1}\frac{(-1)^{n-1}}n(z-1)^n\ \ (|z-1|<1),\qquad
+e^z=\sum_{n\ge0}\frac{z^n}{n!}.%
+}
+\lab{半径速判} \srctag{N11/12}：全纯函数在 $\alpha$ 展开的 Taylor 级数，$R$ 等于 $\alpha$ 到最近奇点的距离，可用来核对。$\sqrt z$ 在 $1$ 展开 \srctag{H5 Q9}：$a_n=\binom{1/2}{n}$，最近奇点 $0$，$R=1$。Fibonacci 生成函数 $1/(1-z-z^2)$ \srctag{N10/15}：分母零点 $(-1\pm\sqrt5)/2$，$R=(\sqrt5-1)/2$。\par
+\sect{2}{复指数：长度 $e^x$，角度 $y$}{Exponential function}{5.1}
+\lab{拆开看：} $e^{x+iy}=e^x(\cos y+i\sin y)$，所以 $|e^z|=e^x$，$\arg e^z=y$。$e^z$ 永不为 $0$，值域是 $\mathbb C\setminus\{0\}$。\par
+\keyeq{%
+e^{z+w}=e^ze^w,\qquad (e^z)'=e^z,\qquad
+e^{z_1}=e^{z_2}\iff z_1-z_2=2\pi ik.%
+}
+周期是 $2\pi i$（竖直方向），所以 $e^z$ 在整个平面不是单射；在横条 $-\pi<y<\pi$ 上一一映到割平面 $\mathbb C\setminus(-\infty,0]$。\par
+\begin{ex}
+\lab{复习：直线的像} \srctag{复习题 Q1} 竖线 $x=1$：长度固定为 $e$，角度 $y$ 任意，像是圆 $|w|=e$（绕无穷多圈）。横线 $y=\pi/4$：角度固定，长度 $e^x$ 取遍 $(0,\infty)$，像是从原点出发、角度 $\pi/4$ 的射线，\textbf{不含原点}。\par
+\end{ex}
+\sect{3}{对数与复幂：多值，差 $2\pi ik$}{Logarithm · complex powers}{5.2–5.3}
+\lab{多值对数 \en{log}：} 解 $e^z=w$（$w\ne0$）的全部答案：\par
+\keyeq{%
+\log w=\ln|w|+i(\operatorname{Arg}w+2\pi k),\qquad k\in\mathbb Z.%
+}
+\lab{主值 \en{principal value}：} $\operatorname{Log}w=\ln|w|+i\operatorname{Arg}w$，$-\pi<\operatorname{Arg}w<\pi$。它在割平面 $\mathbb C\setminus(-\infty,0]$ 上全纯，$(\operatorname{Log}z)'=1/z$，是横条 $-\pi<y<\pi$ 上 $e^z$ 的反函数。换割线 \en{branch cut}：取 $\alpha<\theta<\alpha+2\pi$ 也行，导数仍是 $1/z$。\par
+\begin{warn}
+\lab{只差 $2\pi ik$：} $e^{\log w}=w$ 总成立；$\log e^z=z+2\pi ik$。$\operatorname{Log}(z_1z_2)$ 可能不等于 $\operatorname{Log}z_1+\operatorname{Log}z_2$：例 $z_1=z_2=e^{3\pi i/4}$，左边 $-\pi i/2$，右边 $3\pi i/2$。\srctag{N10/20}\par
+\end{warn}
+\begin{ex}
+\lab{小例}\aitag{}$\log(-1)=i(\pi+2\pi k)$；$\log(1+i)=\tfrac12\ln2+i(\tfrac\pi4+2\pi k)$；$\log(-2i)=\ln2+i(-\tfrac\pi2+2\pi k)$。长度必须取正数：$-3=3e^{i\pi}$。\par
+\end{ex}
+\lab{复幂 \en{complex exponent}：} $z^c:=e^{c\log z}$，一般多值；主值 $e^{c\operatorname{Log}z}$ 在割平面上全纯，$(z^c)'=cz^{c-1}$。\srctag{H5 Q8} $c$ 为整数时只有一个值，就是普通 $z^n$；$c=1/n$ 时有 $n$ 个值，就是 $n$ 次根。例\aitag{}：$i^i=e^{i\cdot i(\pi/2+2\pi k)}=e^{-\pi/2-2\pi k}$，全是正实数，主值 $e^{-\pi/2}$。\par
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\colB}\begin{minipage}[t]{\colw}\coltoptrue
+\sect{4}{三角函数：由 $e^{iz}$ 定义}{Trigonometric functions}{5.4–5.5}
+\keyeq{%
+\begin{gathered}
+\cos z=\frac{e^{iz}+e^{-iz}}2,\qquad \sin z=\frac{e^{iz}-e^{-iz}}{2i},\\
+\cosh y=\frac{e^y+e^{-y}}2,\qquad \sinh y=\frac{e^y-e^{-y}}2,\\
+\tan z=\frac{e^{iz}-e^{-iz}}{i(e^{iz}+e^{-iz})},\qquad \cosh^2y-\sinh^2y=1.
+\end{gathered}%
+}
+\lab{照旧成立：} $\sin^2z+\cos^2z=1$、加法公式 \srctag{H6 Q1}、$(\sin z)'=\cos z$、$(\cos z)'=-\sin z$、$(\cosh y)'=\sinh y$、$(\sinh y)'=\cosh y$、周期 $2\pi$；$\tan z$ 周期 $\pi$。零点只有实数：$\sin z=0\iff z=k\pi$ \srctag{H6 Q3}；$\cos z=0\iff z=\frac\pi2+k\pi$，这些是 $\tan$ 的极点。\par
+\lab{拆实虚部} \srctag{H6 Q2}：用 $\cos(iy)=\cosh y$，$\sin(iy)=i\sinh y$，\par
+\keyeq{%
+\begin{aligned}
+\sin(x+iy)&=\sin x\cosh y+i\cos x\sinh y,\\
+\cos(x+iy)&=\cos x\cosh y-i\sin x\sinh y.
+\end{aligned}%
+}
+\begin{warn}
+\lab{不再有界：} 由 $|a+bi|^2=a^2+b^2$，$|\sin z|^2=\sin^2x+\sinh^2y$，$|\cos z|^2=\cos^2x+\sinh^2y$，随 $|y|$ 指数变大；$|\sin z|\le1$ 只在实轴上对。\par
+\end{warn}
+\lab{解 $\sin z=c$、$\cos z=c$、$\tan z=c$：} 令 $u=e^{iz}$，化成 $u$ 的二次方程（$\tan$ 化成 $e^{2iz}$ 的一次方程）；解出 $u$，再 $z=-i\log u$，别忘 $2\pi k$。\par
+\begin{ex}
+\lab{复习：三个方程} \srctag{复习题 Q2}\par
+\lab{(a)} $\tan z=1$：$e^{2iz}=\frac{1+i}{1-i}=i=e^{i(\frac\pi2+2\pi k)}$，$z=\frac\pi4+k\pi$。\par
+\lab{(b)} $\cos z=2$：$u^2-4u+1=0$，$u=2\pm\sqrt3$，$z=2\pi k\pm i\ln(2+\sqrt3)$。\par
+\lab{(c)} $\sin z=i\iff u^2+2u-1=0$，$u=-1\pm\sqrt2$。$u=\sqrt2-1$ 给 $z=2\pi k+i\ln(1+\sqrt2)$；$u=-(1+\sqrt2)=(1+\sqrt2)e^{i\pi}$ 给 $z=(2k+1)\pi-i\ln(1+\sqrt2)$。用到 $\ln(\sqrt2-1)=-\ln(\sqrt2+1)$。\par
+\end{ex}
+\lab{反三角 \en{inverse trig}（多值）：}\par
+\keyeq{%
+\begin{aligned}
+\arcsin w&=-i\log\bigl(iw+(1-w^2)^{1/2}\bigr),\\
+\arccos w&=-i\log\bigl(w+(w^2-1)^{1/2}\bigr),\quad
+\arctan w=\tfrac i2\log\tfrac{i+w}{i-w}.
+\end{aligned}%
+}
+\subhead{直线和条带的像}
+\lab{做法：} 写出 $u,v$，得参数式；用 $\cosh^2-\sinh^2=1$ 或 $\cos^2+\sin^2=1$ 消参；只取实际走到的部分（看 $u,v$ 的符号）：\textbf{$\cosh y\ge1$}（$y=0$ 取等），\textbf{$\sinh y$ 递增、取遍 $\mathbb R$}。$\sin$：竖线 $x=c$ 变成双曲线 $\frac{u^2}{\sin^2c}-\frac{v^2}{\cos^2c}=1$ 的一支；横线 $y=d\ne0$ 变成椭圆 $\frac{u^2}{\cosh^2d}+\frac{v^2}{\sinh^2d}=1$。$\cos$ 把竖线公式里的 $\sin^2c$、$\cos^2c$ 对调。分母为 $0$ 时直接看参数式。\par
+\begin{ex}
+\lab{复习：双曲线} \srctag{复习题 Q3} $2\sin z$，竖线 $x=\pi/3$：$u=\sqrt3\cosh y$，$v=\sinh y$，所以 $\frac{u^2}3-v^2=1$。因为 $u>0$，只取右支。\par
+\lab{复习：椭圆与方向} \srctag{复习题 Q4} $\cos z$，$y=\sinh^{-1}2$，$\cosh y=\sqrt5$：$u=\sqrt5\cos x$，$v=-2\sin x$，像是整个椭圆 $\frac{u^2}5+\frac{v^2}4=1$。$x=0$ 处速度 $(0,-2)$ 向下，所以 $x$ 增加时顺时针走。\par
+\lab{作业：$\sin$ 的五条线} \srctag{H6 Q4} $x=0$：整条虚轴；$x=\frac\pi2$：$[1,\infty)$，来回各一次；$x=\frac\pi4$：$u^2-v^2=\frac12$ 右支；$y=0$：$[-1,1]$；$y=\sinh^{-1}1$：$\frac{u^2}2+v^2=1$。\par
+\end{ex}
+\lab{条带上一一对应} \srctag{N10/20–22}：写成 $h(g(z))$，$g=e^{iz}$（$\tan$ 用 $e^{2iz}$）。\par
+\begin{coltable}{llX}
+\tablehead{函数} & \tablehead{条带} & \tablehead{像（双射）} \\ \midrule[0.3pt]
+$\sin$ & $-\frac\pi2<x<\frac\pi2$ & $\mathbb C$ 去掉 $(-\infty,-1]$、$[1,\infty)$ \\
+$\cos$ & $0<x<\pi$ & 同上 \\
+$\tan$ & $-\frac\pi2<x<\frac\pi2$ & $\mathbb C$ 去掉 $i[1,\infty)$、$i(-\infty,-1]$ \\
+\end{coltable}
+$h$ 分别是 $\frac{s-1/s}{2i}$、$\frac{s+1/s}2$、$-i\frac{s-1}{s+1}$。\srctag{H6 Q6} $\tan$ 把 $x=\frac\pi4$ 先送到 $e^{2iz}=ie^{-2y}$（正虚轴），再由 $h$ 送到右半单位圆 $\{\lvert w\rvert=1,\operatorname{Re}w>0\}$。\par
+\end{minipage}\end{lrbox}
+\typeout{@@HEAD 1 \the\dimexpr\ht\headbox+\dp\headbox\relax}
+\typeout{@@COL 1 \the\dimexpr\ht\colA+\dp\colA\relax}
+\typeout{@@COL 2 \the\dimexpr\ht\colB+\dp\colB\relax}
+\noindent\usebox{\headbox}\par\nointerlineskip\vspace{5pt}
+\hbox to\textwidth{\usebox{\colA}\hfill{\color{accent!30}\vrule width 0.4pt}\hfill\usebox{\colB}}
+\newpage
+\begin{lrbox}{\headbox}\begin{minipage}{\textwidth}\sheettitle{白话速查 · 背面}{\badge{5}\,积分\quad \badge{6}\,Cauchy\quad \badge{7}\,原函数\quad \badge{8}\,CIF\quad \badge{9}\,实积分}{积分题先问：哪些点没定义（奇点）？它们在曲线\textbf{内部}还是外部？曲线逆时针 \en{ccw} 吗？}\end{minipage}\end{lrbox}
+\begin{lrbox}{\colA}\begin{minipage}[t]{\colw}\coltoptrue
+\sect{5}{复积分与 ML 估计}{Contour integrals}{6.1–6.2}
+\lab{定义：} 曲线 $C$ 用 $z(t)$，$a\le t\le b$ 表示，方向是 $t$ 增加的方向：\par
+\keyeq{%
+\int_Cf(z)\,dz=\int_a^bf(z(t))\,z'(t)\,dt,\qquad
+L=\int_a^b|z'(t)|\,dt.%
+}
+\lab{常用参数化：} 线段 $\alpha\to\beta$：$z=\alpha+t(\beta-\alpha)$，$0\le t\le1$。圆（圆心 $\alpha$、半径 $r$、逆时针）：$z=\alpha+re^{it}$，$0\le t\le2\pi$，$dz=ire^{it}dt$。曲线 $y=g(x)$：$z=t+ig(t)$。反向则变号；可拆段相加；换参数化不变。\par
+\begin{ex}
+\lab{复习：不全纯，只能参数化} \srctag{复习题 Q5} $f=x^2+xyi$，$C$ 从 $i$ 到 $2$：$z=2t+(1-t)i$，$z'=2-i$，\par
+\disp{%
+\int_0^1\bigl[(2+4i)t+(6-8i)t^2\bigr]dt=3-\tfrac23i.%
+}
+\lab{两个基本闭曲线积分} \srctag{H7 Q2} 圆 $|z|=R$ 逆时针：$\oint\bar z\,dz=\int_0^{2\pi}Re^{-it}\,iRe^{it}dt=2\pi iR^2$；$\oint dz/z=2\pi i$。\par
+\end{ex}
+\lab{ML 不等式 \en{ML-inequality}：} $L$ 是长度，$M$ 是 $|f|$ 在 $C$ 上的最大值：\par
+\keyeq{%
+\begin{gathered}
+\Bigl|\int_Cf\,dz\Bigr|\le L\cdot M,\\
+|a+b|\le|a|+|b|,\qquad |a+b|\ge\bigl||a|-|b|\bigr|.
+\end{gathered}%
+}
+\lab{求 $M$：} 分子取上界，\textbf{分母取下界}。例：$|z|=R$ 上 $|z^4+1|\ge R^4-1$。\par
+\lab{常用模：} $|e^z|=e^x$，$|e^{iz}|=e^{-y}$，$|e^{z^2}|=e^{x^2-y^2}$。\par
+\lab{长度 $L$：} 圆 $2\pi R$，半圆 $\pi R$，线段 $|\beta-\alpha|$。\par
+\begin{ex}
+\lab{复习：上界趋于 0} \srctag{复习题 Q6} $\oint_{|z|=R}\frac{z^2+z}{z^4+1}dz$，$R>1$：$L=2\pi R$，$M=\frac{R^2+R}{R^4-1}$，所以 $|I_R|\le LM\to0$（上下同除 $R^4$）。\par
+\lab{作业：同法} \srctag{H7 Q4} $\frac{z^2+1}{z^4+8z}$：$|I_R|\le\frac{2\pi R(R^2+1)}{R^4-8R}\to0$。\par
+\lab{复习：线段} \srctag{复习题 Q7} $\int_Ce^{z^2}dz$，$C$ 从 $1$ 到 $i$：$L=\sqrt2$，线上 $|e^{z^2}|=e^{x^2-y^2}\le e$，故 $\bigl|\int_C\bigr|\le\sqrt2\,e$。\par
+\end{ex}
+\sect{6}{Cauchy 定理与变形}{Cauchy–Goursat theorem}{6.3}
+\lab{定理：} $f$ 在开集 $D$ 上全纯；$C$ 是简单闭曲线，\textbf{$C$ 和它的内部都在 $D$ 里}，则 $\oint_Cf\,dz=0$，方向无所谓。\par
+\lab{做题：} 求分母零点（和其他没定义的点），算它们的模长；全在 $C$ 外面就是 $0$。\par
+\begin{ex}
+\lab{复习：奇点都在外} \srctag{复习题 Q8} $\oint_{|z|=6}\frac{e^z\sin z}{z^2-8z+41}dz$：零点 $4\pm5i$，$|4\pm5i|=\sqrt{41}>6$，所以积分为 $0$。同理 \srctag{H7 Q6} $\frac{z}{z^2-2z+2}$ 的奇点 $1\pm i$ 在 $|z|=1$ 外；$e^{z^2}$ 是整函数 \srctag{H7 Q5}；$\tan z$ 的极点 $\pm\frac\pi2$ 在 $|z|=1$ 外 \srctag{N10/29}，都得 $0$。\par
+\end{ex}
+\lab{变形定理 \en{deformation}：} $C_1$ 在 $C_2$ 内部，都逆时针，$f$ 在两圈之间（含两圈）全纯，则两圈积分相等（不一定为 $0$）。由此，对逆时针简单闭曲线 $C$，$n$ 为整数：\par
+\keyeq{%
+\oint_C\frac{dz}{(z-\alpha)^n}=
+\begin{cases}2\pi i,&n=1,\ \alpha\text{ 在 }C\text{ 内},\\
+0,&n\ne1,\ \text{或 }\alpha\text{ 在 }C\text{ 外}.\end{cases}%
+}
+\begin{ex}
+\lab{复习：先估计再变形} \srctag{复习题 Q6(c)} 奇点 $e^{i(\pi/4+k\pi/2)}$ 都在单位圆上；$1<R_1<R_2$ 时两圈之间无奇点，故 $I_{R_1}=I_{R_2}$。又 $I_R\to0$，所以所有 $R>1$ 都有 $I_R=0$。\par
+\end{ex}
+\begin{notebox}{看到 $\int_Cf\,dz$：先判断再计算}{选方法}
+\lab{1. 有原函数？} FTC2：$\int_Cf\,dz=F(\beta)-F(\alpha)$；闭曲线得 $0$。\par
+\lab{2. 只求上界或极限？} ML 不等式。第 9 节实积分 = CIF + ML + 取极限。\par
+\lab{3. 闭曲线，内部无奇点：} Cauchy：$\oint_Cf\,dz=0$。\par
+\lab{4. 闭曲线，内部有奇点：} CIF：$\oint_C\frac{f(z)}{z-\alpha}dz=2\pi if(\alpha)$；多个奇点：部分分式或变形定理。\par
+\lab{5. 都不适用}（含 $\bar z$、$x$、$y$、$|z|$，不全纯）：参数化 $z(t)$，按定义算。\srctag{复习题 Q5}\par
+\end{notebox}
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\colB}\begin{minipage}[t]{\colw}\coltoptrue
+\sect{7}{原函数：代端点}{Fundamental theorem of calculus}{6.4}
+\lab{FTC2：} 在含 $C$ 的区域上有 $F'=f$，$C$ 从 $\alpha$ 到 $\beta$，则积分只看端点；闭曲线得 $0$：\par
+\keyeq{%
+\int_Cf(z)\,dz=F(\beta)-F(\alpha).%
+}
+\begin{ex}
+\lab{复习：任意曲线} \srctag{复习题 Q9} $\int_1^{2i}(z^3+z+1)dz=\bigl[\frac{z^4}4+\frac{z^2}2+z\bigr]_1^{2i}=(2+2i)-\frac74=\frac14+2i$。\srctag{H8 Q1} $\int_{1+2i}^{2+3i}(z+3)dz=2+7i$。\srctag{N10/27} $\int_1^iz^2dz=\frac{i^3-1}3=-\frac{1+i}3$。\par
+\srctag{H8 Q2} $n\ne1$ 时 $z^{-n}$ 在 $\mathbb C\setminus\{0\}$ 有原函数 $\frac{z^{1-n}}{1-n}$，闭曲线积分为 $0$；$n=1$ 没有全局原函数。\par
+\end{ex}
+\lab{FTC1：} $D$ 单连通、$f$ 全纯，则 $F(z)=\int_{z_0}^zf(w)\,dw$ 与路径无关且 $F'=f$。\srctag{H7 Q7} 割平面上 $\int_1^z\frac{dw}w$ 先沿 $[1,r]$ 得 $\ln r$，再沿圆弧得 $i\theta$，合起来就是 $\operatorname{Log}z$。单连通只是充分条件：$1/(z^2-1)$ 在 $\mathbb C\setminus[-1,1]$ 也有原函数 \srctag{H8 Q7}。\par
+\sect{8}{Cauchy 积分公式}{Cauchy integral formula}{6.5–6.6}
+\lab{公式：} $f$ 在 $C$ 及其内部全纯，$C$ 逆时针，$\alpha$ 在 $C$ \textbf{内部}：\par
+\keyeq{%
+\begin{gathered}
+\oint_C\frac{f(z)}{z-\alpha}\,dz=2\pi i\,f(\alpha),\\
+f^{(n)}(\alpha)=\frac{n!}{2\pi i}\oint_C\frac{f(z)}{(z-\alpha)^{n+1}}dz.
+\end{gathered}%
+}
+\lab{用法：} 把被积函数写成 $\frac{f(z)}{(z-\alpha)^{n+1}}$，$f$ 是“其余部分”，在 $C$ 内没有奇点；答案 $=\frac{2\pi i}{n!}f^{(n)}(\alpha)$。内部有两个奇点：部分分式 \en{partial fractions} 拆开，每项按第 6 节的 $2\pi i$ 或 $0$。\par
+\begin{ex}
+\lab{复习} \srctag{复习题 Q11} $\oint_{|z|=4}\frac{e^z}{z-\pi i}dz=2\pi ie^{\pi i}=-2\pi i$（$|\pi i|<4$）。\srctag{复习题 Q10} $\oint_{|z|=1}\frac{dz}{z^3+4z}=\oint\frac{1/(z^2+4)}{z}dz=\frac{2\pi i}4=\frac{\pi i}2$（$\pm2i$ 在外）。\srctag{H8 Q6} $\oint\frac{\cos z}z dz=2\pi i$。\par
+\lab{导数版}\aitag{}$\oint_{|z|=1}\frac{e^{2z}}{z^3}dz=\frac{2\pi i}{2!}\cdot4=4\pi i$。\par
+\lab{部分分式} \srctag{H8 Q3} $|z-i|=2$：$\frac{2z+8}{z^2+4}=\frac{1-2i}{z-2i}+\frac{1+2i}{z+2i}$。$2i$ 在内，$-2i$ 在外，得 $2\pi i(1-2i)=4\pi+2\pi i$。\srctag{H8 Q7} $\frac1{z^2-1}=\frac12\bigl(\frac1{z-1}-\frac1{z+1}\bigr)$，$\pm1$ 都在内，得 $\frac12(2\pi i-2\pi i)=0$。\par
+\end{ex}
+\lab{Cauchy 估计：} 圆 $|z-\alpha|=R$ 上 $|f|\le M$，则 $|f^{(n)}(\alpha)|\le\frac{n!M}{R^n}$。\srctag{复习题 Q13} 导数公式加 ML：$\frac{n!}{2\pi}\cdot2\pi R\cdot\frac M{R^{n+1}}$。Liouville：整函数且有界，则为常数。\srctag{N11/10}\par
+\sect{9}{实积分：上半圆围道}{Improper real integrals}{6.5 应用}
+\lab{三步：} $C_R=[-R,R]$ 加上半圆弧 $\Gamma_R$，逆时针。(1) 用 CIF 或部分分式算 $\oint_{C_R}$（只算上半平面的奇点）；(2) ML 证明弧积分 $\to0$（弧长 $\pi R$，$|e^{iz}|=e^{-y}\le1$）；(3) 令 $R\to\infty$，需要时取实部。\par
+\begin{ex}
+\lab{复习} \srctag{复习题 Q12} $\oint_{C_R}\frac{e^{iz}}{z^2+1}dz=\oint\frac{e^{iz}/(z+i)}{z-i}dz=2\pi i\cdot\frac{e^{-1}}{2i}=\frac\pi e$；弧上 $\le\frac{\pi R}{R^2-1}\to0$。实部给出 $\int_{-\infty}^\infty\frac{\cos x}{x^2+1}dx=\frac\pi e$。\srctag{H8 Q4} $\int\frac{dx}{x^2-2x+5}$：上半平面只有 $1+2i$，得 $2\pi i\cdot\frac1{4i}=\frac\pi2$。\srctag{N10/29} $\int\frac{dx}{1+x^2}=\frac{1}{2i}(2\pi i-0)=\pi$。\par
+\end{ex}
+\lab{什么时候弧积分会消失} \srctag{N11/05}：$\int\frac{p(x)}{q(x)}dx$，$q$ 没有实根且 $\deg q\ge\deg p+2$。弧上 $|p/q|\approx R^{\deg p-\deg q}$，乘弧长 $\pi R$ 后趋于 $0$。\par
+\begin{warn}
+\lab{常见失分：} 弧长用 $2\pi R$（应为 $\pi R$）；把下半平面的奇点 $-i$ 也算进去；忘了 $|e^{iz}|=e^{-y}$ 只在 $y\ge0$ 时 $\le1$；CIF 里 $f$ 选成整个被积函数（应去掉 $\frac1{z-\alpha}$ 因子）；$\alpha$ 在曲线上时公式不能用。\par
+\end{warn}
+\end{minipage}\end{lrbox}
+\typeout{@@HEAD 2 \the\dimexpr\ht\headbox+\dp\headbox\relax}
+\typeout{@@COL 3 \the\dimexpr\ht\colA+\dp\colA\relax}
+\typeout{@@COL 4 \the\dimexpr\ht\colB+\dp\colB\relax}
+\noindent\usebox{\headbox}\par\nointerlineskip\vspace{5pt}
+\hbox to\textwidth{\usebox{\colA}\hfill{\color{accent!30}\vrule width 0.4pt}\hfill\usebox{\colB}}
+\newpage
+\begin{lrbox}{\headbox}\begin{minipage}{\textwidth}\sheettitle{例题页 · 典型题}{}{13 道典型题，每题分\textbf{题目、过程、答案}三段。题号右侧是出处：复习题是 Paul 的 Midterm 2 复习题，H 是作业。}\end{minipage}\end{lrbox}
+\begin{lrbox}{\colA}\begin{minipage}[t]{\colw}\coltoptrue\examplefont
+\begin{notebox}{题 1 · 幂级数求导}{H5 Q7}
+\lab{题目：} 已知 $\frac1{1-z}=\sum_{n\ge0}z^n$（$|z|<1$），求 $\frac1{(1-z)^2}$、$\frac1{(1-z)^3}$ 在 $0$ 处的幂级数。\par
+\lab{过程：} (1) 两边求导：$\frac1{(1-z)^2}=\sum_{n\ge1}nz^{n-1}=\sum_{n\ge0}(n+1)z^n$。\par
+(2) 再求导：$\frac2{(1-z)^3}=\sum_{n\ge0}(n+1)(n+2)z^n$，两边除以 $2$。逐项求导半径不变。\par
+\lab{答案：} $\frac1{(1-z)^2}=\sum(n+1)z^n$，$\frac1{(1-z)^3}=\sum\frac{(n+1)(n+2)}2z^n$，$R=1$。\par
+\end{notebox}
+\begin{notebox}{题 2 · $e^z$ 把直线变成什么}{复习题 Q1}
+\lab{题目：} 求 $f(z)=e^z$ 下 (a) 竖线 $x=1$，(b) 横线 $y=\frac\pi4$ 的像。\par
+\lab{过程：} $e^{x+iy}=e^x\cdot e^{iy}$：$e^x$ 是长度，$y$ 是角度。\par
+(a) $x=1$：长度恒为 $e$，角度 $y$ 取遍 $\mathbb R$（每 $2\pi$ 绕一圈）。\par
+(b) $y=\frac\pi4$：角度恒为 $\frac\pi4$，长度 $e^x$ 取遍 $(0,\infty)$，到不了 $0$。\par
+\lab{答案：} (a) 圆 $|w|=e$，绕无穷多圈；(b) 从原点出发、角度 $\frac\pi4$ 的射线，不含原点。\par
+\end{notebox}
+\begin{notebox}{题 3 · 解三角方程}{复习题 Q2(c)}
+\lab{题目：} 求 $\sin z=i$ 的全部复数解。\par
+\lab{过程：} (1) 令 $u=e^{iz}$：$\frac{u-1/u}{2i}=i\Rightarrow u-\frac1u=-2\Rightarrow u^2+2u-1=0$。\par
+(2) $u=-1\pm\sqrt2$。\par
+(3) $z=-i\log u$。$u=\sqrt2-1>0$：$\log u=-\ln(1+\sqrt2)+2\pi ik$。$u=-(1+\sqrt2)=(1+\sqrt2)e^{i\pi}$：$\log u=\ln(1+\sqrt2)+i(2k+1)\pi$。\par
+\lab{答案：} $z=2\pi k+i\ln(1+\sqrt2)$ 或 $z=(2k+1)\pi-i\ln(1+\sqrt2)$，$k\in\mathbb Z$。\par
+\end{notebox}
+\begin{notebox}{题 4 · 竖线的像}{复习题 Q3}
+\lab{题目：} 求竖线 $x=\frac\pi3$ 在 $f(z)=2\sin z$ 下的像。\par
+\lab{过程：} (1) $2\sin(x+iy)=2\sin x\cosh y+2i\cos x\sinh y$，代入 $x=\frac\pi3$：$u=\sqrt3\cosh y$，$v=\sinh y$。\par
+(2) 消参：$\frac{u^2}3-v^2=\cosh^2y-\sinh^2y=1$。\par
+(3) $\cosh y\ge1\Rightarrow u\ge\sqrt3>0$；$v=\sinh y$ 取遍 $\mathbb R$。\par
+\lab{答案：} 双曲线 $\frac{u^2}3-v^2=1$ 的整条右支。\par
+\end{notebox}
+\begin{notebox}{题 5 · 横线的像与方向}{复习题 Q4}
+\lab{题目：} 求横线 $y=\sinh^{-1}2$ 在 $\cos z$ 下的像；$x$ 增加时往哪个方向走？\par
+\lab{过程：} (1) $\sinh y=2$，$\cosh y=\sqrt5$。$\cos(x+iy)=\cos x\cosh y-i\sin x\sinh y$：$u=\sqrt5\cos x$，$v=-2\sin x$。\par
+(2) 消参：$\frac{u^2}5+\frac{v^2}4=\cos^2x+\sin^2x=1$；$x$ 取遍 $\mathbb R$，走满整圈。\par
+(3) $x=0$：点 $(\sqrt5,0)$，速度 $(u',v')=(0,-2)$，向下。\par
+\lab{答案：} 整个椭圆 $\frac{u^2}5+\frac{v^2}4=1$，顺时针。\par
+\end{notebox}
+\begin{notebox}{题 6 · 参数化}{复习题 Q5}
+\lab{题目：} $C$ 是从 $i$ 到 $2$ 的线段，$f(x+iy)=x^2+xyi$，求 $\int_Cf\,dz$。\par
+\lab{过程：} (1) $f$ 含 $x,y$，不全纯，只能参数化：$z(t)=2t+i(1-t)$，$0\le t\le1$，$z'=2-i$。\par
+(2) $x=2t$，$y=1-t$：$f=4t^2+i(2t-2t^2)$，$\int_0^1f\,dt=\frac43+\frac i3$。\par
+(3) 乘 $z'$：$(\frac43+\frac i3)(2-i)=\frac83+\frac13+i(\frac23-\frac43)$。\par
+\lab{答案：} $3-\frac23i$。\par
+\end{notebox}
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\colB}\begin{minipage}[t]{\colw}\coltoptrue\examplefont
+\begin{notebox}{题 7 · ML 估计 + 变形定理}{复习题 Q6}
+\lab{题目：} $|z|=R>1$ 逆时针，$I_R=\oint\frac{z^2+z}{z^4+1}dz$。(a) 求 $|I_R|$ 的上界；(b) 证 $I_R\to0$；(c) 证 $I_R=0$。\par
+\lab{过程：} (a) 分子 $|z^2+z|\le R^2+R$，分母 $|z^4+1|\ge R^4-1$，$L=2\pi R$。\par
+(b) 上下同除 $R^4$，上界约为 $\frac{2\pi}R\to0$。\par
+(c) 奇点是 $z^4=-1$ 的根，都在单位圆上。$1<R_1<R_2$ 时两圆之间无奇点，$I_{R_1}=I_{R_2}$，所以 $I_R$ 是常数；又 $\to0$。\par
+\lab{答案：} $|I_R|\le\frac{2\pi R(R^2+R)}{R^4-1}$；$I_R=0$。\par
+\end{notebox}
+\begin{notebox}{题 8 · Cauchy 定理}{复习题 Q8}
+\lab{题目：} $|z|=6$ 逆时针，求 $\oint\frac{e^z\sin z}{z^2-8z+41}dz$。\par
+\lab{过程：} (1) 找奇点：$z^2-8z+41=0\Rightarrow z=4\pm5i$。\par
+(2) $|4\pm5i|=\sqrt{41}>6$，都在圆外；被积函数在圆及内部全纯，用 Cauchy 定理。\par
+\lab{答案：} $0$。\par
+\end{notebox}
+\begin{notebox}{题 9 · FTC2}{复习题 Q9}
+\lab{题目：} $C$ 从 $1$ 到 $2i$，求 $\int_C(z^3+z+1)\,dz$。\par
+\lab{过程：} 多项式有原函数 $F=\frac{z^4}4+\frac{z^2}2+z$，与路径无关。$F(2i)=4-2+2i$，$F(1)=\frac74$。\par
+\lab{答案：} $F(2i)-F(1)=\frac14+2i$。\par
+\end{notebox}
+\begin{notebox}{题 10 · CIF}{复习题 Q11}
+\lab{题目：} $|z|=4$ 逆时针，求 $\oint\frac{e^z}{z-\pi i}dz$。\par
+\lab{过程：} $\alpha=\pi i$，$|\pi i|=\pi<4$ 在内；$f=e^z$ 全纯。CIF：$2\pi i\,f(\pi i)=2\pi ie^{\pi i}$。\par
+\lab{答案：} $-2\pi i$。\par
+\end{notebox}
+\begin{notebox}{题 11 · 部分分式 + CIF}{H8 Q3}
+\lab{题目：} $C$：圆心 $i$、半径 $2$，逆时针，求 $\oint\frac{2z+8}{z^2+4}dz$。\par
+\lab{过程：} (1) 奇点 $\pm2i$：$|2i-i|=1<2$ 在内；$|-2i-i|=3>2$ 在外。\par
+(2) $\frac{2z+8}{z^2+4}=\frac A{z-2i}+\frac B{z+2i}$，$A=\frac{4i+8}{4i}=1-2i$，$B=1+2i$。\par
+(3) $B$ 项奇点在外，积分 $0$；$A$ 项积分 $2\pi iA$。\par
+\lab{答案：} $2\pi i(1-2i)=4\pi+2\pi i$。\par
+\end{notebox}
+\begin{notebox}{题 12 · Cauchy 估计（证明）}{复习题 Q13}
+\lab{题目：} $f$ 在含圆 $|z|=R$ 及其内部的区域全纯，圆上 $|f|\le M$。证明 $|f^{(n)}(0)|\le\frac{n!M}{R^n}$。\par
+\lab{过程：} (1) 导数公式：$f^{(n)}(0)=\frac{n!}{2\pi i}\oint\frac{f(z)}{z^{n+1}}dz$。\par
+(2) 圆上 $\bigl|\frac{f(z)}{z^{n+1}}\bigr|\le\frac M{R^{n+1}}$，$L=2\pi R$。ML：$|f^{(n)}(0)|\le\frac{n!}{2\pi}\cdot2\pi R\cdot\frac M{R^{n+1}}$。\par
+\lab{答案：} $=\frac{n!M}{R^n}$，得证。\par
+\end{notebox}
+\begin{notebox}{题 13 · 实积分：上半圆围道}{复习题 Q12}
+\lab{题目：} 求 $\int_{-\infty}^{\infty}\frac{\cos x}{x^2+1}dx$。\par
+\lab{过程：} (1) $C_R=[-R,R]$ 加上半圆弧，逆时针，被积函数取 $\frac{e^{iz}}{z^2+1}$。\par
+(2) 内部奇点只有 $i$：$\frac{e^{iz}/(z+i)}{z-i}$，CIF 得 $2\pi i\cdot\frac{e^{-1}}{2i}=\frac\pi e$。\par
+(3) 弧上 $|e^{iz}|=e^{-y}\le1$，$|z^2+1|\ge R^2-1$：$\bigl|\int_{\text{弧}}\bigr|\le\frac{\pi R}{R^2-1}\to0$。\par
+(4) 实轴上 $\frac{e^{ix}}{x^2+1}$ 的实部是 $\frac{\cos x}{x^2+1}$；令 $R\to\infty$，取实部。\par
+\lab{答案：} $\frac\pi e$。\par
+\end{notebox}
+\end{minipage}\end{lrbox}
+\typeout{@@HEAD 3 \the\dimexpr\ht\headbox+\dp\headbox\relax}
+\typeout{@@COL 5 \the\dimexpr\ht\colA+\dp\colA\relax}
+\typeout{@@COL 6 \the\dimexpr\ht\colB+\dp\colB\relax}
+\noindent\usebox{\headbox}\par\nointerlineskip\vspace{5pt}
+\hbox to\textwidth{\usebox{\colA}\hfill{\color{accent!30}\vrule width 0.4pt}\hfill\usebox{\colB}}
+\newpage
+\typeout{@@TEXTHEIGHT \the\textheight}
+\sheettitle{中英术语表 · 复习用}{按正文 \badge{1}–\badge{9} 分组}{节号为 Mathews \& Howell；按 Paul 11/10 邮件的主题表分组。考试 11/18（周三）7–9PM，Goessmann Lab Addition 151；只能带一张双面 Letter 纸，这一页供复习时查，不在那张纸上。}
+\vspace{4pt}\begingroup
+\fontsize{8.4}{10}\selectfont
+\setlength{\tabcolsep}{4pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{accent}
+\begin{tabularx}{\textwidth}{@{\hspace{3pt}}>{\raggedright\arraybackslash}p{90pt}>{\raggedright\arraybackslash\leavevmode\color{accent}}p{176pt}>{\centering\arraybackslash\leavevmode\fontsize{7.6}{10}\selectfont\color{mute}}p{52pt}>{\raggedright\arraybackslash}X@{\hspace{3pt}}}
+\toprule[0.8pt]
+\rowcolor{white}\textbf{中文术语} & \textbf{英文对照} & \textbf{教材节号} & \textbf{白话说明／小例子} \\
+\midrule[0.5pt]
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{1}\hspace{4pt}\textbf{\color{accent}幂级数}\quad\en{Power series}} \\
+幂级数 & power series & 4.1 & $\sum a_n(z-\alpha)^n$，中心 $\alpha$。 \\
+收敛半径 & radius of convergence & 4.1 & 圆内收敛、圆外发散的那个 $R$。 \\
+收敛圆盘 & disk of convergence & 4.1 & $\lvert z-\alpha\rvert<R$；圆周上另判。 \\
+绝对收敛 & absolute convergence & 4.1 & $\sum\lvert a_n(z-\alpha)^n\rvert$ 收敛。 \\
+比值／根值判别法 & ratio test / root test & 4.1 & $R=\lim\lvert a_n/a_{n+1}\rvert$ 或 $1/\limsup\lvert a_n\rvert^{1/n}$。 \\
+几何级数 & geometric series & 4.1 & $\sum z^n=1/(1-z)$，$\lvert z\rvert<1$。 \\
+Taylor 级数 & Taylor series & 4.2 & 系数 $a_n=f^{(n)}(\alpha)/n!$。 \\
+逐项求导 & term-by-term differentiation & 4.2 & 圆盘内逐项求导，半径不变。 \\
+整函数 & entire function & 4.2、5.1 & 整个 $\mathbb C$ 上全纯，如 $e^z$、$\sin z$。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{2}\hspace{4pt}\textbf{\color{accent}复指数}\quad\en{Exponential function}} \\
+复指数函数 & complex exponential & 5.1 & $e^{x+iy}=e^x(\cos y+i\sin y)$。 \\
+周期 & period & 5.1 & $e^{z+2\pi i}=e^z$。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{3}\hspace{4pt}\textbf{\color{accent}对数与复幂}\quad\en{Logarithm · complex powers}} \\
+多值对数 & (multivalued) logarithm $\log$ & 5.2 & $\ln\lvert w\rvert+i(\operatorname{Arg}w+2\pi k)$。 \\
+主值对数 & principal logarithm $\operatorname{Log}$ & 5.2 & 取主辐角的那一个值。 \\
+分支／割线 & branch / branch cut & 5.2 & 选连续的一支；割掉一条射线。 \\
+复幂 & complex exponent / power & 5.3 & $z^c=e^{c\log z}$；如 $i^i=e^{-\pi/2-2\pi k}$。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{4}\hspace{4pt}\textbf{\color{accent}三角函数}\quad\en{Trigonometric functions}} \\
+复三角函数 & complex trigonometric functions & 5.4 & 用 $e^{iz}$ 定义的 $\sin$、$\cos$、$\tan$。 \\
+双曲函数 & hyperbolic functions & 5.4 & $\cosh$、$\sinh$；$\cosh^2-\sinh^2=1$。 \\
+极点 & pole & 5.4 & $\tan$ 在 $\cos z=0$ 处趋于无穷。 \\
+反三角函数 & inverse trigonometric functions & 5.5 & $\arcsin$ 等，用 $\log$ 表示，多值。 \\
+双曲线／椭圆 & hyperbola / ellipse & 5.4 & 竖线、横线在 $\sin$、$\cos$ 下的像。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{5}\hspace{4pt}\textbf{\color{accent}复积分}\quad\en{Contour integrals}} \\
+参数化 & parametrization & 6.1 & 用 $z(t)$ 描述曲线和方向。 \\
+分段光滑曲线 & piecewise smooth curve / contour & 6.1 & 有限段光滑曲线首尾相接。 \\
+弧长 & arc length & 6.1 & $\int\lvert z'(t)\rvert dt$。 \\
+复积分／围道积分 & complex / contour integral & 6.2 & $\int f(z(t))z'(t)\,dt$。 \\
+ML 不等式 & ML inequality & 6.2 & $\lvert\int_Cf\rvert\le$ 长度 × 最大模。 \\
+上确界 & supremum (sup) & 6.2 & 最小上界；连续函数在曲线上取得最大值。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{6}\hspace{4pt}\textbf{\color{accent}Cauchy 定理}\quad\en{Cauchy–Goursat theorem}} \\
+Cauchy 定理 & Cauchy's theorem & 6.3 & 曲线及内部全纯则闭曲线积分为 $0$。 \\
+简单闭曲线 & simple closed curve & 6.3 & 首尾相接、自身不交叉。 \\
+逆时针／正向 & counterclockwise / positively oriented & 6.3 & 内部在行进方向的左边。 \\
+内部／外部 & interior / exterior & 6.3 & 曲线围住的区域／其余部分。 \\
+奇点 & singularity & 6.3 & 函数没定义或不全纯的点。 \\
+变形定理 & deformation theorem & 6.3 & 两圈之间全纯，则两圈积分相等。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{7}\hspace{4pt}\textbf{\color{accent}原函数}\quad\en{Antiderivatives}} \\
+原函数 & antiderivative & 6.4 & $F'=f$。 \\
+微积分基本定理 & fundamental theorem of calculus & 6.4 & $\int_Cf=F(\beta)-F(\alpha)$。 \\
+路径无关 & path independence & 6.4 & 积分只看端点。 \\
+单连通区域 & simply connected domain & 6.4 & 没有洞；全纯函数都有原函数。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{8}\hspace{4pt}\textbf{\color{accent}Cauchy 积分公式}\quad\en{Cauchy integral formula}} \\
+Cauchy 积分公式 & Cauchy integral formula (CIF) & 6.5 & $f(\alpha)=\frac1{2\pi i}\oint\frac{f(z)}{z-\alpha}dz$。 \\
+高阶导数公式 & CIF for derivatives & 6.5 & 多一个 $n!$，分母 $(z-\alpha)^{n+1}$。 \\
+部分分式 & partial fractions & 6.5* & $\frac1{z^2-1}=\frac12(\frac1{z-1}-\frac1{z+1})$。 \\
+Cauchy 估计 & Cauchy's inequality & 6.6* & $\lvert f^{(n)}(\alpha)\rvert\le n!M/R^n$。 \\
+Liouville 定理 & Liouville's theorem & 6.6* & 有界整函数是常数。 \\
+\rowcolor{keybg}\multicolumn{4}{@{\hspace{3pt}}l}{\badge{9}\hspace{4pt}\textbf{\color{accent}实积分}\quad\en{Improper real integrals}} \\
+广义积分 & improper integral & 6.5* & $\int_{-\infty}^{\infty}$，取 $R\to\infty$ 的极限。 \\
+上半圆围道 & upper semicircular contour & 6.5* & 实轴段加上半圆弧。 \\
+\bottomrule[0.8pt]\end{tabularx}\par\endgroup
+\vspace{3pt}\begingroup\fontsize{8}{9.8}\selectfont
+\lab{特别分清：} $\log$ 是多值的（所有 $2\pi ik$）；$\operatorname{Log}$ 是主值，只取一个。$\int_C$ 一般与路径有关；有原函数时才只看端点。\par
+\lab{星号说明：} 部分分式与上半圆围道出自 HW8 和复习题 Q10、Q12；Cauchy 估计与 Liouville 属于 6.6，复习题 Q13 用到。星号表示知识归属，不新增考试章节。\par\endgroup
+\end{document}
