@@ -1,0 +1,21 @@
+observed entries: 1000 of 5000
+inner step size = 1 / (1 + t) = 0.3333
+tau=0    iterations=  33 rank=50 sv[:4]=[14.04  8.32  7.39  7.09] largest 'zero' sv=0.0e+00 max|X|=2.00
+tau=0.3  iterations=1000 rank=20 sv[:4]=[55.9  11.62  6.32  4.63] largest 'zero' sv=2.9e-05 max|X|=2.00
+tau=1    iterations= 917 rank=15 sv[:4]=[55.6  10.72  4.77  3.32] largest 'zero' sv=7.8e-07 max|X|=2.00
+tau=2    iterations= 379 rank= 8 sv[:4]=[52.65  8.71  2.75  1.4 ] largest 'zero' sv=2.6e-06 max|X|=2.00
+tau=3    iterations= 235 rank= 3 sv[:4]=[48.51  5.82  0.21  0.  ] largest 'zero' sv=2.8e-06 max|X|=2.00
+tau=4    iterations= 186 rank= 2 sv[:4]=[43.68  2.32  0.    0.  ] largest 'zero' sv=3.6e-06 max|X|=2.00
+tau=5    iterations= 162 rank= 1 sv[:4]=[38.92  0.    0.    0.  ] largest 'zero' sv=2.9e-06 max|X|=2.00
+tau=10   iterations= 126 rank= 1 sv[:4]=[15.96  0.    0.    0.  ] largest 'zero' sv=1.1e-06 max|X|=1.10
+Q2: tau=5 converged in 162 iterations
+  k=112: sigma_1(X)=38.9121 sigma_2(X)=5.77e-05 max|X|=2.0000 max|Z|=2.0000178 rank(Z)=1
+  k=122: sigma_1(X)=38.9166 sigma_2(X)=3.18e-05 max|X|=2.0000 max|Z|=2.0000098 rank(Z)=1
+  k=132: sigma_1(X)=38.9191 sigma_2(X)=1.75e-05 max|X|=2.0000 max|Z|=2.0000059 rank(Z)=1
+  k=142: sigma_1(X)=38.9205 sigma_2(X)=9.62e-06 max|X|=2.0000 max|Z|=2.0000026 rank(Z)=1
+  k=152: sigma_1(X)=38.9212 sigma_2(X)=5.28e-06 max|X|=2.0000 max|Z|=2.0000013 rank(Z)=1
+  k=162: sigma_1(X)=38.9216 sigma_2(X)=2.90e-06 max|X|=2.0000 max|Z|=2.0000008 rank(Z)=1
+Q3: user 7 rated 11 movies with ratings [-1, 0, -1, 0, -1, 0, 0, -1, -1, -1, -1]
+  #1: column 42, predicted -0.190, 365 Days (2020)
+  #2: column 49, predicted -0.227, Jiu Jitsu (2020)
+  #3: column 26, predicted -0.333, Adipurush (2023)

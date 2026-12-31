@@ -1,0 +1,128 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,parskip}
+\setlength{\parskip}{4pt}
+\begin{document}
+\begin{center}
+{\Large COMPSCI 590OP --- Programming Assignment 4}\\[3pt]
+Sparse recovery with proximal gradient descent
+\end{center}
+
+\textbf{Setup.} With seed 0, $A\in\mathbb{R}^{30\times100}$ has i.i.d.\ $\mathcal N(0,1)$ entries,
+$x$ has 5 nonzero entries (indices 35, 43, 72, 86, 90) drawn from $\mathrm{Uniform}([1,2])$, and
+$y=Ax+e$ with $e\sim\mathcal N(0,I)$. Let $g(x)=\tfrac12\|y-Ax\|_2^2$. Each iteration of
+\texttt{prox\_gd} takes a gradient step $z_k=x_{k-1}-t\nabla g(x_{k-1})$, with
+$\nabla g(x)=A^T(Ax-y)$, and then sets $x_k=\mathrm{prox}(z_k)$. The two proximal operators are
+\[
+[\mathrm{prox}_{\ell_1}(z)]_j=\operatorname{sign}(z_j)\max(|z_j|-t\lambda,0),\qquad
+\mathrm{prox}_{\ell_2}(z)=\frac{z}{1+t\lambda},
+\]
+the minimizers of $\frac1{2t}\|z-x\|_2^2+\lambda\|x\|_1$ and of
+$\frac1{2t}\|z-x\|_2^2+\frac\lambda2\|x\|_2^2$. As in PA1, $x_0=0$, \texttt{maxit=10000}, and
+\texttt{tol=1e-15} on the relative change of the objective. Every run stops on the tolerance.
+
+\textbf{1. Step size.}
+$\|\nabla g(x)-\nabla g(x')\|_2=\|A^TA(x-x')\|_2\le\sigma_{\max}(A)^2\|x-x'\|_2$, so
+$L=\sigma_{\max}(A)^2=206.82$. I use $t=1/L=0.004835$ for both regularizers, because the
+regularizer enters through the prox, not the gradient step.
+
+\textbf{2. Effect of $\lambda$.}
+Error is $\|\hat x-x\|_2$, and ``found'' counts the true nonzeros that are nonzero in $\hat x$.
+
+\begin{minipage}[t]{0.38\linewidth}\vspace{0pt}
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+& \multicolumn{3}{c}{$\ell_1$} & ridge\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+$\lambda$ & error & nonzeros & found & error\\
+\midrule
+0 & 2.629 & 100 & 5/5 & 2.629\\
+0.5 & 1.254 & 28 & 5/5 & 2.626\\
+1 & 1.187 & 28 & 5/5 & 2.624\\
+3 & 0.969 & 23 & 5/5 & 2.614\\
+10 & 0.700 & 12 & 5/5 & 2.597\\
+20 & 1.140 & 8 & 5/5 & 2.597\\
+50 & 2.569 & 3 & 3/5 & 2.647\\
+100 & 3.222 & 0 & 0/5 & 2.742\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.59\linewidth}\vspace{0pt}\setlength{\parskip}{4pt}
+With $\lambda=0$, both methods return the minimum-norm solution of $Ax=y$. It fits the noise
+exactly and is dense.
+
+For $\ell_1$, a larger $\lambda$ sets more entries exactly to zero and shrinks the rest.
+$\lambda=10$ is the best trade-off: it keeps all 5 true entries plus 7 false ones, all below
+0.36. For $\lambda\ge50$, true entries are lost, and for
+$\lambda\ge\|A^Ty\|_\infty=78.25$ the solution is $\hat x=0$.
+
+Ridge is dense for every $\lambda$, and its error stays between 2.60 and 2.74. Gradient steps
+lie in $\mathrm{range}(A^T)$ and the prox only rescales, so every iterate stays in this
+30-dimensional subspace. Since $x$ is 2.54 away from it, no $\lambda$ helps: ridge reduces
+noise but cannot use sparsity.
+\end{minipage}
+
+\begin{center}
+\includegraphics[width=\linewidth]{../results/signals_lambda.pdf}
+\end{center}
+
+\newpage
+\textbf{3. Before and after the proximal operator} ($\ell_1$, $\lambda=10$, $t\lambda=0.0484$).
+
+\begin{center}
+\includegraphics[width=\linewidth]{../results/prox_steps.pdf}
+\end{center}
+
+The gradient step is dense. The prox sets every entry with $|z_j|\le t\lambda$ (red band) exactly
+to zero and moves the others toward zero by $t\lambda$. The ridge prox only scales by
+$1/(1+t\lambda)=0.954$, so it never creates zeros.
+
+Let $r=y-Ax$. If $x_{k-1,j}=0$, then $z_{k,j}=t\,a_j^Tr_{k-1}$, so coordinate $j$ becomes nonzero
+only if $|a_j^Tr_{k-1}|>\lambda$. The gradient step changes every coordinate; the prox keeps
+only those strongly correlated with the residual. As the true entries grow, the residual
+shrinks, the false correlations fall below $\lambda$, and the number of nonzeros drops from 62
+to 12. At convergence, $x^\star=\mathrm{prox}(x^\star-t\nabla g(x^\star))$. This is the $\ell_1$
+optimality condition: $a_j^Tr^\star=\lambda\operatorname{sign}(x^\star_j)$ on the support and
+$|a_j^Tr^\star|\le\lambda$ elsewhere.
+
+\textbf{4. Number of observations.} I keep $x$ and use $\lambda=10$, the best $\ell_1$ value in
+Part 2, for both regularizers. Each $M$ uses the first $M$ rows of a $500\times100$ matrix whose
+first 30 rows and noise entries are the Step 3 data. The other rows are drawn with seed 1.
+
+\begin{minipage}[c]{0.44\linewidth}
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+& \multicolumn{3}{c}{$\ell_1$} & ridge\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+$M$ & error & nonzeros & found & error\\
+\midrule
+5 & 3.384 & 2 & 0/5 & 3.157\\
+10 & 2.880 & 4 & 1/5 & 3.052\\
+20 & 0.966 & 11 & 5/5 & 2.719\\
+30 & 0.700 & 12 & 5/5 & 2.597\\
+50 & 0.588 & 16 & 5/5 & 2.172\\
+100 & 0.501 & 25 & 5/5 & 1.888\\
+500 & 0.249 & 65 & 5/5 & 0.424\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.50\linewidth}
+\centering
+\includegraphics[width=0.95\linewidth]{../results/error_M.pdf}
+\end{minipage}
+
+$\ell_1$ fails for $M=5$ and $10$: its error is about $\|x\|_2=3.22$. From $M=20$ on, it finds all
+5 true entries, and the error falls to 0.25 at $M=500$. In five other random draws, $M=20$ always
+missed some true entries, while $M=30$ found all five in four draws. The transition is therefore
+around $M\approx20$--30, far below $N=100$. With $\lambda$ fixed, the number of nonzeros grows
+with $M$, because the data term grows while $\lambda\|x\|_1$ does not. The extra entries are tiny:
+at $M=500$, only the 5 true entries exceed 0.1.
+
+Ridge improves slowly while $M<N$, because its estimate is still confined to
+$\mathrm{range}(A_M^T)$. At $M=N=100$, its error is still 1.89 because $A$ is badly conditioned
+($\sigma_{\min}=0.13$). Only at $M=500$ does it become accurate (0.42), and even then it is worse
+than $\ell_1$. When $M<N$, only $\ell_1$ recovers the sparse signal; ridge needs $M>N$.
+
+\end{document}

@@ -1,0 +1,163 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.8in,headheight=14pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163B62}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}COMPSCI 590OP \quad Fall 2026}
+\fancyhead[R]{\small\color{ink}Programming Assignment 7}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\err}{\lVert\widehat\beta-\beta^*\rVert_2}
+\renewcommand{\arraystretch}{1.12}
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+
+\input{../results/numbers.tex}
+\newcommand{\pairs}[3]{%
+\begingroup\centering
+\small
+\begin{tabular}{crrr@{\hspace{22pt}}crrr}
+\toprule
+ & Truth & #1 & #2 & & Truth & #1 & #2\\
+\midrule
+\inputrows ../results/#3.tex
+\bottomrule
+\end{tabular}
+\par\endgroup}
+\begin{document}
+{\LARGE\bfseries\color{ink}1 \quad Linear regression on the Colab data}
+
+\textbf{Setup.} The December 14 PA7 skeleton generates a continuous response and a complete
+design. Using its seed 0, I drew $X\in\mathbb R^{100\times10}$, $\beta^*\in\mathbb R^{10}$
+and $\epsilon\in\mathbb R^{100}$ with independent standard normal entries, in that order.
+Here I fit $r=X\beta^*+\epsilon$ directly. Section 2 uses the same draws for the binary
+missing-feature problem in the handout.
+
+\textbf{Gibbs sampler.} I started at the OLS estimates of the coefficients and residual variance.
+With the skeleton's hyperparameters I used independent priors $\beta\sim\N(0,I_{10})$ and
+$s=\sigma^2\sim\mathrm{IG}(1,1)$. Completing the square in $\beta$ and collecting powers of $s$ gives
+\[
+  V=(I_{10}+X^\top X/s)^{-1},\qquad
+  \beta\mid s,r\sim\N(VX^\top r/s,V),\qquad
+  s\mid\beta,r\sim\mathrm{IG}\!\left(51,1+\tfrac12\lVert r-X\beta\rVert_2^2\right).
+\]
+For $\mathrm{IG}(a,b)$, $1/s$ is gamma with shape $a$ and rate $b$.
+I averaged draws 501--1,000 after 500 burn-in sweeps. The OLS start is indexed by zero.
+
+\pairs{OLS}{Bayes}{linear}
+
+\textbf{Results.} The $\ell_2$ errors were $\OLSError$ for OLS and $\BayesError$ for the
+posterior mean. Shrinkage helped on $\beta_8$ but moved $\beta_2$ farther from its true value.
+OLS estimated $s$ as $\OLSVar$ using the residual sum of squares divided by 100. Averaging
+over coefficient uncertainty gave $\BayesVar$, closer to the true variance of 1.
+One timed run took $\OLSTime$ ms for OLS and $\BayesTime$ ms for the 1,000 Gibbs sweeps.
+
+\centerline{\includegraphics[width=0.90\linewidth]{../results/linear.pdf}}
+
+The three traces fluctuate around stable levels. Retained lag-one correlations have magnitudes
+below $0.05$. The posterior SDs are near $0.095$, compared with the prior SD of 1. All three
+truths lie inside their central 95\% intervals, and the interval for $\beta_9$ includes zero.
+
+\newpage
+{\LARGE\bfseries\color{ink}2 \quad Probit regression with missing features}
+
+\heading{From the continuous response to binary labels}
+The handout requires binary labels and missing entries. I used the Colab response $r_i$ as
+the latent score and set $y_i=\mathbf 1\{r_i>0\}$. Since the original noise is standard normal,
+$\Pr(y_i=1\mid x_i)=\Phi(x_i^\top\beta^*)$. This gives 46 positive labels.
+I chose an independent mask with missing probability $0.25$ and NumPy generator seed 42.
+It hides 263 of 1,000 entries across 95 rows. Both fits below use only the masked matrix and
+binary labels. Neither fit has access to $r$ or the hidden values.
+
+\textbf{Baseline.} For each missing entry, \texttt{logreg\_misx} substitutes the mean of the
+observed values in its column. With the resulting rows $\tilde x_i$, PA1's backtracking gradient
+descent minimizes $\sum_i\log(1+\exp((1-2y_i)\tilde x_i^\top b))$ starting at $b=0$.
+There is no intercept or penalty.
+
+\heading{Gibbs updates}
+I used $\beta\sim\N(0,I_{10})$, $x_i\sim\N(\mu,\Sigma)$ and a normal--inverse-Wishart prior
+$\Sigma\sim\mathrm{IW}(12,I_{10})$, $\mu\mid\Sigma\sim\N(0,\Sigma)$. I initialized the missing
+entries at their column means, $\beta=\mu=0$ and $\Sigma=I_{10}$. Each sweep updates four blocks
+(Lecture 21, annotated slides 5--10).
+
+\textbf{Latent responses.} Draw $z_i$ from $\N(x_i^\top\beta,1)$ truncated to the positive
+half-line if $y_i=1$ and the negative half-line otherwise.
+
+\textbf{Coefficients.} Combining the prior with $z\mid X,\beta\sim\N(X\beta,I)$ gives
+$\beta\mid X,z\sim\N(A^{-1}X^\top z,A^{-1})$ with $A=I_{10}+X^\top X$.
+
+\textbf{Missing features.} For row $i$, let $M$ and $O$ denote the missing and observed indices.
+The two quadratic terms in $x_i$ are $(x_i-\mu)^\top\Sigma^{-1}(x_i-\mu)$ and
+$(z_i-x_i^\top\beta)^2$. Set $Q=\Sigma^{-1}+\beta\beta^\top$ and $h_i=\Sigma^{-1}\mu+z_i\beta$.
+Holding $x_{iO}$ fixed and completing the square gives
+\[
+ x_{iM}\mid x_{iO},z_i,\beta,\mu,\Sigma\sim
+ \N\!\left(Q_{MM}^{-1}(h_{iM}-Q_{MO}x_{iO}),\, Q_{MM}^{-1}\right).
+\]
+Rows with the same mask share a Cholesky factor. Each row has its own mean and independent noise.
+
+\textbf{Feature parameters.} For the completed $X$ let $\bar x$ be its sample mean,
+$S=\sum_i(x_i-\bar x)(x_i-\bar x)^\top$ and $a=100/101$. Draw
+\[
+ \Sigma\mid X\sim\mathrm{IW}(112,I_{10}+S+a\bar x\bar x^\top),\qquad
+ \mu\mid X,\Sigma\sim\N(a\bar x,\Sigma/101).
+\]
+
+
+\heading{Coefficient recovery}
+With chain seed 7, I ran 1,000 sweeps and averaged $\beta$ over sweeps 501--1,000.
+
+\pairs{Logistic}{Probit}{estimates}
+
+The raw coefficient error $\err$ fell from $\LogisticError$ for logistic regression to
+$\ProbitError$ for Probit. The largest coefficient in magnitude, $\beta_8$, accounts for much of the
+difference. Its absolute error fell from $0.763$ to $0.087$. Both methods missed the signs of
+$\beta_4$ and $\beta_{10}$. Because logit and Probit have different scales, the difference in
+raw error reflects the link function as well as the prior and the imputation method.
+
+\newpage
+{\LARGE\bfseries\color{ink}3 \quad Probit sampler diagnostics}
+
+Since $y_1=1$, every draw of $z_1$ is positive. The missing feature $x_{1,5}$ varies across
+zero as it is resampled. Gray marks the first 500 sweeps and blue marks the 500 used for inference.
+
+\includegraphics[width=\linewidth]{../results/latent.pdf}
+
+The left panels show all 1,000 draws per coefficient. Each histogram on the right uses only the
+retained draws and shows the $\N(0,1)$ prior and the true value on the same axis.
+
+\centerline{\includegraphics[width=0.94\linewidth]{../results/coefficients.pdf}}
+
+\begingroup\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & Mean 501--750 & Mean 751--1,000 & SD & Lag 1 & MCSE & Central 95\% interval\\
+\midrule
+\inputrows ../results/diagnostics.tex
+\bottomrule
+\end{tabular}
+\par\endgroup
+
+
+\textbf{Are 1,000 sweeps with 500 for burn-in enough?}
+The initial drift appears short compared with 500 sweeps, but the retained chain still moves
+slowly. The two half means for $\beta_8$ differ by $0.389$, about $84\%$ of its posterior SD.
+The lag-one correlation is $0.938$. Monte Carlo standard errors (SD of 20 consecutive
+batch means divided by $\sqrt{20}$) reach $0.091$. The run gives rough estimates. I would
+use longer chains from several starts before relying on the hundredths digit or tail probabilities.
+
+\textbf{Posterior versus prior and truth.}
+All three central 95\% intervals cover the truth. The data favor positive $\beta_1$ and negative
+$\beta_8$. For $\beta_9$ the mean is negative but zero remains plausible. The posterior SDs
+of $0.35$--$0.47$ are below the prior SD of 1, yet much larger than in Section 1. Observing
+only the sign of each response and losing feature values both reduce the information available.
+\end{document}

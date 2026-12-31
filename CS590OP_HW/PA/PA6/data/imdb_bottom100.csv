@@ -1,0 +1,101 @@
+rank,imdb_id,title,year,rating,votes
+1,tt1213644,Disaster Movie,2008,1.9,98773
+2,tt0060666,Manos: The Hands of Fate,1966,1.7,38689
+3,tt1316037,Birdemic: Shock and Terror,2010,1.7,27438
+4,tt0270846,Superbabies: Baby Geniuses 2,2003,1.5,32202
+5,tt4009460,Saving Christmas,2014,1.3,17423
+6,tt10888594,Radhe,2021,1.8,182287
+7,tt0804492,The Hottie & the Nottie,2008,2,38580
+8,tt0317676,House of the Dead,2003,2.2,40276
+9,tt0362165,Son of the Mask,2005,2.3,62909
+10,tt0799949,Epic Movie,2007,2.5,114738
+11,tt0417056,Pledge This!,2006,1.7,18283
+12,tt0185183,Battlefield Earth,2000,2.5,85462
+13,tt0249516,Foodfight!,2012,1.3,12860
+14,tt1098327,Dragonball: Evolution,2009,2.5,85877
+15,tt7431594,Race 3,2018,1.9,50736
+16,tt0369226,Alone in the Dark,2005,2.4,46499
+17,tt0096870,Going Overboard,1989,1.8,15158
+18,tt13186306,War of the Worlds,2025,2.4,35226
+19,tt0808240,Turks in Space,2006,1.6,17058
+20,tt0339034,From Justin to Kelly,2003,1.9,26246
+21,tt0421051,Daniel the Wizard,2004,1.2,15232
+22,tt0299930,Gigli,2003,2.7,51212
+23,tt1073498,Meet the Spartans,2008,2.9,114117
+24,tt5697572,Cats,2019,2.8,59939
+25,tt0466342,Date Movie,2006,2.8,64904
+26,tt12915716,Adipurush,2023,2.5,139755
+27,tt0118665,Baby Geniuses,1999,2.6,28612
+28,tt14121726,Jeepers Creepers: Reborn,2022,2.6,17978
+29,tt1883367,The Human Centipede III (Final Sequence),2015,2.7,23880
+30,tt0118589,Glitter,2001,2.5,23542
+31,tt11762434,Cosmic Sin,2021,2.5,16247
+32,tt14723224,The Cost of Deception,2021,1.5,40949
+33,tt19623240,Winnie-the-Pooh: Blood and Honey,2023,2.9,38593
+34,tt12996154,365 Days: This Day,2022,2.8,29295
+35,tt7668842,Enes Batur: Imagination or Reality?,2018,2,56885
+36,tt0089280,Hobgoblins,1988,2.3,12828
+37,tt0093300,Jaws: The Revenge,1987,3.1,53572
+38,tt1716747,Hellraiser: Revelations,2011,2.6,11630
+39,tt0383222,BloodRayne,2005,3,39042
+40,tt0105643,Troll 2,1990,3.1,36872
+41,tt2467046,Left Behind,2014,3.2,45035
+42,tt10886166,365 Days,2020,3.3,111049
+43,tt7255568,Student of the Year 2,2019,2.3,23656
+44,tt0785077,Who's Your Caddy?,2007,2.3,15866
+45,tt0810913,Jack and Jill,2011,3.4,97561
+46,tt0246894,Rollerball,2002,3.2,30092
+47,tt5690360,Slender Man,2018,3.3,44069
+48,tt0058548,Santa Claus Conquers the Martians,1964,2.8,13391
+49,tt9624766,Jiu Jitsu,2020,2.9,11578
+50,tt9820556,Breach,2020,2.9,21120
+51,tt10350922,Laxmii,2020,2.6,60175
+52,tt0116839,Lawnmower Man 2: Beyond Cyberspace,1995,2.6,10857
+53,tt6038600,Smolensk,2016,1.2,37540
+54,tt8366590,Baaghi 3,2020,2.3,18402
+55,tt0327554,Catwoman,2004,3.5,134303
+56,tt0116756,Kazaam,1996,3.2,26889
+57,tt7608028,The Open House,2018,3.3,39702
+58,tt0120207,Steel,1997,3,16090
+59,tt21106646,The Next 365 Days,2022,2.9,13974
+60,tt2403029,The Starving Games,2013,3.3,24719
+61,tt4435072,Liger,2022,2.6,49586
+62,tt4877122,The Emoji Movie,2017,3.5,81929
+63,tt1666186,Vampires Suck,2010,3.5,55697
+64,tt0795461,Scary Movie 5,2013,3.6,88519
+65,tt2574698,Gunday,2014,2.8,61636
+66,tt0329028,Dumb and Dumberer: When Harry Met Lloyd,2003,3.5,45072
+67,tt0110978,Texas Chainsaw Massacre: The Next Generation,1994,3.4,29608
+68,tt0368226,The Room,2003,3.6,101538
+69,tt0400426,Far Cry,2008,3.2,15897
+70,tt0295427,The Master of Disguise,2002,3.4,28152
+71,tt0065832,Hercules in New York,1970,3.4,20893
+72,tt0462244,Daddy Day Camp,2007,3.3,19163
+73,tt0110857,Police Academy: Mission to Moscow,1994,3.5,38642
+74,tt0295254,Feardotcom,2002,3.4,24182
+75,tt0804452,Bratz,2007,3.2,21228
+76,tt0119707,Mortal Kombat: Annihilation,1997,3.6,63190
+77,tt11873440,Heropanti 2,2022,2.2,28371
+78,tt0118539,3 Ninjas: High Noon at Mega Mountain,1998,3.1,13088
+79,tt1572311,Tees Maar Khan,2010,3.1,17688
+80,tt0103923,Captain America,1990,3.3,16369
+81,tt0101615,Cool as Ice,1991,3,10924
+82,tt0499487,Goal III: Taking on the World,2008,3.2,13876
+83,tt10481868,Black Christmas,2019,3.5,22090
+84,tt0110647,The NeverEnding Story III,1994,3.2,13383
+85,tt4667094,Fifty Shades of Black,2016,3.6,25153
+86,tt0115624,Barb Wire,1996,3.6,32448
+87,tt1517489,Spy Kids 4: All the Time in the World,2011,3.6,31314
+88,tt7059844,Dabangg 3,2019,3,23407
+89,tt0372873,Dragon Wars: D-War,2007,3.5,26470
+90,tt0118688,Batman & Robin,1997,3.8,286552
+91,tt0095560,Mac and Me,1988,3.5,15969
+92,tt1411664,Bucky Larson: Born to Be a Star,2011,3.4,14007
+93,tt0190374,Dungeons & Dragons,2000,3.7,38327
+94,tt3138104,The Hungover Games,2014,3.5,18845
+95,tt0085750,Jaws 3-D,1983,3.8,53977
+96,tt0094074,Superman IV: The Quest for Peace,1987,3.8,58626
+97,tt0432291,The Fog,2005,3.7,42145
+98,tt0897361,I Know Who Killed Me,2007,3.6,30005
+99,tt1714203,Piranha 3DD,2012,3.8,48817
+100,tt0450345,The Wicker Man,2006,3.8,75972

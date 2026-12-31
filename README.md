@@ -7,6 +7,7 @@
 | `hwN.pdf` | 作业原题 |
 | `hwN_professor_answer.pdf` | 教授发布的答案（有才放） |
 | `hwN_codex_answer.pdf`、`hwN_claude_answer.pdf` | AI 写的答案，由另一个 AI 独立检查过；源文件在 `tex/` |
+| `paN_ai_answer.pdf` | 编程作业的 AI 答案，代码已重新运行核对过 |
 | `*_cheat_sheet.pdf` | 考试小抄 |
 | [`Notes/`](Notes) | 课堂笔记（中文） |
 

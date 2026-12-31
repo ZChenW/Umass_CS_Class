@@ -1,0 +1,133 @@
+{
+  "M100_N20": {
+    "M": 100,
+    "N": 20,
+    "ss_init": 2.2549114200627955,
+    "step_setup_seconds": 0.0021076929988339543,
+    "gd": {
+      "objective": 19.339725741187983,
+      "iterations": 517,
+      "seconds": 0.02041160999215208,
+      "seconds_per_iteration": 3.9480870391009824e-05,
+      "timing_samples": [
+        0.020538197000860237,
+        0.020259794997400604,
+        0.02041160999215208
+      ],
+      "relative_change": 5.511009400563919e-16,
+      "converged": true,
+      "gradient_norm": 4.4136053335042394e-07
+    },
+    "newton": {
+      "objective": 19.339725741187596,
+      "iterations": 9,
+      "seconds": 0.00025637100043240935,
+      "seconds_per_iteration": 2.8485666714712148e-05,
+      "timing_samples": [
+        0.0003980269975727424,
+        0.00025637100043240935,
+        0.00024557000142522156
+      ],
+      "relative_change": 3.6740062670426866e-16,
+      "converged": true,
+      "gradient_norm": 1.1626515564775576e-14
+    },
+    "solution_distance": 1.9790872252114194e-06
+  },
+  "M10000_N20": {
+    "M": 10000,
+    "N": 20,
+    "ss_init": 0.03710094244378207,
+    "step_setup_seconds": 0.001893029999337159,
+    "gd": {
+      "objective": 2658.3924267430793,
+      "iterations": 42,
+      "seconds": 0.034001817999524064,
+      "seconds_per_iteration": 0.0008095670952267634,
+      "timing_samples": [
+        0.03246768000826705,
+        0.034001817999524064,
+        0.037438872997881845
+      ],
+      "relative_change": 6.842441263551085e-16,
+      "converged": true,
+      "gradient_norm": 3.07796091908233e-05
+    },
+    "newton": {
+      "objective": 2658.3924267430752,
+      "iterations": 8,
+      "seconds": 0.006859112996608019,
+      "seconds_per_iteration": 0.0008573891245760024,
+      "timing_samples": [
+        0.007733143007499166,
+        0.006859112996608019,
+        0.0063189310021698475
+      ],
+      "relative_change": 1.7106103158877755e-16,
+      "converged": true,
+      "gradient_norm": 1.934498834744806e-13
+    },
+    "solution_distance": 2.6963566396895054e-07
+  },
+  "M10000_N100": {
+    "M": 10000,
+    "N": 100,
+    "ss_init": 0.03319537731484625,
+    "step_setup_seconds": 0.017785745993023738,
+    "gd": {
+      "objective": 1288.349261846668,
+      "iterations": 186,
+      "seconds": 0.24999673799902666,
+      "seconds_per_iteration": 0.0013440684838657347,
+      "timing_samples": [
+        0.24999673799902666,
+        0.2541851830028463,
+        0.23317652300465852
+      ],
+      "relative_change": 8.824225005466436e-16,
+      "converged": true,
+      "gradient_norm": 1.7282752549665926e-05
+    },
+    "newton": {
+      "objective": 1288.349261846655,
+      "iterations": 10,
+      "seconds": 0.06920813400938641,
+      "seconds_per_iteration": 0.006920813400938641,
+      "timing_samples": [
+        0.06859202899795491,
+        0.06920813400938641,
+        0.07470805899356492
+      ],
+      "relative_change": 1.7648450010933061e-16,
+      "converged": true,
+      "gradient_norm": 3.9555117613976097e-13
+    },
+    "solution_distance": 1.5321654135156278e-06
+  },
+  "image": {
+    "objective": 0.03216466783424226,
+    "iterations": 10000,
+    "seconds": 55.80930808400444,
+    "seconds_per_iteration": 0.005580930808400444,
+    "timing_samples": [
+      55.80930808400444
+    ],
+    "relative_change": 0.00010000945856879284,
+    "converged": false,
+    "gradient_norm": 0.019790476572958588,
+    "M": 5000,
+    "N": 1600,
+    "ss_init": 0.008212698191398428,
+    "step_setup_seconds": 1.2766259599884506,
+    "min_signed_margin": 9.277227338944758,
+    "training_errors": 0
+  },
+  "settings": {
+    "maxit": 10000,
+    "tol": 1e-15,
+    "seed_per_problem": 0,
+    "blas_threads": 1,
+    "synthetic_timing_repeats": 3,
+    "numpy_version": "2.5.3"
+  }
+}

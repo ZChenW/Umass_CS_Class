@@ -1,0 +1,128 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,parskip}
+\setlength{\parskip}{4pt}
+\begin{document}
+\begin{center}
+{\Large COMPSCI 590OP --- Programming Assignment 5}\\[3pt]
+1-D total variation denoising through the dual problem
+\end{center}
+
+\textbf{Setup.} With seed 0, each of the 10 blocks of length 100 has one level drawn from
+$\mathcal N(0,1)$ (1.764, $-1.348$, 1.100, $-0.680$, $-1.769$, $-0.581$, $-0.110$, $-0.035$,
+$-1.688$, 1.329). Each entry then gets independent $\mathcal N(0,0.01)$ noise (variance
+0.01, so standard deviation 0.1). This gives $y\in\mathbb R^{1000}$ with
+$\|y-x_{\rm orig}\|_2=3.11$.
+
+\textbf{Step 1: operators.} $(Dx)_i=x_{i+1}-x_i$ for $i=1,\dots,N-1$. Its transpose is
+$(D^T\gamma)_j=\gamma_{j-1}-\gamma_j$, with $\gamma_0=\gamma_N=0$. So $(D^T\gamma)_1=-\gamma_1$
+and $(D^T\gamma)_N=\gamma_{N-1}$. Also $DD^T=\mathrm{tridiag}(-1,2,-1)$, so
+$(DD^T\gamma)_i=2\gamma_i-\gamma_{i-1}-\gamma_{i+1}$. All three use array slicing in $O(N)$
+time and never build a matrix. They match the explicit $999\times1000$ matrix to
+$9\times10^{-16}$.
+
+\textbf{Step 2: algorithm.} The dual objective is $f(\gamma)=\tfrac12\|y-D^T\gamma\|_2^2$. Its
+gradient is $\nabla f(\gamma)=DD^T\gamma-Dy$. The prox of the indicator of
+$\{\|\gamma\|_\infty\le\lambda\}$ is the projection onto the box,
+$\mathrm{clip}(\gamma,-\lambda,\lambda)$. Each \texttt{prox\_gd} iteration (PA4 code) is
+$\gamma_k=\mathrm{clip}(\gamma_{k-1}-t\nabla f(\gamma_{k-1}),-\lambda,\lambda)$. At the end,
+$x^\star=y-D^T\gamma^\star$. As in PA1, $\gamma_0=0$, \texttt{maxit=10000}, and
+\texttt{tol=1e-15} on the relative change of $f$. I report the duality gap
+$\tfrac12\|x-y\|^2+\lambda\|Dx\|_1-(\tfrac12\|y\|^2-f(\gamma))\ge0$ with $x=y-D^T\gamma$.
+It is zero only at the optimum.
+
+\textbf{1. Step size.} $\nabla f$ is Lipschitz with $L=\|DD^T\|_2=\|D\|_2^2$. Since
+$\|Dx\|_2^2=\sum_i(x_{i+1}-x_i)^2\le2\sum_i(x_{i+1}^2+x_i^2)\le4\|x\|_2^2$, we have $L\le4$.
+Gershgorin's theorem on the rows $(-1,2,-1)$ gives the same bound. I use $t=1/L=0.25$ for
+every $\lambda$, because $\lambda$ enters only through the projection. The bound is tight:
+$\lambda_{\max}(DD^T)=2-2\cos(\pi\frac{N-1}N)=3.99999$. However,
+$\lambda_{\min}(DD^T)=2-2\cos\frac\pi N=9.87\times10^{-6}$, so the condition number is
+$4.05\times10^5$. This matters in Part 2.
+
+\textbf{2. Effect of $\lambda$.} Errors are $\|x-x_{\rm orig}\|_2$. The column $x^\star$ is the
+exact minimizer. I computed it as a check with restarted FISTA on the same dual, run until the
+gap is below $10^{-9}$ (at most 10\,500 iterations). ``Jumps'' counts $|(Dx^\star)_i|>0.05$.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+& \multicolumn{4}{c}{\texttt{prox\_gd} (PA1 maxit/tol)} & \multicolumn{3}{c}{exact $x^\star$}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+$\lambda$ & iterations & gap & $\|Dx\|_1$ & error & $\|Dx^\star\|_1$ & error & jumps\\
+\midrule
+0 & 1 & 0 & 124.63 & 3.11 & 124.63 & 3.11 & 717\\
+0.1 & 769 & $6.8\times10^{-7}$ & 23.77 & 1.29 & 23.77 & 1.29 & 86\\
+1 & 10000 & $5.3\times10^{-3}$ & 14.68 & 0.80 & 14.68 & 0.80 & 15\\
+10 & 10000 & 1.21 & 12.84 & 4.56 & 12.74 & 4.56 & 11\\
+100 & 10000 & 388 & 5.82 & 25.90 & 2.09 & 29.02 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth]{../results/denoise_lambda.pdf}
+\end{center}
+
+\textbf{Trend.} As $\lambda$ grows, $x^\star$ has fewer jumps and less total variation
+(124.6 to 2.1). It goes from a copy of $y$ to a staircase and then to a few merged pieces. The
+error first falls and then rises. Among the tested values, $\lambda=1$ is best: its error is
+0.80, a quarter of the noise level 3.11.
+
+\textbf{Why.} The optimality conditions are $x^\star=y-D^T\gamma^\star$ with
+$|\gamma^\star_i|\le\lambda$ and $\gamma^\star_i=\lambda\operatorname{sign}((Dx^\star)_i)$
+wherever $x^\star$ jumps. Suppose $x^\star$ equals $c$ on a segment of length $n$, and let
+$s_{\rm in},s_{\rm out}\in\{\pm1\}$ be the signs of the jumps into and out of the segment (0 at
+the ends of the signal). Summing $y-x^\star=D^T\gamma^\star$ over the segment gives
+\[
+c=\bar y_{\rm segment}-\frac{\lambda\,(s_{\rm in}-s_{\rm out})}{n}.
+\]
+So $\lambda$ lowers a local maximum by $2\lambda/n$, raises a local minimum by $2\lambda/n$, and
+leaves a step in a monotone staircase unchanged.
+\begin{itemize}\setlength\itemsep{0pt}
+\item $\lambda=0$: the box is $\{0\}$, so $\gamma=0$ and $x=y$. There is no denoising, and
+  \texttt{prox\_gd} stops after one iteration.
+\item $\lambda=0.1$: most of the noise is flattened, but 86 small steps remain. Within a block,
+  the partial sums of the noise are a random walk of size about $0.1\sqrt{100}=1$. A
+  $\lambda$ well below this cannot remove all of the noise.
+\item $\lambda=1$: this matches the noise scale, so every block becomes flat. The 9 true
+  boundaries remain, plus 6 small extra steps next to them. These steps cost nothing extra in
+  $\|Dx\|_1$ when they lie on a monotone transition. The bias $2\lambda/n=0.02$ is negligible.
+\item $\lambda=10$: the 9 boundaries remain, but the bias becomes visible. Block 2 rises from
+  mean $-1.341$ to $-1.141$, block 3 falls from 1.093 to 0.893 ($2\lambda/n=0.2$), and block 1
+  falls by $\lambda/n=0.1$. Spread over 100 samples, this bias makes the error 4.56, larger
+  than doing nothing.
+\item $\lambda=100$: the shift $2\lambda/n=2$ is larger than the gaps between neighboring
+  levels, so blocks merge. $x^\star$ has only 4 pieces (indices 1--100, 101--300, 301--900,
+  901--1000) at 0.77, $-0.12$, $-0.49$, and 0.35. For
+  $\lambda\ge\max_j|\sum_{i\le j}(y_i-\bar y)|=214.1$, the solution is the constant
+  $\bar y=-0.206$.
+\end{itemize}
+
+\textbf{What \texttt{prox\_gd} returns with maxit $=10^4$.} For $\lambda\le1$, it matches
+$x^\star$ within 0.002. For $\lambda=10$, it stops at maxit with gap 1.2, but it is still
+within 0.055 of $x^\star$. For $\lambda=100$, the red curve is smooth, not piecewise constant,
+and it has 2.8 times the total variation of $x^\star$. The reason is that no entry of $\gamma$
+reaches the box during the run (final $\max|\gamma_i|=81.6<100$). The projection never acts,
+so each step is $\gamma\leftarrow\gamma+\tfrac14Dx$, or equivalently
+$x_{k+1}=x_k-\tfrac14D^TDx_k$. This is the explicit heat equation started at $y$. The
+\texttt{prox\_gd} output equals $(I-\tfrac14D^TD)^{10^4}y$ to $3.5\times10^{-14}$, which is
+roughly a Gaussian blur with standard deviation $\sqrt{10^4/2}\approx71$ samples. The
+component along an eigenvector of $DD^T$ with eigenvalue $e$ converges like $(1-e/4)^k$. For
+the smoothest modes, $(1-2.5\times10^{-6})^{10^4}\approx0.98$, so after $10^4$ iterations they
+have barely moved.
+
+\begin{minipage}[c]{0.5\linewidth}
+\centering
+\includegraphics[width=0.95\linewidth]{../results/convergence.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+The plot shows this effect. Small $\lambda$ converges fast, because many box constraints are
+active at the solution and the problem left on the free coordinates is short and well
+conditioned. With large $\lambda$, long runs of $\gamma$ are free, and the convergence rate is
+governed by the condition number of $4\times10^5$. Therefore the $\lambda=100$ panel
+illustrates slow convergence of constant-step proximal gradient, not the TV solution. Getting
+$x^\star$ needs on the order of $10^6$ such iterations, or an accelerated method (restarted
+FISTA needed 10\,500).
+\end{minipage}
+
+\end{document}

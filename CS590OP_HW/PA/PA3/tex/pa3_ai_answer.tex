@@ -1,0 +1,84 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,parskip,verbatim}
+\setlength{\parskip}{5pt}
+\input{../results/numbers.tex}
+\begin{document}
+\begin{center}
+{\Large COMPSCI 590OP --- Programming Assignment 3}\\[3pt]
+Projection onto an ellipsoid
+\end{center}
+
+I write the constraint as $\tfrac12\bigl((x-\mu)^TF(x-\mu)-1\bigr)\le0$, so the Lagrangian is
+\[
+L(x,\lambda)=\tfrac12\|x-y\|_2^2+\tfrac{\lambda}{2}\bigl((x-\mu)^TF(x-\mu)-1\bigr).
+\]
+The objective is strictly convex and the feasible set is convex, so the minimizer is unique
+and the KKT conditions are sufficient. Since $x=\mu$ is strictly feasible, Slater's
+condition holds, so they are also necessary.
+
+\textbf{(a) $\mu=0$, $F=I$.} The KKT conditions are
+\[
+x-y+\lambda x=0,\qquad \|x\|_2^2\le1,\qquad \lambda\ge0,\qquad \lambda\bigl(\|x\|_2^2-1\bigr)=0.
+\]
+Stationarity gives $x=y/(1+\lambda)$. If $\lambda=0$, then $x=y$, which is infeasible
+because $\|y\|_2>1$. Hence $\lambda>0$, and complementary slackness gives
+$\|x\|_2=\|y\|_2/(1+\lambda)=1$, so $\lambda=\|y\|_2-1>0$ and
+\[
+x^\star=\frac{y}{\|y\|_2}.
+\]
+This point satisfies all four conditions, so it is the unique solution.
+
+\textbf{(b) General $F\succeq0$.}
+Stationarity gives $x-y+\lambda F(x-\mu)=0$, i.e.\ $(I+\lambda F)(x-\mu)=y-\mu$.
+Since $I+\lambda F\succ0$ for $\lambda\ge0$,
+\[
+x(\lambda)=\mu+(I+\lambda F)^{-1}(y-\mu).
+\]
+As in (a), $\lambda=0$ gives the infeasible point $x=y$, so $\lambda>0$ and the constraint
+is active. It remains to solve the scalar equation
+$\varphi(\lambda)=(x(\lambda)-\mu)^TF(x(\lambda)-\mu)-1=0$.
+With the eigendecomposition $F=Q\,\mathrm{diag}(d_1,\dots,d_N)\,Q^T$, $d_i\ge0$, and
+$z=Q^T(y-\mu)$,
+\[
+x(\lambda)=\mu+Q\Bigl[\frac{z_i}{1+\lambda d_i}\Bigr]_{i=1}^N,\qquad
+\varphi(\lambda)=\sum_{i=1}^N\frac{d_iz_i^2}{(1+\lambda d_i)^2}-1,\qquad
+\varphi'(\lambda)=-2\sum_{i=1}^N\frac{d_i^2z_i^2}{(1+\lambda d_i)^3}.
+\]
+Because $\varphi(0)=(y-\mu)^TF(y-\mu)-1>0$, some $d_iz_i^2>0$; hence $\varphi'<0$,
+$\varphi''\ge0$, and $\varphi(\lambda)\to-1$ as $\lambda\to\infty$. So $\varphi$ has exactly
+one root $\lambda^\star>0$.
+
+\emph{Algorithm.} I find $\lambda^\star$ with Newton's method for root finding (Lecture 6):
+\[
+\lambda_{k+1}=\lambda_k-\frac{\varphi(\lambda_k)}{\varphi'(\lambda_k)},\qquad \lambda_0=0,
+\]
+stopping when $|\varphi(\lambda_k)|<10^{-12}$ (at most 100 iterations), and return
+$x^\star=x(\lambda^\star)$. Since $\varphi$ is convex and decreasing, each tangent lies
+below $\varphi$, so $\varphi(\lambda_{k+1})\ge0$. Thus the iterates increase monotonically to
+$\lambda^\star$ without overshooting, and convergence is quadratic near $\lambda^\star$.
+After one $O(N^3)$ eigendecomposition, each step costs $O(N)$.
+
+\textbf{Result for \texttt{proje.npz}.}
+
+\begin{minipage}[c]{0.40\linewidth}
+\centering
+\small
+\input{../results/newton_table.tex}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\linewidth}
+Here $(y-\mu)^TF(y-\mu)=\Outside>1$, and the eigenvalues of $F$ lie in
+$[\EigMin,\EigMax]$. Newton stops after \Iters{} iterations at $\lambda^\star=\Lam$:
+\[
+x^\star=(\Xvec).
+\]
+The constraint is active, $\lambda^\star>0$, and the stationarity residual is
+\Stationarity{}, so $x^\star$ satisfies the KKT conditions and is the projection.
+With $\mu=0$ and $F=I$, the same function returns $y/\|y\|_2$ with
+$\lambda=\|y\|_2-1$, matching (a).
+\end{minipage}
+
+Output of \texttt{python pa3.py}:
+{\small\verbatiminput{../results/output.txt}}
+
+\end{document}

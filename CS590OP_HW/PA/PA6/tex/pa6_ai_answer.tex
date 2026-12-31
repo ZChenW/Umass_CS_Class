@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,parskip}
+\setlength{\parskip}{5pt}
+\DeclareMathOperator{\clip}{clip}
+\begin{document}
+\begin{center}
+{\Large COMPSCI 590OP --- Programming Assignment 6}\\[3pt]
+Matrix completion with ADMM
+\end{center}
+
+\section*{Setup}
+
+\textbf{Data.} With seed 0, I draw $U\in\mathbb R^{100\times5}$ and $V\in\mathbb R^{5\times50}$ with
+\texttt{np.random.uniform()} and multiply them. I scale the product to $[-2,2]$ and round it, which
+gives the full rating matrix. I call it $R$ so that it is not confused with the ADMM variable $Z$.
+Then I hide a random 80\% of the entries (set them to $-10$) to get $Y$. The remaining 1000 entries
+form $\Omega$.
+
+\textbf{Algorithm.} $\tau$ and $\lambda$ are the same constant. Let $W$ be 1 on $\Omega$ and 0
+elsewhere. The scaled augmented Lagrangian is
+\[
+\tfrac12\|W\circ(X-Y)\|_F^2+\lambda\|Z\|_*+\tfrac t2\|X-Z+\Gamma\|_F^2,
+\qquad \|X\|_\infty\le a .
+\]
+Each ADMM iteration has three steps.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \textbf{$X$-step} (proximal gradient). Minimize
+  $h(X)=\frac12\|W\circ(X-Y)\|_F^2+\frac t2\|X-Z+\Gamma\|_F^2$ subject to $\|X\|_\infty\le a$.
+  Repeat $X\leftarrow\clip\big(X-s\,\nabla h(X),-a,a\big)$, where
+  $\nabla h(X)=W\circ(X-Y)+t(X-Z+\Gamma)$. Clipping to $[-a,a]$ is the projection onto the
+  constraint, the same prox as in the 1-D total variation dual problem.
+\item \textbf{$Z$-step} (singular value thresholding). Take the SVD of $X+\Gamma$, replace each
+  singular value $\sigma$ by $\max(\sigma-\lambda/t,0)$ (the PA3 prox), and rebuild the matrix.
+\item \textbf{Dual step.} $\Gamma\leftarrow\Gamma+X-Z$.
+\end{enumerate}
+
+\textbf{Step size for the $X$-step.} Each entry of $\nabla h$ changes at rate $1+t$ (observed
+entries) or $t$ (unobserved entries). So the Lipschitz constant is $L=1+t=3$, and I use $s=1/L=1/3$.
+
+\textbf{Settings.} I start from $X=Z=\Gamma=0$ and use $t=2$ and $a=2$. I stop when the relative
+change of both $X$ and $Z$ (Frobenius norm) is below \texttt{tol}. Outer loop: \texttt{maxit}$=1000$,
+\texttt{tol}$=10^{-6}$. Inner loop: \texttt{maxit}$=100$, \texttt{tol}$=10^{-3}$.
+
+\section*{1. Effect of $\tau$}
+
+The table and the figure below show the singular values of the final $X$. I count a singular
+value as zero if it is below $10^{-4}$; all of those are about $10^{-6}$ or smaller.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$\tau$ & iterations & rank & $\sigma_1$ & $\sigma_2$ & $\sigma_3$\\
+\midrule
+\input{../results/q1_table.tex}% this file ends with \bottomrule
+\end{tabular}\\[2pt]
+{\small $^*$reached \texttt{maxit} before the tolerance was met.}
+\end{center}
+
+\textbf{Impact of $\tau$ (that is, $\lambda$).}
+\begin{itemize}\setlength\itemsep{1pt}
+\item The nuclear norm is the sum of the singular values, so it acts like an $\ell_1$ penalty on
+  them. The $Z$-step subtracts $\lambda/t$ from every singular value and sets the negative ones to 0.
+\item So a larger $\tau$ gives a lower rank (from 50 down to 1), and the singular values that remain
+  are smaller ($\sigma_1$ drops from 55.9 to 16.0).
+\item $\tau=0$ means no penalty. $X$ just copies the observed ratings and leaves the unobserved
+  entries at 0. It is full rank and predicts nothing.
+\item A very large $\tau$ shrinks too much. At $\tau=10$, $X$ has rank 1 and all entries lie within
+  $\pm1.10$, so the bound $a=2$ is not even reached.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=\linewidth]{../results/q1_singular_values.pdf}\\
+{\small Filled dots: singular values above $10^{-4}$. Hollow dots: below $10^{-4}$ (counted as zero).}
+\end{center}
+
+\section*{2. How the two subproblems interact ($\tau=5$)}
+
+The run converges in 162 iterations, so I show iterations $k=112,122,\dots,162$.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../results/q2_iterations.pdf}
+\end{center}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{$X_k$ satisfies the bound but is not exactly low rank.} $\max|X_k|=2$ at every
+  iteration. It has one large singular value (38.92), and the other 49 are small but not zero. They
+  shrink steadily: $\sigma_2$ goes from $5.8\times10^{-5}$ to $2.9\times10^{-6}$ (panel a).
+\item \textbf{$Z_k$ is exactly rank 1 but slightly breaks the bound.} $\max|Z_k|$ is a little above
+  2, and it moves down toward 2: from 2.0000178 to 2.0000008 (panel b).
+\end{itemize}
+
+Each subproblem enforces only one property. The $X$-step keeps the entries in $[-a,a]$. The
+$Z$-step makes the matrix low rank. The dual variable $\Gamma$ adds up their difference $X-Z$ and
+feeds it back into both steps. As a result, $X$ gets closer to rank 1 and $Z$ gets closer to the
+bound, at the same speed. At convergence they agree: $X=Z$ is rank 1 and inside $[-a,a]$.
+
+\section*{3. Recommendations for user 7 ($\tau=2$)}
+
+Column $j$ is the movie ranked $j$ on the IMDb ``Lowest rated movies'' chart, as of 2026-12-01.
+The chart changes over time. Among the 39 movies user 7 has not rated, these three have the highest
+predicted ratings:
+
+\begin{center}
+\begin{tabular}{rrlr}
+\toprule
+rank & column & movie & predicted rating\\
+\midrule
+\input{../results/q3_table.tex}% this file ends with \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Answer:} \emph{365 Days} (2020), \emph{Jiu Jitsu} (2020) and \emph{Adipurush} (2023). All
+three predictions are negative because user 7 gave only $-1$ or 0 to the 11 movies they rated.
+These are the movies they should dislike the least.
+
+\end{document}

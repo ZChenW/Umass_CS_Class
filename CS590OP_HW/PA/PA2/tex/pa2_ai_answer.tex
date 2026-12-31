@@ -1,0 +1,55 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,parskip}
+\setlength{\parskip}{5pt}
+\input{../results/image_numbers.tex}
+\begin{document}
+\begin{center}
+{\Large COMPSCI 590OP --- Programming Assignment 2}
+\end{center}
+
+Both methods start from zero, with seed 0 for each problem size,
+\texttt{maxit=10000}, and \texttt{tol=1e-15} for relative objective change.
+GD uses PA1 backtracking with initial step $400/\sigma_{\max}(A)^2$.
+Newton uses a unit step and \texttt{np.linalg.inv}.
+
+\begin{center}
+\small
+\input{../results/synthetic_table.tex}
+\end{center}
+Times are medians of three runs with one BLAS thread, excluding data generation
+and step-size setup. Final objectives agree to the displayed precision in all
+three cases.
+
+\textbf{1. $M=100$, $N=20$.}
+Both methods reach objective $19.339725741$. Newton is faster overall and needs
+fewer iterations (9 versus 517). Its measured time per iteration is also smaller:
+the $20\times20$ Hessian is cheap to invert, while GD evaluates the objective
+several times during backtracking.
+
+\textbf{2. Larger dimensions.}
+For $(M,N)=(10000,20)$, Newton takes 8 updates versus 42 for GD and is faster
+overall. For $(10000,100)$, it takes 10 updates versus 186 and remains faster.
+Newton's average time per iteration is higher in both larger cases.
+Its curvature information reduces the iteration count, but forming the Hessian
+costs $O(MN^2)$ and inverting it costs $O(N^3)$, compared with $O(MN)$ for each
+GD gradient or trial objective evaluation.
+
+\textbf{3. Image recovery.}
+
+\begin{minipage}[c]{0.62\linewidth}
+I choose GD with line search for the provided $5000\times1600$ data. It avoids
+forming and inverting a $1600\times1600$ Hessian. I reshape the estimate to
+$40\times40$ and display it in grayscale. The image shows \textbf{Mario}.
+
+After \ImageIterations{} updates, the objective is \ImageObjective{} and the
+solver time is \ImageSeconds{} seconds. The run stops at the iteration limit,
+without meeting the tolerance. All signed margins are positive, so the data are
+linearly separable and the unregularized objective has no finite minimizer.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../results/recovered.pdf}
+\end{minipage}
+
+\end{document}

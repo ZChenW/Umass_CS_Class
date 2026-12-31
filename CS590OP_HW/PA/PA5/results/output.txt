@@ -1,0 +1,22 @@
+N = 1000, block levels = [ 1.764 -1.348  1.1   -0.68  -1.769 -0.581 -0.11  -0.035 -1.688  1.329]
+||y - clean||_2 = 3.109
+max operator error vs. explicit D: 8.881784197001252e-16
+L bound = 4, step = 0.25; exact lambda_max(DD^T) = 3.999990, lambda_min = 9.870e-06, condition number = 4.053e+05
+x* is the constant mean(y) = -0.2062 iff lambda >= 214.139
+lam=0    prox_gd: iters=    1, gap=-2.27e-13, TV=124.628, ||x-orig||=3.109, max|x-x*|=0.0000, clipped=0
+         exact x* (500 FISTA its): gap=-2.3e-13, TV=124.628, ||x*-orig||=3.109, jumps>1e-3: 996, >0.05: 717
+lam=0.1  prox_gd: iters=  769, gap=6.80e-07, TV= 23.766, ||x-orig||=1.289, max|x-x*|=0.0000, clipped=266
+         exact x* (500 FISTA its): gap=-1.4e-13, TV= 23.766, ||x*-orig||=1.289, jumps>1e-3: 262, >0.05: 86
+lam=1    prox_gd: iters=10000, gap=5.25e-03, TV= 14.678, ||x-orig||=0.799, max|x-x*|=0.0017, clipped=37
+         exact x* (2000 FISTA its): gap=8.3e-11, TV= 14.675, ||x*-orig||=0.799, jumps>1e-3: 36, >0.05: 15
+         jumps after index [ 99 193 199 299 300 399 499 502 599 600 604 799 898 899 904], levels [ 1.771 -1.293 -1.273  1.073 -0.614 -0.699 -1.71  -0.745 -0.602 -0.277
+ -0.193 -0.122 -1.649 -1.592  1.218  1.322]
+lam=10   prox_gd: iters=10000, gap=1.21e+00, TV= 12.842, ||x-orig||=4.560, max|x-x*|=0.0548, clipped=14
+         exact x* (3000 FISTA its): gap=4.7e-10, TV= 12.744, ||x*-orig||=4.558, jumps>1e-3: 16, >0.05: 11
+         jumps after index [ 99 199 299 300 399 499 502 599 600 799 899], levels [ 1.67  -1.141  0.893 -0.614 -0.699 -1.567 -0.745 -0.602 -0.277 -0.193
+ -1.494  1.218]
+lam=100  prox_gd: iters=10000, gap=3.88e+02, TV=  5.818, ||x-orig||=25.902, max|x-x*|=0.7054, clipped=0
+         exact x* (10500 FISTA its): gap=6.3e-10, TV=  2.093, ||x*-orig||=29.019, jumps>1e-3: 3, >0.05: 3
+         jumps after index [ 99 299 899], levels [ 0.77  -0.124 -0.488  0.346]
+noisy y block means: [ 1.77  -1.341  1.093 -0.7   -1.767 -0.606 -0.119 -0.045 -1.694  1.346]
+lam=100: max|g| = 81.56 < 100, max|prox_gd x - (I - D^T D/4)^10000 y| = 3.5e-14

@@ -1,0 +1,38 @@
+support = [35 43 72 86 90], values = [1.329 1.601 1.316 1.769 1.091]
+L = sigma_max(A)^2 = 206.8221, step = 1/L = 0.004835
+||A^T y||_inf = 78.25, dist(x, range(A^T)) = 2.539
+lam=0    l1: error=2.629, nonzeros=100, found=5/5, iters=285
+lam=0    l2: error=2.629, nonzeros=100, found=5/5, iters=285
+lam=0.5  l1: error=1.254, nonzeros= 28, found=5/5, iters=6658
+lam=0.5  l2: error=2.626, nonzeros=100, found=5/5, iters=114
+lam=1    l1: error=1.187, nonzeros= 28, found=5/5, iters=6440
+lam=1    l2: error=2.624, nonzeros=100, found=5/5, iters=111
+lam=3    l1: error=0.969, nonzeros= 23, found=5/5, iters=1776
+lam=3    l2: error=2.614, nonzeros=100, found=5/5, iters=100
+lam=10   l1: error=0.700, nonzeros= 12, found=5/5, iters=473
+lam=10   l2: error=2.597, nonzeros=100, found=5/5, iters=81
+lam=20   l1: error=1.140, nonzeros=  8, found=5/5, iters=239
+lam=20   l2: error=2.597, nonzeros=100, found=5/5, iters=65
+lam=50   l1: error=2.569, nonzeros=  3, found=3/5, iters=104
+lam=50   l2: error=2.647, nonzeros=100, found=5/5, iters=43
+lam=100  l1: error=3.222, nonzeros=  0, found=0/5, iters=1
+lam=100  l2: error=2.742, nonzeros=100, found=5/5, iters=29
+lowest l1 error at lambda = 10
+k=1: nonzeros after prox = 62
+k=10: nonzeros after prox = 34
+k=50: nonzeros after prox = 16
+k=473: nonzeros after prox = 12
+M=5   l1: error=3.384, nonzeros=  2, found=0/5, iters=292, |x_j|>0.1: 2
+M=5   l2: error=3.157, nonzeros=100, found=5/5, iters=20, |x_j|>0.1: 15
+M=10  l1: error=2.880, nonzeros=  4, found=1/5, iters=355, |x_j|>0.1: 4
+M=10  l2: error=3.052, nonzeros=100, found=5/5, iters=40, |x_j|>0.1: 31
+M=20  l1: error=0.966, nonzeros= 11, found=5/5, iters=902, |x_j|>0.1: 9
+M=20  l2: error=2.719, nonzeros=100, found=5/5, iters=59, |x_j|>0.1: 60
+M=30  l1: error=0.700, nonzeros= 12, found=5/5, iters=473, |x_j|>0.1: 9
+M=30  l2: error=2.597, nonzeros=100, found=5/5, iters=81, |x_j|>0.1: 55
+M=50  l1: error=0.588, nonzeros= 16, found=5/5, iters=323, |x_j|>0.1: 8
+M=50  l2: error=2.172, nonzeros=100, found=5/5, iters=207, |x_j|>0.1: 60
+M=100 l1: error=0.501, nonzeros= 25, found=5/5, iters=200, |x_j|>0.1: 10
+M=100 l2: error=1.888, nonzeros=100, found=5/5, iters=490, |x_j|>0.1: 63
+M=500 l1: error=0.249, nonzeros= 65, found=5/5, iters=63, |x_j|>0.1: 5
+M=500 l2: error=0.424, nonzeros=100, found=5/5, iters=77, |x_j|>0.1: 5

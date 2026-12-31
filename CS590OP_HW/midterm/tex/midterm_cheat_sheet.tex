@@ -1,0 +1,232 @@
+% CS590OP Fall 2026 midterm cheat sheet (letter, 2 sides). Build: latexmk -pdf cs590op_cheatsheet.tex
+\documentclass[letterpaper]{article}
+\usepackage[margin=0.22in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{exscale}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{CJKutf8}
+\newcommand{\zh}[1]{\begin{CJK}{UTF8}{gbsn}#1\end{CJK}}
+\definecolor{keyred}{RGB}{204,0,0}
+\setlist{nosep,leftmargin=0.8em,label=\textbullet}
+\setlength{\columnsep}{7pt}
+\setlength{\columnseprule}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6pt}
+\pagestyle{empty}
+\newcommand{\hd}[1]{\par\vspace{1.6pt}\hrule\vspace{0.8pt}\textbf{#1}\par\vspace{0.4pt}}
+\newcommand{\sub}[1]{\textcolor{keyred}{\textbf{#1}}\ }
+\newcommand{\kr}[1]{{\color{keyred}#1}}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\prox}{prox}
+\DeclareMathOperator*{\argmin}{argmin}
+\newcommand{\smax}{\sigma_{\max}}
+\newcommand{\smin}{\sigma_{\min}}
+\begin{document}
+\fontsize{8}{8.9}\selectfont
+\setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{1pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}
+\thinmuskip=2mu \medmuskip=2.5mu plus 1mu \thickmuskip=3mu plus 2mu
+\raggedright\sloppy
+\begin{multicols*}{3}
+
+\textbf{CS590OP midterm 11/9 --- scope L1--L11.} Proofs of convergence rates are \emph{not} tested; derivations are.
+
+\hd{1. Linear algebra}
+\begin{itemize}
+\item \sub{$\ell_p$} $\n{a}_p=(\sum\abs{a_i}^p)^{1/p}$, $\n{a}_\infty=\max_i\abs{a_i}$.\quad $\n x_\infty\le\n x_2\le\n x_1\le\sqrt N\n x_2\le N\n x_\infty$.
+\item \sub{Norm axioms} $\n{\alpha x}=\abs\alpha\n x$; $\n{x+y}\le\n x+\n y$; $\n x=0\iff x=0$. Reverse: $\n{a+b}\ge\abs{\n a-\n b}$.
+\item \sub{Cauchy--Schwarz} $\abs{a^Tb}\le\n a_2\n b_2$ ($=$ iff $a=cb$). H\"older $\abs{z^Tx}\le\n z_p\n x_q$, $\tfrac1p+\tfrac1q=1$.
+\item \sub{Dual norm} $\n z_*=\sup_{\n x\le1}z^Tx$. $\ell_2\!\to\!\ell_2$ (attained $x=z/\n z_2$); $\ell_\infty\!\to\!\ell_1$ ($x=\sign z$); $\ell_1\!\to\!\ell_\infty$ ($x=\sign(z_j)e_j$, $j=\arg\max\abs{z_j}$). Always \kr{$z^Tx\le\n z_*\n x$}.
+\item \sub{SVD} $A=U\Sigma V^T$, $U,V$ orthogonal, $\sigma_1\ge\dots\ge0$. $\sigma_i=\sqrt{\lambda_i(A^TA)}=\sqrt{\lambda_i(AA^T)}$; $A=A^T\Rightarrow\sigma_i=\abs{\lambda_i}$. rank $=\#\{\sigma_i>0\}$.
+\item \sub{Matrix norms} $\n A_2=\smax=\max_{\n x_2=1}\n{Ax}_2$;\ $\n A_F=\sqrt{\tr A^TA}=\sqrt{\sum\sigma_i^2}$;\ $\n A_*=\sum\sigma_i$.\ $\n{A^TA}_2=\smax(A)^2$.
+\item $\smin\n x\le\n{Ax}\le\smax\n x$ (left: full column rank). $\n{AB}_2\le\n A_2\n B_2$.
+\item \sub{Inverse} $A^{-1}=V\Sigma^{-1}U^T$, $\sigma_i(A^{-1})=1/\sigma_i(A)$, $\n{A^{-1}}_2=1/\smin$. Pseudo-inverse $A^\dagger=V\hat\Sigma^{-1}U^T$ (invert only $\sigma_i\ne0$).
+\item \sub{Condition number} $\kappa(A)=\smax/\smin$. Inverse problem: $\hat x=A^{-1}\hat b$, $n=\hat b-b$:
+$\n{\hat x-x}\n b=\n{A^{-1}n}\n{Ax}\le\frac{\n n}{\smin}\smax\n x\Rightarrow\kr{\frac{\n{\hat x-x}}{\n x}\le\kappa\frac{\n{\hat b-b}}{\n b}}$.
+\item \sub{Eig} $Ax=\lambda x$. Symmetric: $A=UDU^T$, real $\lambda$, orthonormal $U$. $\tr A=\sum\lambda_i$, $\det A=\prod\lambda_i$.
+\item \sub{PSD} $A=A^T$, $x^TAx\ge0\ \forall x\iff\lambda_i\ge0$ ($A\succeq0$); PD $\iff\lambda_i>0$ $\Rightarrow$ invertible. $\lambda_{\min}\n x^2\le x^TAx\le\lambda_{\max}\n x^2$. $A^TA\succeq0$ always, $\succ0$ iff full column rank. $A\preceq B\iff B-A\succeq0$.
+\item \sub{Sherman--Morrison} $(A+uv^T)^{-1}=A^{-1}-\dfrac{A^{-1}uv^TA^{-1}}{1+v^TA^{-1}u}$.
+\end{itemize}
+
+\hd{2. Matrix calculus \& GLMs}
+\begin{itemize}
+\item \sub{Gradients} \newline{\renewcommand{\arraystretch}{1.45}\begin{tabular}{|l|l|l|}\hline $f(x)$ & $\nabla f$ & $\nabla^2f$\\\hline $a^Tx$ & $a$ & $0$\\\hline $\frac12x^Tx$ & $x$ & $I$\\\hline $\frac12(a^Tx)^2$ & $(a^Tx)a$ & $aa^T$\\\hline $\frac12x^TAx$ ($A=A^T$) & $\kr{Ax}$ & $\kr{A}$\\\hline $\frac12\n{Ax-b}_2^2$ & $\kr{A^T(Ax-b)}$ & $\kr{A^TA}$\\\hline \end{tabular}}\newline General $A$: $\nabla(x^TAx)=(A+A^T)x$. $\nabla\n x_2=x/\n x_2$. Jacobian of $Ax$ is $A$.
+\item \sub{Chain rule} $\nabla_x f(Ax+b)=A^T\nabla f(Ax+b)$, $\nabla^2=A^T\nabla^2f(\cdot)A$. For $f=\sum_i\phi(a_i^Tx)$: $\nabla f=A^T\phi'(Ax)$, $\nabla^2f=A^T\diag(\phi''(Ax))A$.
+\item \sub{LS} $\tfrac12\n{Ax-b}^2$: $\nabla=A^T(Ax-b)$, $\nabla^2=A^TA$, $x^*=(A^TA)^{-1}A^Tb$ ($M>N$, full rank), $L=\smax(A)^2$.
+\item \sub{Poisson} $\lambda_i=e^{a_i^Tx}$, $P(y\mid\lambda)=\lambda^ye^{-\lambda}/y!$;\ $f=\sum_i[e^{a_i^Tx}-y_ia_i^Tx+\log y_i!]$;\ $\kr{\nabla f=A^T(e^{Ax}-y)}$ (elementwise exp);\ $\nabla^2f=A^T\diag(e^{Ax})A$. Curvature unbounded $\Rightarrow$ no global $L$ $\Rightarrow$ use line search.
+\item \sub{Logistic} $\sigma(z)=\frac1{1+e^{-z}}$, $1-\sigma(z)=\sigma(-z)$, $\sigma'=\sigma(1-\sigma)=\frac1{2+e^z+e^{-z}}\le\frac14$. $y_i\in\{0,1\}$, $s_i=2y_i-1$:
+$f=\sum_i\log(1+e^{-s_ia_i^Tx})=\sum_i[\log(1+e^{a_i^Tx})-y_ia_i^Tx]$;\ $\kr{\nabla f=A^T(\sigma(Ax)-y)}$;\ $\nabla^2f=A^T\diag(\sigma(1-\sigma))A\preceq\frac14A^TA\Rightarrow L=\frac14\smax(A)^2$.
+\item \sub{Gradient check} $[\nabla f]_j\approx(f(x+he_j)-f(x))/h$.
+\end{itemize}
+
+\hd{3. Convex sets}
+\begin{itemize}
+\item \sub{Definition} $x,y\in S,\theta\in[0,1]\Rightarrow\kr{\theta x+(1-\theta)y\in S}$. \emph{Proof template:} take $z=\theta x+(1-\theta)y$, check every defining constraint (norms: triangle + homogeneity).
+\item \sub{Convex:} hyperplane $\{a^Tx=b\}$, halfspace $\{a^Tx\le b\}$, affine $\{Ax=b\}$, polyhedron $\{Ax\le b\}$, any norm ball $\{\n{x-c}\le r\}$, simplex $\{p\ge0,\mathbf 1^Tp=1\}$, PSD cone, SOC $\{(x,t):\n x_2\le t\}$, $\R^N_+$, sublevel sets of convex $f$.
+\item \sub{Not convex:} sphere $\{\n x=r\}$, unions, $\{X:\text{rank}X=K\}$ ($\tfrac12X+\tfrac12(-X)=0$), $\{\n x_0\le K\}$, integer sets.
+\item \sub{Preserved by} $\cap$ (any number), affine image/preimage, $S+T$, $S\times T$. Cone: $x\in S\Rightarrow ax\in S\ \forall a\ge0$.
+\item \sub{Convex hull} conv$(S)=\{\sum_i\theta_ix_i\mid x_i\in S,\ \theta_i\ge0,\ \sum_i\theta_i=1\}$ (finite sums) = smallest convex superset = $\bigcap\{C\text{ convex}:C\supseteq S\}$.
+\end{itemize}
+
+\hd{4. Convex functions}
+\begin{itemize}
+\item \sub{Definition} $\kr{f(\theta x+(1-\theta)y)\le\theta f(x)+(1-\theta)f(y)}$ (dom convex). Strict: $<$. Concave: $-f$ convex. $f$ convex $\iff$ epi$f=\{(x,t):f(x)\le t\}$ convex $\Rightarrow$ sublevel sets convex (converse false: $\sqrt{\abs x}$).
+\item \sub{1st order} ($f$ differentiable) \kr{$f$ convex $\iff$} $\kr{f(y)\ge f(x)+\nabla f(x)^T(y-x)}\ \forall x,y$ (tangent plane lies below graph) $\iff(\nabla f(x)-\nabla f(y))^T(x-y)\ge0$.
+\item \sub{2nd order} ($f$ twice diff.) \kr{$f$ convex $\iff$} $\kr{\nabla^2f(x)\succeq0}\ \forall x$ (curvature $\ge0$ in every direction). $\nabla^2f\succ0\Rightarrow$ strictly convex (not $\Leftarrow$: $x^4$).
+\item \sub{$m$-strongly convex} $f$ is $m$-s.c. $\iff f-\frac m2\n x^2$ convex $\iff(\nabla f(x)-\nabla f(y))^T(x-y)\ge m\n{x-y}^2\iff f(y)\ge f(x)+\nabla f(x)^T(y-x)+\frac m2\n{y-x}^2\iff\nabla^2f\succeq mI$.
+\item \sub{Preserving ops:} $\sum a_if_i$ ($a_i\ge0$); $f(Ax+b)$; $\max_if_i$ and $\sup_yf(x,y)$; $h(g(x))$ if $h$ convex \& nondecreasing, $g$ convex (or $h$ convex nonincr., $g$ concave); $\inf_{y\in C}f(x,y)$ if $f$ jointly convex. \emph{min of convex is NOT convex.}
+\item \sub{Convex:} affine, any norm, $\n{Ax+b}$, $\max_ix_i$, sum of $k$ largest, $e^{ax}$, $\abs x^p$ ($p\ge1$), $-\log x$, $x\log x$, $\log(1+e^x)$, log-sum-exp, $x^TPx$ ($P\succeq0$), $\lambda_{\max}(X)$, $\max_{y\in S}\n{x-y}$, $\n{x-y}$ jointly. \sub{Concave:} $\log x$, $\sqrt x$, $\min_ix_i$. \sub{Neither:} $x^3$, NN $\sigma(w_2^T\sigma(W_1x+b_1)+b_2)$, rank, $\n x_0$.
+\item \sub{Templates:} (a) definition + triangle ineq.; (b) $\nabla^2f\succeq0$, e.g.\ $x^TAx$ with $A\succeq0$: $\nabla^2=2A$; (c) max of linear: sum of 2 largest $=\max_{i\ne j}(x_i+x_j)$; (d) composition: $h(g(\theta x+\bar\theta y))\le h(\theta g(x)+\bar\theta g(y))$ [$g$ cvx, $h\uparrow$] $\le\theta h(g(x))+\bar\theta h(g(y))$ [$h$ cvx].
+\end{itemize}
+
+\hd{5. Unconstrained optimality}
+\begin{itemize}
+\item \sub{Necessary} $\nabla f(x^*)=0$; $\nabla^2f(x^*)\succeq0$. \sub{Sufficient} $\nabla f=0$ \& $\nabla^2f\succ0\Rightarrow$ strict local min. Counterex.: $x^3$ at 0 (passes necessary, not min); $x^4$ (min, $\nabla^2f=0$); $x_1^2-x_2^2$ saddle (indefinite).
+\item \sub{Convex problems} ($f$ convex) 5 facts: \textbf{(1)} local min $=$ global min. \textbf{(2)} Set of minimizers is convex. \textbf{(3)} ($f$ diff.) $\kr{\nabla f(x^*)=0\iff x^*\text{ global min}}$ (1st-order cond.\ with $\nabla f(x^*)=0$). \textbf{(4)} Strictly convex $\Rightarrow\le1$ minimizer. \textbf{(5)} Closed $f$ + bounded sublevel sets $\Rightarrow$ a minimizer exists.
+\item \sub{Check optimality} of $\frac12x^TPx+q^Tx+r$ ($P\succ0$): $\nabla f=Px^*+q=0\Rightarrow\kr{x^*=-P^{-1}q}$.
+\end{itemize}
+
+\hd{6. Gradient descent \& stepsizes}
+\begin{itemize}
+\item \sub{Descent direction} $\kr{\nabla f(x)^Td<0}$; steepest: $-\nabla f$. $x^+=x-t\nabla f(x)$.
+\item \sub{$L$-smooth} $\n{\nabla f(x)-\nabla f(y)}\le L\n{x-y}$ $\iff$ $-LI\preceq\nabla^2f\preceq LI$; convex: $L=\sup_x\lambda_{\max}(\nabla^2f)$. \sub{Descent lemma} $\kr{f(y)\le f(x)+\nabla f(x)^T(y-x)+\frac L2\n{y-x}^2}$.
+\item \sub{GD one step} ($L$-smooth, $t\le1/L$): $f(x^+)\le f(x)-\frac t2\n{\nabla f(x)}^2$ (always decreases).
+\item \sub{GD rates} \textbf{(1)} $f$ convex, $t\le1/L$: $\kr{f(x_k)-f^*\le\frac{\n{x_0-x^*}^2}{2tk}}$, sublinear $O(1/k)$.\newline \textbf{(2)} $f$ $m$-strongly convex + exact LS: $\kr{f(x_k)-f^*\le(1-\frac mL)^k(f(x_0)-f^*)}$, linear. $\kappa=L/m\approx$ cond$(\nabla^2f)$; large $\kappa\Rightarrow$ zig-zag, slow.
+\item \sub{Largest stepsize w/ guarantee} $\kr{t=1/L}$. \textbf{Find $L$:} 1-D $L=\max_x\abs{f''(x)}$; n-D $L=\max_x\lambda_{\max}(\nabla^2f(x))$; or bound $\n{\nabla f(y)-\nabla f(z)}\le L\n{y-z}$ directly (C--S$^{\kr{1}}$).\newline \textbf{(1)} $\frac\alpha2x^2$: $f''=\alpha\Rightarrow L=\alpha$, $t=1/\alpha$.\newline \textbf{(2)} $\frac12(a^Tx)^2$: $\nabla f=(a^Tx)a$, $\nabla^2f=aa^T$, $\lambda_{\max}=\n a^2\Rightarrow t=1/\n a^2$.\newline \textbf{(3)} $\sqrt{x^2+\pi}$: $f'=\frac{x}{\sqrt{x^2+\pi}}$, $f''=\frac{\pi}{(x^2+\pi)^{3/2}}\le\frac1{\sqrt\pi}$ (max at $x=0$) $\Rightarrow L=\frac1{\sqrt\pi}$, $t=\sqrt\pi$.
+\item \sub{Exact LS} $\hat t=\argmin_{t>0}f(x-t\nabla f)$. Quadratic $\frac12x^TQx-b^Tx$, $g=Qx-b$: $\kr{\hat t=\frac{g^Tg}{g^TQg}}$; consecutive gradients $\perp$.
+\item \sub{Backtracking/Armijo} (params $0<\alpha\le1$, $0<\beta<1$; e.g.\ $\alpha=1,\beta=\frac12$)\newline \textbf{Algorithm:} start $t=t_0$; while $\kr{f(x-t\nabla f)>f(x)-\frac\alpha2t\n{\nabla f}^2}$ (not enough decrease): $t\leftarrow\beta t$.\newline \textbf{Result:} final $t\ge\min(t_0,\beta/L)$ (never shrinks far below $1/L$).
+\end{itemize}
+
+\hd{7. Newton's method}
+\begin{itemize}
+\item \sub{Newton step} $\kr{x^+=x-[\nabla^2f(x)]^{-1}\nabla f(x)}$ = minimizer of $f(x)+\nabla f^T(y-x)+\frac12(y-x)^T\nabla^2f(y-x)$. 1-D: root-find $f'=0$: $x-f'/f''$.
+\item \sub{Preconditioning} $H=UDU^T\succ0$; $x=UD^{-1/2}y=H^{-1/2}y$ turns $\frac12x^THx$ into $\frac12y^Ty$ (perfectly conditioned): $U$ rotates, $D^{-1/2}$ stretches. GD in $y$ with $t=1$ $\iff$ Newton in $x$.
+\item \sub{Properties} descent dir.\ if $\nabla^2f\succ0$: $-\nabla f^TH^{-1}\nabla f<0$ $\Rightarrow$ can add line search (damped). Quadratic $f$: exact in 1 step. Affine invariant.
+\item \sub{Local quadratic conv.} (Lipschitz Hessian, $\nabla^2f(x^*)\succ0$, $x_0$ close): $\n{x_k-x^*}\le\beta\n{x_0-x^*}^{2^k}$, i.e.\ $\n{e_{k+1}}\le C\n{e_k}^2$. Not global.
+\item \sub{Cost/iter} Hessian $O(N^2)$ ($O(MN^2)$ for GLMs), invert/solve $O(N^3)$ $\Rightarrow$ GD/SGD for large $N$.
+\end{itemize}
+
+\hd{8. Quasi-Newton: BFGS / L-BFGS}
+\begin{itemize}
+\item $\Delta x=x_{k+1}-x_k$, $\Delta g=g_{k+1}-g_k$; $\nabla^2f\,\Delta x\approx\Delta g$ $\Rightarrow$ \sub{secant} $\kr{B_{k+1}\Delta x=\Delta g}$. 1-D secant: $x_{k+1}=x_k-f'(x_k)\frac{x_k-x_{k-1}}{f'(x_k)-f'(x_{k-1})}$.
+\item \sub{BFGS} $\kr{B_{k+1}=B_k+\dfrac{\Delta g\Delta g^T}{\Delta g^T\Delta x}-\dfrac{(B_k\Delta x)(B_k\Delta x)^T}{\Delta x^TB_k\Delta x}}$. Rank-2 (two outer products), symmetric. Check: $B_{k+1}\Delta x=B_k\Delta x+\Delta g-B_k\Delta x=\Delta g$ \checkmark.
+\item \sub{Inverse BFGS} Sherman--Morrison ($\times2$), $\rho=\frac1{\Delta g^T\Delta x}$: $B_{k+1}^{-1}=(I-\rho\Delta x\Delta g^T)B_k^{-1}(I-\rho\Delta g\Delta x^T)+\rho\Delta x\Delta x^T$. Step $d=-B_k^{-1}g_k$. $O(N^2)$ time \& memory.
+\item \sub{SPD} kept if $B_k\succ0$ and $\Delta g^T\Delta x>0$ (curvature cond.; holds for strongly convex $f$).
+\item \sub{L-BFGS} store last $m$ ($\sim$5--25) pairs $(\Delta x,\Delta g)$ only: $O(mN)$ time/memory.
+\item \sub{Rates} GD linear/sublinear $<$ BFGS superlinear $<$ Newton quadratic.
+\end{itemize}
+
+\hd{9. Conjugate gradient}
+\begin{itemize}
+\item \sub{Setup} $\min\frac12x^TQx-b^Tx$, $Q=Q^T\succ0$ $\iff Qx=b$. $Q$-conjugate: $\kr{d_i^TQd_j=0}$ ($i\ne j$) $\Rightarrow$ lin.\ indep.\ (apply $d_j^TQ$ to $\sum c_id_i=0$).
+\item \sub{Exact step} on $x^+=x+\alpha d$: $\kr{\alpha=\frac{-\nabla f(x)^Td}{d^TQd}=\frac{r^Td}{d^TQd}}$, $r=b-Qx$. (Slides: $x_k=x_{k-1}-tg_k$, $t=\frac{\nabla f(x_{k-1})^Tg_k}{g_k^TQg_k}$.)
+\item \sub{$\le N$ steps} exact LS $\Rightarrow\nabla f(x_i)^Td_i=0$; later steps change $\nabla f$ by $\alpha_jQd_j\perp_{\,}d_i$ $\Rightarrow\nabla f(x_N)^Td_i=0\ \forall i\Rightarrow\nabla f(x_N)=0$.
+\item \sub{CG algorithm} $r_0=b-Qx_0$, $d_0=r_0$; $\alpha_k=\frac{r_k^Tr_k}{d_k^TQd_k}$; $x_{k+1}=x_k+\alpha_kd_k$; $r_{k+1}=r_k-\alpha_kQd_k$; $\beta_k=\frac{r_{k+1}^Tr_{k+1}}{r_k^Tr_k}$; $d_{k+1}=r_{k+1}+\beta_kd_k$. One mat-vec/iter ($O(N^2)$ dense, $O(\text{nnz})$ sparse), $O(N)$ memory.
+\item \sub{Nonlinear CG} backtracking LS; $d_{k+1}=-\nabla f(x_k)+\beta_kd_k$; Polak--Ribi\`ere $\kr{\beta_k}=\frac{(\nabla f(x_k)-\nabla f(x_{k-1}))^T\nabla f(x_k)}{\nabla f(x_{k-1})^T\nabla f(x_{k-1})}$; Fletcher--Reeves $\frac{\n{\nabla f_k}^2}{\n{\nabla f_{k-1}}^2}$ (equal for quadratics). No $N$-step guarantee.
+\end{itemize}
+
+
+\hd{10. Constrained optimization \& Lagrange duality}
+\begin{itemize}
+\item \sub{Standard form} $\min f(x)$ s.t.\ $g(x)\le0$, $h(x)=0$. Feasible: satisfies both, $f<\infty$; strictly feasible: $g(x)<0$. $Ax\le b\iff g_i=a_i^Tx-b_i\le0$.
+\item \sub{Lagrangian} $\kr{L(x,\lambda,\gamma)=f(x)+\lambda^Tg(x)+\gamma^Th(x)}$, $\kr{\lambda\ge0}$. $\max_{\lambda\ge0,\gamma}L=f(x)$ if feasible, $+\infty$ else $\Rightarrow$ primal $=\min_x\max_{\lambda\ge0,\gamma}L$ (multipliers = adversary).
+\item \sub{Dual function} $\kr{d(\lambda,\gamma)=\inf_xL}$: \emph{always concave} (pointwise inf of functions affine in $(\lambda,\gamma)$), even if $f$ nonconvex. Dual: $\max_{\lambda\ge0,\gamma}d$.
+\item \sub{Weak duality} (always): feasible $\tilde x$, $\lambda\ge0$: $d\le L(\tilde x,\lambda,\gamma)=f(\tilde x)+\underbrace{\lambda^Tg(\tilde x)}_{\le0}+\underbrace{\gamma^Th(\tilde x)}_{=0}\le f(\tilde x)$ $\Rightarrow\kr{d^*\le p^*}$. Gap $p^*-d^*\ge0$; \sub{strong} if $=0$.
+\item \sub{Slater} $f,g_i$ convex, $h$ affine, $\exists$ strictly feasible $x$ $\Rightarrow$ strong duality.
+\item \sub{Dual recipe} (1) write $L$; (2) $\inf_x$: set $\nabla_xL=0$ if strictly convex in $x$; if linear in $x$: $\inf=-\infty$ unless coefficient $=0$ (\emph{implicit dual constraint}); norm terms: $\inf_x(\lambda\n x-v^Tx)=0$ if $\n v_*\le\lambda$, else $-\infty$; (3) substitute; (4) recover $x^*$ from step 2.
+\item \sub{Min-norm} $\min\frac12\n x^2$ s.t.\ $Ax=b$: $x=-A^T\gamma$, $d(\gamma)=-\frac12\gamma^TAA^T\gamma-b^T\gamma$ (unconstrained) $\Rightarrow\gamma^*=-(AA^T)^{-1}b$, $x^*=A^T(AA^T)^{-1}b$.
+\item \sub{LP} $\min c^Tx$ s.t.\ $Ax=b,x\ge0$: $L=c^Tx+\gamma^T(Ax-b)-\lambda^Tx$; $d=-b^T\gamma$ if $c+A^T\gamma=\lambda\ge0$ $\Rightarrow\max\,-b^T\gamma$ s.t.\ $A^T\gamma+c\ge0$ ($\nu=-\gamma$: $\max b^T\nu$ s.t.\ $A^T\nu\le c$).
+\item SVM dual (slide only): $\max\mathbf 1^T\lambda-\frac12\lambda^TK\lambda$, $0\le\lambda\le c\mathbf1$, $y^T\lambda=0$, $K=\diag(y)XX^T\diag(y)$.
+\end{itemize}
+
+\hd{11. KKT conditions}
+\begin{itemize}
+\item (1) \sub{stationarity} $\kr{\nabla f(x^*)+\sum_i\lambda_i^*\nabla g_i(x^*)+\sum_j\gamma_j^*\nabla h_j(x^*)=0}$;\ (2--3) \sub{primal feas.} $g(x^*)\le0$, $h(x^*)=0$;\ (4) \sub{dual feas.} $\lambda^*\ge0$;\ (5) \sub{compl.\ slackness} $\kr{\lambda_i^*g_i(x^*)=0}$: $g_i<0$ (inactive) $\Rightarrow\lambda_i=0$; $\lambda_i>0\Rightarrow g_i=0$ (active).
+\item \sub{When valid} necessary under a constraint qualification (e.g.\ Slater); \emph{sufficient} for convex problems ($f,g$ convex, $h$ affine). Convex + strong duality: optimal $\iff$ KKT.
+\item \sub{Recipe} stationarity $\Rightarrow x$ in terms of multipliers; split cases $\lambda_i=0$ vs.\ $g_i=0$; feasibility pins the multipliers.
+\item \sub{Ex1 eq.\ QP} $\min\frac12x^THx+g^Tx$ s.t.\ $Ax=b$: $\begin{bmatrix}H&A^T\\A&0\end{bmatrix}\!\begin{bmatrix}x^*\\\gamma^*\end{bmatrix}=\begin{bmatrix}-g\\b\end{bmatrix}$ (sufficient: Slater).
+\item \sub{Ex2 PCA} $\max x^TA^TAx$ s.t.\ $x^Tx=1$: $A^TAx=\gamma x$ $\Rightarrow$ eigenvector, objective $=\gamma$ $\Rightarrow$ top eigenvector ($v_1$ of SVD), value $\smax(A)^2$.
+\item \sub{Ex3 simplex proj.} $\min\frac12\n{x-y}^2$ s.t.\ $\mathbf1^Tx=1$, $x\ge0$: $x_i-y_i+\gamma-\mu_i=0$, $\mu_ix_i=0$, $\mu\ge0$ $\Rightarrow\kr{x_i=\max(y_i-\gamma,0)}$ ($x_i\le1$ automatic); $\gamma$ solves $\sum_i\max(y_i-\gamma,0)=1$. Sort $u=y\!\downarrow$, $\rho=\max\{j:u_j-\frac{\sum_{i\le j}u_i-1}{j}>0\}$, $\gamma=\frac{\sum_{i\le\rho}u_i-1}{\rho}$.
+\item \sub{Ex4 prox of $c\n x_\infty$} $\iff\min_{x,t}\frac12\n{x-y}^2+ct$ s.t.\ $-t\le x_i\le t$. If $\n y_1\le c$: $x^*=0$; else $x_i^*=\sign(y_i)\min(\abs{y_i},t^*)$ with $\sum_i\max(\abs{y_i}-t^*,0)=c$. ($=y-P_{\{\n\cdot_1\le c\}}(y)$.)
+\item \sub{Dual norms via KKT} $\ell_2$: $\min-z^Tx$ s.t.\ $\n x_2^2\le1$: $-z+2\lambda x=0\Rightarrow x=\frac z{2\lambda}$, $\lambda>0\Rightarrow$ active, $2\lambda=\n z_2$, value $\n z_2$. $\ell_\infty$: $-1\le x_i\le1$: $z_i=\beta_i-\gamma_i$, CS: $x_i=1\Rightarrow\gamma_i=0,z_i\ge0$; $x_i=-1\Rightarrow z_i\le0$; interior $\Rightarrow z_i=0$ $\Rightarrow x_i=\sign z_i$, value $\n z_1$.
+\end{itemize}
+
+\hd{12. Proximal methods (L11)}
+\begin{itemize}
+\item $\min f(x)+g(x)$, $f$ convex $L$-smooth, $g$ convex non-differentiable. \sub{Prox-grad / forward-backward splitting}: $z=x-t\nabla f(x)$ (forward/gradient), $x\leftarrow\prox_{g,t}(z)$ (backward/projection).
+\item \sub{Prox} $\kr{\prox_{g,t}(z)=\argmin_x\frac1{2t}\n{x-z}^2+g(x)}=\argmin_x\frac12\n{x-z}^2+t\,g(x)$; unique (strongly convex). \sub{Optimality} $\kr{x=\prox_{g,t}(z)\iff\frac{z-x}t\in\partial g(x)}$. $g=0\Rightarrow$ GD.
+\item \sub{Indicator} $g=I_\Omega$ ($0$ on $\Omega$, $\infty$ off) $\Rightarrow\kr{\prox=P_\Omega(z)}=\argmin_{x\in\Omega}\n{x-z}$: \sub{projected GD}. Constraint $\n x\le r$ $\leftrightarrow$ penalty via $L=f+\lambda(\n x-r)$.
+\item \sub{Projections} $P_\Omega(z)=\argmin_{x\in\Omega}\frac12\n{x-z}^2$.\newline \textbf{(1)} $\ell_2$ ball $\n x_2\le r$: $z\min(1,\frac r{\n z_2})$.\newline \textbf{(2)} Box/$\ell_\infty$ ball: clip $z_i$ to $[-r,r]$; box $[l,u]$: $\min(\max(z,l),u)$.\newline \textbf{(3)} $x\ge0$: $\max(z,0)$.\newline \textbf{(4)} Halfspace $a^Tx\le b$: $z-\frac{\max(a^Tz-b,0)}{\n a^2}a$.\newline \textbf{(5)} Hyperplane $a^Tx=b$: $z-\frac{a^Tz-b}{\n a^2}a$.\newline \textbf{(6)} $\{Ax=b\}$: $z-A^T(AA^T)^{-1}(Az-b)$.\newline \textbf{(7)} Simplex: see KKT Ex3.\newline \textbf{(8)} $\ell_1$ ball: $z$ if $\n z_1\le r$, else $S_\tau(z)$ with $\tau$ s.t.\ $\n{S_\tau(z)}_1=r$.\newline \textbf{Uniqueness} (closed convex $\Omega$): $\frac12\n{x-z}^2$ strictly convex $\Rightarrow$ two minimizers $x_1\ne x_2$ give $f(\frac{x_1+x_2}2)<f^*$, contradiction.\newline \textbf{Optimality:} $x^*=P_\Omega(z)\iff(z-x^*)^T(y-x^*)\le0\ \forall y\in\Omega$.
+\item \sub{In-class KKT projections (L11)} halfspace: $x=z-\lambda a$, CS: $\lambda=0$ or $\lambda=\frac{a^Tz-b}{a^Ta}>0$. $\ell_\infty$ ball as $x_i^2\le r^2$: $L=\sum\frac12(x_i-z_i)^2+\lambda_i(x_i^2-r^2)\Rightarrow x_i=\frac{z_i}{1+2\lambda_i}$; $\lambda_i=0\ (x_i=z_i)$ or $\abs{x_i}=r$ $\Rightarrow$ clip. E.g.\ $r=1$: $(-5,3)\to(-1,1)$, $(-5,-0.5)\to(-1,-0.5)$.
+\item \sub{Prox table} (weight $\lambda$, step $t$):
+$\kr{\lambda\n x_1\to S_{\lambda t}(z)_i=\sign(z_i)\max(\abs{z_i}-\lambda t,0)}$ (soft threshold);\
+$\frac\lambda2\n x_2^2\to\frac z{1+\lambda t}$ (shrink, no sparsity);\
+$\lambda\n x_2\to(1-\frac{\lambda t}{\n z_2})_+z$, $(a)_+=\max(a,0)$;\
+$\lambda\n x_\infty\to z-P_{\{\n\cdot_1\le\lambda t\}}(z)$;\
+$\lambda\n X_*\to U\,S_{\lambda t}(\Sigma)V^T$ (SVT);\
+$I_\Omega\to P_\Omega$.
+\item \sub{Soft-threshold derivation} Solve $\min_x\frac12(x-z)^2+\tau\abs x$.\newline \textbf{Answer:} $\kr{S_\tau(z)=\begin{cases}z-\tau,&z>\tau\\0,&\abs z\le\tau\\z+\tau,&z<-\tau\end{cases}}$\newline \textbf{Way A (cases on $x$):}\newline \textbf{(1)} $x>0$: $x-z+\tau=0\Rightarrow x=z-\tau$, valid iff $z>\tau$.\newline \textbf{(2)} $x<0$: $x-z-\tau=0\Rightarrow x=z+\tau$, valid iff $z<-\tau$.\newline \textbf{(3)} $x=0$: $0\in-z+\tau[-1,1]\iff\abs z\le\tau$.\newline \textbf{Way B (dual, L12):}\newline \textbf{(1)} Split $x=u$: $L=\frac12(x-z)^2+\tau\abs u+\gamma(x-u)$.\newline \textbf{(2)} $\inf_x\Rightarrow x=z-\gamma$;\ $\inf_u(\tau\abs u-\gamma u)=0$ if $\abs\gamma\le\tau$, else $-\infty$.\newline \textbf{(3)} Dual: $\min_\gamma\frac12(\gamma-z)^2$ s.t.\ $\abs\gamma\le\tau\Rightarrow\gamma^*=\text{clip}(z,-\tau,\tau)$, $x^*=z-\gamma^*=S_\tau(z)$.
+\item \sub{Subgradient} $\kr{m\in\partial f(x_0)\iff f(x)\ge f(x_0)+m^T(x-x_0)\ \forall x}$.\newline \textbf{(1)} $f$ differentiable: $\partial f=\{\nabla f\}$.\newline \textbf{(2)} $\abs x$: $\kr{\{\sign x\}}$ ($x\ne0$); $\kr{[-1,1]}$ ($x=0$).\newline \textbf{(3)} $\n x_1$: $v_i=\sign x_i$ ($x_i\ne0$); $v_i\in[-1,1]$ ($x_i=0$).\newline \textbf{(4)} $\n x_2$: $x/\n x_2$ ($x\ne0$); unit ball ($x=0$).\newline \textbf{(5)} Any norm: $\{v:\n v_*\le1,\ v^Tx=\n x\}$.\newline \textbf{Sum rule:} $\partial(f+g)=\nabla f+\partial g$ ($f$ diff.).
+\item \sub{Optimality (convex)} \zh{（凸）}\newline \textbf{(1)} $x^*$ minimizes $f$ $\iff\kr{0\in\partial f(x^*)}$ (subgradient \zh{次梯度} version of $\nabla f=0$).\newline \textbf{(2)} Composite \zh{复合} $h=f+g$ ($f$ smooth \zh{光滑}, $g$ nonsmooth): $-\nabla f(x^*)\in\partial g(x^*)\iff x^*=\prox_{g,t}(x^*-t\nabla f(x^*))$, i.e.\ $x^*$ is a fixed point \zh{不动点}: one prox-GD step does not move it.
+\item \sub{Convergence} \zh{（收敛）} $t=1/L$: $\kr{h(x_k)-h(x^*)\le\frac L{2k}\n{x_0-x^*}^2}$, same $O(1/k)$ as GD; $h(x_k)$ decreases every step (monotone \zh{单调}). Proof not tested.
+\end{itemize}
+
+\hd{13. After the cutoff (not tested)}
+\begin{itemize}
+\item \sub{LASSO} $\min\frac12\n{y-Ax}^2+\lambda\n x_1$; ISTA $=$ prox-GD: $x\leftarrow S_{\lambda t}(x-tA^T(Ax-y))$, $t\le1/\smax(A)^2$.
+\end{itemize}
+
+\columnbreak
+\hd{14. Worked templates \& pitfalls}
+\begin{itemize}
+\item \sub{T1. GD on a quadratic} $f=\frac12x^TQx-b^Tx$. When does GD converge?
+\newline \textbf{(1)} $x_{k+1}-x^*=(I-tQ)(x_k-x^*)$ (as $\nabla f=Q(x-x^*)$).
+\newline \textbf{(2)} Converges iff $\abs{1-t\lambda_i}<1\ \forall i\iff\kr{0<t<2/\lambda_{\max}}$.
+\newline \textbf{(3)} Best fixed $t=\frac2{\lambda_{\min}+\lambda_{\max}}$, error factor $\frac{\kappa-1}{\kappa+1}$/step. LS: $m=\smin(A)^2$, $L=\smax(A)^2$, $\kappa(A^TA)=\kappa(A)^2$.
+\item \sub{T2. Projection via KKT} $\min\frac12\n{x-y}^2$ s.t.\ one constraint. Steps: stationarity $\to$ case $\lambda=0$ $\to$ case active.
+\newline \textbf{Halfspace} $a^Tx\le b$:\newline \textbf{(1)} $x-y+\lambda a=0\Rightarrow x=y-\lambda a$.\newline \textbf{(2)} $\lambda=0$: $x=y$, OK if $a^Ty\le b$.\newline \textbf{(3)} Active $a^Tx=b\Rightarrow\lambda=\frac{a^Ty-b}{\n a^2}$.\newline \kr{Ans: $x=y-\frac{\max(a^Ty-b,0)}{\n a^2}a$.}
+\newline \textbf{$\ell_2$ ball} $\n x^2\le r^2$:\newline \textbf{(1)} $x-y+2\lambda x=0\Rightarrow x=\frac y{1+2\lambda}$.\newline \textbf{(2)} $\lambda=0$: $x=y$, OK if $\n y\le r$.\newline \textbf{(3)} Active $\n x=r$.\newline \kr{Ans: $x=y\min(1,\frac r{\n y})$.} Box: clip each coordinate.
+\item \sub{T3. Dual problem} Steps: \textbf{(1)} write $L$; \textbf{(2)} $\inf_xL$; \textbf{(3)} coefficient of $x$ must vanish (else $-\infty$) $\to$ dual constraint; \textbf{(4)} $\max d$.
+\newline \textbf{Ineq.\ QP} $\min\frac12x^THx+g^Tx$ s.t.\ $Ax\le b$ ($H\succ0$): $L=\frac12x^THx+g^Tx+\lambda^T(Ax-b)$ $\Rightarrow x=-H^{-1}(g+A^T\lambda)$ $\Rightarrow$ \kr{$\max_{\lambda\ge0}-\frac12(g+A^T\lambda)^TH^{-1}(g+A^T\lambda)-b^T\lambda$.}
+\newline \textbf{$\ell_1$ min} $\min\n x_1$ s.t.\ $Ax=b$: $\inf_x(\n x_1+\nu^TAx)=0$ if $\n{A^T\nu}_\infty\le1$, else $-\infty$ $\Rightarrow$ \kr{$\max-b^T\nu$ s.t.\ $\n{A^T\nu}_\infty\le1$.} Also $\min_{\n x\le1}c^Tx=-\n c_*$.
+\item \sub{T4. Newton for GLMs}
+\newline Logistic: $x^+=x-(A^TWA)^{-1}A^T(p-y)$, $p=\sigma(Ax)$, $W=\diag(p\odot(1-p))$.
+\newline Poisson: $x^+=x-(A^T\diag(\lambda)A)^{-1}A^T(\lambda-y)$, $\lambda=e^{Ax}$.
+\item \sub{T5. HW1-type proofs}
+\newline \textbf{(1)} conv$S=\bigcap$ convex supersets: ($\subseteq$) every convex $C\supseteq S$ contains all convex combos of $S$ (induction); ($\supseteq$) conv$S$ is convex and $\supseteq S$.
+\newline \textbf{(2)} $\ell_1$ ball convex: $\n{\theta x+\bar\theta y}_1\le\theta\n x_1+\bar\theta\n y_1\le r$.
+\newline \textbf{(3)} Strictly convex $\Rightarrow$ unique min: $x\ne y$ both optimal $\Rightarrow f(\frac{x+y}2)<f^*$, contradiction.
+\item \sub{T6. Small checks} Strong cvx $\Rightarrow$ PL: $\frac12\n{\nabla f}^2\ge m(f-f^*)$. Inverse BFGS: $B_{k+1}^{-1}\Delta g=\Delta x$. Descent dir.: $\nabla f^Td<0$.
+\item \sub{Pitfalls} \textbf{(1)} $\lambda\ge0$ only for inequalities; $\gamma$/$\nu$ free. \textbf{(2)} Prox weight is $\lambda t$, not $\lambda$. \textbf{(3)} Slater needs a \emph{strictly} feasible point. \textbf{(4)} Dual fn is concave even for nonconvex primal. \textbf{(5)} KKT sufficient only for convex problems. \textbf{(6)} PSD $\ne$ invertible. \textbf{(7)} $e^{Ax}$ is elementwise. \textbf{(8)} Theorem stepsize $1/L$ (quadratics: any $t<2/L$). \textbf{(9)} Compl.\ slackness is per-constraint.
+\end{itemize}
+\hd{15. Method map: how to find $x^*$}
+{\scriptsize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.4pt}%
+\noindent\begin{tabular}{|l|l|l|}\hline
+\textbf{Method} & \textbf{Update} & \textbf{Step / rate}\\\hline
+\multicolumn{3}{|l|}{\textit{Unconstrained: solve $\nabla f=0$}}\\\hline
+Closed form & $\nabla f=0$ by hand & $x^*=-P^{-1}q$\\\hline
+\kr{GD} & $x-t\nabla f$ & $t=1/L$; $O(1/k)$\\\hline
+\ + exact LS & $t=\argmin f(x-t\nabla f)$ & quad: $\frac{g^Tg}{g^TQg}$\\\hline
+\ + Armijo & shrink $t\leftarrow\beta t$ & no $L$ needed\\\hline
+\kr{Newton} & $x-(\nabla^2f)^{-1}\nabla f$ & quadratic\\\hline
+BFGS & $x-tB^{-1}\nabla f$ & superlinear\\\hline
+CG & conj.\ dirs (quad.) & $\le N$ steps\\\hline
+\multicolumn{3}{|l|}{\textit{Constrained / nonsmooth: solve KKT}}\\\hline
+\kr{KKT by hand} & cases on compl.\ slack. & projections\\\hline
+Projected GD & $P_\Omega(x-t\nabla f)$ & $t=1/L$; $O(1/k)$\\\hline
+\kr{Prox-GD} & $\prox_{tg}(x-t\nabla f)$ & $t=1/L$; $O(1/k)$\\\hline
+Dual method & $\max d$, recover $x$ & e.g.\ TV\\\hline
+\end{tabular}}
+\vfill\noindent\rule{0.4\linewidth}{0.4pt}\par\vspace{1pt}{\scriptsize\noindent$^{\kr{1}}$\,C--S = Cauchy--Schwarz: $\abs{a^Tb}\le\n a_2\n b_2$. E.g.\ $\n{(a^T(y-z))a}=\abs{a^T(y-z)}\,\n a\le\n a^2\n{y-z}\Rightarrow L=\n a^2$.\par}
+
+\end{multicols*}
+\end{document}

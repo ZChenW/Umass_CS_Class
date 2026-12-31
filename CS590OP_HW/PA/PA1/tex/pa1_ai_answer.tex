@@ -1,0 +1,134 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,parskip}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large COMPSCI 590OP --- Programming Assignment 1}\\[3pt]
+Poisson regression
+\end{center}
+
+\textbf{Setup and results.}
+I generate the data using seed 0 and the settings in the assignment ($M=200$, $N=5$).
+The objective and gradient are
+\[
+ f(x)=\sum_{i=1}^M\bigl(e^{a_i^Tx}-y_i a_i^Tx\bigr),\qquad
+ \nabla f(x)=A^T(e^{Ax}-y).
+\]
+Both methods start at zero, with \texttt{maxit=10000} and \texttt{tol=1e-15}
+for the relative objective change. Backtracking starts at step 1 and halves it until
+the Armijo condition is met. Both methods give the following estimate to six decimals:
+\[
+\widehat x=(0.274658,\ 0.273666,\ -0.246208,\ 0.238861,\ 0.147183).
+\]
+The estimate differs from the true coefficient because of Poisson sampling noise.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Method & Runtime (seconds)\\
+\midrule
+Constant step $0.01$ & 0.000399\\
+Backtracking, initial step $1$ & 0.000900\\
+\bottomrule
+\end{tabular}
+\end{center}
+Runtime was measured using \texttt{timeit}.
+
+\textbf{1. Requirement for a constant step.}
+For the seed-0 data and zero initialization, the tested steps $0.005$, $0.01$, $0.02$,
+and $0.025$ converge to nearly the same solution as backtracking, while $0.03$ and
+$0.04$ diverge. A step of $0.01$ therefore works for this experiment.
+A larger step is not always faster: $0.02$ takes 16 updates, but $0.025$ takes 40.
+
+\textbf{2. Changing the random seed.}
+I keep the original $A$ and reset the seed only before generating $x_{\rm true}$ and $y$.
+The same step $0.025$ converges for the original data and seed 4, but fails for seeds 1--3.
+The observations change the fitted exponential weights and therefore the allowable step.
+Backtracking converges for every tested seed.
+
+\begin{center}
+\begin{minipage}{0.43\linewidth}
+\centering
+Original data: fixed-step sweep\\[3pt]
+\begin{tabular}{rrl}
+\toprule
+Step & Updates & Outcome\\
+\midrule
+0.005 & 68 & Converged\\
+0.010 & 31 & Converged\\
+0.020 & 16 & Converged\\
+0.025 & 40 & Converged\\
+0.030 & 22 & Overflow\\
+0.040 & 5 & Overflow\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{0.55\linewidth}
+\centering
+Fixed step $0.025$: seed comparison\\[3pt]
+\begin{tabular}{lrl}
+\toprule
+Seed & Updates & Outcome\\
+\midrule
+Original & 40 & Converged\\
+1 & 10000 & Limit reached\\
+2 & 4 & Overflow\\
+3 & 6 & Overflow\\
+4 & 51 & Converged\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+For seed 1, the final coefficient error relative to backtracking is $0.2961$, so merely
+reaching the iteration limit is not convergence.
+
+\newpage
+\textbf{3. Divergent trajectories.}
+For the original data with step $0.04$, the objective increases from 200 to
+$2.20\times10^{11}$ by update 4, then overflows at update 5.
+The first coefficient oscillates with increasing magnitude:
+\[
+x_{1,k}:\quad 0,\ 0.6414,\ -0.5840,\ 1.6388,\ -11.9777,\ 8.38\times10^9.
+\]
+Overshooting moves the iterate into a region with much larger exponential curvature,
+making the next update even more unstable.
+
+\begin{center}
+\includegraphics[width=0.96\linewidth]{../results/divergence.pdf}
+\end{center}
+The objective plot omits its infinite endpoint, explicitly marking the overflow iteration.
+The coefficient plot uses a symmetric logarithmic scale to show both signs.
+
+\textbf{4. Dependence on initialization.}
+All four initializations give nearly the same solution, with differences below
+$3.8\times10^{-8}$. Since $A$ has full column rank, for $v\ne0$,
+$v^T\nabla^2 f(x)v=\sum_i e^{a_i^Tx}(a_i^Tv)^2>0$.
+Thus the objective is strictly convex, so its minimizer, if it exists, is unique.
+In these tests, changing the initialization changes the number of updates but not the final solution.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Initialization & Updates & $\|\widehat x-\widehat x_{\rm zero}\|_2$\\
+\midrule
+All zeros & 18 & 0\\
+All ones & 21 & $3.71\times10^{-8}$\\
+All minus ones & 21 & $1.25\times10^{-8}$\\
+Random $N(0,25)$, seed 7 & 28 & $3.66\times10^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{5. Signal recovery.}
+
+\begin{minipage}[c]{0.58\linewidth}
+I load \texttt{noisy.npz}, estimate $x$ using backtracking from zero, and reshape it
+to $40\times40$ for grayscale display. The recovered image shows the UMass logo,
+with visible noise.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.39\linewidth}
+\includegraphics[width=\linewidth]{../results/recovered.pdf}
+\end{minipage}
+
+\end{document}
