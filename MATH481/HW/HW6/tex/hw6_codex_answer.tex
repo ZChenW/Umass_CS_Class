@@ -1,0 +1,530 @@
+\input{preamble.tex}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 — Homework 6 Solutions},pdfauthor={MATH 481 study notes}}
+\raggedbottom
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\parthead}[1]{\par\smallskip\textbf{\color{ideac}#1}\enspace}
+\newcommand{\norm}[1]{\operatorname{norm}\!\left(#1\right)}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\coursefig}[2]{\begin{minipage}[c]{.615\linewidth}#1\end{minipage}\hfill
+  \raisebox{-.5\height}{\includegraphics[width=.34\textwidth]{fig/#2.png}}}
+\newcommand{\sectpage}[2]{\par\pdfbookmark[1]{#1}{#2}}
+\newcommand{\beside}[3]{\par\begin{minipage}[c]{#1\linewidth}#2\end{minipage}\hfill
+  \raisebox{-.5\height}{#3}\par}
+\newcommand{\half}{\tfrac12}
+\pdfbookmark[0]{Homework}{hw}
+\pdfbookmark[1]{1. A connected sum of two knots}{hw1}
+\hwtitle{6}
+{\small We use $V_{ij}=\lk(x_i,x_j^+)$ and $\sigma(K)=\sgn(V+V\tr)$. Write $f\doteq g$ if $f=\pm t^k g$.
+To normalize, remove the lowest power of $t$ and make the constant term positive.}
+
+\problem{1}{Homework}{(a) Draw a genus-2 Seifert surface for $K=K_1\mathbin{\#} K_2$ as a flat $D^2$ with bands attached and find an associated Seifert matrix, for $K_1=\mathrm{RH}\ 3_1$ and $K_2=4_1$.\\
+(b) Calculate the Alexander polynomial of $K$ using part (a).}
+\idea{每一对带脚交错，组成一个把手。把两对带分放在圆盘两端，跨组的环绕数都是零，行列式就能分成两个二阶行列式。}
+\centerline{\input{fig/surface1.tex}}
+Cut along the dashed arc. The two rows show the left and right boundaries separately. Red marks the next moving arc and the dashed circles mark the crossing to slide across.
+\input{fig/rh.tex}
+\input{fig/eight.tex}
+Joining the disks gives one boundary component and $1-2g=1-4$, so $g=2$. Collapsing the disk leaves the four oriented cores as a basis.
+
+Push toward us on the disk. In each pair the left band passes over the right, contributing $+1$ to both mixed crossing sums. At their intersection on the disk the right push-off adds $+1$ and the left push-off adds $-1$. Halving gives $V_{12}=V_{34}=1$ and $V_{21}=V_{43}=0$. The full twists give $-1,-1,-1,+1$ on parallel cores. Separate pairs have linking zero.
+\[
+ R=\begin{pmatrix}-1&1\\0&-1\end{pmatrix},\quad
+ F=\begin{pmatrix}-1&1\\0&1\end{pmatrix},\qquad
+ V=R\oplus F=\begin{pmatrix}-1&1&0&0\\0&-1&0&0\\0&0&-1&1\\0&0&0&1\end{pmatrix}.
+\]
+\parthead{(b) Take the block determinants.}
+\[
+ \det(V-tV\tr)=
+ \begin{vmatrix}t-1&1\\-t&t-1\end{vmatrix}
+ \begin{vmatrix}t-1&1\\-t&1-t\end{vmatrix}
+ =(t^2-t+1)(-t^2+3t-1).
+\]
+\answer{$V=R\oplus F$ above and $\Delta_K(t)=t^4-4t^3+5t^2-4t+1$.}
+
+\newpage
+\sectpage{2. A four-band surface and the cinquefoil}{hw2}
+\problem{2}{Homework}{\coursefig{(a) Show that $\partial S=K=T(2,5)$, the $(2,5)$-torus knot.\\
+(b) Find a Seifert matrix for $S$.\\
+(c) Use parts (a) and (b) to calculate $\Delta_{T(2,5)}(t)$.\\
+(d) Tell for which odd prime $p$, $T(2,5)$ is $p$-colorable.}{2}}
+\idea{先解开三处小圈。每次把红弧滑过虚圈内的交点，就能连续拉开两个二边形。}
+\input{fig/five.tex}
+The last panel closes a two-strand braid with five positive crossings, so $\partial S=T(2,5)$.
+
+\beside{.36}{\parthead{(b) Pair the cores.}
+Collapse the disk. Each basis loop has framing $-1$. Consecutive pairs give the mixed entries of Problem 1. All other pairs are separated.
+\[
+ V=\begin{pmatrix}-1&1&0&0\\0&-1&1&0\\0&0&-1&1\\0&0&0&-1\end{pmatrix}.
+\]}{\input{fig/surface2.tex}}
+\newpage\parthead{2(c) Expand the last row.}
+The subdiagonal, diagonal and superdiagonal of $V-tV\tr$ are $-t,t-1,1$.
+For the leading minors $D_j$, put $d=t-1$. Then $D_0=1$, $D_1=d$ and $D_j=dD_{j-1}+tD_{j-2}$. Thus $D_2=d^2+t$, $D_3=d^3+2td$ and
+\[
+ \det(V-tV\tr)=D_4=d^4+3td^2+t^2=(t-1)^4+3t(t-1)^2+t^2=t^4-t^3+t^2-t+1 .
+\]
+
+\parthead{(d) Test colorability.}
+At $t=-1$ each crossing gives $(2,-1,-1)$, so $p$-colorability is equivalent to $p\mid |D_4(-1)|=5$. Number the crossings from left to right. Let $x_i$ be the color of the arc over crossing $i$. Row $i$ gives $2x_i-x_{i-1}-x_{i+1}=0$ with cyclic indices.
+\beside{.69}{\small
+\[
+\setlength{\arraycolsep}{2.5pt}
+\begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5}\\
+\begin{block}{c(*{5}{c})}
+1 & 2 & -1 & 0 & 0 & -1\\
+2 & -1 & 2 & -1 & 0 & 0\\
+3 & 0 & -1 & 2 & -1 & 0\\
+4 & 0 & 0 & -1 & 2 & -1\\
+5 & -1 & 0 & 0 & -1 & 2\\
+\end{block}
+\end{blockarray}
+\ \xrightarrow{\text{reduce mod 5}}\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5}\\
+\begin{block}{c(*{5}{c})}
+ & 1 & 0 & 0 & 1 & -2\\
+ & 0 & 1 & 0 & 2 & 2\\
+ & 0 & 0 & 1 & -2 & 1\\
+ & 0 & 0 & 0 & 0 & 0\\
+ & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+}{\input{fig/colors5.tex}}
+There are two free columns, so $5^2-5=20$ colorings are nonconstant. The rows say consecutive differences agree. The colors thus form an arithmetic progression with step $h$ and $5h=0$. One example is $(0,1,2,3,4)$.
+\answer{$\partial S=T(2,5)$, with $V$ as above. $\Delta(t)=t^4-t^3+t^2-t+1$. Only $p=5$ works.}
+
+\sectpage{3. Odd twist knots}{hw3}
+\problem{3}{Homework}{\begin{minipage}[c]{.71\linewidth}{(a) Calculate $\Delta_K(t)$ for $K=T_{2n+1}$, the $(2n+1)$-twist knot, $n\in\mathbb N$, using the given genus-1 Seifert surface.\\
+(b) Tell for which odd prime $p$, $T_{2n+1}$ is $p$-colorable.\\
+(c) Calculate $\sigma(K)$ for each $K=T_{2n+1}$.}\end{minipage}\hfill\raisebox{-.5\height}{\includegraphics[width=.26\textwidth]{fig/3.png}}}
+\idea{把扣环上下两处半扭分开。两条曲线都向左经过下带 $L$，在左盘相交一次。}
+\beside{.51}{\parthead{(a) Read the strips.}
+Write $h=2n+1$. The picture shows $h=5$. Orient $U,M,L$ rightward. Their signed half-twist counts on parallel strands are $h,1,1$. The boundary strands run oppositely, giving $h+2$ negative crossings.
+
+The original blue and red loops are $x_1=x=U-L$ and $x_2=y=M-L$. Collapsing both disks gives a graph with spanning tree $L$, so these two cycles form a basis.}{\input{fig/surface3.tex}}
+Push toward us on the left disk. At their intersection $x$ heads left and $y$ up, giving $+1$ for $y^+$ and $-1$ for $x^+$. Traversing $L$ together adds $+1$ to both sums. For self-linkings use parallel copies in the strips. Thus
+\[
+ V=\tfrac12\begin{pmatrix}h+1&1+1\\1-1&1+1\end{pmatrix}
+ =\begin{pmatrix}n+1&1\\0&1\end{pmatrix},\qquad
+ \det(V-tV\tr)=\begin{vmatrix}(n+1)(1-t)&1\\-t&1-t\end{vmatrix}
+ =(n+1)(1-t)^2+t.
+\]
+\beside{.69}{\parthead{(b) Colorability.}
+We have $\det K=|\Delta_K(-1)|=4(n+1)-1=4n+3$. Thus $K$ is $p$-colorable precisely when $p\mid4n+3$.
+
+For $n=2$, let $x_i$ denote the color of the arc over crossing $i$. The vector $(0,1,2,3,4,10,5)$ gives a coloring modulo $11$. See the row reduction on p.~\pageref{checkJ}.
+\parthead{(c) Signature.}
+The leading minors of $V+V\tr=\left(\begin{smallmatrix}2n+2&1\\1&2\end{smallmatrix}\right)$ are $2n+2$ and $4n+3$. Thus the form is positive definite.}{\input{fig/colors11.tex}}
+\answer{$\Delta_{T_{2n+1}}(t)=(n+1)t^2-(2n+1)t+(n+1)$, $\ p$-colorable iff $p\mid4n+3$, and $\sigma=+2$.}
+
+\newpage
+\sectpage{4. Why the determinant of V can change}{hw4}
+\problem{4}{Homework}{(a) Demonstrate that for $V_1$ and $V_2$ Seifert matrices associated to some Seifert surfaces $S_1$ and $S_2$ for a given knot $K$, one may have $|\det V_1|\ne|\det V_2|$. That is, $|\det|$ of a Seifert matrix is not a knot invariant.\\
+(b) For your examples in part (a), check that still $\det(V_1-tV_1\tr)=\det(V_2-tV_2\tr)$ up to multiplication with some $\pm t^m$.}
+\idea{给三叶结的曲面加一个平凡把手。新增的二阶块行列式为零，但放进 Alexander 行列式后只多出一个因子 $t$。}
+\parthead{(a) Keep the boundary knot fixed.}\par
+\centerline{\input{fig/s1.tex}\qquad\input{fig/s2.tex}}
+\centerline{\makebox[55mm]{$S_1$}\qquad\makebox[117mm]{$S_2=S_1\mathbin{\natural}P$}}
+The left drawing gives $V_1=R=\left(\begin{smallmatrix}-1&1\\0&-1\end{smallmatrix}\right)$ and $|\det V_1|=1$. On the right, cut at the dashed arc. The added punctured torus $P$ has two untwisted bands. Its boundary reduces as follows.
+\input{fig/handle.tex}
+Thus $\partial S_2=3_1^{\rm RH}\mathbin{\#}U=3_1^{\rm RH}$. The basis $(\lambda,\mu)$ on $P$ has zero framings and the same mixed crossing counts as Problem 1. With the normal toward us on the disk,
+\[
+ H=
+ \begin{pmatrix}
+ \lk(\lambda,\lambda^+)&\lk(\lambda,\mu^+)\\
+ \lk(\mu,\lambda^+)&\lk(\mu,\mu^+)
+ \end{pmatrix}
+ =
+ \begin{pmatrix}0&1\\0&0\end{pmatrix}.
+\]
+The joining strip contracts to an arc. The two pairs of loops lie in disjoint balls, so the mixed blocks vanish.
+\[
+ V_2=V_1\oplus H=\begin{pmatrix}-1&1&0&0\\0&-1&0&0\\0&0&0&1\\0&0&0&0\end{pmatrix},\qquad
+ |\det V_2|=1\cdot0=0.
+\]
+
+\parthead{(b) Check both polynomials.}
+As $\det(H-tH\tr)=\left|\begin{smallmatrix}0&1\\-t&0\end{smallmatrix}\right|=t$, the block determinants are
+\[
+ \det(V_1-tV_1\tr)=(t-1)^2+t=t^2-t+1,\qquad
+ \det(V_2-tV_2\tr)=t(t^2-t+1).
+\]
+\answer{The same trefoil gives $|\det V_1|=1$ and $|\det V_2|=0$. Both Alexander determinants normalize to $t^2-t+1$.}
+
+\newpage
+\par\vbox{%
+\sectpage{5. Signature and unknotting number}{hw5}
+\problem{5}{Homework}{(a) Show that $\sigma(K_1\mathbin{\#}K_2)=\sigma(K_1)+\sigma(K_2)$.\\[2pt]
+\coursefig{(b) Let $K_n$ be the connected sum of $n$ copies of the LH trefoil as shown. Show that $u(K_n)=n$.}{5}}}
+\idea{连通和的 Seifert 矩阵可以取成分块对角矩阵。签名给出换交叉次数的下界，再在每个三叶结中各换一次，达到下界。}
+\parthead{(a) Additivity.}
+Place oriented Seifert surfaces $S_1,S_2$ in disjoint balls and join them by a narrow untwisted strip on their boundaries. The resulting surface spans $K_1\mathbin{\#}K_2$. Collapsing the strip to a connecting arc shows that the two homology bases together give a basis. Small push-offs remain in the respective balls, so every mixed linking number is zero. Consequently
+\[
+ V=\begin{pmatrix}V_1&0\\0&V_2\end{pmatrix},\qquad
+ V+V\tr=\begin{pmatrix}V_1+V_1\tr&0\\0&V_2+V_2\tr\end{pmatrix}.
+\]
+Each block contributes its eigenvalues with multiplicity, so the positive and negative counts both add.
+
+\parthead{(b) Lower bound.}
+For one left-handed trefoil the course matrix and its symmetrization are
+\[
+ V_L=\begin{pmatrix}1&0\\-1&1\end{pmatrix},\qquad
+ V_L+V_L\tr=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+\]
+The eigenvalues are $1,3$, so $\sigma(K_n)=2n$ by part (a). The course bound $2u(K)\ge|\sigma(K)|$ (weeks 6--10, p.~44) gives
+\[
+ u(K_n)\ \ge\ \frac{|\sigma(K_n)|}{2}=n .
+\]
+
+\parthead{Why one switch costs at most two in signature.}
+The oriented smoothing is unchanged by a crossing switch. In the Seifert construction only one band changes, by a full turn. Collapse the disks to vertices and the bands to edges. If that edge is a bridge, all cycles can avoid it. Otherwise choose a spanning tree avoiding it. Among the fundamental cycles formed by adding one edge to the tree, only one uses the changed band. All other curves and their push-offs avoid the little ball of the switch. Thus the forms agree on a common subspace of codimension at most one.
+
+Intersecting a positive definite subspace with that common subspace loses at most one dimension. Interchanging the two forms shows their positive indices differ by at most one, and the same holds for the negative indices. Hence $|\Delta\sigma|\le 2$ per switch. The unknot has signature zero, so $u$ switches to the unknot force $|\sigma|\le2u$.
+
+\parthead{Upper bound in the picture.}
+\input{fig/kn.tex}
+For $n=3$, switch the marked crossings $1,2,3$ in order. After each switch, R2 and R1 untie that summand while fixing its two ends. Repeating this in all $n$ summands leaves a circle, so $u(K_n)\le n$.
+\answer{Signature adds under connected sum. Here $\sigma(K_n)=2n$ and $u(K_n)=n$.}
+
+\newpage
+\sectpage{6. Mirrors and infinitely many chiral primes}{hw6}
+\problem{6}{Homework}{(a) Prove that $\sigma(K^m)=-\sigma(K)$, for $K^m$ the mirror of the knot $K$.\\*
+(\emph{Hint:} mirror a Seifert surface $S$ of $K$ in disk-band form.)\\
+(b) Conclude that any amphichiral knot $K$ has $\sigma(K)=0$. ($K$ is called amphichiral, or achiral, if $K=K^m$.)\\
+(c) Find a family of distinct prime knots with $\sigma\ne0$ to conclude that there are infinitely many chiral prime knots.}
+\idea{镜像会改变环境空间的定向，环绕数变号，正侧也会交换。第 3 题的奇数扭结都具有亏格一，用亏格可加性证素性，再用行列式区分它们。}
+\parthead{(a) Mirror the surface.}
+Let $f$ be reflection in the projection plane. Give $f(S)$ the orientation transported from $S$ and use the curves $f(x_i)$ with their transported directions. The surface orientation is transported but the ambient orientation is reversed. Thus the positive normal of $f(S)$ points to the image of the old negative side. Also, reflection switches the sign of every crossing between two components, so it negates their linking number.
+
+Translate $(x_i,x_j^-)$ to $(x_i^+,x_j)$ at fixed separation as in A3. By symmetry of linking,
+\begin{align*}
+ V^m_{ij}
+ &=\lk(f(x_i), f(x_j^-))\\
+ &=-\lk(x_i,x_j^-)=-\lk(x_i^+,x_j)\\
+ &=-\lk(x_j,x_i^+)=-V_{ji}.
+\end{align*}
+Thus $V^m=-V\tr$ and
+\[
+ V^m+(V^m)\tr=-(V+V\tr).
+\]
+Negating a real symmetric matrix interchanges the positive and negative eigenvalues in the signature count. Therefore $\sigma(K^m)=-\sigma(K)$.
+
+\parthead{(b) Amphichirality.}
+If the equivalence with the mirror also reverses the orientation of the knot, reverse the surface orientation as well. This transposes the Seifert matrix (A3) and leaves the symmetric form unchanged. In either case invariance gives
+\[
+ \sigma(K)=\sigma(K^m)=-\sigma(K),\qquad \sigma(K)=0.
+\]
+
+\parthead{(c) A family with a direct primeness proof.}
+Take $J_n=T_{2n+1}$ for $n=1,2,\ldots$ as in Problem 3.
+\begin{itemize}[leftmargin=1.5em,topsep=3pt,itemsep=4pt]
+\item \textbf{Chiral.} Each has signature $+2$. Part (b) rules out amphichirality.
+\item \textbf{Pairwise distinct.} The determinants $4n+3$ strictly increase.
+\item \textbf{Prime.} The displayed surface has genus one. Since $\det J_n>1$, the knot is nontrivial and cannot have genus zero. Thus $g(J_n)=1$. A decomposition into two nontrivial knots would imply $g(J_n)=g(K')+g(K'')\ge 1+1$ by the genus additivity theorem, a contradiction.
+\end{itemize}
+\answer{$\sigma(K^m)=-\sigma(K)$, so every amphichiral knot has signature zero. The odd twists $T_3,T_5,T_7,\ldots$ give infinitely many distinct chiral prime knots.}
+
+\par
+\newpage\pdfbookmark[0]{Additional}{add}
+\pdfbookmark[1]{A1. Three odd pretzel parameters}{a1}
+\problem{A1}{Additional}{\coursefig{(a) Find an associated Seifert matrix for the shown Seifert surface for $K=P(p,q,r)$, the pretzel knot, where $p,q,r$ are odd.\\
+(b) Calculate the Alexander polynomial of $K=P(p,q,r)$ using your work in part (a).}{a1}}
+\idea{两条曲线反向经过中间的 $q$ 带，贡献 $-q$ 个带符号的交叉。下盘还有一个交点，换推出的曲线会使这一项变号。最后检查常数项的符号以及它为零的情形。}
+\beside{.54}{\parthead{(a) Fix the signs.}
+The drawing opens the three twist boxes for $(p,q,r)=(3,-3,3)$. Positive parameters put the rising diagonal over. Take the lower normal toward us. Each odd box reverses the visible side, so the upper normal points away.
+
+Let $e_p,e_q,e_r$ denote the downward band cores. The red curves are $x_1=x=e_p-e_q$ and $x_2=y=e_q-e_r$. After collapsing the disks, the middle edge is a spanning tree and these two cycles form a basis. Odd twists exchange the two sides of each strip, so the boundary is connected and $\chi=2-3=-1$.
+
+The loops travel oppositely on $q$. At their lower intersection $x$ goes up-right and $y$ goes down-right. Pushing $y$ over $x$ adds $+1$ and pushing $x$ over $y$ adds $-1$. They are disjoint on the upper disk.}{\input{fig/pretzel.tex}}
+\[
+\begin{array}{c|rr|r}
+ \toprule
+ \text{pair}&\text{bands}&\text{lower disk}&2\lk\\\midrule
+ x,x^+&p+q&0&p+q\\
+ x,y^+&-q&1&1-q\\
+ y,x^+&-q&-1&-1-q\\
+ y,y^+&q+r&0&q+r\\\bottomrule
+\end{array}
+\qquad
+ V=\frac12\begin{pmatrix}p+q&1-q\\-1-q&q+r\end{pmatrix}.
+\]
+The entries are integers and $V_{12}-V_{21}=1$, as expected for one transverse intersection.
+
+\parthead{(b) Compute the determinant.}
+Put $D=pq+qr+rp$. Then
+\[
+ a=\det V=\frac{(p+q)(q+r)-(q^2-1)}4=\frac{D+1}4\in\mathbb Z .
+\]
+For any matrix $B=\left(\begin{smallmatrix}u&v\\w&z\end{smallmatrix}\right)$,
+\begin{align*}
+ \det(B-tB\tr)&=uz(1-t)^2-(v-tw)(w-tv)\\
+ &=(uz-vw)(1-t)^2+t(v-w)^2 .
+\end{align*}
+It follows that $f(t)=\det(V-tV\tr)=a(1-t)^2+t$. In particular $f(1)=1$ and $|f(-1)|=|D|$. Negative parameters can make $a$ negative or zero, so normalization matters.
+\answer{With $V$ above, $\Delta_K(t)\doteq a t^2+(1-2a)t+a$, where $a=(pq+qr+rp+1)/4$. The normalized answer is $\sgn(a)\,[a(1-t)^2+t]$ if $a\ne0$, and $1$ if $a=0$.}
+
+\newpage
+\sectpage{A2. Identifying J}{a2}
+\problem{A2}{Additional}{\coursefig{Identify the given knot $J$ in the knot table by (1) calculating $\Delta_J(t)$, (2) simplifying the diagram to have fewer crossings, and (3) comparing the Alexander polynomial you got against the list in (L).}{a2}}
+\idea{由两条带的半扭数求矩阵，再把十二个交叉化到七个。用 Alexander 多项式查表，用签名判手性。}
+\beside{.61}{\parthead{(1) Read the two bands.}
+Both bands twist with the backslash over, so the framings are $2/2=1$ and $6/2=3$. The left band passes over the right. With the same basis directions and normal as in Problem 1 the external core crossing is positive and the disk contributes $+1$ or $-1$.}{\input{fig/surfacej.tex}}
+\[
+ V_J=\begin{pmatrix}1&1\\0&3\end{pmatrix},\qquad
+ \det(V_J-tV_J\tr)=\begin{vmatrix}1-t&1\\-t&3(1-t)\end{vmatrix}
+ =3(1-t)^2+t=3t^2-5t+3.
+\]
+The four band feet alternate, so the surface has one boundary component and $\chi=1-2=-1$, hence genus one. Also $\det J=|\Delta_J(-1)|=11>1$. Thus $g(J)=1$ and $J$ is prime as in Problem 6.
+
+\parthead{(2) Reduce the twelve crossings.}
+\input{fig/j.tex}
+The last planar isotopy places the clasp below the five twists, just as in Problem 3 for $n=2$. All seven crossings are negative.
+
+\begin{samepage}
+\parthead{(3) Compare with Livingston, \emph{Knot Theory}, \href{https://doi.org/10.5948/UPO9781614440239.013}{Appendix 2, p.~229}.}
+Among primes with at most seven crossings the degree-two entries are
+\[
+\begin{array}{c|rrrrrr}
+ K&3_1&4_1&5_2&6_1&7_2&7_4\\\hline
+ {[t^2]}\Delta&1&1&2&2&3&4\\
+ {[t]}\Delta&-1&-3&-3&-5&-5&-7
+\end{array}
+\]
+\end{samepage}
+The constant equals the leading coefficient in each case. Only $7_2$ matches. To fix the mirror, $V_J+V_J\tr$ has leading minors $2,11$, both positive, so $\sigma(J)=+2$.
+\answer{$J$ is the all-negative $7_2=T_5$ with $\Delta_J(t)=3t^2-5t+3$ and $\sigma(J)=+2$.}
+
+\newpage
+\sectpage{A3. Switching the push-off side}{a3}
+\problem{A3}{Additional}{Let $V$ be a Seifert matrix calculated using the oriented curves $x_1,\ldots,x_{2g}$ on the Seifert surface $S$ and their push-offs $x_1^*,\ldots,x_{2g}^*$. Show that if one orients $S$ oppositely, i.e.\ if we switch the side of $S$ we regarded as the top, and thus take push-offs $x'_1,\ldots,x'_{2g}$ in that direction instead, then the new Seifert matrix we get is $V\tr$.}
+\idea{固定曲线编号与方向。将原曲线和负侧副本一起向正侧平移，保持高度差，再用环绕数的对称性。}
+\parthead{Keep the two levels separate.}
+Choose a product neighborhood of the surface with normal coordinate $s\in(-2\varepsilon,2\varepsilon)$. Write $x_i(s)$ for the copy of $x_i$ in level $s$, with its original orientation. In this notation
+\[
+ x_i=x_i(0),\qquad x_i^*=x_i(\varepsilon),\qquad x_i'=x_i(-\varepsilon).
+\]
+To compute the new entry $W_{ij}$, move both curves together for $0\le u\le1$ via
+\[
+ L_u=x_i(u\varepsilon)\ \cup\ x_j((u-1)\varepsilon).
+\]
+The levels differ by exactly $\varepsilon$, so the two components stay disjoint throughout, even at an intersection of the curves on $S$ or when $i=j$. This is an isotopy of the pair.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\foreach \y/\lab in {1/{+\varepsilon},0/{0},-1/{-\varepsilon}}{
+  \draw[dashed,black!30] (0,\y)--(10.6,\y);
+  \node[left] at (0,\y) {$\lab$};}
+\foreach \x/\y/\lab in {1.4/0/0,5.3/.5/{1/2},9.2/1/1}{
+ \draw[ideac,line width=1.6pt] (\x-.85,\y)--(\x+.85,\y) node[right,fill=white,inner sep=1.5pt] {$x_i$};
+ \draw[keyc,line width=1.6pt] (\x-.85,\y-1)--(\x+.85,\y-1) node[right,fill=white,inner sep=1.5pt] {$x_j$};
+ \node[below] at (\x,-1.15) {$u=\lab$};}
+\foreach \x/\y in {2.9/0,6.8/.5}{
+ \draw[->,ideac] (\x,\y+.08)--++(1.25,.35);
+ \draw[->,keyc] (\x,\y-.92)--++(1.25,.35);}
+\end{tikzpicture}
+\end{center}
+At $u=0$ the second curve is pushed down. At $u=1$ the first is pushed up. By isotopy and symmetry of linking,
+\[
+ W_{ij}=\lk(x_i(0),x_j(-\varepsilon))
+ =\lk(x_i(\varepsilon),x_j(0))
+ =\lk(x_j(0),x_i(\varepsilon))=V_{ji}.
+\]
+
+\parthead{Check on the invariants.}
+For example, the trefoil matrix becomes $R\tr=\left(\begin{smallmatrix}-1&0\\1&-1\end{smallmatrix}\right)$. In general $W+W\tr=V+V\tr$ and $W-tW\tr=(V-tV\tr)\tr$, preserving both signature and Alexander determinant.
+\answer{Reversing the chosen side of $S$ with the oriented basis fixed gives $W=V\tr$.}
+
+\newpage
+\par\vbox{%
+\sectpage{A4. A recurrence for the two-strand torus family}{a4}
+\problem{A4}{Additional}{\begin{minipage}[c]{.75\linewidth}Calculate $\Delta_K(t)$ for $K=T(2,2m+1)$, the torus knot, $m\in\mathbb N$, using the given Seifert surface.\end{minipage}\hfill
+  \raisebox{-.5\height}{\includegraphics[width=.21\textwidth]{fig/a4.png}}}}
+\idea{相邻两带给一条回路，共 $2m$ 条。将三对角行列式沿末行展开，先求递推通式，再代入偶数阶。}
+\parthead{Choose a basis on the given surface.}
+Write $N=2m+1$ and number the bands $B_1,\ldots,B_N$ from left to right. Their boundary is the positive two-braid closure with $N$ crossings. Since $N$ is odd it is a knot. The surface has two disks and $N$ strips, so $1-2g=2-N$ and $g=m$.
+
+\beside{.43}{The drawing shows $m=2$. Orient each band downward. The indicated cycles $x_i=e_i-e_{i+1}$ form a basis for every $m$. Indeed, after collapsing the disks a cycle is a vector $(a_1,\ldots,a_N)$ with $\sum a_i=0$. Its unique coefficient on $x_i$ is $a_1+\cdots+a_i$.}{\input{fig/torus.tex}}
+
+\parthead{Count the linkings.}
+Choose the lower disk's normal toward us. Each backslash-over twist has sign $+1$ on the oppositely directed boundary edges and $-1$ on parallel copies of the core. Each loop has two such twists, giving $V_{ii}=-1$. Neighbors travel oppositely in the shared band, contributing $+1$ to the crossing sum. As in A1, the lower disk contributes $+1$ when the right loop is pushed off and $-1$ when the left is pushed off. Non-neighbors can be separated. Thus $V$ has diagonal $-1$, superdiagonal $1$ and all other entries zero.
+
+\parthead{Solve the determinant recurrence.}
+Put $D_0=1$ (the disk case $m=0$). For $1\le j\le 2m$ take $D_j$ to be the leading minor of order $j$ in
+\[
+ V-tV\tr=\begin{pmatrix}
+ t-1&1&&&\\
+ -t&t-1&1&&\\
+ &\ddots&\ddots&\ddots&\\
+ &&-t&t-1&1\\
+ &&&-t&t-1
+ \end{pmatrix}_{2m\times2m}.
+\]
+The last diagonal term gives $(t-1)D_{j-1}$. The entry $-t$ has negative cofactor sign and leaves a minor with a single $1$ in its last column. Hence
+\[
+ D_1=t-1,\qquad D_j=(t-1)D_{j-1}+tD_{j-2}.
+\]
+Equivalently $D_j+D_{j-1}=t(D_{j-1}+D_{j-2})$. Since $D_1+D_0=t$, induction gives $D_j+D_{j-1}=t^j$. Subtracting the preceding determinant at each step yields $D_j=t^j-t^{j-1}+\cdots+(-1)^j$. For $j=2m$ its constant is $1$.
+\answer{$\displaystyle\Delta_{T(2,2m+1)}(t)=\sum_{k=0}^{2m}(-1)^k t^k
+=\frac{t^{2m+1}+1}{t+1}$. For $m=2$ this recovers Problem 2.}
+
+\newpage
+\sectpage{A5. Even degree}{a5}
+\problem{A5}{Additional}{Prove that the normalized Alexander polynomial $\Delta_K(t)$ of any knot has even degree.\\*
+\emph{Hint.} First show that $\Delta_K(1)$ is always odd and then use the symmetry $\Delta_K(t^{-1})=\Delta_K(t)$.}
+\idea{先由交叉配对得到 $\Delta_K(1)=\pm1$。普通多项式的对称性要带上 $t^d$，若次数 $d$ 为奇数，所有系数就能配对，代入 $1$ 得偶数。}
+\parthead{Odd value at one.}
+For a genus-$g$ surface let $f(t)=\det(V-tV\tr)$. The matrix $V-V\tr$ is the oriented intersection form up to an overall sign. Indeed, A3 gives $V_{ji}=\lk(x_i,x_j^-)$. Moving $x_j^-$ to $x_j^+$ changes the linking with $x_i$ once by $\pm1$ at each transverse intersection, with the local intersection sign up to a fixed convention. This gives the claimed difference for distinct basis curves in transverse position. Both forms vanish on the diagonal.
+
+Choose a pair intersecting once on each handle, disjoint from the other pairs. This basis gives $g$ blocks $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ up to signs. The determinant is $1$ in every integral basis since a basis change multiplies it by $(\pm1)^2$. Thus $f(1)=1$ and $\Delta_K(1)=\pm1$. For a disk the empty determinant is $1$.
+
+\parthead{Pair the coefficients.}
+Transposition and the even matrix size give
+\[
+ f(t)=\det(V\tr-tV)=(-t)^{2g}\det(V-t^{-1}V\tr)=t^{2g}f(t^{-1}).
+\]
+Write $f(t)=\pm t^s\Delta_K(t)$ with $\Delta_K(t)=\sum_{k=0}^d a_k t^k$, $a_0>0$ and $a_d\ne0$. Substitution gives
+\[
+  \Delta_K(t)=t^{2g-2s}\Delta_K(t^{-1}).
+\]
+The right side has top power $t^{2g-2s}$ since $a_0\ne0$, so $d=2(g-s)$, which is even. This also makes the hint's symmetry precise, namely $\Delta_K(t)=t^d\Delta_K(t^{-1})$ or $a_k=a_{d-k}$.
+
+The hint reaches the same conclusion from the symmetry $a_k=a_{d-k}$ and the odd value alone. If $d$ were odd, all coefficients would pair off and $\Delta_K(1)=2\sum_{k=0}^{(d-1)/2}a_k$ would be even, contradicting $\Delta_K(1)=\pm1$.
+\answer{$d=\deg\Delta_K$ is even. The centered form $t^{-d/2}\Delta_K(t)$ is invariant under $t\mapsto t^{-1}$.}
+
+\par\vbox{%
+\pdfbookmark[1]{A6. Genus bounds}{a6}
+\problem{A6}{Additional}{Prove that $\deg\Delta_K(t)\le 2g(K)$ and $|\sigma(K)|\le 2g(K)$.}
+\idea{直接选最小亏格曲面。行列式每项最多有 $2g$ 个一次因子，对称矩阵也只有 $2g$ 个特征值。}
+\par}
+Take a genus-minimizing Seifert surface and put $g=g(K)$. Its matrix $V$ has size $2g$.
+Every entry of $V-tV\tr$ has degree at most one when nonzero. Each term in the determinant is a product of $2g$ entries, so the determinant has degree at most $2g$. By A5 it is nonzero. Removing a power of $t$ to normalize cannot increase the degree.
+
+The real symmetric matrix $V+V\tr$ has $2g$ real eigenvalues counted with multiplicity. If $n_+$ are positive and $n_-$ negative, then $|\sigma(K)|=|n_+-n_-|\le n_++n_-\le2g$. Both arguments include $g=0$.
+\answer{Both bounds can be written as $\max\{\deg\Delta_K(t),|\sigma(K)|\}\le2g(K)$.}
+
+\newpage
+\pdfbookmark[0]{Checks}{checks}
+\label{checkJ}
+\parthead{Check of A2 and Problem 3(b).}
+Panel (8) of A2 shows $J=T_5$, the case $n=2$ of Problem 3. Number the twists $1$--$5$ from left to right and the clasp crossings $6,7$ from top to bottom. Arc $x_i$ passes over crossing $i$. Follow the arrow on $x_7$ to read the incoming and outgoing under-arcs.
+\par\medskip
+\centerline{\raisebox{-.5\height}{\input{fig/colors11.tex}}\qquad
+$\renewcommand{\arraystretch}{1.16}
+\begin{array}{c|ccccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\hline
+\text{sign} & - & - & - & - & - & - & -\\
+\text{over} & x_1 & x_2 & x_3 & x_4 & x_5 & x_6 & x_7\\
+\text{in} & x_2 & x_1 & x_4 & x_3 & x_7 & x_5 & x_6\\
+\text{out} & x_6 & x_3 & x_2 & x_5 & x_4 & x_7 & x_1\\
+\end{array}$}
+\parthead{Alexander matrix.}
+Every crossing is negative. With $s=1-t$, row $i$ has $(s,t,-1)$ in the over, in and out columns. For instance, row $1$ has $s$ in $x_1$, $t$ in $x_2$ and $-1$ in $x_6$.
+\[
+\setlength{\arraycolsep}{3pt}
+M=\ \begin{blockarray}{c*{7}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\begin{block}{c(*{7}{c})}
+1 & s & t & 0 & 0 & 0 & -1 & 0\\
+2 & t & s & -1 & 0 & 0 & 0 & 0\\
+3 & 0 & -1 & s & t & 0 & 0 & 0\\
+4 & 0 & 0 & t & s & -1 & 0 & 0\\
+5 & 0 & 0 & 0 & -1 & s & 0 & t\\
+6 & 0 & 0 & 0 & 0 & t & s & -1\\
+7 & -1 & 0 & 0 & 0 & 0 & t & s\\
+\end{block}
+\end{blockarray}
+\]
+\parthead{Determinant.}
+Delete row $1$ and column $x_5$ to get $M''$. Then $\Delta_J\doteq\det M''$. Write $C_j$ for the column of $x_j$ throughout. In each indicated row use the column containing $-1$ to clear the other entries. Each column addition preserves the determinant. Expand along the cleared row before proceeding. Only the sign can change.
+\[
+\setlength{\arraycolsep}{3pt}
+\text{row 3}\quad C_3\leftarrow C_3+s\,C_2,\quad C_4\leftarrow C_4+t\,C_2
+\qquad \text{row 5}\quad C_7\leftarrow C_7+t\,C_4
+\qquad \text{row 6}\quad C_6\leftarrow C_6+s\,C_7.
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+M''=\ \begin{blockarray}{c*{6}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{6} & x_{7}\\
+\begin{block}{c(*{6}{c})}
+2 & t & s & -1 & 0 & 0 & 0\\
+3 & 0 & -1 & s & t & 0 & 0\\
+4 & 0 & 0 & t & s & 0 & 0\\
+5 & 0 & 0 & 0 & -1 & 0 & t\\
+6 & 0 & 0 & 0 & 0 & s & -1\\
+7 & -1 & 0 & 0 & 0 & t & s\\
+\end{block}
+\end{blockarray}
+\xrightarrow{\text{row 3}}\begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{3} & x_{4} & x_{6} & x_{7}\\
+\begin{block}{c(*{5}{c})}
+2 & t & s^{2}-1 & st & 0 & 0\\
+4 & 0 & t & s & 0 & 0\\
+5 & 0 & 0 & -1 & 0 & t\\
+6 & 0 & 0 & 0 & s & -1\\
+7 & -1 & 0 & 0 & t & s\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\xrightarrow{\text{row 5}}\begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{3} & x_{6} & x_{7}\\
+\begin{block}{c(*{4}{c})}
+2 & t & s^{2}-1 & 0 & st^{2}\\
+4 & 0 & t & 0 & st\\
+6 & 0 & 0 & s & -1\\
+7 & -1 & 0 & t & s\\
+\end{block}
+\end{blockarray}
+\xrightarrow{\text{row 6}}\begin{blockarray}{c*{3}{c}}
+ & x_{1} & x_{3} & x_{6}\\
+\begin{block}{c(*{3}{c})}
+2 & t & s^{2}-1 & s^{2}t^{2}\\
+4 & 0 & t & s^{2}t\\
+7 & -1 & 0 & s^{2}+t\\
+\end{block}
+\end{blockarray}
+\]
+The three expansions contribute factors $-1,-1,+1$. Expand the last determinant along its bottom row (use $s+t=1$ to get $1-s^2+t^2=2t$).
+\[
+\begin{aligned}
+ \det M''&=-\big[(s^2-1)s^2t-t\cdot s^2t^2\big]+(s^2+t)t^2\\
+ &=s^2t(1-s^2+t^2)+(s^2+t)t^2=t^2(3s^2+t).
+\end{aligned}
+\]
+Substitute $s=1-t$ and remove the factor $t^2$. This gives $\Delta_J(t)=3(1-t)^2+t=3t^2-5t+3$ and $|\Delta_J(-1)|=11$, as before.
+\parthead{Coloring modulo $11$.} Put $t=-1$ in the full matrix and row reduce modulo $11$.
+\[
+\setlength{\arraycolsep}{3pt}
+M(-1)=\ \begin{blockarray}{c*{7}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\begin{block}{c(*{7}{c})}
+1 & 2 & -1 & 0 & 0 & 0 & -1 & 0\\
+2 & -1 & 2 & -1 & 0 & 0 & 0 & 0\\
+3 & 0 & -1 & 2 & -1 & 0 & 0 & 0\\
+4 & 0 & 0 & -1 & 2 & -1 & 0 & 0\\
+5 & 0 & 0 & 0 & -1 & 2 & 0 & -1\\
+6 & 0 & 0 & 0 & 0 & -1 & 2 & -1\\
+7 & -1 & 0 & 0 & 0 & 0 & -1 & 2\\
+\end{block}
+\end{blockarray}
+\ \xrightarrow{\text{reduce mod 11}}\ \begin{blockarray}{c*{7}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\begin{block}{c(*{7}{c})}
+ & 1 & 0 & 0 & 0 & 0 & 1 & -2\\
+ & 0 & 1 & 0 & 0 & 0 & 3 & -4\\
+ & 0 & 0 & 1 & 0 & 0 & 5 & 5\\
+ & 0 & 0 & 0 & 1 & 0 & -4 & 3\\
+ & 0 & 0 & 0 & 0 & 1 & -2 & 1\\
+ & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+ & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+There are five pivots and two free columns. The vector $(0,1,2,3,4,10,5)^{\mathsf T}$ from Problem 3(b) gives zero in every row modulo $11$. Its entries are not all equal.
+\end{document}

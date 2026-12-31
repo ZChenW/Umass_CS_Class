@@ -1,0 +1,364 @@
+% Chinese version of hw5_solution.tex (2026-12-18). If the English file changes, update this file too.
+\input{preamble.tex}
+% --- Chinese labels (same layout and colors as the preamble) ---
+\renewcommand{\hwtitle}[1]{%
+  \begin{center}
+  {\Large MATH 481 作业 #1 解答（中文版）}\\[2pt]
+  Knot Theory · UMass Amherst · 2026 秋
+  \end{center}}
+\renewcommand{\problem}[3]{%
+  \par\bigskip\noindent\color{black}\textbf{第 #1 题}（#2）\labelgap #3\par
+  \smallskip\color{sol}}
+\renewcommand{\answer}[1]{\par\smallskip\noindent\textbf{答案.}\labelgap #1\par}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 作业 5 解答（中文版）},pdfauthor={MATH 481}}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\step}[1]{\par\smallskip{\color{ideac}\bfseries #1}\par\nobreak}
+\newcommand{\cont}[1]{\noindent{\large\bfseries #1}\par\smallskip}
+\newcommand{\RP}{\mathbb{RP}^{2}}
+\newcommand{\Kb}{\mathrm{Kb}}
+\newcommand{\gen}[1]{\Sigma_{#1}^{1}}
+\newcommand{\non}[1]{N_{#1}^{1}}
+\hwtitle{5}
+\pdfbookmark[1]{1  六边形的三角剖分}{problem1}
+\problem{1}{Homework}{设 $S_1,S_2$ 是如下的 polyhedral surface（多面体曲面）
+\par\centerline{\includegraphics[width=.35\textwidth]{fig/hexagons.png}}
+证明：
+\begin{enumerate}[label=\textup{(\alph*)},nosep,leftmargin=1.9em]
+\item 在所给的三角剖分下，$S_1$ 与 $S_2$ 之间不存在 combinatorial homeomorphism（组合同胚），
+\item 把所给的三角剖分细分之后，它们之间仍然存在同胚。
+\end{enumerate}}
+\idea{先比较每个顶点连出的边数。再把两个六边形按顶点对齐，只需在中间四边形的两条对角线交点处加一个顶点。}
+
+在每张图中，从左上角开始顺时针把六个顶点标为 $A,B,C,D,E,F$。边界边构成同一个 6-圈（six-cycle）。内部的边是
+\[
+ S_1:\quad BF,\ BD,\ BE
+ \qquad\qquad S_2:\quad BF,\ BD,\ FD.
+\]
+\step{(a) 顶点上的障碍}
+每个顶点已经有两条边界边。再加上三条对角线的关联数，得到
+\[
+\begin{array}{c|rrrrrr}
+  & A&B&C&D&E&F\\\hline
+ S_1 &2&5&2&3&3&3\\
+ S_2 &2&4&2&4&2&4
+\end{array}
+\]
+保持三角形的顶点双射（双向）会保持边，因此也保持顶点的度数。$S_1$ 中度数为 5 的顶点 $B$ 在 $S_2$ 中没有可能的像。
+
+\step{(b) 公共细分}
+\begin{minipage}[c]{.32\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.02,thick]
+\foreach \n/\a in {A/120,B/60,C/0,D/-60,E/-120,F/180}{
+ \coordinate (\n) at (\a:1.75);
+ \node at (\a:2.05) {$\n$};}
+\draw (A)--(B)--(C)--(D)--(E)--(F)--cycle (F)--(B)--(D);
+\coordinate (P) at (-0.4375,-0.75777);
+\draw[ideac] (E)--(B);
+\draw[keyc] (F)--(D);
+\fill (P) circle(1.7pt) node[above=4pt,xshift=-3pt] {$P$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.65\linewidth}
+把两个抽象的六边形实现在同一个凸六边形上。在四边形 $FBDE$ 中，令 $P=BE\cap FD$。
+\begin{itemize}[nosep,leftmargin=1.3em]
+\item 在 $S_1$ 中，在 $P$ 处把 $BE$ 分成两段，并把 $P$ 与 $F,D$ 相连。
+\item 在 $S_2$ 中，在 $P$ 处把 $FD$ 分成两段，并把 $P$ 与 $B,E$ 相连。
+\end{itemize}
+这样两边的三角形列表完全一致：
+\[
+ ABF,\ BCD,\ BFP,\ BPD,\ DPE,\ EPF.
+\]
+\end{minipage}
+
+把每个顶点映到同名顶点，并在每个三角形上仿射延拓。相邻三角形上的延拓在公共边上一致，因为它们在端点处取值相同。因此这些映射粘成一个连续映射，反向的对应给出它的连续逆映射。
+\answer{原来的三角剖分的度数多重集不同。在两条不同的对角线上各加一个新顶点后，两个细分同构，于是 $S_1\cong S_2$。}
+
+\clearpage
+
+\pdfbookmark[1]{2  圆盘与带的模型}{problem2}
+\problem{2}{Homework}{证明：任何 $\partial S\ne\varnothing$ 的连通曲面 $S$ 都同胚于下列曲面之一。
+\par\centerline{\includegraphics[width=.35\textwidth]{fig/orientable.png}\qquad
+\includegraphics[width=.35\textwidth]{fig/nonorientable.png}}
+\emph{提示.} 用曲面分类定理，以及 disk-and-band decomposition（盘与带分解）来计算 Euler characteristic。}
+\idea{红色短线标出下一条带的两个接脚。先看上面的带怎样改变边界，再把下方的平带逐条接上。}
+\input{fig/models.tex}
+
+从一个边界圆上挖掉两个接合区间，剩下两段弧。不扭转的接合把它们分别封闭。连接不同圆的带把两个圆并成一个。在一个圆上加半扭转，则把被切开的两段弧重新接成一个圆，并给出一个 Möbius 带，外加盘里的一条带形区域。
+
+\textbf{上排.} 带 $A$ 把 $B$ 的两个接脚分到不同的圆上，所以 $B$ 又把它们重新连起来。两条带都沿用盘的定向。在边缘的 $g$ 个互不相交的区块上重复这对交错的带，就得到 $\gen{g}$。
+
+\textbf{下排.} 每个 $X_i$ 带有一个半扭转。接上 $k\ge1$ 条这样的带后，曲面不可定向，且仍只有一个边界圆，得到 $\non{k}$。
+
+\input{fig/families.tex}
+无论哪一排，每条下方的带 $F_i$ 的两脚都连续地落在主圆上，并分出一个新的边界圆。接上 $b-1$ 条这样的带。由于每条带的两个接合区间本来就在，所以每条带对 $\chi$ 的贡献是 $1-2=-1$。于是两种情形下的计数分别为
+\[
+ 1-2g-(b-1)=2-2g-b,\qquad 1-k-(b-1)=2-k-b.
+\]
+给紧致连通曲面的 $b$ 个边界圆各补上一个盘，$\chi$ 增加 $b$，且保持可定向性。因此由闭曲面分类定理，原曲面由其可定向性、$b$ 和 $\chi$ 完全确定。
+\answer{这两种模型对每个 $b\ge1$ 实现了所有的 $\Sigma_g^b$（$g\ge0$）和 $N_k^b$（$k\ge1$）。}
+
+\clearpage
+
+\pdfbookmark[1]{3  棋盘曲面}{problem3}
+\problem{3}{Homework}{对 (Livingston) 中每个至多 6 个 crossing 的 knot diagram，构造它的两个 checkerboard surface（棋盘曲面），并判断它们是 $\Sigma_g^1$ 还是 $N_k^1$。
+
+（这里允许你构造课上讲过的“外侧”棋盘曲面。）}
+\idea{每块灰色区域是一张盘，深灰色标出半扭带。穿过带子就要翻面，试给两端的盘标上相反的符号。}
+\input{fig/checkerboards.tex}
+
+每一对图把 $S^2$ 上互补的区域涂上阴影。伸出结之外的灰色区域包含无穷远点。计数的量是：盘数 $d$、带数 $e$、边界圆数 $b$。每条带都沿着标明的上穿方向，所以边界就是原来的结。
+
+盘的法向可以一致选取，当且仅当每条带连接的两张盘符号相反。在每张没有标符号的图中，虚线圆盘构成由带连成的奇圈，所以符号会冲突。由 $b=1$ 和 $\chi=d-e$，就得到上面的标记。
+\answer{标了符号的曲面类型为 $\gen{(1-d+e)/2}$，虚线的曲面类型为 $\non{1-d+e}$。}
+
+{\small 由 flyping theorem，素结的既约交错图之间只差若干次 flype。每次 flype 对盘图作 Whitney 扭转，保持顶点数和圈。镜像保持区域不变，所以这些类型在差一个镜像和颜色互换的意义下成立。}
+
+\clearpage
+
+\pdfbookmark[1]{4  至多六个交叉的结的亏格}{problem4}
+\problem{4}{Homework}{对 alternating knot diagram（交错结图）应用 Seifert algorithm，所得曲面 $S$ 满足 $g(S)=g(K)$。利用这一事实，计算每个至多 6 个 crossing 的结的 genus（亏格）。}
+\idea{沿箭头把每个交叉平滑成两段同向的弧（红色）。数出圈数 $s$，再把 $s$ 张盘用原来的 $c$ 条带接起来。}
+\input{fig/seifert.tex}
+
+嵌套的圆在不同高度上围出盘。把带重新接上，得到一个连通的有向曲面，它只有一个边界分支。所以 $1-2g(S)=s-c$，再由交错性得 $g(K)=g(S)=(c+1-s)/2$。取镜像不改变平滑方式。
+
+\step{composite knot（合成结）}
+\href{https://mathworld.wolfram.com/CompositeKnot.html}{合成结的小交叉表}中，再加上 granny knot $3_1\#3_1$ 和 square knot $3_1\#\overline{3_1}$（差一个镜像）。把两个交错的三叶结图沿某些弧接起来，弧的选法要使得接缝处上下穿越仍然交替。这把两个平滑后的圆合并成一个。因此对每个都有 $c=6$，$s=2+2-1=3$，$g=(7-3)/2=2$。
+\answer{$g(U)=0$。亏格为 1 的有 $3_1,4_1,5_2,6_1$。亏格为 2 的有 $5_1,6_2,6_3$ 以及两个三叶结的和。所有镜像的亏格相同。}
+\clearpage
+
+\pdfbookmark[1]{5  twist knot}{problem5}
+\problem{5}{Homework}{证明：对任何 twist knot $T_n\ne U$，有 $g(T_n)=1$。
+
+\emph{提示.} 必要时调整标准图。}
+\idea{把讲义第 20 页的扭转盒展开。先消去零扭转图中的两个小圈，再对正整数 $n$ 按奇偶性观察扣环的平滑方式。}
+\input{fig/zero.tex}
+
+当 $n\ge1$ 时，扣环（clasp）使每条线回到自己那一侧。穿过这一排的方向相反，所以 $n-1$ 个空隙中每一个都封闭成一个圆。
+\input{fig/twists.tex}
+
+$n$ 为奇数时，两条线穿过扣环时都指向下，于是两侧各得到一个圆。$n$ 为偶数时，有一条指向上，于是扣环给出一个小圆套在一个大圆里面。因此两种情形都有 $s=(n-1)+2=n+1$。
+\answer{取 $c=n+2$，曲面的亏格是 $(c+1-s)/2=1$。只有 unknot 围成盘，所以只要 $T_n\ne U$，就有 $g(T_n)=1$。}
+
+\pdfbookmark[1]{6  Seifert 圈与交叉数}{problem6}
+\problem{6}{Homework}{设 $D$ 是结 $K$ 的有向图，有 $c$ 个 crossing 和 $s$ 个 Seifert circle。
+
+(a) 证明：若 $K\ne U$，则 $s\ge2$。
+
+(b) 推出对任意 $K\ne U$，有 $c(K)\ge2g(K)+1$。}
+\idea{同一交叉平滑出的两段弧平行同向。若属于同一条简单闭曲线，中间的窄条区域会同时在圈内和圈外。最后取交叉数最少的图。}
+
+\textbf{(a)} 没有 crossing 的图围成平面上的盘，所以 $D$ 必有 crossing。在它的一个小圆盘内，两个进入的端点是相邻的。平滑之后，这两段局部的弧因此可以画成平行且指向相同的方向。它们之间的开条带位于一条弧的右侧、另一条弧的左侧。
+
+如果这两段弧属于同一个有向 Seifert circle $C$，那么 Jordan 曲线 $C$ 的内部沿 $C$ 始终在同一侧。这时条带会同时与内部和外部相交。这是不可能的，因为条带连通且不碰到 $C$。所以这两段弧在不同的圆上。
+
+\textbf{(b)} 取 $D$ 使 $c=c(K)$。它的 algorithm surface $S$ 满足 $g(S)\ge g(K)$。由 (a)，
+\[
+ c(K)=2g(S)+s-1\ \ge\ 2g(K)+2-1.
+\]
+\answer{对 $K\ne U$，有 $s\ge2$ 且 $c(K)\ge2g(K)+1$。不需要交错性。}
+
+\clearpage
+
+\pdfbookmark[1]{A1  曲面恒等式的三种证明}{problemA1}
+\problem{A1}{Additional}{证明 $T^2\#\RP\cong\Kb\#\RP$，分别用
+
+(a) 曲面分类定理，
+
+(b) cut-paste（剪贴）论证，描述一个作为同胚的连续映射，
+
+(c) 三角剖分与 combinatorial homeomorphism。}
+\idea{找一个公共六边形。沿两条不同的对角线分别剪开，再按箭头粘回，就得到两种连通和。把两条切线同时画上，细分后还能直接给出顶点对应。}
+
+\textbf{(a) 分类定理.} 两个连通和都是闭的、连通的、不可定向的，因为去掉一个盘的射影平面含有一个 Möbius 带。环面和 Klein 瓶的 $\chi=0$，且 $\chi(\RP)=1$。去掉两个开盘并沿圆粘合，对两个和都有 $\chi=0+1-2=-1$。由 $2-k=-1$，两者都是 $N_3$。
+
+\step{(b) 显式的剪贴映射}
+沿边界读多边形的边，相同字母的边按箭头配对粘合。上划线表示反转箭头。对一个字 $P$，$\overline P$ 表示把顺序和所有箭头都反过来。变换
+\[
+                 d\,P\,d\,Q \quad\longleftrightarrow\quad z\,z\,\overline P\,Q
+\]
+从第一个 $d$ 的起点剪到第二个的起点，把这条对角线记为 $z$。两块读作 $dP\bar z$ 和 $zdQ$。把第一块翻过来，读作 $z\overline P\bar d$，再按箭头方向粘合两条 $d$ 边。外侧的字是 $z\overline P Qz$，它是所述字的一个循环移位。
+
+\begin{minipage}[c]{.29\linewidth}
+\centering
+\begin{tikzpicture}[scale=.94,thick]
+\foreach \i in {0,...,5}{
+ \coordinate (v\i) at ({180-60*\i}:1.65);
+ \node at ({180-60*\i}:2.01) {\small$v_{\i}$};}
+\draw (v0)--node[above left]{$x$}(v1)--node[above]{$\bar b$}(v2)--node[above right]{$\bar a$}(v3)--node[below right]{$x$}(v4)--node[below]{$\bar a$}(v5)--node[below left]{$\bar b$}(v0);
+\coordinate (o) at (-.825,0);
+\draw[gray,dashed] (v2)--(o)--(v4);
+\draw[ideac] (v0)--(v3);
+\draw[keyc] (v1)--(v5);
+\fill (o) circle(1.5pt) node[above=14pt,xshift=6pt,inner sep=1pt]{$O$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.685\linewidth}
+从公共的字 $W=x\bar b\bar a x\bar a\bar b$ 出发。对重复的边的两种选择给出
+\[
+\begin{array}{c|ccl}
+ \text{Cut}&d&P&\text{New word}\\\hline
+ \color{ideac}v_0v_3&x&\bar b\bar a&cc\,ab\bar a\bar b\\
+ \color{keyc}v_1v_5&\bar b&\bar a x\bar a&yy\,a\bar x a x
+\end{array}
+\]
+第二行从 $v_1$ 开始读，把 $\bar b$ 当作 $d$。重复的那一对给出 $\RP$。剩下的四边形在第一行给出 $T^2$，在第二行给出 $\Kb$（有一对对边方向相反）。
+\end{minipage}
+
+为了说明这些块为什么可以拼接，在每个因子上挖一个小盘，使它只碰到多边形的一个角，其余部分在多边形内部。在那个角处剪开，会多出一条自由边，沿着洞的边缘走。按原来的配对粘合之后，它的两个端点重合。把两条自由边粘起来，就把两个多边形连起来，恰好留下前后相接的两个边界字。
+
+设 $q_L,q_R$ 通过这些分块的移动，把 $W$ 的商空间送到两个新的商空间。每个映射都连续，这是由两个闭块上的 pasting 得到的，因为被切开的边在商空间里逐点重新粘合。把移动倒过来，得到它们的连续逆映射。所需要的映射是 $q_R q_L^{-1}$。
+
+\textbf{(c) 顶点映射.} 取 $O=v_0v_3\cap v_1v_5$，使用六个扇形 $Ov_i v_{i+1}$（下标模 6）。两条切线都是边的并。用 $q_L$ 和 $q_R$ 搬运这些带标号的扇形。在商空间里六个旧角点重合，所以作两次重心细分（barycentric subdivision）。第一次细分之后，每个小三角形的顶点类型各不相同（顶点、边的中心、面的中心），且嵌入。第二次细分之后，单形是这些嵌入的面所成的链，由它们的顶点唯一确定。这就给出真正的三角剖分。把对应的第一次细分的面的中心配对，包括顶点本身。这个双射在两个方向上都保持所有包含链，因此保持所有三角形。
+\answer{两个曲面都是 $N_3$。映射 $q_Rq_L^{-1}$ 在公共细分上是 simplicial（单纯）映射。}
+
+\clearpage
+
+\pdfbookmark[1]{A2  两种颜色的 Euler characteristic}{problemA2}
+\problem{A2}{Additional}{给定一个 knot diagram $D$，把区域按棋盘方式染成黑白两色。设 $b$ 为黑色区域数，$w$ 为白色区域数，$S_b$ 和 $S_w$ 为由这些区域得到的 checkerboard surface。
+
+(a) 证明 $\chi(S_b)+\chi(S_w)=2-c$，其中 $c$ 是 $D$ 的 crossing 数。
+
+(b) 推出：crossing 数 $c$ 为奇数的 knot diagram 不可能使 $S_b$ 与 $S_w$ 都可定向。
+
+\emph{提示.} 把它们都看成球面上的图，考虑每个曲面的 genus。}
+\idea{在球面上数区域。每个交叉在两种颜色中各给一条带，而可定向且只有一条边界的曲面有奇数欧拉示性数。}
+\input{fig/euler.tex}
+
+\textbf{(a)} 当 $c>0$ 时，shadow（投影图）是 $S^2$ 上的连通图，有 $c$ 个四度顶点和 $2c$ 条边。由 Euler 公式，$b+w=c+2$。当 $c=0$ 时这也成立，因为球面上一个圆围出两个盘。数盘和带，得到
+\[
+ \chi(S_b)+\chi(S_w)=(b-c)+(w-c)=(c+2)-2c=2-c.
+\]
+\textbf{(b)} 两个曲面的每个分支都沿一条盘的边与结相交。结是唯一的边界圆，所以每个曲面都连通。如果两个都可定向，那么 $2-c=(1-2g_b)+(1-2g_w)$ 就给出 $c=2(g_b+g_w)$。
+\answer{和为 $2-c$。$c$ 为奇数时，两个棋盘曲面中至少有一个不可定向。}
+
+\pdfbookmark[1]{A3  各种亏格的 unknot 曲面}{problemA3}
+\problem{A3}{Additional}{证明：对 unknot，Seifert algorithm 可以产生任意亏格的 Seifert surface。}
+\idea{上排每次用 R2 拉开一对交叉，最后用 R1 解开单圈。下排分别平滑正上方的原图，圈数始终是二。}
+\input{fig/unknots.tex}
+
+对 $g\ge0$，取双股辫 $(\sigma_1\sigma_1^{-1})^g\sigma_1$ 的闭包。经过 $g$ 次 R2 和一次 R1 后得到 $U$。沿竖直方向平滑原来的所有交叉，得到两个圆。用盘把它们封上，再把全部 $2g+1$ 条带装回去。
+\answer{算法给出的亏格是 $(1+(2g+1)-2)/2=g$，对所有 $g\ge0$ 成立，尽管 $g(U)=0$。}
+
+\clearpage
+
+\pdfbookmark[1]{A4  重复的连通和}{problemA4}
+\problem{A4}{Additional}{设 $K_n$ 是同一个结 $K\ne U$ 的 $n$ 个拷贝的 connected sum（连通和）。证明 $K_n$ 的 crossing number 满足 $c(K_n)\ge2n+1$。}
+\idea{对亏格用连通和可加性，再对整个结用第 6 题的不等式，无需假设交叉数可加。}
+
+亏格可加性定理（weeks 6–10，第 23–25 页）通过归纳给出 $g(K_n)=n\,g(K)$。由于 $K$ 非平凡，$g(K)\ge1$。因此对 $n\ge1$，有 $g(K_n)\ge n>0$，所以 $K_n\ne U$，可以应用第 6 题。
+\answer{$c(K_n)\ge2g(K_n)+1=2n\,g(K)+1\ge2n+1$。}
+
+\pdfbookmark[1]{A5  Alexander polynomial 与亏格}{problemA5}
+\problem{A5}{Additional}{(a) 查对至多七个 crossing 的结的 Alexander polynomial（来自 (L) 的附录），看看它们与这些结的 genus 有没有关系。
+
+(b) 对 $K=8_{19}$ 应用 Seifert algorithm 得到 Seifert surface $S$。$\Delta_K(t)$ 与 $S$ 之间有类似的关系吗？}
+\idea{先把多项式归一化，使最低次数为零且常数项为正。比较次数与 $2g$。对非交替的 $8_{19}$，用三股辫子给上界，再用多项式次数给下界。}
+
+\step{(a) 至多七个交叉的表}
+使用 Livingston 附录 2，第 229–230 页，以及 weeks 1–5 第 61 页的归一化。乘以 $\pm t^j$ 不改变最高指数与最低指数之差。归一化之后，这个差就是次数。列 $s$ 来自对交错图的平滑，所以不依赖于多项式，总有 $2g(K)=c+1-s$。
+\begin{center}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{c c l r c c}
+\toprule
+$K$ & $s$ & Normalized $\Delta_K(t)$ & $|\Delta_K(-1)|$ & $\deg\Delta_K$ & $g(K)$\\
+\midrule
+$U$   &1& $1$ &1&0&0\\
+$3_1$ &2& $t^2-t+1$ &3&2&1\\
+$4_1$ &3& $t^2-3t+1$ &5&2&1\\
+$5_1$ &2& $t^4-t^3+t^2-t+1$ &5&4&2\\
+$5_2$ &4& $2t^2-3t+2$ &7&2&1\\
+$6_1$ &5& $2t^2-5t+2$ &9&2&1\\
+$6_2$ &3& $t^4-3t^3+3t^2-3t+1$ &11&4&2\\
+$6_3$ &3& $t^4-3t^3+5t^2-3t+1$ &13&4&2\\
+\midrule
+$7_1$ &2& $t^6-t^5+t^4-t^3+t^2-t+1$&7&6&3\\
+$7_2$ &6& $3t^2-5t+3$&11&2&1\\
+$7_3$ &4& $2t^4-3t^3+3t^2-3t+2$&13&4&2\\
+$7_4$ &6& $4t^2-7t+4$&15&2&1\\
+$7_5$ &4& $2t^4-4t^3+5t^2-4t+2$&17&4&2\\
+$7_6$ &4& $t^4-5t^3+7t^2-5t+1$&19&4&2\\
+$7_7$ &4& $t^4-5t^3+9t^2-5t+1$&21&4&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\href{https://mathworld.wolfram.com/CompositeKnot.html}{合成结的条目}是第 4 题中的两个三叶结之和，以及 $3_1\#4_1$（差一个镜像）。它们的 $s$ 值是 $3,3,4$，亏格都是 2。它们的多项式，前两个是 $(t^2-t+1)^2$，最后一个是 $(t^2-t+1)(t^2-3t+1)$。确实，把分处不同球中的曲面连起来，在合并后的两组基下得到分块对角的 Seifert matrix，因为不同球中的曲线 linking number 为零。所以行列式相乘。镜像由对称性保持归一化的多项式。
+
+\clearpage
+\cont{第 A5 题 \enspace / \enspace 计算的检验}
+\step{如何重建矩阵}
+按旅行顺序给 underpass 编号。令 $x_i$ 为从第 $i$ 个 underpass 到下一个之间的弧，并令 $x_0=x_c$。用 $h_i$ 记第 $i$ 个 crossing 处上穿弧的编号。表中所用的全部输入在 \texttt{checks/diagrams.py} 里。
+
+在第 $i$ 个 crossing 处，上方的弧是 $x_{h_i}$，进入的下方弧是 $x_{i-1}$，离开的下方弧是 $x_i$。按这个顺序，课程里的 Alexander 行（weeks 1–5，第 60 页）系数为
+\[
+\begin{array}{c|ccc}
+ &x_{h_i}&x_{i-1}&x_i\\\hline
+ + &1-t&-1&t\\
+ - &1-t&t&-1
+\end{array}
+\]
+\begin{minipage}[c]{.34\linewidth}
+\input{fig/alexander.tex}
+\end{minipage}\hfill
+\begin{minipage}[c]{.64\linewidth}
+若标号重合，就把贡献相加。删去最后一行和最后一列，取行列式，再归一化。对 $4_1$，取 $h=3412$ 和符号 $+,-,+,-$，得到
+\[
+ A''=\begin{pmatrix}t&0&1-t\\ t&-1&0\\ 1-t&-1&t\end{pmatrix},
+\quad \det A''=-t^2+(1-t)(1-2t)=t^2-3t+1.
+\]
+在 $t=-1$ 处，两种情形下系数都是 $2,-1,-1$，所以通过相应的 coloring matrix，绝对值验证了结的 determinant。
+\end{minipage}
+
+\step{(b) 一个非交替的例子}
+\begin{minipage}[c]{.45\linewidth}
+\input{fig/torus.tex}
+\end{minipage}\hfill
+\begin{minipage}[c]{.53\linewidth}
+使用\href{https://katlas.org/wiki/8_19}{恒等式 $8_{19}=T(3,4)$}（差一个镜像）。让各股朝下，$\sigma_i$ 在那一层把第 $i+1$ 股放在第 $i$ 股之上。在闭三股辫中，三循环的四次幂仍然只有一个轨道。三个平滑后的圆给出三张盘。把八个正的半扭转装回去，交替地连在盘 $1,2$ 与盘 $2,3$ 之间。于是
+\[
+ \chi(S)=3-8=-5,\qquad g(S)=3.
+\]
+\end{minipage}
+
+课程里的 torus knot 公式（weeks 1–5，第 19 页）给出
+\[
+ \Delta_{8_{19}}(t)=\frac{(t^{12}-1)(t-1)}{(t^3-1)(t^4-1)}
+ =\frac{t^8+t^4+1}{t^2+t+1}=t^6-t^5+t^3-t+1.
+\]
+对任意 genus-$h$ 的 Seifert surface，$V_{ij}=\lk(x_i,x_j^+)$ 给出一个 $2h$ 行 $2h$ 列的矩阵。$\det(V-tV^T)$ 的每一项中，每个因子至多是一次的，所以归一化后 $\deg\Delta_K\le2h$。对极小曲面应用这一点，得到 $3\le g(K)\le g(S)=3$。这个结的任何八交叉图也一样，比如 Livingston 表里的那个。它的 Seifert surface $S'$ 由第 6 题有 $s\ge2$ 个圆，且满足 $9-s=2g(S')\ge2g(K)=6$。由于 $9-s$ 是偶数，所以 $s=3$ 且 $g(S')=3$。
+\answer{至多七个交叉时，$\deg\Delta_K=2g(K)$。对 $8_{19}$，次数是 $6=2g(S)=2g(K)$。对一般的结，行列式论证只保证次数的上界。}
+
+\par
+\clearpage
+\pdfbookmark[1]{A6  torus knot 是素结}{problemA6}
+\problem{A6}{Additional}{论证：所有 torus knot $T(p,q)$（$p,q\ge2$ 且互素）都是 prime knot（素结）。
+
+\emph{提示.} 考虑分离球面 $\Sigma$ 如何与 $T(p,q)$ 所在的环面 $T^2$ 相交。}
+\idea{先消去与结不相交的交圈。若两个交点分属两圈，就会出现只与结交一次的子午线。若在同一圈，该圈在环面上围成的圆盘会把一侧的结弧推到球面上。}
+
+设 $T$ 是 $S^3$ 中标准的不打结环面。它的两侧是实心环面 $V,W$，它们的 meridian（子午线）构成 $T$ 上的一组基。在这些坐标下，$K=T(p,q)$ 有互素的 winding number $p,q$（差顺序和符号）。torus knot 公式给出
+\[
+ \deg\Delta_K=pq+1-p-q=(p-1)(q-1)>0.
+\]
+商的常数项为一，所以这个次数在归一化后保留。因此 $K\ne U$。
+
+\step{环面上曲线的两个事实}
+$T$ 上的 essential（不可收缩）简单闭曲线把它切成一个环带。的确，由曲面分类，分离曲线会围成一个盘；而不分离的切割给出两个边界圆和 $\chi=0$。在环带上，一条连接对应端点的弧，粘合后给出一个与该曲线恰交一次的圈。所以它的 winding vector 是 primitive（本原）的，因为公因数会整除这个符号交数 $\pm1$。另外，任何与 $K$ 不相交的 essential 曲线都平行于 $K$，因为它是沿 $K$ 切开所得环带中的 essential 圆。
+
+在 $V$ 中围成盘的 essential 曲线，通过向其核心圆投影，在 $V$ 中的纵向 winding 为零。本原性使它成为 meridian。在 $W$ 中同样成立，只需交换两个坐标。任一侧的 meridian 与 $K$ 至少相交 $\min(p,q)$ 次，因为代数交数的绝对值是 $p$ 或 $q$（数一数穿过 meridian 的有符号通道）。
+
+\step{去掉不碰到结的圆}
+假设球面 $\Sigma$ 实现了两个非平凡结的和。使它与 $T$ 和 $K$ 横截，并保留它与 $K$ 的两个交点。交 $\Sigma\cap T$ 由互不相交的圆组成。不碰到 $K$ 的圆不可能是 $T$ 上的 essential 圆，因为它会平行于 $K$，却又在 $\Sigma$ 上围成一个盘，使 $K$ 平凡。
+
+因此，每个不碰到 $K$ 的圆在 $T$ 上围成一个不碰到 $K$ 的盘，因为 $K$ 是 essential 的。取一个最内的这样的盘 $E$，使 $\operatorname{int}E$ 不碰到 $\Sigma$。$\partial E$ 在 $\Sigma$ 上围成的两个盘，各自加上 $E$ 封成一个球面，与闭曲线 $K$ 相交偶数次。因此 $\Sigma$ 上有一个盘不碰到 $K$。用 $E$ 换掉那个盘，并朝保留的那一片稍微推离 $T$，把接缝磨圆。这去掉了这个圆，且不产生新的圆。保留的盘中同一条路径在手术前后都把每段结弧封闭，从而保持两个 summand。重复这一步，直到每个圆都碰到 $K$。
+
+\step{利用两个交点}
+如果剩下两个圆，每个都与 $K$ 相交一次，并且在 $T$ 上是 essential 的（盘的边界与 $K$ 相交偶数次）。任一个都在 $\Sigma$ 上围成一个盘，其内部不含另一个圆。这个盘位于 $T$ 的一侧，所以它的边界是 meridian，由 $\min(p,q)\ge2$ 这不可能。
+
+如果只剩一个圆 $C$，它在 $\Sigma$ 上围成的两个盘位于 $T$ 的两侧。essential 的 $C$ 会同时是两个实心环面的 meridian，这对两个独立的斜率不可能。因此 $C$ 在 $T$ 上围成一个盘 $B$。它的内部不碰到 $\Sigma$，且 $K\cap B$ 是连接两个交点的一段弧。这段弧与 $C$ 在其端点之间的任一子弧围成 $B$ 的一个子盘。因此在 $\Sigma$ 上封闭这个 summand 得到 unknot，矛盾。
+\answer{每个与 $T(p,q)$ 相交两次的分离球面都割出一个平凡的 summand。由于这个结非平凡，所以它是素结。}
+
+\end{document}

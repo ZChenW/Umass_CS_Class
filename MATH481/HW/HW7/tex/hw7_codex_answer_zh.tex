@@ -1,0 +1,800 @@
+% Chinese version of hw7_solution.tex (2026-12-18). If the English file changes, update this file too.
+\input{preamble.tex}
+% ---- Chinese labels (same layout and colors as the English macros) ----
+\renewcommand{\hwtitle}[1]{%
+  \begin{center}
+  {\Large MATH 481 作业 #1 解答（中文版）}\\[2pt]
+  Knot Theory · UMass Amherst · 2026 秋
+  \end{center}}
+\renewcommand{\problem}[3]{%
+  \par\bigskip\noindent\color{black}\textbf{第 #1 题}（#2）\labelgap #3\par
+  \smallskip\color{sol}}
+\renewcommand{\answer}[1]{\par\smallskip\noindent\textbf{答案}\labelgap #1\par}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 作业 7 解答（中文版）},bookmarksopen=true}
+\raggedbottom
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\U}{\bigcirc}
+\newcommand{\step}[1]{\par\smallskip{\bfseries\color{ideac}#1}\enspace}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize #1\par}}
+\newcommand{\entry}[2]{\pdfbookmark[0]{#2}{p#1}}
+\newcommand{\figrow}[1]{\par\noindent\makebox[\linewidth][c]{#1}\par}
+\hwtitle{7}
+\entry{1}{1. 八字结（figure-eight knot）}
+\problem{1}{Homework}{
+\begin{minipage}[c]{.73\linewidth}
+用两种方法计算图中结 $K$ 的 $X_K(A)$。\\[3pt]
+\textbf{a.} 用 Kauffman bracket 的三条公理，再加 writhe 修正。\\
+\textbf{b.} 用换穿（crossing change）的 skein relation。
+\end{minipage}\hfill
+\raisebox{-.5\height}{\input{fig/eight.tex}}}
+\idea{从树的中央出发，按 crossing $1,2,3,4$ 的顺序消解。第二种算法只需在 crossing $1$ 处换穿或定向消解。}
+\step{a. Bracket 方法。}
+四个交叉的符号依次为 $-,-,+,+$，所以 $w=0$。用 $\br{\U}=1$、$\br{\U\sqcup D}=\delta\br D$（其中 $\delta=-A^2-A^{-2}$），以及
+$\br{\text{crossing}}=A\br{A\text{-smoothing}}+A^{-1}\br{B\text{-smoothing}}$。
+在树根处，向左走表示 $A$，向右走表示 $B$；之后每个分叉处，向上走表示 $A$，向下走表示 $B$。红色的弧标出下一个要处理的交叉，叶子处的红色标出最后一次消解（smoothing）。
+\figrow{\input{fig/states.tex}}
+若一片叶子有 $b$ 次选 $B$、共 $s$ 个圈，则它贡献 $A^{4-2b}\delta^{s-1}$。六个含两次 $B$ 的状态中，只有一个有三个圈。把所有叶子加起来，并用 $(A^2+A^{-2})\delta=-\delta^2$，得
+\[
+\begin{aligned}
+ X_K&=(-A^3)^{-w}\br D=(A^4+1+A^{-4})\delta^2+4(A^2+A^{-2})\delta+5\\
+    &=(A^4-3+A^{-4})(A^4+2+A^{-4})+5=A^8-A^4+1-A^{-4}+A^{-8}.
+\end{aligned}
+\]
+\newpage
+\step{1(b). Skein 方法。}
+每组三元图从中间看起，沿箭头向外读。所用的关系是
+$A^4X_+-A^{-4}X_-=(A^{-2}-A^2)X_0$。
+\figrow{\input{fig/change.tex}}
+左分支化为同一股上的两个小圈（curl）；右分支得到正 Hopf link。
+\figrow{\input{fig/curls.tex}}
+再在 $H_+$ 的 crossing $3$ 处用同一关系：换穿的分支得到两分支的 unlink，消解的分支得到 unknot。
+\figrow{\input{fig/hopf.tex}}
+\[
+\begin{aligned}
+ X_{H_+}&=A^{-4}\big[A^{-4}\delta+(A^{-2}-A^2)\big]=-A^{-2}-A^{-10},\\
+ X_K&=A^4\big[A^4X_+-(A^{-2}-A^2)X_0\big]
+ =A^8-A^4(A^{-2}-A^2)X_{H_+}=A^8-A^4+1-A^{-4}+A^{-8}.
+\end{aligned}
+\]
+\answer{两种方法都得到 $X_K(A)=A^8-A^4+1-A^{-4}+A^{-8}$。}
+
+\par
+\entry{2}{2. 指数模 4}
+\problem{2}{Homework}{证明：对任意 $n$ 分支的 link $L$，多项式 $X_L(A)$ 中 $A$ 的每个指数 $m$ 都满足 $m\equiv 2n+2\pmod 4$。特别地，对 knot $K$，所有指数都能被 $4$ 整除。}
+\idea{先用定向消解算出一组状态的次数模 $4$。改一个消解，权重次数与圈数产生的次数各改变 $\pm2$，总余数不变。}
+给 $L$ 一个定向。设 $p,q$ 分别为正、负交叉的个数，$w=p-q$，$c=p+q$。一个状态若有 $b$ 次选 $B$、共 $s$ 个圈，则它贡献
+\[
+ (-1)^{-w}A^{-3w+c-2b}\delta^{s-1}.
+\]
+这里 $\delta^{s-1}=(-1)^{s-1}(A^2+A^{-2})^{s-1}$ 的指数为 $2(s-1)-4j$，$0\le j\le s-1$。所以这一项的所有指数都同余于
+$-3w+c-2b+2(s-1)\pmod 4$。改变一个选择，要么把一个圈分成两个，要么把两个圈并成一个。这是因为消解圆盘外的四个端点以不相交的方式两两配对，两种局部配对中一种在此处得到两个圈，另一种得到一个圈。于是 $b$ 与 $s$ 各改变一（绝对值），余数保持不变。而单次改变可以连通所有状态。
+
+在定向状态（oriented state）中，正交叉取 $A$，负交叉取 $B$，因此 $c-2b=w$。每个定向消解都把两条有向弧剪开再接上，使两个分支合并或一个分支分裂。最终的圈数 $s_0$ 满足 $s_0\equiv n+c\pmod 2$。由于 $c\equiv w\pmod2$，
+\[
+ -3w+w+2(s_0-1)=2(s_0-w-1)\equiv 2(n-1)\equiv 2n+2\pmod4.
+\]
+求和时的相消只会去掉某些幂次。
+\answer{每个指数都是 $2n+2\bmod 4$。对 knot，$m\equiv0\pmod4$。}
+
+\newpage
+\entry{3}{3. Twist knot 与 amphichirality}
+\problem{3}{Homework}{
+求任意 $n$-twist knot $T_n$ 的 Jones polynomial $V_K(t)$。对哪些 $n\in\mathbb N=\{0,1,2,3,\ldots\}$，$T_n$ 是 amphichiral 的？
+}
+\idea{扭转区两股反向，交叉全负。换最右一处可消掉两处，定向消解则留下 Hopf 链。最后比较最高次和最低次。}
+\step{符号与化简。}
+在课上的图中（weeks 1--5，第 20 页），从左上到右下的那一股在每个扭转处都在上面，两股方向相反。奇数个扭转会交换右端，使右边 clasp 的那一股反向。因此两个 clasp 交叉的符号：$n$ 为偶数时都是 $+$，$n$ 为奇数时都是 $-$；writhe 分别为 $2-n$ 与 $-2-n$。
+
+对 $n\ge2$，从最后一个扭转（crossing $6$）出发，看它的两个分支，图中取 $n=4$。
+\figrow{\input{fig/twist.tex}}
+在消解的那个分支上，每做一次 R1，小帽（cap）向左移一格。做 $n-1$ 次后只剩 clasp：$n$ 为偶数得 $H_+$，$n$ 为奇数得 $H_-$。
+\figrow{\input{fig/caps.tex}}
+对镜像：把所有交叉换穿，两种消解的权重互换，$w$ 变号，所以 $X_{\bar L}(A)=X_L(A^{-1})$，$V_{\bar L}(t)=V_L(t^{-1})$。特别地，由第 1 题得
+\[
+ V_{H_+}=-t^{1/2}-t^{5/2},\qquad V_{H_-}=-t^{-1/2}-t^{-5/2}.
+\]
+记 $J_n=V_{T_n}(t)$。代入 $A=t^{-1/4}$，skein relation 变为 $t^{-1}V_+-tV_-=(t^{1/2}-t^{-1/2})V_0$。这里 $V_-=J_n$。解出 $J_n=t^{-2}J_{n-2}+C$，其中 $C=-t^{-1}(t^{1/2}-t^{-1/2})V_0$，为
+\[
+ C_e=t^2-t+1-t^{-1}\quad(n\text{ even}),\qquad
+ C_o=t^{-1}-t^{-2}+t^{-3}-t^{-4}\quad(n\text{ odd}).
+\]
+\step{初始情形。}
+$T_0$ 的两个 clasp 小圈（curl）给出 $J_0=1$。
+\figrow{\input{fig/zero.tex}}
+对 $T_1$，从 (2) 出发：消解得 $H_-$，换穿得 unknot。于是左手三叶结（left-handed trefoil）有 $J_1=t^{-2}+C_o=t^{-1}+t^{-3}-t^{-4}$。
+\figrow{\input{fig/base.tex}}
+\newpage\step{第 3 题（续）：检验镜像。}
+迭代递推式，得到下面答案中的公式。若 $T_n$ 是 amphichiral，则 $V(t)=V_{\bar T_n}(t)=V(t^{-1})$，所以 $V$ 的最高次与最低次必须互为相反数。奇数情形下所有幂次都是负的，于是 $V(t^{-1})$ 只含正幂，不可能等于 $V(t)\neq0$。偶数情形 $k\ge1$ 时，最高次为 $2$，来自 $C_e$；最低次为 $-2k$，来自 $t^{-2k}$，因为 $C_eS_k$ 只到 $1-2k$ 次。二者互为相反数仅当 $k=1$。所以只剩 $n=0,2$。
+
+unknot 显然是 amphichiral 的。对 $T_2$：保持 crossing 的编号不变，把红色的外侧弧绕到投影球面的背面，再把图拉直，使 crossing $3$ 在最下面。
+\figrow{\input{fig/mirror.tex}}
+两个扭转交叉变成了 clasp，反之亦然。最后一幅图的每个上下关系都与第一幅相反，所以它是 $T_2=4_1$ 的镜像。
+\answer{令 $S_k=\sum_{j=0}^{k-1}t^{-2j}$，$S_0=0$。对 $k\ge0$，
+\[
+ J_{2k}=t^{-2k}+C_eS_k,\qquad
+ J_{2k+1}=t^{-2k}(t^{-1}+t^{-3}-t^{-4})+C_oS_k.
+\]
+恰好 $T_0$（unknot）与 $T_2$（figure-eight knot）是 amphichiral 的；$n=1$ 以及所有 $n\ge3$ 时 $T_n$ 是 chiral 的。}
+
+\entry{4}{4. 连通和（connected sum）的 Jones polynomial}
+\problem{4}{Homework}{证明：对任意两个 knot $K_1,K_2$ 及其连通和 $K=K_1\#K_2$，
+\[V_K(t)=V_{K_1}(t)\cdot V_{K_2}(t).\]}
+\idea{接和处没有新交叉。两边状态各有一个圈经过切口，粘接后这两个圈合成一个，恰好抵消去圈公式中的偏移。}
+在两个不相交的 diagram 中，各在一段没有交叉的外侧弧上剪开，再用两条平行弧把端点相容地接起来。和的状态就是两边状态的配对。若权重为 $A^{e_i}$，圈数为 $s_i$，则恰有经过切口的两个圈合并为一个，该项变为
+\[
+ A^{e_1+e_2}\delta^{s_1+s_2-2}=(A^{e_1}\delta^{s_1-1})(A^{e_2}\delta^{s_2-1}).
+\]
+分别求和，bracket 就分解成乘积。接和没有产生新交叉，所以 writhe 相加，因子 $(-A^3)^{-w}$ 相乘。最后代入 $A=t^{-1/4}$。
+\answer{$V_{K_1\# K_2}(t)=V_{K_1}(t)V_{K_2}(t)$。}
+
+\par
+\newpage\entry{5}{5. Tangle 的半转}
+\problem{5}{Homework}{
+\textbf{a.} 设 knot diagram $D$ 含有一个子图 $R$，从它恰好伸出 4 条线。把 $R$ 按图所示旋转 $\pi$，得到新的 diagram $D'$。证明 $\br D=\br{D'}$。
+
+\textbf{b.} 设 $K$ 与 $K'$ 是两个 knot，其 diagram $D$ 与 $D'$ 由上述（mutation）操作互相得到。证明 $X_K(A)=X_{K'}(A)$。
+}
+\idea{只消解圆盘内的交叉。去掉闭圈后，四个端点只可能有两种平面配对，半转后都不变。再固定外部方向，检查内部是否需要两股一起反向。}
+
+\figrow{\input{fig/mutation.tex}}
+\step{a. 保持外部不动。}
+图中的小圈（curl）能看出半转的效果；论证对任意 $R$ 都成立。在 $R$ 内部消解之后，状态由若干闭圈和两条不相交的弧组成。它们的端点不能交错，所以只剩下这两种配对。
+\figrow{\input{fig/pairings.tex}}
+对每种配对，把权重 $A^{a-b}\delta^\ell$ 求和，其中 $a,b$ 是两种局部消解选择的个数，$\ell$ 是完全在 $R$ 内部的闭圈个数。这里 $\delta$ 的指数里没有 $-1$：因为这两条弧与任何外部状态接起来后，至少还会形成一个圈。结果写成 $h(A)H+v(A)V$。
+
+半转 $\rho=(13)(24)$ 把每个状态对应到它旋转后的状态，选择与 $\ell$ 都不变。平面内的旋转保持每个交叉的 $A$ 区与 $B$ 区。它分别固定两种配对本身，即使交换了两条弧也是如此。因此旋转后出现同样的两个系数。接上固定的外部并线性求值，就得到 $\br D=\br{D'}$。
+
+课上也允许绕页面内水平或竖直轴的半转。这时投影被反射，每个交叉都被换穿。两者都交换 $A$ 区与 $B$ 区，合起来每个选择都不变。边界上的置换是 $(14)(23)$ 或 $(12)(34)$，同样固定 $H$ 与 $V$。论证相同。
+
+\step{b. 先对齐箭头再数符号。}
+给 $D$ 定向，$D'$ 的外部定向保持不变。设 $I$ 为指向 $R$ 内部的两个边界点的集合。对 $\rho=(13)(24)$：若两个入点相对，则 $\rho(I)=I$，箭头保持；若两个入点相邻，则 $\rho(I)=I^c$，要把两条弧都反向。另外两种半转同样把 $I$ 送到 $I$ 或 $I^c$。平面旋转保持交叉符号；绕页面内轴的半转反射投影并换穿每个交叉，这两次符号变化互相抵消。同时反转交叉处两条切向量也保持符号，自交叉处也一样。外部的符号不变，所以 $w(D')=w(D)$。再对 a 部分的结果套用归一化即可。
+\answer{$\br{D'}=\br D$，且 $X_{K'}(A)=(-A^3)^{-w(D')}\br{D'}=X_K(A)$。}
+\src{第 1--5 题用到 weeks 10--13，PDF 第 1--10 页，特别是第 7 页的 skein relation 与第 8 页的 mutation。}
+
+\par
+\newpage
+\entry{6}{6. Alexander skein 公理}
+\problem{6}{Homework}{用公理证明 $\Delta_K(t)$ 的下列性质。\\
+\textbf{a.} 若 $K$ 是 knot，则 $\Delta_K(1)=1$。\qquad
+\textbf{b.} 对任何 splittable link $L$，$\Delta_L(t)=0$。}
+\idea{取 $t^{1/2}=1$ 后换穿不改值。先用卷曲推出分离平凡圈的情形，再用下降图归纳。}
+令 $s=t^{1/2}$，$z=s^{-1}-s$。课上的公理（weeks 10--13，第 12--13 页）确定代表元
+\[
+ \Delta_U=1,\qquad \Delta_+-\Delta_-=z\Delta_0\qquad\text{in }\mathbb Z[s,s^{-1}].
+\]
+
+\step{a. 换穿。}
+在 $s=1$ 处 $z=0$，所以换穿不改变 $\Delta(1)$。从一个基点（basepoint）出发沿结走，把每个第一次从下方经过的交叉换穿。得到的下降（descending）结界出一个圆盘。把走过的弧放在严格递减的高度上，并在基点处用一条竖直的回路封闭，连接处用无交叉邻域中的短连接。连接下降弧与回路的水平线段扫出一个嵌入圆盘，因为不同高度的层互不相交。所以 $\Delta_K(1)=\Delta_U(1)=1$。
+
+\step{b. Split link。}
+在任意非空 link $J$ 上加一个小圈（curl），方框代表 $J$ 的其余部分。
+\figrow{\input{fig/infty.tex}}
+ 两种交叉选择经 RI 都给出 $J$，而定向消解给出 $J\sqcup U$。所以 $0=z\Delta_{J\sqcup U}$，又因为 Laurent 环没有零因子，$\Delta_{J\sqcup U}=0$。
+
+把 $J\sqcup M$ 画在两个不相交的圆盘中，两部分都非空。保持 $J$ 不动，在 $M$ 的某个交叉处按图操作。
+\figrow{\input{fig/split.tex}}
+给 $M$ 的各分支排序并取基点。若一个交叉第一次是从下方经过，称其为坏（bad）交叉。对（$M$ 的交叉数，坏交叉数）按字典序归纳。若没有坏交叉，把靠前的分支放在靠后的分支之上。每个分支都是下降的，所以 $M$ 是 unlink，用上面的 curl 论证即可。换穿一个坏交叉使第二个数减小；消解使第一个数减小，且两部分仍非空（必要时重取基点）。两个更小的情形都为零，由 skein relation 得证。
+\answer{对 knot，$\Delta_K(1)=1$；对每个 split link，$\Delta_L(t)=0$。}
+
+\entry{a1}{A1. Jones polynomial 的取值}
+\problem{A1}{Additional}{\textbf{a.} 证明对任意 knot $K$，$V_K(1)=1$。\\
+\textbf{b.} 证明对任意 knot $K$，$|V_K(-1)|=\det(K)$。}
+\idea{取 $t^{1/2}=i$，两种多项式的绞关系和初值相同。再将 Alexander 矩阵代入 $-1$。}
+记 $s=t^{1/2}$。在第 1 题的 skein relation 中代入 $A=t^{-1/4}$，得 Jones 关系 $t^{-1}V_+-tV_-=(s-s^{-1})V_0$，且 $V_U=1$，$r$ 分支 unlink 的值为 $V_{U^r}=(-s-s^{-1})^{r-1}$。
+
+\textbf{a.} 在 $s=1$ 处，Jones 关系给出 $V_+(1)=V_-(1)$。像 6a 一样化为下降图，得 $V_K(1)=V_U(1)=1$。
+
+\textbf{b.} 在 $s=i$（即 $t=-1$）处，Jones 关系为 $-V_++V_-=2iV_0$，即 $V_+-V_-=-2iV_0$。Alexander 关系为 $\Delta_+-\Delta_-=(-i-i)\Delta_0=-2i\Delta_0$。所以两个取值都满足 $F_+-F_-=-2iF_0$，且在 $U$ 上都等于 $1$。对 $r\ge2$ 个分支的 unlink，二者都为零：Alexander 值由 6b，Jones 值因为 $-(s+s^{-1})=-(i-i)=0$。对它们的差在整个 diagram 上做 6b 的归纳：差在下降图上为零，因而处处为零。所以对每个 link 都有 $V_L(-1)=\Delta_L(-1)$，特别地对每个 knot 成立。
+
+skein 版本的 $\Delta_K$ 与矩阵版 Alexander polynomial 只差一个单位 $\pm t^j$（weeks 10--13，第 12 页），而 $|\pm(-1)^j|=1$。在 $t=-1$ 处，不论交叉符号如何，Alexander 矩阵的每一行都变成（按 over/under/under 的顺序）$(2,-1,-1)$。所以删去同一行同一列后，得到的是相应 coloring 矩阵的一个子式，其行列式的绝对值为 $\det(K)$（weeks 1--5，第 54 与 63 页）。
+\answer{$V_K(1)=1$，且 $|V_K(-1)|=|\Delta_K(-1)|=\det(K)$。}
+
+\par
+\newpage
+\entry{a2}{A2. Alexander polynomial 与 mutation}
+\problem{A2}{Additional}{证明 mutant knot 有相同的 Alexander polynomial（即由上面第 5 题所述的 mutation 互相得到的 knot）。}
+\idea{Alexander 公理允许换穿和定向消解。固定外部，把内部化为分层的两条简单弧。端点交错时还会剩一个交叉，必须检查半转是否保留上下关系。}
+
+\step{固定边界的定向。}
+把 tangle 放进一个球中，四个端点在赤道上，编号同第 5 题。固定有向的外部 $E$。对有向的内部 $T$，令 $T^\rho$ 为它的半转，必要时把内部所有定向反向，做法与第 5 题完全一致。是否反向只取决于入点集合。我们也允许 $T$ 内部出现闭分支，因为消解可能产生闭分支。定义
+\[
+ F(T)=\Delta(E\cup T)-\Delta(E\cup T^\rho).
+\]
+这里 $\cup$ 表示在对应端点处粘合。只需证明对每个这样的 tangle，$F$ 都为零。
+
+\step{关系在半转下保持。}
+内部交叉在旋转下，以及同时反转两条局部箭头时，符号都不变。定向消解与这些操作可交换。在内部的一个 skein 三元组中，入点集合不变，所以在三个 diagram 中采用相同的反向决定。两个 skein relation 相减，得
+\[
+ F(T_+)-F(T_-)=z F(T_0),\qquad z=t^{-1/2}-t^{1/2}.
+\]
+因此只要核对端点固定时的下降情形，就可以套用第 6 题的归纳。
+
+\step{下降的 tangle。}
+先给两条弧排序，再给闭分支排序，每个闭分支上取一个基点。每条弧从它的入点出发。若每个交叉都是第一次从上方经过，则各部分可按顺序放进互不相交的高度层，并用短的“领口”（collar）接到指定端点。在领口之外，把每条弧放在严格递减的高度上，这就实现了所有指定的上下关系。在固定高度上，可以把每个点水平移动，把投影拉直成圆盘里的一条弦。不同高度避免了自交，领口可以限制在边界上互不相交的小邻域内。每个闭分支放在弧之下，是一个与其余部分分离的下降 unknot。若有闭分支，两个闭合图都是 split 的，由第 6 题得 $F=0$。
+
+接下来比较两条拉直后的弧。半转是球的一个整体旋转，所以可以直接把简单 tangle 与其旋转后的拷贝比较。底层的配对有三种。
+\figrow{\input{fig/chords.tex}}
+前两种情形下高度不再起作用。最后一种情形中，旋转后同一条直径仍在上面。每条弧的方向由端点和固定的入点决定，所以两个有向 tangle 在固定边界的 isotopy 意义下相同。因此每个下降情形都有 $F=0$。
+
+\step{归纳。}
+对内部的一个坏交叉，换穿后的 tangle 少一个坏交叉，消解后的 tangle 交叉数更少（必要时为后者重新选取遍历数据）。上面的关系把 $F(T)$ 表示为这两个更小情形的值，归纳完成。
+\answer{对第 5 题的 mutation，在 skein 约定下 $\Delta_{K'}(t)=\Delta_K(t)$，因此在矩阵约定下也相等（至多差一个单位）。}
+
+\par
+\newpage\entry{a3}{A3. 由公理推出 Alexander polynomial 的性质}
+\problem{A3}{Additional}{用公理证明 $\Delta_K(t)$ 的下列性质。\\
+\textbf{a.} 对 knot $K$，$\Delta_K(-1)$ 为奇数。\\
+\textbf{b.} 对 knot $K$，$\Delta_K(t)=\Delta_K(t^{-1})$。\\
+\textbf{c.} 对所有 knot $K_1,K_2$，$\Delta_{K_1\#K_2}(t)=\Delta_{K_1}(t)\Delta_{K_2}(t)$。}
+\idea{每消解一次，分支数的奇偶性改变一次，也多乘一次 $z$。结只出现 $z$ 的偶次幂。证明乘法时在接和处做标记，递归只动第一边。}
+\step{公理的一个奇偶性推论。}
+令 $s=t^{1/2}$，$z=s^{-1}-s$。用第 6 题的下降过程展开 $\Delta_L$：在每个坏交叉处，把其值写成换穿后的值加上或减去 $z$ 乘以消解后的值。每个分支都以与上面相同的交叉数、坏交叉数归纳终止。叶子是 unlink，只有单分支的叶子有贡献，初值为 $1$。
+
+换穿不改变分支数。定向消解要么把一个分支剪成两个，要么把两个接成一个。所以在一个存活的分支上，若起始有 $r$ 个分支，则消解次数 $j$ 满足 $j\equiv r-1\pmod2$，其贡献为 $\pm z^j$。特别地，对 knot，存在整系数多项式 $P_K$ 使
+\[
+ \Delta_K(t)=P_K(z^2)=P_K(t^{-1}-2+t),\qquad P_K(0)=\Delta_K(1)=1.
+\]
+\step{a. 奇性。}
+在 $t=-1$ 处，$P_K$ 的自变量为 $-4$。于是 $\Delta_K(-1)=P_K(-4)\equiv P_K(0)=1\pmod4$，这给出所需的奇性。
+
+\step{b. 对称性。}
+表达式 $t^{-1}-2+t$ 在 $t\mapsto t^{-1}$ 下不变。这对公理所确定的代表元证明了精确的等式。
+
+\step{c. 连通和。}
+固定 $K_2$，在 $K_1$ 上要做接和的位置取一小段弧做标记。对任何带这个标记的有向 link diagram $D$，令 $D^*$ 为把 $K_2$ 局部打结到标记弧上所得的 diagram。考虑
+\[
+ G(D)=\Delta_{D^*}-\Delta_D\Delta_{K_2}.
+\]
+在远离标记处，这种插入与换穿、消解可交换，所以 $G_+-G_-=zG_0$，标记随之携带。即使消解把该分支一分为二，标记也始终留在其中一个分支上。
+
+对单分支的下降 unlink，插入 $K_2$ 得 $U\# K_2=K_2$，所以 $G=0$。对更多分支的情形，其余的圈仍与带标记的分支分离，两项都由第 6 题为零。事实上，在拉直 unlink 的过程中，可以带着那个小的插入球一起移动。于是下降归纳给出所有带标记的 diagram 都有 $G(D)=0$。取 $D$ 为 $K_1$ 即可。
+\answer{在 skein 约定下，$\Delta_K(-1)$ 为奇数，$\Delta_K(t)=\Delta_K(t^{-1})$，且 $\Delta_{K_1\#K_2}=\Delta_{K_1}\Delta_{K_2}$。}
+
+\step{A4--A6 所用的矩阵约定。}
+从弧 $x_1$ 出发沿箭头走，每经过一次下穿，下标加一，所以弧依次是 $x_1,x_2,\ldots,x_n$。Crossing $i$ 给出 Alexander 矩阵 $M$ 的第 $i$ 行，弧 $x_j$ 对应第 $j$ 列。记 $q=1-t$，讲义的规则是
+\[
+ \renewcommand{\arraystretch}{1.15}
+ \begin{array}{c|ccc}
+ &\text{over arc}&\text{incoming under arc}&\text{outgoing under arc}\\\hline
+ \text{RH }(+)&q&-1&t\\
+ \text{LH }(-)&q&t&-1
+ \end{array}
+\]
+删去 $M$ 的一行和一列得到 $M''$，则 $\Delta\doteq\det M''$，其中 $\doteq$ 表示至多差一个单位 $\pm t^j$。记 $C_j$ 为 $x_j$ 那一列。算行列式只用两种普通操作：
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+\item 列变换 $C_k\leftarrow C_k+c\,C_j$：行列式不变。
+\item 某一行（或某一列）只剩一个非零元 $-1$ 时，按它展开：行列式只差一个正负号，矩阵去掉这一行和这一列。
+\end{itemize}
+所以每一步：挑一行，它在某个 $C_j$ 里是 $-1$；用 $C_j$ 的倍数把这一行的其它元素消成零，再按这一行展开。最后把幂次居中，并取使 $t=1$ 时值为 $1$ 的符号，就还原出 skein 的代表元。
+\src{Weeks 1--5，PDF 第 51、54、60--63 页。早期的普通多项式则是最低次为零、常数项系数为正。}
+
+\par
+\newpage
+\entry{a4}{A4. Signature 为零与 chirality}
+\problem{A4}{Additional}{证明下面的 knot 的 $\sigma=0$，但它是 chiral 的。
+\figrow{\input{fig/stevedore.tex}}}
+\idea{把下方四个扭转转到上方，就能用第 3 题的公式。定向消解得到五个圈，故 Seifert 矩阵只有两行。}
+\figrow{\input{fig/turn.tex}}
+两次四分之一转再拉伸，得到 $6_1=T_4$：crossing $1,2$ 是两个正的 clasp 交叉，crossing $3,4,5,6$ 是四个负的扭转交叉。
+\step{Alexander polynomial。}
+图中 crossing 编号为 $1,\ldots,6$，弧编号为 $x_1,\ldots,x_6$。按 $x_6$ 上的箭头给 knot 定向。扭转区的两条线方向相反，所以 crossing $3,4,5,6$ 是负的。从图上读出：
+\[\renewcommand{\arraystretch}{1.1}\begin{array}{c|cccccc}
+\text{crossing} & 1&2&3&4&5&6\\\hline
+\text{符号} & +&+&-&-&-&-\\
+\text{over} & x_6&x_3&x_1&x_5&x_2&x_4\\
+\text{in} & x_3&x_6&x_5&x_1&x_4&x_2\\
+\text{out} & x_4&x_1&x_6&x_2&x_5&x_3
+\end{array}\]
+\[
+\setlength{\arraycolsep}{3pt}
+M=\ \begin{blockarray}{c*{6}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{6}{c})}
+1 & 0 & 0 & -1 & t & 0 & q\\
+2 & t & 0 & q & 0 & 0 & -1\\
+3 & q & 0 & 0 & 0 & t & -1\\
+4 & t & -1 & 0 & 0 & q & 0\\
+5 & 0 & q & 0 & t & -1 & 0\\
+6 & 0 & t & -1 & q & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+删去第 $1$ 行和 $x_4$ 列。列变换是
+\[
+\begin{array}{l}
+\text{第 2 行：}C_1\leftarrow C_1+t\,C_6,\ C_3\leftarrow C_3+q\,C_6;\qquad
+\text{第 5 行：}C_2\leftarrow C_2+q\,C_5;\qquad
+\text{第 6 行：}C_2\leftarrow C_2+t\,C_3.
+\end{array}
+\]
+矩阵依次变成
+\[
+\setlength{\arraycolsep}{3pt}
+M''=\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{5} & x_{6}\\
+\begin{block}{c(*{5}{c})}
+2 & t & 0 & q & 0 & -1\\
+3 & q & 0 & 0 & t & -1\\
+4 & t & -1 & 0 & q & 0\\
+5 & 0 & q & 0 & -1 & 0\\
+6 & 0 & t & -1 & 0 & 0\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 2 行}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{5}\\
+\begin{block}{c(*{4}{c})}
+3 & q-t & 0 & -q & t\\
+4 & t & -1 & 0 & q\\
+5 & 0 & q & 0 & -1\\
+6 & 0 & t & -1 & 0\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{第 5 行}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{1} & x_{2} & x_{3}\\
+\begin{block}{c(*{3}{c})}
+3 & q-t & qt & -q\\
+4 & t & q^{2}-1 & 0\\
+6 & 0 & t & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 6 行}}\ \begin{blockarray}{c*{2}{c}}
+ & x_{1} & x_{2}\\
+\begin{block}{c(*{2}{c})}
+3 & q-t & 0\\
+4 & t & q^{2}-1\\
+\end{block}
+\end{blockarray}
+\]
+最后的矩阵是三角形的，所以
+\[
+ \det M''=\pm(q-t)(q^2-1),\qquad q-t=1-2t,\qquad q^2-1=(q-1)(q+1)=-t(2-t).
+\]
+因此 $\det M''=\pm t(1-2t)(2-t)=\pm t(-2t^2+5t-2)$。把幂次居中得 $\Delta_K=5-2(t+t^{-1})$，且 $\det(K)=|\Delta_K(-1)|=9$。
+
+\step{Signature。}
+在 clasp 处用 $A$ 消解，在四个扭转处用 $B$ 消解。上方的小圆盘与包围它的大圆盘处于不同的高度。
+\figrow{\input{fig/surface.tex}}
+五个圆盘、六条带（band），故 $1-2g=5-6=-1$，$g=1$，Seifert 矩阵 $S$ 是 $2\times2$ 的。令 $f(t)=\det(S-tS^T)$。它的次数至多为 $2$，并且 $f\doteq\Delta_K$，所以 $f=\pm(-2t^2+5t-2)$。由于 $S-S^T$ 是 $2\times2$ 反对称矩阵，$f(1)=\det(S-S^T)=(S_{12}-S_{21})^2\ge0$。多项式 $-2t^2+5t-2$ 在 $t=1$ 处的值为 $1$，所以符号取 $+$。因此
+\[
+ \det(S+S^T)=f(-1)=-2-5-2=-9<0 .
+\]
+行列式为负的 $2\times2$ 实对称矩阵有一个正特征值和一个负特征值，所以 $\sigma(K)=0$。
+
+\step{Chirality。}
+由第 3 题取 $k=2$，
+\[
+ V_K=t^{-4}+(t^2-t+1-t^{-1})(1+t^{-2})
+     =t^2-t+2-2t^{-1}+t^{-2}-t^{-3}+t^{-4}.
+\]
+最高次与最低次分别为 $2,-4$，所以不可能等于镜像的多项式 $V_K(t^{-1})$。
+\answer{在图中的约定下，这个 knot 是 $6_1=T_4$。它是 chiral 的，且 $\sigma(K)=0$。}
+
+\par
+\newpage
+\entry{a5}{A5. Conway knot}
+\problem{A5}{Additional}{证明 Conway knot 与 unknot 有相同的 Alexander polynomial，但 Jones polynomial 不同。
+\figrow{\input{fig/conway.tex}}}
+\idea{先按弧标号列 Alexander 矩阵，用 $-1$ 主元做列变换并展开。算 Jones 时沿虚线切开，分别统计两侧的端点配对，再粘回。}
+左图中 crossing 编号为 $1,\ldots,11$，弧编号为 $x_1,\ldots,x_{11}$。Crossing $1$ 到 $5$ 为正，$6$ 到 $11$ 为负，所以 $w=-1$。
+\step{Alexander 矩阵。}
+从左图读出每个 crossing 的符号和三条弧：
+\[\renewcommand{\arraystretch}{1.1}\begin{array}{c|ccccccccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11\\\hline
+\text{符号} & + & + & + & + & + & - & - & - & - & - & -\\
+\text{over} & x_{7} & x_{1} & x_{1} & x_{4} & x_{2} & x_{5} & x_{8} & x_{6} & x_{3} & x_{10} & x_{5}\\
+\text{in} & x_{11} & x_{6} & x_{3} & x_{1} & x_{10} & x_{7} & x_{5} & x_{8} & x_{9} & x_{4} & x_{2}\\
+\text{out} & x_{1} & x_{7} & x_{4} & x_{2} & x_{11} & x_{8} & x_{6} & x_{9} & x_{10} & x_{5} & x_{3}\\
+\end{array}\]
+按矩阵约定中的规则填，得到
+\[
+\setlength{\arraycolsep}{3pt}
+M=\ \begin{blockarray}{c*{11}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9} & x_{10} & x_{11}\\
+\begin{block}{c(*{11}{c})}
+1 & t & 0 & 0 & 0 & 0 & 0 & q & 0 & 0 & 0 & -1\\
+2 & q & 0 & 0 & 0 & 0 & -1 & t & 0 & 0 & 0 & 0\\
+3 & q & 0 & -1 & t & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+4 & -1 & t & 0 & q & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+5 & 0 & q & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & t\\
+6 & 0 & 0 & 0 & 0 & q & 0 & t & -1 & 0 & 0 & 0\\
+7 & 0 & 0 & 0 & 0 & t & -1 & 0 & q & 0 & 0 & 0\\
+8 & 0 & 0 & 0 & 0 & 0 & q & 0 & t & -1 & 0 & 0\\
+9 & 0 & 0 & q & 0 & 0 & 0 & 0 & 0 & t & -1 & 0\\
+10 & 0 & 0 & 0 & t & -1 & 0 & 0 & 0 & 0 & q & 0\\
+11 & 0 & t & -1 & 0 & q & 0 & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+\step{算行列式。}
+删去第 $9$ 行和 $x_4$ 列。然后依次用第 $1,2,3,4,6,8,10$ 行，它们的 $-1$ 分别在 $C_{11}$、$C_6$、$C_3$、$C_1$、$C_8$、$C_9$、$C_5$。列变换是
+\[
+\begin{array}{ll}
+\text{第 1 行：}C_1\leftarrow C_1+t\,C_{11},\ C_7\leftarrow C_7+q\,C_{11}; & \text{第 2 行：}C_1\leftarrow C_1+q\,C_6,\ C_7\leftarrow C_7+t\,C_6;\\
+\text{第 3 行：}C_1\leftarrow C_1+q\,C_3; & \text{第 4 行：}C_2\leftarrow C_2+t\,C_1;\\
+\text{第 6 行：}C_5\leftarrow C_5+q\,C_8,\ C_7\leftarrow C_7+t\,C_8; & \text{第 8 行：不用列变换（$C_9$ 只有这个 $-1$，按 $C_9$ 展开）；}\\
+\text{第 10 行：}C_{10}\leftarrow C_{10}+q\,C_5. &
+\end{array}
+\]
+矩阵依次变成
+\[
+\csname BA@colsep\endcsname=4.5pt
+M''=\ \begin{blockarray}{c*{10}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9} & x_{10} & x_{11}\\
+\begin{block}{c(*{10}{c})}
+1 & t & 0 & 0 & 0 & 0 & q & 0 & 0 & 0 & -1\\
+2 & q & 0 & 0 & 0 & -1 & t & 0 & 0 & 0 & 0\\
+3 & q & 0 & -1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+4 & -1 & t & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+5 & 0 & q & 0 & 0 & 0 & 0 & 0 & 0 & -1 & t\\
+6 & 0 & 0 & 0 & q & 0 & t & -1 & 0 & 0 & 0\\
+7 & 0 & 0 & 0 & t & -1 & 0 & q & 0 & 0 & 0\\
+8 & 0 & 0 & 0 & 0 & q & 0 & t & -1 & 0 & 0\\
+10 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & 0 & q & 0\\
+11 & 0 & t & -1 & q & 0 & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 1 行}}\ \begin{blockarray}{c*{9}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{9}{c})}
+2 & q & 0 & 0 & 0 & -1 & t & 0 & 0 & 0\\
+3 & q & 0 & -1 & 0 & 0 & 0 & 0 & 0 & 0\\
+4 & -1 & t & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+5 & t^{2} & q & 0 & 0 & 0 & qt & 0 & 0 & -1\\
+6 & 0 & 0 & 0 & q & 0 & t & -1 & 0 & 0\\
+7 & 0 & 0 & 0 & t & -1 & 0 & q & 0 & 0\\
+8 & 0 & 0 & 0 & 0 & q & 0 & t & -1 & 0\\
+10 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & 0 & q\\
+11 & 0 & t & -1 & q & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{第 2 行}}\ \begin{blockarray}{c*{8}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{5} & x_{7} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{8}{c})}
+3 & q & 0 & -1 & 0 & 0 & 0 & 0 & 0\\
+4 & -1 & t & 0 & 0 & 0 & 0 & 0 & 0\\
+5 & t^{2} & q & 0 & 0 & qt & 0 & 0 & -1\\
+6 & 0 & 0 & 0 & q & t & -1 & 0 & 0\\
+7 & -q & 0 & 0 & t & -t & q & 0 & 0\\
+8 & q^{2} & 0 & 0 & 0 & qt & t & -1 & 0\\
+10 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & q\\
+11 & 0 & t & -1 & q & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 3 行}}\ \begin{blockarray}{c*{7}{c}}
+ & x_{1} & x_{2} & x_{5} & x_{7} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{7}{c})}
+4 & -1 & t & 0 & 0 & 0 & 0 & 0\\
+5 & t^{2} & q & 0 & qt & 0 & 0 & -1\\
+6 & 0 & 0 & q & t & -1 & 0 & 0\\
+7 & -q & 0 & t & -t & q & 0 & 0\\
+8 & q^{2} & 0 & 0 & qt & t & -1 & 0\\
+10 & 0 & 0 & -1 & 0 & 0 & 0 & q\\
+11 & -q & t & q & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{第 4 行}}\ \begin{blockarray}{c*{6}{c}}
+ & x_{2} & x_{5} & x_{7} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{6}{c})}
+5 & q+t^{3} & 0 & qt & 0 & 0 & -1\\
+6 & 0 & q & t & -1 & 0 & 0\\
+7 & -qt & t & -t & q & 0 & 0\\
+8 & q^{2}t & 0 & qt & t & -1 & 0\\
+10 & 0 & -1 & 0 & 0 & 0 & q\\
+11 & t^{2} & q & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 6 行}}\ \begin{blockarray}{c*{5}{c}}
+ & x_{2} & x_{5} & x_{7} & x_{9} & x_{10}\\
+\begin{block}{c(*{5}{c})}
+5 & q+t^{3} & 0 & qt & 0 & -1\\
+7 & -qt & q^{2}+t & -t^{2} & 0 & 0\\
+8 & q^{2}t & qt & t & -1 & 0\\
+10 & 0 & -1 & 0 & 0 & q\\
+11 & t^{2} & q & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{第 8 行}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{2} & x_{5} & x_{7} & x_{10}\\
+\begin{block}{c(*{4}{c})}
+5 & q+t^{3} & 0 & qt & -1\\
+7 & -qt & q^{2}+t & -t^{2} & 0\\
+10 & 0 & -1 & 0 & q\\
+11 & t^{2} & q & 0 & 0\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 10 行}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{2} & x_{7} & x_{10}\\
+\begin{block}{c(*{3}{c})}
+5 & q+t^{3} & qt & -1\\
+7 & -qt & -t^{2} & q(q^{2}+t)\\
+11 & t^{2} & 0 & q^{2}\\
+\end{block}
+\end{blockarray}
+\]
+（第 $4$、$6$ 行这两步用到 $q+t=1$：$t-qt=t^2$，$qt-t=-t^2$，$qt+t^2=t$。）
+
+最后的 $3\times3$ 行列式按最后一行（第 $11$ 行）展开：
+\[
+\begin{aligned}
+ \det&=t^2\begin{vmatrix}qt&-1\\-t^2&q(q^2+t)\end{vmatrix}+q^2\begin{vmatrix}q+t^3&qt\\-qt&-t^2\end{vmatrix}\\
+ &=t^2\big[q^2t(q^2+t)-t^2\big]+q^2t^2\big[q^2-q-t^3\big]\\
+ &=t^3\big[q^4+q^2t-t\big]-q^2t^3\big[q+t^2\big]\\
+ &=t^3\big[(q^4-q^3)+(q^2t-q^2t^2)-t\big]=t^3\big[-q^3t+q^3t-t\big]=-t^4 .
+\end{aligned}
+\]
+（这里 $q^2-q=-qt$，$q^4-q^3=-q^3t$，$q^2t-q^2t^2=q^3t$，同样因为 $q+t=1$。）所以 $\det M''=\pm t^4$，$\Delta_K\doteq1$。居中并调整符号得 $\Delta_K(t)=1$，且 $\det(K)=1$。还需要把 $K$ 与 $U$ 区分开。
+
+\par
+\step{Bracket 的状态。}
+记 $x=A^{-2}$，$y=\delta=-A^2-A^{-2}$。每个交叉提出一个 $A$。在每一块中，一个状态的权重取 $x^b y^\ell$，其中 $b$ 是选 $B$ 的次数，$\ell$ 是这一块内部的闭圈数。上面右图标出了切开处的点 $p_1,\ldots,p_9$。虚线切口经过 $p_1,p_2,p_3,p_4$，有两种配对。每个箭头给出交叉及其消解，$1\to B$ 表示对 crossing $1$ 做 $B$-消解。
+\[
+ P=(p_1,p_2)(p_3,p_4),\qquad Q=(p_1,p_4)(p_2,p_3).
+\]
+\figrow{\input{fig/a5cuta.tex}}
+\step{A5（续）：把两块粘起来。}
+图 (6) 完成左半。最后一个箭头只改变 crossing $5$ 处的消解。
+\figrow{\input{fig/a5cutb.tex}}
+\figrow{\input{fig/a5cutc.tex}}
+设 $L$ 是含 crossing $1,2,6,7,8$ 的一块，$R$ 是含 $3,4,5,9,10,11$ 的一块。配对相同时粘合后封成两个圈，配对不同时封成一个圈。第一个圈是自由的，所以
+\[
+ \br D=A^N\big[y(L_PR_P+L_QR_Q)+L_PR_Q+L_QR_P\big]. \tag{*}
+\]
+\step{左块。}
+令 $a=y+2x$，$b=y^2+3xy+3x^2$。点 $p_5,p_6$ 把 crossing $1,2$ 与 $6,7,8$ 分开。
+\[
+\begin{array}{c|cc|cc}
+\toprule
+ &\text{Pairing}&\text{Weight}&\text{Pairing}&\text{Weight}\\ \midrule
+ 1,2 &(p_1,p_6)(p_2,p_5)&a&(p_1,p_2)(p_5,p_6)&x^2\\
+ 6,7,8&(p_3,p_5)(p_4,p_6)&b&(p_3,p_4)(p_5,p_6)&x^3\\ \bottomrule
+\end{array}
+\]
+在 $6,7,8$ 中，若在 $j<3$ 个交叉处选 $B$，则第一种配对有 $2-j$ 个圈，重数为 $\binom3j$。在 $p_5,p_6$ 处粘合，只有两种第二类配对会多出一个圈。因此
+\[
+ L_P=ax^3+bx^2+yx^5,\qquad L_Q=ab.
+\]
+\step{右块。}
+点 $p_7,p_8,p_9$ 把 crossing $3,4$ 与 $5,9,10,11$ 分开。$3,4$ 处的选择给出 $(p_2,p_7)(p_8,p_9)$（权重 $1$）或 $(p_2,p_8)(p_7,p_9)$（权重 $z'=2x+x^2y$）。对 $5,9,10,11$，列出选 $B$ 的 crossing 集合，带星号的表示有内部圈。最后两列给出 $3,4$ 处每种选择粘合后的结果（尚未乘其权重）。
+\[
+\begin{array}{ccllcc}
+\toprule
+i&\text{Pairing on }5,9,10,11&\text{Sets with }B&r_i&1&z'\\ \midrule
+1&(p_1,p_7)(p_3,p_4)(p_8,p_9)&\varnothing^*,\{5\},\{10\},\{11\}&y+3x&yP&P\\
+2&(p_1,p_7)(p_3,p_8)(p_4,p_9)&\{9\}^*,\{5,9\},\{9,10\},\{9,11\},\{10,11\},\{9,10,11\}^*&xy+4x^2+x^3y&P&Q\\
+3&(p_1,p_4)(p_3,p_7)(p_8,p_9)&\{5,11\}&x^2&yQ&Q\\
+4&(p_1,p_8)(p_3,p_4)(p_7,p_9)&\{5,10\}&x^2&P&yP\\
+5&(p_1,p_4)(p_3,p_8)(p_7,p_9)&\{5,9,10\},\{5,9,11\},\{5,10,11\},\{5,9,10,11\}^*&3x^3+x^4y&Q&yQ\\
+\bottomrule
+\end{array}
+\]
+在第 1 行中，第一种选择封闭 $p_8,p_9$，得 $yP$。因此
+\[
+ R_P=(y+z')r_1+r_2+(1+z'y)r_4,\qquad
+ R_Q=z'r_2+(y+z')r_3+(1+z'y)r_5 .
+\]
+在 $x=y=1$ 处，总数分别为 $32$ 与 $64$，恰好数完全部 $2^{11}$ 个状态。代入 $y=-x^{-1}-x$，
+\[
+\begin{aligned}
+ L_P&=1-2x^2+x^4-x^6,& L_Q&=-x^{-3}+2x^{-1}-2x+x^3,\\
+ R_P&=x^{-2}-3+3x^2-3x^4+x^6,& R_Q&=-2x+3x^3-4x^5+3x^7-x^9 .
+\end{aligned}
+\]
+在 $(*)$ 中取 $N=11$，$x=A^{-2}$。因为 $w=-1$，乘以 $-A^3$，再令 $A=t^{-1/4}$。
+\answer{$\Delta_K=\Delta_U=1$，但 $V_U=1$ 而
+\[
+ V_K=t^{-6}-2t^{-5}+2t^{-4}-2t^{-3}+t^{-2}+2t-2t^2+2t^3-t^4\ne1.
+\]}
+
+\par
+\newpage
+\entry{a6}{A6. Jones polynomial 相同而 Alexander polynomial 不同}
+\problem{A6}{Additional}{证明下面两个 knot 满足 $V_{K_1}(t)=V_{K_2}(t)$，但 $\Delta_{K_1}(t)\ne\Delta_{K_2}(t)$。
+\figrow{\input{fig/knots.tex}}}
+\idea{左图沿中间切开是两个八字结的接和。右图把八个交叉分成两组，用 A5 的配对公式。两个行列式都等于 $25$，要比较整个 Alexander 多项式。}
+图上 crossing 编号为 $1,\ldots,8$（上标是符号），弧编号为 $x_1,\ldots,x_8$，顺序就是沿箭头方向依次走过的顺序。Crossing $1,\ldots,8$ 的符号在 $K_1$ 中为 $+,+,-,-,+,+,-,-$，在 $K_2$ 中为 $-,-,-,-,+,+,+,+$，所以两个 writhe 都是零。把 $K_1$ 沿虚线剪开，两侧分别封口。转四分之一圈后，$1,2$（以及 $7,8$）在底部已经构成一个 clasp。整形后得到第 3 题的 $T_2=4_1$ 及其镜像，而镜像仍是 $4_1$。
+\figrow{\input{fig/sum.tex}}
+\step{Jones polynomial。}
+由第 1、4 题，$V_{K_1}=(t^2-t+1-t^{-1}+t^{-2})^2$。
+对 $K_2$，沿虚线把 diagram 剪成含 crossing $1,2,3,4$ 的部分和含 $5,6,7,8$ 的部分。虚线与 diagram 交于四点，从左到右依次是 $p_1,p_2,p_3,p_4$。把一侧的所有交叉都消解后，这一侧由若干闭圈和两条弧组成，两条弧以下面两种方式之一连接这四个点：
+\[
+ P=(p_1,p_4)(p_2,p_3),\qquad Q=(p_1,p_2)(p_3,p_4).
+\]
+按图示的消解进行，$1\to B$ 表示对 crossing $1$ 做 $B$-消解。最后两个状态只在 crossing $5$ 处不同。
+\figrow{\input{fig/k2cuta-zh.tex}}
+\figrow{\input{fig/k2cutb-zh.tex}}
+\newpage
+\step{A6（续）：封闭各个状态。}
+给消解后的一侧赋予权 $x^by^\ell$，其中 $x=A^{-2}$，$y=\delta$，$b$ 是这一侧 $B$-消解的个数，$\ell$ 是这一侧闭圈的个数。下表列出每一侧的全部 $16$ 个 state。表中的 $j$，在第一侧是 crossing $1,2,3$ 中 $B$-消解的个数，在第二侧是 crossing $6,7,8$ 中 $B$-消解的个数。结果只取决于 $j$ 和第四个 crossing 处的消解。
+\[
+\begin{array}{c|c|cc|cc}
+\toprule
+ & & \multicolumn{2}{c|}{\text{crossing 1--4}}&\multicolumn{2}{c}{\text{crossing 5--8}}\\
+ j&\text{number}&4\to A&4\to B&5\to A&5\to B\\ \midrule
+ 0&1&P:\ y^2&Q:\ xy^2&P:\ y&P:\ x\\
+ 1&3&P:\ xy&Q:\ x^2y&P:\ x&Q:\ x^2\\
+ 2&3&P:\ x^2&Q:\ x^3&P:\ x^2y&Q:\ x^3y\\
+ 3&1&Q:\ x^3&Q:\ x^4y&P:\ x^3y^2&Q:\ x^4y^2\\
+\bottomrule
+\end{array}
+\]
+用 $L$ 表示 crossing $1$--$4$ 一侧，$R$ 表示 crossing $5$--$8$ 一侧，相加得
+\[
+\begin{aligned}
+ L_P&=y^2+3xy+3x^2,& L_Q&=xy^2+3x^2y+4x^3+x^4y,\\
+ R_P&=y+4x+3x^2y+x^3y^2,& R_Q&=3x^2+3x^3y+x^4y^2 .
+\end{aligned}
+\]
+像 A5 那样，两个相同的配对封成两个圈，两个不同的配对封成一个圈。把这些和代入 $(*)$，取 $N=8$，且 $w=0$，得
+\[
+\begin{aligned}
+ X_{K_2}
+ &=A^8\big[y(L_PR_P+L_QR_Q)+L_PR_Q+L_QR_P\big]\\
+ &=A^{16}-2A^{12}+3A^8-4A^4+5-4A^{-4}+3A^{-8}-2A^{-12}+A^{-16}\\
+ &=(A^8-A^4+1-A^{-4}+A^{-8})^2.
+\end{aligned}
+\]
+这恰好就是 $X_{K_1}$，所以 Jones polynomial 相同。
+
+\step{连通和的 Alexander polynomial。}
+第 1 题中 crossing $1,2,3,4$ 的符号为 $-,-,+,+$，弧 $x_1,\ldots,x_4$ 标在那里的图上。它的 crossing 表和 Alexander 矩阵是
+\[
+{\renewcommand{\arraystretch}{1.1}\begin{array}{c|cccc}
+\text{crossing} & 1 & 2 & 3 & 4\\\hline
+\text{符号} & - & - & + & +\\
+\text{over} & x_{3} & x_{1} & x_{4} & x_{2}\\
+\text{in} & x_{4} & x_{2} & x_{1} & x_{3}\\
+\text{out} & x_{1} & x_{3} & x_{2} & x_{4}
+\end{array}}
+\qquad
+\setlength{\arraycolsep}{3pt}
+M=\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{4}{c})}
+1 & -1 & 0 & q & t\\
+2 & q & t & -1 & 0\\
+3 & -1 & t & 0 & q\\
+4 & 0 & q & -1 & t\\
+\end{block}
+\end{blockarray}
+\]
+删去第 $4$ 行和 $x_4$ 列，按第一行展开：
+\[
+ \det\begin{pmatrix}-1&0&q\\q&t&-1\\-1&t&0\end{pmatrix}
+ =-1\cdot\big(t\cdot0-(-1)\cdot t\big)+q\big(q\cdot t-t\cdot(-1)\big)
+ =-t+qt(q+1)=t(t^2-3t+1).
+\]
+于是 $\Delta_{4_1}=3-t-t^{-1}$。由 A3，
+\[
+ \Delta_{K_1}=(3-t-t^{-1})^2=t^2-6t+11-6t^{-1}+t^{-2}.
+\]
+
+\step{$K_2=8_9$ 的 Alexander polynomial：写出矩阵。}
+从图上读出 $K_2$ 每个 crossing 的符号和三条弧，再按规则填入矩阵：
+\[
+{\renewcommand{\arraystretch}{1.1}\begin{array}{c|cccccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\hline
+\text{符号} & - & - & - & - & + & + & + & +\\
+\text{over} & x_{4} & x_{1} & x_{5} & x_{8} & x_{2} & x_{6} & x_{3} & x_{7}\\
+\text{in} & x_{8} & x_{4} & x_{1} & x_{5} & x_{7} & x_{2} & x_{6} & x_{3}\\
+\text{out} & x_{1} & x_{5} & x_{2} & x_{6} & x_{8} & x_{3} & x_{7} & x_{4}\\
+\end{array}}
+\qquad
+\setlength{\arraycolsep}{3pt}
+M=\ \begin{blockarray}{c*{8}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8}\\
+\begin{block}{c(*{8}{c})}
+1 & -1 & 0 & 0 & q & 0 & 0 & 0 & t\\
+2 & q & 0 & 0 & t & -1 & 0 & 0 & 0\\
+3 & t & -1 & 0 & 0 & q & 0 & 0 & 0\\
+4 & 0 & 0 & 0 & 0 & t & -1 & 0 & q\\
+5 & 0 & q & 0 & 0 & 0 & 0 & -1 & t\\
+6 & 0 & -1 & t & 0 & 0 & q & 0 & 0\\
+7 & 0 & 0 & q & 0 & 0 & -1 & t & 0\\
+8 & 0 & 0 & -1 & t & 0 & 0 & q & 0\\
+\end{block}
+\end{blockarray}
+\]
+
+\step{$K_2=8_9$ 的 Alexander polynomial：算行列式。}
+删去第 $6$ 行和 $x_8$ 列。然后依次用第 $1,4,8,2$ 行（它们的 $-1$ 分别在 $C_1,C_6,C_3,C_5$）：
+\[
+\begin{array}{ll}
+\text{第 1 行：}C_4\leftarrow C_4+q\,C_1; & \text{第 4 行：}C_5\leftarrow C_5+t\,C_6;\\
+\text{第 8 行：}C_4\leftarrow C_4+t\,C_3,\ C_7\leftarrow C_7+q\,C_3; & \text{第 2 行：}C_4\leftarrow C_4+(q^2+t)\,C_5.
+\end{array}
+\]
+每做完一行就按这一行展开。矩阵依次变成
+\[
+\setlength{\arraycolsep}{3pt}
+M''=\ \begin{blockarray}{c*{7}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\begin{block}{c(*{7}{c})}
+1 & -1 & 0 & 0 & q & 0 & 0 & 0\\
+2 & q & 0 & 0 & t & -1 & 0 & 0\\
+3 & t & -1 & 0 & 0 & q & 0 & 0\\
+4 & 0 & 0 & 0 & 0 & t & -1 & 0\\
+5 & 0 & q & 0 & 0 & 0 & 0 & -1\\
+7 & 0 & 0 & q & 0 & 0 & -1 & t\\
+8 & 0 & 0 & -1 & t & 0 & 0 & q\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 1 行}}\ \begin{blockarray}{c*{6}{c}}
+ & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\begin{block}{c(*{6}{c})}
+2 & 0 & 0 & q^{2}+t & -1 & 0 & 0\\
+3 & -1 & 0 & qt & q & 0 & 0\\
+4 & 0 & 0 & 0 & t & -1 & 0\\
+5 & q & 0 & 0 & 0 & 0 & -1\\
+7 & 0 & q & 0 & 0 & -1 & t\\
+8 & 0 & -1 & t & 0 & 0 & q\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{第 4 行}}\ \begin{blockarray}{c*{5}{c}}
+ & x_{2} & x_{3} & x_{4} & x_{5} & x_{7}\\
+\begin{block}{c(*{5}{c})}
+2 & 0 & 0 & q^{2}+t & -1 & 0\\
+3 & -1 & 0 & qt & q & 0\\
+5 & q & 0 & 0 & 0 & -1\\
+7 & 0 & q & 0 & -t & t\\
+8 & 0 & -1 & t & 0 & q\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 8 行}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{2} & x_{4} & x_{5} & x_{7}\\
+\begin{block}{c(*{4}{c})}
+2 & 0 & q^{2}+t & -1 & 0\\
+3 & -1 & qt & q & 0\\
+5 & q & 0 & 0 & -1\\
+7 & 0 & qt & -t & q^{2}+t\,\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 2 行}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{2} & x_{4} & x_{7}\\
+\begin{block}{c(*{3}{c})}
+3 & -1 & q(1+t^{2}) & 0\\
+5 & q & 0 & -1\\
+7 & 0 & -t^{3} & q^{2}+t\,\\
+\end{block}
+\end{blockarray}
+\]
+（最后一步用到 $q+t=1$。由它得 $q^2+t=1-qt$，所以 $qt+q(q^2+t)=q(1+t^2)$，$qt-t(q^2+t)=-t^3$。）
+
+最后的 $3\times3$ 行列式按第一行展开：
+\[
+\begin{aligned}
+ \det&=-1\cdot\big[0\cdot(q^2+t)-(-1)(-t^3)\big]-q(1+t^2)\big[q(q^2+t)-(-1)\cdot0\big]\\
+ &=t^3-q^2(1+t^2)(q^2+t).
+\end{aligned}
+\]
+再代入 $q=1-t$。这时 $q^2(1+t^2)=1-2t+2t^2-2t^3+t^4$，$q^2+t=1-t+t^2$，所以
+\[
+\begin{aligned}
+ q^2(1+t^2)(q^2+t)&=(1-2t+2t^2-2t^3+t^4)(1-t+t^2)\\
+ &=1-3t+5t^2-6t^3+5t^4-3t^5+t^6 .
+\end{aligned}
+\]
+用 $t^3$ 减去它，得 $\det M''=\pm(t^6-3t^5+5t^4-7t^3+5t^2-3t+1)$。因此
+\[
+ \Delta_{K_2}\doteq t^6-3t^5+5t^4-7t^3+5t^2-3t+1=(t^3-t^2+2t-1)(t^3-2t^2+t-1).
+\]
+这个乘积在 $t=1$ 处取值 $-1$，所以居中并调整符号后得
+\[
+ \Delta_{K_2}=-t^3+3t^2-5t+7-5t^{-1}+3t^{-2}-t^{-3}.
+\]
+两者的跨度（span）分别是 $4$ 与 $6$，乘以任何 $\pm t^j$ 都无法使它们相等。二者在 $t=-1$ 处都等于 $25$，所以只看行列式会漏掉这个差别。
+\answer{$V_{K_1}=V_{K_2}=(t^2-t+1-t^{-1}+t^{-2})^2$，但 $\Delta_{K_1}\ne\Delta_{K_2}$，即使允许差一个单位也不相等。}
+
+\pdfbookmark[0]{核对}{checks}
+{\small
+\step{核对。} 每个 knot 图都由控制点画出，其 PD code 由所画曲线算出。给定的 diagram 与描摹的扫描图逐个交叉吻合。下面的 Gauss code 中，$i$ 表示从上方经过 crossing $i$，$-i$ 表示从下方经过它：第 1 题 $(-1,\allowbreak 2,\allowbreak -3,\allowbreak 4,\allowbreak -2,\allowbreak 1,\allowbreak -4,\allowbreak 3)$（$--++$），A4 $(1,\allowbreak -2,\allowbreak 3,\allowbreak -4,\allowbreak 5,\allowbreak -6,\allowbreak 2,\allowbreak -1,\allowbreak 6,\allowbreak -5,\allowbreak 4,\allowbreak -3)$（$++----$），A5 $(-1,\allowbreak 2,\allowbreak 3,\allowbreak -4,\allowbreak 5,\allowbreak -11,\allowbreak 9,\allowbreak -3,\allowbreak 4,\allowbreak -10,\allowbreak 11,\allowbreak 6,\allowbreak -7,\allowbreak 8,\allowbreak -2,\allowbreak 1,\allowbreak -6,\allowbreak 7,\allowbreak -8,\allowbreak -9,\allowbreak 10,\allowbreak -5)$（$+^5-^6$），$K_1$ $(-1,\allowbreak 2,\allowbreak -4,\allowbreak 3,\allowbreak -2,\allowbreak 1,\allowbreak -3,\allowbreak 4,\allowbreak 5,\allowbreak -6,\allowbreak 8,\allowbreak -7,\allowbreak 6,\allowbreak -5,\allowbreak 7,\allowbreak -8)$（$++--++--$），$K_2$ $(-1,\allowbreak 2,\allowbreak -3,\allowbreak 5,\allowbreak -6,\allowbreak 7,\allowbreak -8,\allowbreak 1,\allowbreak -2,\allowbreak 3,\allowbreak -4,\allowbreak 6,\allowbreak -7,\allowbreak 8,\allowbreak -5,\allowbreak 4)$（$-^4+^4$）。SnapPy 把它们分别识别为 $4_1$、$6_1$、K11n34 与 $8_9$，并识别出 $K_1$ 的两半都是 $4_1$。每个 R1 或 R2 箭头都是一次真实的面移动，使交叉数改变 $1$ 或 $2$。每个平面 isotopy 保持平面图（planar diagram）不变，每个换穿或消解的箭头只改变所指明的那个交叉。每个三元组都满足 skein relation。沿每条链，归一化的 bracket 保持不变，对 knot 来说 knot Floer genus、$\tau$ 与 rank 也保持不变。1(a) 的 $16$ 个叶子加起来等于 bracket，A4 有 $5$ 个 Seifert 圈，A5 与 A6 的最后两个状态分别封成 $2$ 个和 $1$ 个圈。对 $T_0,\dots,T_{10}$ 的直接状态和与第 3 题的公式吻合。图中的标号是生成之后手工重新编号的。脚本：\texttt{fig/gen/build.py}、\texttt{checks/verify.py}、\texttt{checks/review\_check.py}、\texttt{checks/relabel\_check.py}。
+\par}
+\end{document}

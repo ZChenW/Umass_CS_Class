@@ -1,0 +1,432 @@
+\input{preamble.tex}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 — Homework 1 Solutions}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ideac}#1}\par\nobreak}
+\newcommand{\step}[1]{\par\smallskip\textbf{#1}\enspace}
+\newcommand{\scan}[2]{\begin{minipage}[c]{.63\linewidth}#2\end{minipage}\hfill
+  \input{fig/#1.tex}\hspace{.04\linewidth}}
+
+\newcommand{\src}[1]{\par{\footnotesize Weeks 1--5 lecture notes, PDF #1.}\par}
+\newcommand{\pairpics}[3]{\par\centerline{\input{fig/#1.tex}\quad
+  {\color{black}$\xrightarrow{\text{#2}}$}\quad\input{fig/#3.tex}}\par}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\pdfbookmark[0]{Homework}{homework}
+\hwtitle{1}
+
+\pdfbookmark[1]{Problem 1}{prob1}
+\problem{1}{Homework}{\scan{h1}{Show that $K=U$. (Draw a sequence of knot diagrams, each obtained from the previous one by an easily seen deformation.)}}
+\idea{把右边的弧从外面拉到底边，先增加两个交点，再连续三次把红弧滑过一个交点。接下来依次拉开二边形，解掉小圈。}
+
+\input{fig/unknot.tex}
+Read left to right, continuing on the next row at each right-margin arrow. Red marks the arc to move next. In (1) take the red arc \emph{over} the lower left loop and back. In (2)--(4) the red arc stays above both strands as it slides.
+\answer{The last diagram is a circle. All eleven moves preserve the knot, so $K=U$.}
+\src{pp. 31--34 (planar isotopy and Reidemeister moves)}
+\clearpage
+\pdfbookmark[1]{Problem 2}{prob2}
+\problem{2}{Homework}{\scan{h2}{Show, by a sequence of deformations, that the Whitehead link is equal to itself with the two components exchanged.}}
+\idea{把外面的大三角形翻到图内，消去一个小圈。盯住黑色分量的下封口，翻面后它会变成上封口。}
+\input{fig/exchange.tex}
+
+In (1)--(2) bring the large triangular face at infinity into view by moving the red arc around the back of the projection sphere. Black and blue track the two components. In (4) turn the link over about the horizontal axis, reversing heights as well as reflecting the picture.
+
+In (5) turn the circled two-crossing tangle by $180^\circ$ about its vertical axis, keeping the four distant ends fixed. This \emph{flype} (翻扭) cancels the upper crossing and puts the same twist below. The pair inside the circle is unchanged as a diagram. Undo the opening moves in (6)--(9).
+\answer{The original drawing returns with black and blue exchanged. Thus the Whitehead link admits the required exchange.}
+
+\pdfbookmark[1]{Problem 3}{prob3}
+\problem{3}{Homework}{Prove that if a knot $K$ has a diagram with three crossings, then $K$ is either the unknot or one of the trefoils.}
+\idea{先忘掉上下穿，分类四价平面图。有环边就消去一个小圈。无环边时三个顶点之间各有两条边，最后只需检查三个交点的正负。}
+
+\step{The shadow.} Forget heights, retaining the plane embedding and the rule that a strand goes straight through opposite half-edges. This gives a connected $4$-valent graph on the sphere. It has three vertices and six edges, counted with multiplicity.
+
+\step{Loops.} An edge returning to the same crossing bounds a simple closed curve. Its two ends must be adjacent in the cyclic order at that vertex. Otherwise the other two half-edges lie on opposite sides of the curve, leaving an odd number of ends on each side to be paired by edges and four-valent vertices, which is impossible. With adjacent ends, all of the rest of this connected graph lies on one side. The other side is an empty monogon, removable by RI for either crossing choice.
+
+A one-crossing diagram has such a loop. With two crossings and no loop, four parallel edges join the two vertices. Their cyclic orders are opposite at the endpoints by planarity. Consequently each opposite pair at the first vertex is still opposite at the second. Tracing gives \emph{two} components. Thus a knot diagram with at most two crossings reduces by RI to a circle, and the same holds whenever the original three-crossing diagram has a loop.
+
+\step{The loop-free case.} Label the vertices $1,2,3$ and let $a,b,c$ count the edges between pairs $12,23,31$. The degree equations are
+\[
+       a+c=4,\qquad a+b=4,\qquad b+c=4,
+       \qquad\text{so }a=b=c=2.
+\]
+\begin{minipage}{.79\linewidth}Each double edge bounds an empty bigon on the side away from the third vertex. All other edges run to that vertex and cannot enter the empty side. Collapsing the three bigons to single edges leaves an embedded triangle. Expanding them back determines the shadow uniquely up to a homeomorphism of the sphere. It is exactly the shadow obtained by closing a two-strand braid with three crossings.
+\end{minipage}\hfill\input{fig/three.tex}\hspace{4mm}
+
+\step{Restore the heights.} Direct both braid strands downward. Each crossing contributes $\sigma_1^{\epsilon_i}$, where $\epsilon_i=\pm1$. Opposite adjacent powers cancel by RII. We may move the starting cut around a closed braid, so the first and last crossings are adjacent too.
+\[
+\begin{array}{cccc}
+\toprule
+\#\{i:\epsilon_i=+1\}&\text{Choices}&\text{Reduced braid}&\text{Closure}\\
+\midrule
+0&1&\sigma_1^{-3}&\text{left-handed trefoil}\\
+1&3&\sigma_1^{-1}&U\\
+2&3&\sigma_1&U\\
+3&1&\sigma_1^3&\text{right-handed trefoil}\\
+\bottomrule
+\end{array}
+\]
+Each one-crossing closure loses its single curl by RI. This accounts for all $2^3$ choices and all possible shadows.
+\answer{$K$ is the unknot, the right-handed trefoil, or the left-handed trefoil.}
+\src{pp. 2, 5--6 (small crossings and the plane graph viewpoint)}
+
+\par
+\pdfbookmark[1]{Problem 4}{prob4}
+\problem{4}{Homework}{\scan{h4}{Show that $K$ is a composite knot. List its prime factors.}}
+\idea{先解开左侧和底部的二边形，再移动右上方两条弧。拉开最后两对交点后，把最外面的大弧从背面绕到右边。}
+\input{fig/sum.tex}
+
+The dashed circle in (8) cuts exactly two strands. Close the cut ends on each side along the circle. On the right the three crossings alternate and are all positive, giving the right-handed trefoil. On the left the four alternating crossings give the figure-eight. Both knots are prime.
+\answer{$K=3_1^{\rm RH}\mathbin{\#}4_1$. Its prime factors are the right-handed trefoil and the figure-eight knot.}
+\src{pp. 10--14 (connected sum, prime factorization and knot table)}
+
+\clearpage
+\pdfbookmark[1]{Problem 5}{prob5}
+\problem{5}{Homework}{Look up the Alexander polynomial of the $6_1$ knot and prove, using the fact that
+\[
+ \Delta_{T(p,q)}(t)=\frac{(t^{pq}-1)(t-1)}{(t^p-1)(t^q-1)},
+\]
+that it is not a torus knot.}
+\idea{把 Alexander 多项式归一化为常数项为正的普通多项式。环面结公式的分子、分母都是首一的，而 $6_1$ 的首项系数为 $2$。}
+
+\step{Lookup and normalization.} The \href{https://katlas.org/wiki/6_1}{Knot Atlas entry for $6_1$} (stevedore's knot) gives $-2t+5-2t^{-1}$. Alexander polynomials are defined up to multiplication by $\pm t^k$. Multiplying by $-t$ gives the course normalization
+\[
+                  \Delta_{6_1}(t)=2t^2-5t+2=(2t-1)(t-2).
+\]
+
+\step{Why this rules out every torus knot.} Put $a=|p|$, $b=|q|$. Changing a negative exponent to a positive one using $t^{-m}-1=-t^{-m}(t^m-1)$ only changes the formula by a unit. For $a,b>1$ relatively prime, the quotient is a polynomial. Both numerator and denominator are monic with constant coefficient $1$. Comparing leading terms and then putting $t=0$ shows that the quotient is monic with constant coefficient $1$. The absolute values of the two extreme coefficients cannot be altered by $\pm t^k$. For $6_1$ they are both $2$. If a parameter has absolute value one, the knot is the unknot and the polynomial is $1$. Coprime pairs with a zero entry also give circles.
+
+\step{Check from the diagram of $T_4$.} The twist knot $T_4$ on lecture p.~20 is $6_1$. At $n=4$ the even-twist formula gives $\frac n2t^2-(n+1)t+\frac n2=2t^2-5t+2$. We can also read the polynomial directly from the diagram.
+
+Follow the arrow on $x_6$. Arc $x_i$ starts at the underpass of crossing $i$. For example, at crossing $1$ the over-arc is $x_6$ and the under-strand runs from $x_3$ to $x_1$.
+\begingroup\small
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+The Alexander matrix $M$ has one row per crossing and one column per arc. Write $s=1-t$. In the over, in and out columns put $(s,t,-1)$ for a negative crossing and $(s,-1,t)$ for a positive crossing.
+\par\medskip\centerline{\input{fig/clasp.tex}\quad
+$\setlength{\arraycolsep}{3.5pt}\renewcommand{\arraystretch}{1.18}
+\begin{array}{c|cccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6\\\hline
+\text{sign} & - & - & - & - & + & +\\
+\text{over} & x_6 & x_3 & x_2 & x_5 & x_1 & x_4\\
+\text{in} & x_3 & x_6 & x_5 & x_2 & x_4 & x_1\\
+\text{out} & x_1 & x_2 & x_3 & x_4 & x_5 & x_6\\
+\end{array}\quad
+\setlength{\arraycolsep}{3pt}\renewcommand{\arraystretch}{1}
+M=\ \begin{blockarray}{c*{6}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{6}{c})}
+1 & -1 & 0 & t & 0 & 0 & s\\
+2 & 0 & -1 & s & 0 & 0 & t\\
+3 & 0 & s & -1 & 0 & t & 0\\
+4 & 0 & t & 0 & -1 & s & 0\\
+5 & s & 0 & 0 & -1 & t & 0\\
+6 & -1 & 0 & 0 & s & 0 & t\\
+\end{block}
+\end{blockarray}$}
+\par\smallskip
+Delete row $6$ and column $x_6$ to get $M''$. Its determinant gives $\Delta_{6_1}$ up to $\pm t^k$. Keep the original labels, with $C_j$ the column of $x_j$. In each indicated row, use the column containing $-1$ to clear the other entries. These column additions preserve the determinant. Expand along that row before the next step. Only the sign can change.
+\[
+\setlength{\arraycolsep}{3pt}
+\text{row 1}\quad C_3\leftarrow C_3+t\,C_1
+\qquad \text{row 2}\quad C_3\leftarrow C_3+s\,C_2
+\qquad \text{row 4}\quad C_3\leftarrow C_3+st\,C_4,\quad C_5\leftarrow C_5+s\,C_4.
+\]
+\[
+\setlength{\arraycolsep}{2.1pt}
+M''=\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5}\\
+\begin{block}{c(*{5}{c})}
+1 & -1 & 0 & t & 0 & 0\\
+2 & 0 & -1 & s & 0 & 0\\
+3 & 0 & s & -1 & 0 & t\\
+4 & 0 & t & 0 & -1 & s\\
+5 & s & 0 & 0 & -1 & t\\
+\end{block}
+\end{blockarray}
+\xrightarrow{\text{row 1}}\begin{blockarray}{c*{4}{c}}
+ & x_{2} & x_{3} & x_{4} & x_{5}\\
+\begin{block}{c(*{4}{c})}
+2 & -1 & s & 0 & 0\\
+3 & s & -1 & 0 & t\\
+4 & t & 0 & -1 & s\\
+5 & 0 & st & -1 & t\\
+\end{block}
+\end{blockarray}
+\xrightarrow{\text{row 2}}\begin{blockarray}{c*{3}{c}}
+ & x_{3} & x_{4} & x_{5}\\
+\begin{block}{c(*{3}{c})}
+3 & s^{2}-1 & 0 & t\\
+4 & st & -1 & s\\
+5 & st & -1 & t\\
+\end{block}
+\end{blockarray}
+\xrightarrow{\text{row 4}}\begin{blockarray}{c*{2}{c}}
+ & x_{3} & x_{5}\\
+\begin{block}{c(*{2}{c})}
+3 & s^{2}-1 & t\\
+5 & 0 & t-s\\
+\end{block}
+\end{blockarray}
+\]
+Each pivot is on the diagonal, so each expansion contributes $-1$. Expand the last determinant and substitute $s=1-t$.
+\[
+\begin{aligned}
+ \det M''&=(-1)^3\big[(s^2-1)(t-s)-t\cdot0\big]=-(s-1)(s+1)(t-s)\\
+ &=t(2-t)(2t-1)=-t(2t^2-5t+2),\qquad |\Delta_{6_1}(-1)|=9.
+\end{aligned}
+\]
+\endgroup
+\answer{$\Delta_{6_1}(t)=2t^2-5t+2$. Its leading coefficient excludes all torus knots.}
+\src{pp. 19--20, 60--63 (torus and twist families, minors and normalization)}
+
+\par
+\clearpage
+\pdfbookmark[1]{Problem 6}{prob6}
+\problem{6}{Homework}{(a) For coprime $p,q$, prove that $f:[0,2\pi]\to\R^3$,
+\[
+ f(t)=\big((2+\cos pt)\cos qt,\ (2+\cos pt)\sin qt,\ \sin pt\big)
+\]
+is a smooth embedding of a torus knot $T(p,q)$.
+
+(b) Show that $(x,y,z)\mapsto(x,-y,-z)$ sends the image of $f(t)$ to $f(-t)$. What does this imply about $T(p,q)$?}
+\idea{把首尾粘成 $S^1$。用柱坐标恢复 $e^{ipt}$ 和 $e^{iqt}$，再用 Bézout 等式证明单射。绕 $x$ 轴转半圈正好把参数反向。}
+
+\step{(a) The domain and the torus.} Interpret the parameter as $t\in\R/2\pi\Z$. Literally the map on the closed interval has equal endpoint values, so it cannot embed the interval. For integers $p,q$ all derivatives agree at the endpoints, as required for a smooth closed curve. Set $\rho=\sqrt{x^2+y^2}$. Since $2+\cos pt\ge1$,
+\[
+ \rho=2+\cos pt,\qquad (\rho-2)^2+z^2=1,\qquad
+ \left((\rho-2)+iz,\ \frac{x+iy}{\rho}\right)=(e^{ipt},e^{iqt}).
+\]
+The second equality is the standard torus of major radius $2$ and minor radius $1$. The last pair gives the meridional and longitudinal parameters in the displayed coordinates.
+
+\step{Injectivity.} If $f(s)=f(t)$ then $p(s-t)=2\pi m$ and $q(s-t)=2\pi n$ for integers $m,n$. Choose $a,b\in\Z$ with $ap+bq=1$. Then $s-t=2\pi(am+bn)$, so $s,t$ represent the same point of the circle.
+
+\step{Regularity.} In the orthonormal cylindrical frame the velocity is
+\[
+ f'(t)=-p\sin(pt)\,e_\rho+q(2+\cos pt)\,e_\theta+p\cos(pt)\,e_z.
+\]
+Thus $\|f'(t)\|^2=p^2+q^2(2+\cos pt)^2>0$ since $p,q$ cannot both vanish. A continuous injection from a compact space to a Hausdorff space is a homeomorphism onto its image. Together with regularity this proves smooth embedding. Its image is a primitive torus curve with the two windings specified in the question.
+
+\step{Which torus knot.} The image winds $q$ times around the $z$-axis (longitude $\theta=qt$) and $p$ times around the core circle (meridian angle $pt$), so it is the $(p,q)$ torus curve, i.e.\ the torus knot $T(p,q)$ up to mirror image. \emph{Handedness remark.} With the lecture's convention (p.~18: $q>0$ means right-handed, positive twists), for $p,q>0$ the printed $+\sin pt$ actually gives the left-handed knot $T(q,-p)=T(p,-q)$ in standard right-handed coordinates, and replacing it by $-\sin pt$ gives the right-handed $T(p,q)$; see the sign check on the next page. The embedding and the symmetry in (b) hold for both choices.
+
+\step{(b) A rotation.} The rotation $R_x(\pi)$ through $\pi$ about the $x$-axis gives
+\[
+ R_x(\pi)f(t)=\big((2+\cos pt)\cos qt,-(2+\cos pt)\sin qt,-\sin pt\big)=f(-t).
+\]
+\pairpics{beforeturn}{\textnormal{翻面}}{afterturn}
+The rotations $R_x(s\pi)$, $0\le s\le1$, give an ambient isotopy from the identity. Its endpoint preserves the image and reverses its parametrization. It also works after changing the height sign.
+\answer{(a) With the endpoints identified, $f$ is a smooth embedding of the circle onto the $(p,q)$ curve on the torus $(\rho-2)^2+z^2=1$, a torus knot $T(p,q)$ (the left-handed one for $p,q>0$ with the printed sign). (b) The half-turn about the $x$-axis carries the knot onto itself with its orientation reversed, so every torus knot $T(p,q)$ is reversible.}
+
+\par
+\clearpage
+\pdfbookmark[2]{Torus signs and exchanging the parameters}{torus}
+\head{Problem 6 \quad How to check the torus convention}\label{torus}
+\step{Which way is positive?} In a right-handed cylindrical frame $(e_\rho,e_\theta,e_z)$, the core circle runs along $e_\theta$ for increasing longitude. A positive right-handed rotation about that tangent takes the outward radius initially towards
+\[
+                  e_\theta\times e_\rho=-e_z.
+\]
+The formula in the question takes the outward radius initially towards $+e_z$ when $p>0$. At fixed longitude $\theta=qt$ with $q>0$, the $q$ points in a meridian disk have angles
+\[
+          p\theta/q+2\pi pk/q,\qquad 0\le k<q,
+\]
+measured from outward towards up. Coprimality makes them equally spaced. One circuit rotates this set through $p$ steps of $2\pi/q$, each a left-handed step. This is the closed $q$-strand torus braid with exponent $-p$. If $q<0$, replace $t$ by $-t$ and apply the same argument to $(-p,-q)$. A zero parameter forces the other to be $\pm1$ and the image is a round circle.
+
+\step{Test on the trefoil.} Take $(p,q)=(3,2)$ and project from $+z$. Points over the same longitude have parameters $t,t+\pi$. Equal radii require $\cos 3t=0$, giving three crossings modulo $\pi$. The upper point has $\sin 3t=1$. In the positively oriented $(e_\rho,e_\theta)$ plane the two projected velocities are
+\[
+           v_{\rm over}=(-3,4),\qquad v_{\rm under}=(3,4),\qquad
+           \det\begin{pmatrix}-3&4\\3&4\end{pmatrix}=-24.
+\]
+The right-handed drawing on lecture p. 36 has positive ordered determinant (over, under). Thus all three crossings here are negative. This concrete example explains the sign qualification in part (a).
+
+\head{Why the two torus parameters can be exchanged}
+Here is a justification used also in A4. View $S^3$ as $|u|^2+|v|^2=1$ in $\mathbb C^2$. On the torus $|u|=a$, $|v|=b$, $a,b>0$, the standard positive braid convention gives the curve
+\[
+                        (a e^{imt},b e^{int})\qquad\text{for }T(m,n).
+\]
+To see the signs directly, use stereographic coordinates $(x+iy,z)=(u,\Re v)/(1-\Im v)$. For $v=b e^{i\phi}$, $\rho=a/(1-b\sin\phi)$ and $z=b\cos\phi/(1-b\sin\phi)$. Hence $(\rho-1/a)^2+z^2=(b/a)^2$. The longitude is $\arg u$ and as $\phi$ increases the meridian moves \emph{down} from its outermost point at $\phi=\pi/2$. The speed along this circle can be changed continuously to constant speed by interpolating increasing lifts of its angular parameter. Varying $a,b$ through positive values also gives an isotopy.
+
+For a fixed angle $\alpha$ use the rotations
+\[
+ (u,v)\longmapsto (u\cos s-e^{i\alpha}v\sin s,\ e^{-i\alpha}u\sin s+v\cos s),
+ \qquad 0\le s\le\pi/2.
+\]
+They end at $(-e^{i\alpha}v,e^{-i\alpha}u)$. Rotate each complex coordinate by a constant phase to obtain $(v,u)$. This exchanges both the exponents and the radii.
+
+For completeness we can keep the projection point $(0,i)$ off the moving knot. If the first coordinate vanishes, $a\cos s=b\sin s$ and $e^{imt}=e^{i\alpha}e^{int}$. The second coordinate then equals $e^{int}$. For $n\ne0$ only finitely many $t$ have $e^{int}=i$, so choose $\alpha$ outside the corresponding finite set. For $n=0$ the second coordinate there is $1$. The final phase adjustments preserve both nonzero radii. The entire deformation therefore projects to a knot isotopy in $\R^3$. This proves $T(m,n)=T(n,m)$.
+\src{pp. 18--19, 27--28, 36 (twist direction, regularity, isotopy and crossing sign)}
+
+
+\par
+\clearpage
+\pdfbookmark[0]{Additional}{additional}
+\pdfbookmark[1]{Problem A1}{probA1}
+\problem{A1}{Additional}{\scan{a1}{(a) Show that $u(K)\le3$ for $K$ as drawn.
+
+(b) Can you unknot the same $K$ (in \emph{any} diagram of it!) by $2$ crossing changes?}}
+\idea{在左扭区换两处，在中间换一处。随后拉开三个二边形，依次解掉四个小圈。}
+\input{fig/switch.tex}
+
+
+\begingroup\small\setlength{\parskip}{2pt}
+
+\step{(b) What the displayed diagram proves.} Group the crossings by twist region as $1$--$3$, $4$--$6$ and $7$--$10$. The diagram of $10_{11}$ is the top-and-bottom closure of $R^{-3}B^3R^{-4}$. Here $R$ twists the right endpoints with the upper strand over and $B$ twists the bottom endpoints with the right strand over. Begin with two horizontal arcs and apply the operations from left to right. With $i,j,k$ switches in the three groups, opposite twists cancel. Set $a=3-2i$, $b=3-2j$, $c=4-2k$.
+
+For boundary colors $x,y,z,w$ clockwise from the upper left, put $u=y-x=z-w$ and $v=y-z=x-w$. The coloring rule $2\,\mathrm{over}=\mathrm{under}_{\rm in}+\mathrm{under}_{\rm out}$ gives $R^n(u,v)=(u+nv,v)$ and $B^n(u,v)=(u,v-nu)$. Subtract a constant and set the initial difference to $1$. The top and bottom caps require $u=0$. Its final coefficient gives the determinant since each eliminated color has coefficient $\pm1$ and the two closure equations agree up to sign.
+\[
+ (0,1)\to(-a,1)\to(-a,1+ab)\to(-a-c(1+ab),1+ab),\qquad
+ \det=|a+abc+c|.
+\]
+
+\[
+\begin{array}{c|ccc|cccccc}
+(i,j,k)&100&010&001&200&020&002&110&101&011\\ \hline
+\text{number of choices}&3&3&4&3&3&6&9&12&12\\
+\det&17&19&23&9&5&3&9&9&11
+\end{array}
+\]
+Here $101$ means $(1,0,1)$. All ten singles and all $\binom{10}{2}=45$ pairs leave determinant greater than one.
+
+\step{The quantifier matters.} Lecture p. 7 records the independent lower bound $u(10_{11})>1$ and marks the choice between $2$ and $3$ as open. The \href{https://mathworld.wolfram.com/UnknottingNumber.html}{MathWorld unknotting-number entry} also lists $10_{11}$ as unresolved. Testing a fixed diagram cannot exclude a two-change witness on a different projection.
+\answer{(a) Switching crossings $1,3,4$ gives $u(K)\le3$. (b) Two changes cannot suffice on this drawing. The course gives $2\le u(10_{11})\le3$ and leaves the choice between $2$ and $3$ open.}
+
+\par
+\par\endgroup\clearpage
+\pdfbookmark[1]{Problem A2}{probA2}
+\problem{A2}{Additional}{\scan{a2}{Show that $K$ is\\[4pt]
+(a) amphichiral,\\[4pt]
+(b) reversible.}}
+\idea{镜像看左侧外弧，反向看两边封口上的箭头。翻面时图形上下对调，每个交点的上下穿也一起对调。}
+\step{(a) Amphichirality.} Track crossings $1$ and $6$ at the ends of the long left arc.
+\input{fig/mirror.tex}
+
+Pass the long arc around the back of the sphere. Turn (2) halfway in the page and spread out the two lobes. The marked ends have exchanged places. Compare (1) and (3) at the same positions on the page. The shadow is identical and all six crossings are switched.
+
+\step{(b) Reversal.} Straighten the two side caps and follow their arrows.
+\input{fig/reverse.tex}
+
+After the half-turn in (2), move the two top twists to the bottom one at a time. Each flype rotates the tangle below that crossing about a vertical axis, exchanging its left and right sides. In (5) repeat this with just the inner two-crossing tangle. Neither cap moves during these flypes. Both arrows now point down instead of up, so restoring the original shape reverses the whole knot.
+\answer{The knot $6_3$ is both amphichiral and reversible.}
+\src{pp. 8, 14--15 (mirror, reversal, table and symmetries)}
+
+\clearpage
+\pdfbookmark[1]{Problem A3}{probA3}
+\problem{A3}{Additional}{Demonstrate the following for pretzel knots and links.
+
+(a) $P(p,q,r)=P(q,r,p)=P(p,r,q)$ for all $p,q,r\in\Z$.
+
+(b) $P(p,p,q)$ is reversible for all $p,q\in\Z$.}
+\idea{把三个扭盒沿球面赤道排成一圈，改变从哪里展开，再把整张图转半圈。要判断方向是否反转，只需在每个分量上跟踪一条弧。}
+
+\step{(a) Permutations.} The top and bottom connectors each join successive boxes cyclically.
+\input{fig/permute.tex}
+Unroll the equator one box farther along to obtain $(q,r,p)$. A half-turn in the page reverses this order, giving $(p,r,q)$. Turning a twist end for end preserves its handedness. These two permutations generate all six orders.
+
+\step{(b) At least one even box.} The example shows $P(2,2,4)$. Turn about the horizontal axis in the page.
+\input{fig/even.tex}
+Reflection in the axis and switching heights together preserve each signed twist. Each strand of an even box goes straight through to the same side, so its ends are exchanged by the turn, including for zero twists. Every component contains such a strand, as one sees by following the connectors.
+\[
+\begin{array}{ccl}
+\toprule
+\#\text{ even boxes}&\#\text{ components}&\text{How the arcs join}\\
+\midrule
+1&1&\text{The two odd boxes connect the two sides of the even one.}\\
+2&2&\text{The facing even strands form one loop, the rest another.}\\
+3&3&\text{Each neighboring pair contributes one loop.}\\
+\bottomrule
+\end{array}
+\]
+\step{All boxes odd.} Move the first $p$ to the right, turn about the vertical axis and undo the shift. Here $p=3,q=1$.
+\input{fig/odd.tex}
+Each odd box interchanges sides, so following the connectors gives a single component. In the middle two panels the equal outer boxes exchange. The outer top arc returns to itself with endpoints exchanged, reversing the knot.
+\answer{All six permutations agree as unoriented links. For $P(p,p,q)$ the indicated turn reverses each component individually.}
+\src{pp. 15, 20 (reversal and pretzel diagrams)}
+
+\clearpage
+\pdfbookmark[1]{Problem A4}{probA4}
+\problem{A4}{Additional}{Show that the twist knot $T_4$ and torus knots $T(4,3),T(5,3)$ are all (3-strand) pretzel knots.}
+\idea{把扣环的两个交点分开，就得到两个单扭盒。环面结则从反方向画，把中间的负双扭拉开成一个内圈，每次使红弧越过一个交点。}
+\step{The twist knot.} In a positive vertical twist the upper right strand goes over to the lower left. Rotate the horizontal twists clockwise to see this convention.
+\input{fig/twist.tex}
+The two clasp crossings become the two single twists on the left.
+
+\step{The torus knots.} Start at $P(-2,3,n)$ for $n=3,5$. Use A3 to put the negative pair in the middle. Spread its bigon into a circle and bend the two outer twist regions round it. The braid now runs clockwise around the center.
+\par\smallskip
+\input{fig/torus4.tex}
+In the last panel the outer pair and inner pair cross alternately, always with positive sign. Four repetitions give the closed three-strand torus braid $T(3,4)$.
+
+\par\medskip
+\clearpage
+With five twists in the last box, the same opening produces a longer outer twist region.
+\input{fig/torus5.tex}
+Each R3 pushes the red overpass across the nearby vertex. The last circle has five repetitions, giving $T(3,5)$. Interchange the two parameters as proved on p.~\pageref{torus}.
+\answer{$T_4=P(1,1,4)$, \quad $T(4,3)=P(-2,3,3)$, \quad $T(5,3)=P(-2,3,5)$.}
+
+\clearpage
+\pdfbookmark[1]{Problem A5}{probA5}
+\problem{A5}{Additional}{Argue that by changing some of the crossings from over to under or vice versa, any diagram of a knot can be made into an alternating diagram of some knot.}
+\idea{沿结依次标上“上、下、上、下”。关键是同一交点的两次出现必须一奇一偶。把该点分开成两条闭曲线，用平面上交点数的奇偶性证明。}
+
+\step{The potential obstruction.} A diagram with $n>0$ crossings has $2n$ crossing visits on one trip around the knot. Ignore heights temporarily, choose a basepoint on an edge and a direction, and number the visits $1,\ldots,2n$. We want odd visits to go over and even visits to go under. This is consistent precisely when the two visits at every crossing have opposite parity.
+
+\step{Parity of intersections in the plane.} Two closed plane curves meeting transversely in finitely many points, away from self-intersections, have an even number of mutual intersections. For a simple first curve this follows from the Jordan curve theorem. Every time the second curve crosses the first it changes sides, and it ends on the side where it started. For an immersed first curve with ordinary double points, resolve its self-intersections in small disjoint disks avoiding the second curve. This gives a union of simple closed curves with the same total number of intersections with the second curve. Sum the even counts.
+
+\step{Apply this fact at one crossing.} Choose any crossing with visits $i<j$. Cut out a small disk around it. The part traveled from just after $i$ to just before $j$ is one arc, and the complementary part is another. Each arc ends at adjacent points of the disk boundary because the two visits use different branches. Reconnect each arc to itself inside the disk by two disjoint smoothing arcs. Call the resulting closed plane curves $C_1,C_2$.
+
+\pairpics{resolve1}{\textnormal{平滑}}{resolve2}
+Count the visits strictly between $i$ and $j$. A self-crossing of $C_1$ contributes two, a crossing of $C_1$ with $C_2$ contributes one, and a self-crossing of $C_2$ contributes none. Hence
+\[
+ \underbrace{j-i-1}_{\text{intervening visits}}
+       =2\,\#\{\text{self-crossings of }C_1\}+\#(C_1\cap C_2)
+       \equiv 0\pmod 2 .
+\]
+In particular $j-i$ is odd. This proof works at each crossing, including a curl with zero intervening visits.
+
+\step{Make the changes.} Restore the original shadow. At each crossing, switch its height information exactly when its odd-numbered visit was under. The parity result makes the even visit under automatically. Since there are $2n$ visits, the final underpass is followed cyclically by the first overpass. The shadow is still one component. A crossing-free diagram is already alternating in the vacuous sense.
+
+\answer{Every knot shadow admits an alternating assignment. Choosing the opposite first height gives the mirror assignment. The resulting knot type may differ from the original.}
+\src{p. 16 (alternating diagrams)}
+
+\par
+\clearpage
+\pdfbookmark[1]{Problem A6}{probA6}
+\problem{A6}{Additional}{If $K=(p_1,\ldots,p_n)$ is a polygonal knot, prove that there exists $\varepsilon>0$ such that moving every $p_i$ by less than $\varepsilon$ still gives a polygonal knot equivalent to $K$.}
+\idea{先用有限条边的距离和相邻射线方向，选出统一的安全半径。再逐个移动顶点，借助一个辅助点把每次移动分解成课程定义中的空三角形变形。}
+
+\step{1. A neighborhood of simple polygons.} Use cyclic indices and set $E_i=[p_i,p_{i+1}]$. Every edge has positive length. Nonadjacent edges are disjoint compact sets, so each such pair has positive distance. Choose $\varepsilon>0$ less than one quarter of the minimum edge length and of every such distance, omitting the latter condition if there are no such pairs.
+
+Moving both endpoints by less than $\varepsilon$ moves a point of an edge with fixed affine parameter $\lambda\in[0,1]$ by at most
+\[
+ (1-\lambda)\|p_i'-p_i\|+\lambda\|p_{i+1}'-p_{i+1}\|<\varepsilon.
+\]
+Hence all new edges have positive length and nonadjacent edges stay disjoint. For adjacent edges consider the two unit vectors at the common vertex,
+\[
+  \frac{p_{i-1}-p_i}{\|p_{i-1}-p_i\|},\qquad
+  \frac{p_{i+1}-p_i}{\|p_{i+1}-p_i\|}.
+\]
+They are distinct, since identical rays would overlap. By continuity and finiteness, shrink $\varepsilon$ so that all such pairs remain distinct for \emph{every} allowed tuple. This includes straight angles, where the two vectors are opposite. Two different rays meet only at their common endpoint. Every tuple in the product of these open balls therefore gives a simple polygon.
+
+\step{2. Change one vertex by elementary moves.} Fix all the other vertices at allowed positions. Write $a,x,b$ for three consecutive vertices, and let $x'$ be the desired replacement of $x$ in the same ball. Choose $y$ in that ball outside both affine spans $\operatorname{aff}(a,x,b)$ and $\operatorname{aff}(a,x',b)$. Such a point exists because each span has dimension at most two in $\R^3$.
+
+First replace $a,x,b$ by $a,y,b$ using
+\[
+        (a,x,b)\ \longrightarrow\ (a,y,x,b)\
+                    \longrightarrow\ (a,y,b).
+\]
+\par\centerline{\input{fig/triangles.tex}}
+This inserts $y$ on the $[a,x]$ side and then deletes $x$ on the $[y,b]$ side. Both triangles are nondegenerate. To verify emptiness, let $z$ run along $[x,y]$. By convexity of the ball every polygon with local path $a,z,b$ is simple by step 1. The segments $[a,z]$ sweep the triangle $axy$, and $[z,b]$ sweep $xyb$. Thus the fixed remainder of the polygon meets these triangles only at $a$ and $b$, respectively.
+
+It remains to check the other local edge. The two triangles meet exactly in $[x,y]$. If $a,x,b$ are noncollinear, their two triangle planes are distinct and intersect along the line $xy$. If $a,x,b$ are collinear, simplicity puts $x$ strictly between $a,b$, so these triangles lie on opposite sides of $xy$ in their common plane. In either case $[x,b]$ meets the first triangle only at $x$, and $[a,y]$ meets the second only at $y$. These are exactly the empty-triangle conditions on lecture p. 24.
+
+\step{3. Finish.} The same argument takes $x'$ to $y$. Reverse those moves to go from $y$ to $x'$. Now move the vertices one at a time. Each intermediate $n$-tuple stays within the chosen balls, so the argument applies at every stage, even when the direct move is collinear.
+\answer{One uniform $\varepsilon$ works for all simultaneous perturbations. Each resulting polygon is simple and connected to $K$ by finitely many elementary deformations.}
+
+
+\par
+\pdfbookmark[0]{Checks}{appendix}
+{\small
+\step{Checks.} The five initial projections have $10,6,15,10,6$ crossings respectively and determinants $1,8,15,43,13$. Their signed crossings agree with the scans. The normalized bracket and, for knots, knot Floer genus, $\tau$ and rank agree across all deformations. The three switches of A1 give successive determinants $17,9,1$. In Problem 4 the separating circle has exactly two transverse intersections. The final torus braids have $\tau=3,4$.
+\par}
+
+\end{document}
+

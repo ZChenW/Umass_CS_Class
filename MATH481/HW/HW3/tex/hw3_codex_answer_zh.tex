@@ -1,0 +1,681 @@
+% Chinese version of hw3_solution.tex (2026-12-18). If the English file changes, update this file too.
+\input{preamble.tex}
+% ---- 中文标签：只改文字，颜色和版式与 preamble.tex 相同 ----
+\renewcommand{\hwtitle}[1]{%
+  \begin{center}
+  {\Large MATH 481 作业 #1 解答（中文版）}\\[2pt]
+  Knot Theory · UMass Amherst · 2026 秋
+  \end{center}}
+\renewcommand{\problem}[3]{%
+  \par\bigskip\noindent\color{black}\textbf{第 #1 题}（#2）\labelgap #3\par
+  \smallskip\color{sol}}
+\renewcommand{\answer}[1]{\par\smallskip\noindent\textbf{答案}\labelgap #1\par}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 作业 3 解答（中文版）},pdfauthor={MATH 481 study notes}}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\stephead}[1]{\par\smallskip{\bfseries\color{ideac}#1}\quad}
+\newcommand{\pg}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{page\thepage}}
+\newcommand{\scan}[2]{\includegraphics[width=#1\textwidth]{fig/#2.png}}
+\newcommand{\refnote}[1]{\par\smallskip{\small\color{black!68}#1\par}}
+\newcommand{\Cnum}{\mathcal C}
+\newcommand{\matsep}[1]{\csname BA@colsep\endcsname=#1\relax}% column gap of blockarray matrices
+\newcommand{\pair}[4]{\par\medskip
+\begin{minipage}[c]{.49\linewidth}\centering #1\par\smallskip\small #2\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}\centering #3\par\smallskip\small #4\end{minipage}\par\medskip}
+\pdfbookmark[1]{1. 模 2 配色}{start}
+\hwtitle{3}
+\problem{1}{Homework}{本题（且仅本题）在 mod-$p$ coloring 的定义中取 $p=2$。设
+$L=K_1\cup\cdots\cup K_m$ 是有 $m$ 个分支（component）的 link。证明：$L$ 有 mod-$2$ coloring
+当且仅当 $m\ge 2$。（不得使用课上还没讲过的工具或结论。）}
+\idea{模 $2$ 时上穿弧的系数消失，下穿前后同色。沿每个分支走一圈，判断能否用两种颜色。}
+
+设 $x$ 是上穿弧（overpass）的标签，$y,z$ 是两个下穿弧（underpass）的标签。
+crossing 条件化为
+\[
+ 2x-y-z=0\quad\Longleftrightarrow\quad y+z=0
+ \quad\Longleftrightarrow\quad y=z\qquad\text{in }\F_2.
+\]
+上穿弧本来就属于同一条弧；在下穿处，刚才证明了标签不变。所以沿任何一个分支走一圈，
+它的标签始终是常数。没有下穿的分支也一样。
+
+若 $m=1$，则整张 diagram 都是常数标签，被定义排除。反过来，若 $m\ge2$，
+给 $K_1$ 标 $0$，给 $K_2$ 标 $1$，其余分支都标 $0$。在每个 crossing 处，下穿的两段
+总在同一个分支上，所以所有 crossing 条件都成立。
+\answer{$L$ 有 mod-$2$ coloring 当且仅当 $m\ge2$。每个分支独立选二进制标签共 $m$ 个选择，
+去掉两个常数选择后，共有 $2^m-2$ 种 coloring。}
+
+\bigskip
+{\large\bfseries\color{ideac}本作业其余部分使用的 crossing 规则}\par
+从现在起 $p$ 是\key{奇素数}。labeling 是给每段从下穿到下穿的弧（arc）指定 $\F_p$ 中的一个元素。
+\key{coloring} 是在每个 crossing 处都满足规则的非常数 labeling。我们数的是具体的颜色，
+所以重命名颜色会得到不同的 coloring。
+
+设上穿弧为 $x$，进入的下穿弧为 $y$，则离开的下穿弧只有一种可能：
+\[
+             y*x=2x-y.
+\]
+确实 $y+(2x-y)=2x$。反向走回去有 $(y*x)*x=y$。
+给所有标签同时加同一个常数，所有方程仍然成立。
+所以判断是否存在非常数解时，可以把某个选定的标签设为零。
+
+\refnote{课程参考：指第 1--5 周讲义 PDF 的页码。定义见第 41 页和第 45--48 页。}
+
+\pg{2. Twist knot 与 pretzel link}
+\problem{2}{Homework}{(a) 对哪些 $n$，twist knot $T_n$ 是 3-colorable 的？\par
+(b) 对哪些 $p,q,r$，pretzel link $P(p,q,r)$ 是 3-colorable 的？
+请解释你的答案。}
+\idea{两股每扭一次，两个标签同时加上同一个差，所以差不变。扭结在扣环处列两式，pretzel 链环在底边三处接头配色。}
+从左往右读。在一个正的半扭（half-twist）处，上面的那股在上，
+所以新的一对是 $(2a-b,a)$。记 $\delta=a-b$。
+\par\medskip\centerline{\input{fig/rule.tex}}\medskip
+每扭一次，两个标签都加上 $\delta$，它们的差保持不变，
+所以撤销一次扭转就是减去 $\delta$。因此对任意带符号的扭转次数 $k$，
+\[
+   (a,b)\longmapsto(a+k\delta,b+k\delta).
+\]
+
+\pair{\input{fig/twist.tex}}{(a) $\F_3$ 上的 $T_1$，虚线框为 twist box}
+     {\input{fig/pretzel.tex}}{(b) $\F_3$ 上的 $P(1,1,1)$，虚线框为 box}
+\textbf{(a)} 用第 20 页讲的 clasp（扣环）。设进入 twist box 的一对标签为
+$(a,b)$，离开的一对为 $(c,d)$，都是上面的在前。对 $T_n$，右边这一对是
+$c=a+n\delta$，$d=b+n\delta$。两个 clasp 方程是
+\[
+  2b-c-d=-(2n+1)\delta=0,\qquad 2c-a-b=(2n+1)\delta=0.
+\]
+若 $\delta=0$，整张 diagram 是常数。否则需要 $3\mid 2n+1$，
+此时 $(a,b)=(1,0)$ 就如图所示是一个解。对任意奇素数 $p$，同样的计算给出
+$p\mid 2n+1$，这与第 20 页的 $\Delta_{T_n}(-1)=2n+1$ 一致。
+
+\medskip
+\textbf{(b)} 用上端的标签对 $(a,b),(b,c),(c,a)$，从左到右。
+例子中 $(a,b,c)=(0,1,2)$，图下方的数字是底部三条连接弧的标签。
+每个 box 从上往下读，正扭转时右边那股在上，所以 $(a,b)$ 变成 $(b,2b-a)$。
+记 $u=b-a$，$v=c-b$，$w=a-c=-u-v$。
+于是底部的三对是
+\[
+ (a+pu,b+pu),\qquad (b+qv,c+qv),\qquad (c+rw,a+rw).
+\]
+让三条连接弧对上，得到 $pu=qv=rw$，即
+\[
+ \begin{pmatrix}p&-q\\ r&q+r\end{pmatrix}
+ \binom{u}{v}=0,\qquad \det=p(q+r)+qr.
+\]
+存在非零的 kernel 向量是充要条件。此时取 $(a,b,c)=(0,u,u+v)$；
+而 $(u,v)=(0,0)$ 会得到常数 diagram。
+若至少有两个参数模 $3$ 为零，则行列式为零。
+恰有一个为零时，另外两个的乘积保留下来，行列式不为零。
+没有零时，两边除以 $pqr$，三个倒数都是 $\pm1$，
+它们模 $3$ 的和为零，当且仅当三个都相等。
+\answer{(a) $n\equiv1\pmod3$。\quad
+(b) $pq+qr+rp\equiv0\pmod3$。等价地：至少有两个参数是 $3$ 的倍数，
+或者三个参数除以 3 的余数相同且非零。}
+
+\pg{3 and 4. 两股闭合与 R3}
+\problem{3}{Homework}{证明 torus link $T(2,n)$ 是 $p$-colorable 的
+当且仅当 $p$ 整除 $n$。}
+\idea{闭合时每个位置必须回到自己的初始标签。用两股标签之差非零来排除常值解。}
+把起始的一对写成 $(a+d,a)$，上面的在前。下图是两端匹配之前被迫出现的标签，
+点表示中间省略的扭转。
+\par\medskip\centerline{\input{fig/torus.tex}}\medskip
+经过 $n$ 次带符号的扭转，下面的标签从 $a$ 变到 $a+nd$，
+上面的从 $a+d$ 变到 $a+(n+1)d$。两条回路弧都要求
+\[
+   a+nd=a\quad\Longleftrightarrow\quad nd=0\quad\text{in }\F_p .
+\]
+若 $p\nmid n$，则 $d=0$，所有标签相同。若 $p\mid n$，任意的
+$a$ 和任意非零的 $d$ 都可以。位置匹配的论证同样覆盖了
+两个分支的闭合。
+\answer{$T(2,n)$ 是 $p$-colorable 的当且仅当 $p\mid n$。此时
+共有 $p^2-p$ 种 coloring，对应每一对有序的不同标签。}
+
+\problem{4}{Homework}{证明：knot diagram 的 $p$-colorability 在 R3 move 下保持不变。}
+\idea{沿最底股比较两种下穿次序。验证六个边界标签相同，并说明逆向延拓也唯一。}
+
+向下读，用 $y*x=2x-y$。颜色为 $c$ 的红色那股
+滑过另外两股的 crossing。从标签 $a$ 开始跟着这一股走。
+\par\medskip\centerline{\input{fig/r3.tex}}\medskip
+右下角的两个标签相等，因为
+\[
+ (a*b)*c=2c-2b+a=2(2c-b)-(2c-a)=(a*c)*(b*c).
+\]
+六个边界标签全部对应。无论哪个方向，每个内部标签都是被唯一确定的，
+因为 $(y*x)*x=y$。这给出一个双射，它固定每个常数 labeling，
+所以在非常数 labeling 上也是双射。
+\answer{R3 保持 $p$-colorability，也保持 $p$-coloring 的确切个数。}
+
+
+\pg{5. 区分 K 与 J}
+\problem{5}{Homework}{\begin{minipage}[c]{.55\linewidth}
+用 $p$-colorability 证明 $K\ne J$。
+\end{minipage}\hfill\raisebox{-.5\height}{\scan{.35}{h5}}}
+\idea{左图绕中心一圈，检查七次扭转后能否闭合。右图沿箭头走，每次下穿就换一个下标，逐个交叉点检验模 $5$ 的配色。}
+
+\pair{\input{fig/k.tex}}{$K$ \quad 每段弧一个标签，顺时针}
+     {\input{fig/j.tex}}{$J$ \quad 模 $5$ 的一个 coloring}
+在 $K$ 上，两股沿同一方向扭转七次，得到
+$T(2,7)$。绕着中间的洞一圈，$2x_i=x_{i-1}+x_{i+1}$，下标模 $7$。
+于是 $x_i=x_1+(i-1)d$，其中 $d=x_2-x_1$。绕完一整圈回到 $x_1$，所以 $7d=0$，模 $5$ 时
+$d=0$。
+
+在 $J$ 上，crossing 编号为 $1,\ldots,8$，$x_j$ 是紧跟在 crossing $j$ 的下穿点之后出发的那条弧。
+下表列出每个 crossing 处的三条弧。最后一行用图中的数字检验
+$2\cdot\text{over}\equiv\text{in}+\text{out}\pmod5$。
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{c|*{8}{c}}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\hline
+\text{over} & x_{4} & x_{7} & x_{8} & x_{6} & x_{2} & x_{3} & x_{1} & x_{5}\\
+\text{in} & x_{8} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\text{out} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8}\\
+\text{mod }5 & 2\cdot4\equiv3+0 & 2\cdot3\equiv0+1 & 2\cdot3\equiv1+0 & 2\cdot2\equiv0+4 & 2\cdot1\equiv4+3 & 2\cdot0\equiv3+2 & 2\cdot0\equiv2+3 & 2\cdot3\equiv3+3\\
+\end{array}
+\]
+八个 crossing 都满足规则，并且 $x_1\ne x_2$。
+\answer{$J$ 是 5-colorable 的，$K$ 不是。所以 $K\ne J$。带符号的 diagram 分别与 Spherogram 中 $7_1$ 和 $8_{16}$ 的镜像一致。}
+
+\pagebreak
+\stephead{如何找到这个素数}
+Coloring matrix $A$ 的第 $i$ 行，在 crossing $i$ 的 over 弧那一列填 $2$，
+在 in 和 out 两条弧的列填 $-1$。由上表，
+\[
+\matsep{4pt}
+A=\ \begin{blockarray}{c*{8}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8}\\
+\begin{block}{c(*{8}{c})}
+1\;\; & -1 & 0 & 0 & 2 & 0 & 0 & 0 & -1\\
+2\;\; & -1 & -1 & 0 & 0 & 0 & 0 & 2 & 0\\
+3\;\; & 0 & -1 & -1 & 0 & 0 & 0 & 0 & 2\\
+4\;\; & 0 & 0 & -1 & -1 & 0 & 2 & 0 & 0\\
+5\;\; & 0 & 2 & 0 & -1 & -1 & 0 & 0 & 0\\
+6\;\; & 0 & 0 & 2 & 0 & -1 & -1 & 0 & 0\\
+7\;\; & 2 & 0 & 0 & 0 & 0 & -1 & -1 & 0\\
+8\;\; & 0 & 0 & 0 & 0 & 2 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}
+\]
+删去第 $3$ 行和 $x_6$ 列，得到 $A''$。记 $C_j$ 为 $x_j$ 那一列。每一步：挑一行，它在某个 $C_j$ 里是 $-1$；
+把 $C_j$ 的适当倍数加到其它列，让这一行只剩这个 $-1$（列变换不改变行列式）；
+再按这一行展开（行列式只差一个正负号）。
+\[
+\begin{array}{l}
+\text{第 7 行：}C_{1}\leftarrow C_{1}+2\,C_{7};\qquad \text{第 1 行：}C_{1}\leftarrow C_{1}-C_{8},\ C_{4}\leftarrow C_{4}+2\,C_{8};\qquad \text{第 4 行：}C_{4}\leftarrow C_{4}-C_{3};\\
+\text{第 6 行：}C_{4}\leftarrow C_{4}-2\,C_{5};\qquad \text{第 2 行：}C_{1}\leftarrow C_{1}+3\,C_{2}.
+\end{array}
+\]
+\[
+\matsep{4pt}
+A''=\ \begin{blockarray}{c*{7}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{7} & x_{8}\\
+\begin{block}{c(*{7}{c})}
+1\;\; & -1 & 0 & 0 & 2 & 0 & 0 & -1\\
+2\;\; & -1 & -1 & 0 & 0 & 0 & 2 & 0\\
+4\;\; & 0 & 0 & -1 & -1 & 0 & 0 & 0\\
+5\;\; & 0 & 2 & 0 & -1 & -1 & 0 & 0\\
+6\;\; & 0 & 0 & 2 & 0 & -1 & 0 & 0\\
+7\;\; & 2 & 0 & 0 & 0 & 0 & -1 & 0\\
+8\;\; & 0 & 0 & 0 & 0 & 2 & -1 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 7 行}}\ \begin{blockarray}{c*{6}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{8}\\
+\begin{block}{c(*{6}{c})}
+1\;\; & -1 & 0 & 0 & 2 & 0 & -1\\
+2\;\; & 3 & -1 & 0 & 0 & 0 & 0\\
+4\;\; & 0 & 0 & -1 & -1 & 0 & 0\\
+5\;\; & 0 & 2 & 0 & -1 & -1 & 0\\
+6\;\; & 0 & 0 & 2 & 0 & -1 & 0\\
+8\;\; & -2 & 0 & 0 & 0 & 2 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 1 行}}\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5}\\
+\begin{block}{c(*{5}{c})}
+2\;\; & 3 & -1 & 0 & 0 & 0\\
+4\;\; & 0 & 0 & -1 & -1 & 0\\
+5\;\; & 0 & 2 & 0 & -1 & -1\\
+6\;\; & 0 & 0 & 2 & 0 & -1\\
+8\;\; & -1 & 0 & 0 & -2 & 2\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\matsep{4pt}
+\ \xrightarrow{\text{第 4 行}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{4} & x_{5}\\
+\begin{block}{c(*{4}{c})}
+2\;\; & 3 & -1 & 0 & 0\\
+5\;\; & 0 & 2 & -1 & -1\\
+6\;\; & 0 & 0 & -2 & -1\\
+8\;\; & -1 & 0 & -2 & 2\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 6 行}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{1} & x_{2} & x_{4}\\
+\begin{block}{c(*{3}{c})}
+2\;\; & 3 & -1 & 0\\
+5\;\; & 0 & 2 & 1\\
+8\;\; & -1 & 0 & -6\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 2 行}}\ \begin{blockarray}{c*{2}{c}}
+ & x_{1} & x_{4}\\
+\begin{block}{c(*{2}{c})}
+5\;\; & 6 & 1\\
+8\;\; & -1 & -6\\
+\end{block}
+\end{blockarray}
+\]
+最后的行列式是 $6\cdot(-6)-1\cdot(-1)=-35$。所以 $\det J=|\det A''|=35=5\cdot7$，
+$J$ 恰好对 $p=5$ 和 $p=7$ 是 $p$-colorable 的。素数 $7$ 对两个 knot 都适用，所以它区分不了这两个 knot。
+
+\pg{6. 一族 linking number 为零的 link}
+\problem{6}{Homework}{\begin{minipage}[c]{.59\linewidth}
+证明：link 族 $\{L_n\mid n\in\mathbb Z^+\}$ 的 linking number 都相同，
+但其中有无穷多个两两不同的 link，可以用 $p$-coloring 区分。
+\end{minipage}\hfill\raisebox{-.5\height}{\scan{.335}{h6}}}
+\idea{先只数两个分支之间的四个交点。再把每个分支单独取出做染色，用无序的两份结果区分链环。整张图的染色另算。}
+
+\pair{\input{fig/link.tex}}{$L_1$，虚线：$2n$ box \quad 整个 link 的各段弧}
+     {\input{fig/isolated.tex}}{去掉 $U$ \quad 模 $5$ 的一个 coloring}
+在 $L_n$ 中，圆环上方的两股有 $2n$ 个扭转，图中画的是
+$n=1$。跟着箭头走。上升的那条腿有两个负的混合 crossing，
+下降的那条腿有两个正的，所以
+$\lk(L_n)=\tfrac12(-1-1+1+1)=0$。把任一分支反向，结果仍是零。
+
+\stephead{无序 link 的一个不变量}
+对每个奇素数 $p$，记录有多少个分支\emph{单独取出时}是 $p$-colorable 的。
+任何 link 的 isotopy 都限制为各分支的 isotopy，可能还会置换分支，所以这个计数是不变量。
+unknot 的 diagram 只有一条弧，从不贡献。由题中的
+$T_{2n}$ 标号和第 2(a) 题，另一个分支
+恰好在
+\[
+                   p\mid 2(2n)+1=4n+1 .
+\]
+时贡献。取镜像不影响这个检验，因为页面反射保持每个 crossing 处的上穿弧
+以及无序的下穿弧对。
+
+对每个奇素数 $\ell$，取 $n_\ell=(\ell^2-1)/4$，这是正整数。
+于是 $4n_\ell+1=\ell^2$，所以恰有一个分支是 $\ell$-colorable 的。
+对另一个奇素数 $q$，$L_{n_q}$ 的两个分支都不是
+$\ell$-colorable 的，因为 $\ell\nmid q^2$。因此 $L_{n_\ell}\ne L_{n_q}$，
+而奇素数有无穷多个。
+
+图中的 box 只写了 $2n$。按图画的 clasp 并去掉 $U$，
+有 $2x_4=x_1+x_2$ 和 $2x_1=x_3+x_4$。若 box 里有 $h$ 个带符号的扭转，由第 2 题，
+$x_3=x_1+h(x_1-x_2)$，$x_4=x_2+h(x_1-x_2)$。于是两个 clasp 方程都变成
+$(2h-1)(x_1-x_2)=0$。上面画的交错选择 $h=-2n$
+给出 $4n+1$。若把 box 读成 $h=2n$ 个右手扭转，则得到
+$4n-1$，同样的证明仍然成立，只需对素数
+$\ell>3$ 取 $n_\ell=(3\ell^2+1)/4$，因为 $4n_\ell-1=3\ell^2$。
+\answer{所有 linking number 都是 $0$。对奇素数 $\ell$，link $L_{(\ell^2-1)/4}$
+由分支的 colorability 两两区分。}
+
+\stephead{为什么要区分分支}
+对整个 link，$U$ 的后部给出 $x_5=2x_1-x_6$ 和 $x_6=2x_2-x_5$。
+于是 $x_1=x_2$，从而 $x_3=x_4=x_1$，$U$ 的前部给出 $x_7=x_8=2x_6-x_1$。
+在左边的 clasp crossing 处 $2x_4=x_7+x_8$，对奇素数 $p$ 强制 $x_7=x_1$ 且 $x_6=x_1$。
+所以只有常数 labeling 能延拓到整个 link。
+
+\pg{A1. Figure-eight knot}
+\problem{A1}{Additional}{证明 figure 8 knot $4_1$ 对任何 $p\ne5$ 都不是
+$p$-colorable 的。（不得使用课上还没讲过的工具或结论。）}
+\idea{先把所有标签同时减去 $x_1$，于是 $x_1=0$。再把 $x_2$ 和 $x_4$ 写成 $x_3$ 的倍数，只剩 $5x_3=0$，全程不用行列式判据。}
+
+\begin{minipage}[c]{.63\linewidth}
+\textbf{直接证明。} 用第 51 页的四条弧和 crossing 编号 $1,2,3,4$。变量旁边的数字
+是模 $5$ 的一个解。四个 crossing 给出
+\[
+\begin{aligned}
+  1:\ \ 2x_1&=x_3+x_4, & 2:\ \ 2x_3&=x_1+x_2,\\
+  3:\ \ 2x_2&=x_1+x_4, & 4:\ \ 2x_4&=x_2+x_3.
+\end{aligned}
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.35\linewidth}\centering\input{fig/figure-eight.tex}\end{minipage}
+
+把每个标签都减去 $x_1$。每个方程仍然成立，因为它的
+两边都减少了 $2x_1$。不同的标签仍然不同。
+所以可以假设 $x_1=0$。
+
+现在 crossing $2$ 和 $3$ 给出 $x_2=2x_3$ 和 $x_4=2x_2=4x_3$。另外两个 crossing 给出
+\[
+ 1:\ \ 0=x_3+4x_3,\qquad 4:\ \ 8x_3=2x_3+x_3,\qquad\text{两者都等价于}\ \ 5x_3=0.
+\]
+对素数 $p\ne5$，在 $\F_p$ 中乘以 $5$ 是可逆的。
+所以 $x_3=0$，从而 $x_2=x_4=0$，平移后的标签全为零，即原来的标签全部相等。
+对 $p=5$，取 $x_3=3$ 得到 $(x_1,x_2,x_3,x_4)=(0,1,3,2)$，就是图中的数字。
+$p$-colorability 的不变性把结论推广到 $4_1$ 的每一张 diagram。
+\answer{figure-eight knot 恰好对 $p=5$ 是 $p$-colorable 的。
+此时五种平移和四种非零的
+$x_3$ 共给出 $20$ 个 coloring。}
+
+\bigskip
+{\large\bfseries\color{ideac}回顾课程里的矩阵记号}\par
+上面的直接证明只用了 crossing 规则。下面看同样的计算在第 51--56 页是怎么写的。
+在上穿弧所在的列放 $2$，每个下穿弧所在的列放 $-1$，若某一列出现两次就把系数相加。
+完整的 coloring matrix 是
+\[
+ \matsep{4pt}
+ A=\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{4}{c})}
+1\;\; & 2 & 0 & -1 & -1\\
+2\;\; & -1 & -1 & 2 & 0\\
+3\;\; & -1 & 2 & 0 & -1\\
+4\;\; & 0 & -1 & -1 & 2\\
+\end{block}
+\end{blockarray}
+\]
+删掉第一行第一列，得到 associated matrix $A''$（写在下面）。按它的第一行展开：
+$\det A''=-1\cdot(0\cdot2-1)-2\cdot(2\cdot2-1)=1-6=-5$，所以 $\det(4_1)=|\det A''|=5$。
+删掉一列相当于把一个颜色固定为零。对 knot，有一个 crossing
+方程是多余的（第 53 页）。课程中定义
+\[
+     \rank_p(K)=\dim_{\F_p}\ker A'',\qquad
+     \#\{\text{$p$-colorings}\}=p\bigl(p^{\rank_p(K)}-1\bigr).
+\]
+确实：先去掉缩减后 kernel 中的零向量，再恢复 $p$ 种平移。
+对 $p\ne5$，在 $\F_p$ 中 $\det A''=-5\ne0$，所以 $\rank_p(4_1)=0$。对 $p=5$，
+\[
+\matsep{4pt}
+A''=\ \begin{blockarray}{c*{3}{c}}
+ & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{3}{c})}
+2\;\; & -1 & 2 & 0\\
+3\;\; & 2 & 0 & -1\\
+4\;\; & -1 & -1 & 2\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{模 $5$ 行化简}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{3}{c})}
+ & 1 & 0 & 2\\
+ & 0 & 1 & 1\\
+ & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+三列中有两个主元，所以 $\rank_5(4_1)=3-2=1$。
+
+\pg{A2. 十个 crossing 的 diagram}
+\problem{A2}{Additional}{\begin{minipage}[c]{.7\linewidth}证明这个 knot 对任何 $p$ 都不是
+$p$-colorable 的。\end{minipage}\hfill\raisebox{-.5\height}{\scan{.2}{a2}}}
+\idea{这张图有连续下穿，不能假设上下交替。先逐个交叉点读出三条弧，写出着色矩阵。删去一行一列，用列变换逐行展开，行列式是 $\pm1$。}
+
+\medskip
+\begin{minipage}[c]{.48\linewidth}\centering\input{fig/ten.tex}\end{minipage}\hfill
+\begin{minipage}[c]{.50\linewidth}
+沿箭头走。Crossing 编号为 $1,\ldots,10$，$x_j$ 是紧跟在 crossing $j$ 的下穿点之后出发的那条弧。
+从图上读出每个 crossing 处的三条弧：
+\[
+\setlength{\arraycolsep}{2.5pt}
+\begin{array}{c|*{10}{c}}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\\hline
+\text{over} & x_{3} & x_{6} & x_{10} & x_{1} & x_{8} & x_{9} & x_{1} & x_{4} & x_{5} & x_{6}\\
+\text{in} & x_{10} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9}\\
+\text{out} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9} & x_{10}\\
+\end{array}
+\]
+Coloring 在每个 crossing 处满足 $2\cdot\text{over}-\text{in}-\text{out}=0$。
+所以在 coloring matrix $A$ 的第 $i$ 行中，over 那一列填 $2$，in 和 out 两列填 $-1$。
+\end{minipage}
+\[
+\matsep{4pt}
+A=\ \begin{blockarray}{c*{10}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{10}{c})}
+1\;\; & -1 & 0 & 2 & 0 & 0 & 0 & 0 & 0 & 0 & -1\\
+2\;\; & -1 & -1 & 0 & 0 & 0 & 2 & 0 & 0 & 0 & 0\\
+3\;\; & 0 & -1 & -1 & 0 & 0 & 0 & 0 & 0 & 0 & 2\\
+4\;\; & 2 & 0 & -1 & -1 & 0 & 0 & 0 & 0 & 0 & 0\\
+5\;\; & 0 & 0 & 0 & -1 & -1 & 0 & 0 & 2 & 0 & 0\\
+6\;\; & 0 & 0 & 0 & 0 & -1 & -1 & 0 & 0 & 2 & 0\\
+7\;\; & 2 & 0 & 0 & 0 & 0 & -1 & -1 & 0 & 0 & 0\\
+8\;\; & 0 & 0 & 0 & 2 & 0 & 0 & -1 & -1 & 0 & 0\\
+9\;\; & 0 & 0 & 0 & 0 & 2 & 0 & 0 & -1 & -1 & 0\\
+10\;\; & 0 & 0 & 0 & 0 & 0 & 2 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}
+\]
+删去第 $5$ 行和 $x_6$ 列，得到 $A''$。与第 5 题一样，每一步把某一列 $C_j$ 的倍数加到其它列，
+让某一行只剩一个 $-1$，再按这一行展开。行列式至多差一个正负号。
+\[
+\begin{array}{l}
+\text{第 7 行：}C_{1}\leftarrow C_{1}+2\,C_{7};\qquad \text{第 4 行：}C_{1}\leftarrow C_{1}+2\,C_{4},\ C_{3}\leftarrow C_{3}-C_{4};\qquad \text{第 2 行：}C_{2}\leftarrow C_{2}-C_{1};\\
+\text{第 3 行：}C_{3}\leftarrow C_{3}-C_{2},\ C_{10}\leftarrow C_{10}+2\,C_{2};\qquad \text{第 6 行：}C_{9}\leftarrow C_{9}+2\,C_{5};\qquad \text{第 8 行：}C_{10}\leftarrow C_{10}-4\,C_{8}.
+\end{array}
+\]
+\[
+\matsep{4pt}
+A''=\ \begin{blockarray}{c*{9}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{7} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{9}{c})}
+1\;\; & -1 & 0 & 2 & 0 & 0 & 0 & 0 & 0 & -1\\
+2\;\; & -1 & -1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+3\;\; & 0 & -1 & -1 & 0 & 0 & 0 & 0 & 0 & 2\\
+4\;\; & 2 & 0 & -1 & -1 & 0 & 0 & 0 & 0 & 0\\
+6\;\; & 0 & 0 & 0 & 0 & -1 & 0 & 0 & 2 & 0\\
+7\;\; & 2 & 0 & 0 & 0 & 0 & -1 & 0 & 0 & 0\\
+8\;\; & 0 & 0 & 0 & 2 & 0 & -1 & -1 & 0 & 0\\
+9\;\; & 0 & 0 & 0 & 0 & 2 & 0 & -1 & -1 & 0\\
+10\;\; & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 7 行}}\ \begin{blockarray}{c*{8}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{8}{c})}
+1\;\; & -1 & 0 & 2 & 0 & 0 & 0 & 0 & -1\\
+2\;\; & -1 & -1 & 0 & 0 & 0 & 0 & 0 & 0\\
+3\;\; & 0 & -1 & -1 & 0 & 0 & 0 & 0 & 2\\
+4\;\; & 2 & 0 & -1 & -1 & 0 & 0 & 0 & 0\\
+6\;\; & 0 & 0 & 0 & 0 & -1 & 0 & 2 & 0\\
+8\;\; & -2 & 0 & 0 & 2 & 0 & -1 & 0 & 0\\
+9\;\; & 0 & 0 & 0 & 0 & 2 & -1 & -1 & 0\\
+10\;\; & 0 & 0 & 0 & 0 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\matsep{4pt}
+\ \xrightarrow{\text{第 4 行}}\ \begin{blockarray}{c*{7}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{5} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{7}{c})}
+1\;\; & -1 & 0 & 2 & 0 & 0 & 0 & -1\\
+2\;\; & -1 & -1 & 0 & 0 & 0 & 0 & 0\\
+3\;\; & 0 & -1 & -1 & 0 & 0 & 0 & 2\\
+6\;\; & 0 & 0 & 0 & -1 & 0 & 2 & 0\\
+8\;\; & 2 & 0 & -2 & 0 & -1 & 0 & 0\\
+9\;\; & 0 & 0 & 0 & 2 & -1 & -1 & 0\\
+10\;\; & 0 & 0 & 0 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 2 行}}\ \begin{blockarray}{c*{6}{c}}
+ & x_{2} & x_{3} & x_{5} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{6}{c})}
+1\;\; & 1 & 2 & 0 & 0 & 0 & -1\\
+3\;\; & -1 & -1 & 0 & 0 & 0 & 2\\
+6\;\; & 0 & 0 & -1 & 0 & 2 & 0\\
+8\;\; & -2 & -2 & 0 & -1 & 0 & 0\\
+9\;\; & 0 & 0 & 2 & -1 & -1 & 0\\
+10\;\; & 0 & 0 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\matsep{4pt}
+\ \xrightarrow{\text{第 3 行}}\ \begin{blockarray}{c*{5}{c}}
+ & x_{3} & x_{5} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{5}{c})}
+1\;\; & 1 & 0 & 0 & 0 & 1\\
+6\;\; & 0 & -1 & 0 & 2 & 0\\
+8\;\; & 0 & 0 & -1 & 0 & -4\\
+9\;\; & 0 & 2 & -1 & -1 & 0\\
+10\;\; & 0 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 6 行}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{3} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{4}{c})}
+1\;\; & 1 & 0 & 0 & 1\\
+8\;\; & 0 & -1 & 0 & -4\\
+9\;\; & 0 & -1 & 3 & 0\\
+10\;\; & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 8 行}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{3} & x_{9} & x_{10}\\
+\begin{block}{c(*{3}{c})}
+1\;\; & 1 & 0 & 1\\
+9\;\; & 0 & 3 & 4\\
+10\;\; & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}
+\]
+最后的行列式按第一列展开：$1\cdot\big(3\cdot(-1)-4\cdot(-1)\big)=1$。所以 $\det A''=\pm1$。
+
+现在设 $p$ 是任意素数，取任意一个模 $p$ 满足所有 crossing 方程的 labeling。把每个标签都减去 $x_6$，于是 $x_6=0$。
+其余九个标签是 $A''x=0$ 的解。因为在 $\F_p$ 中 $\det A''=\pm1\ne0$，它们全是 $0$。所以原来的标签全部相等。
+\answer{对任何素数都只有常数 labeling。行列式为 $1$。}
+
+\medskip
+\textbf{识别这个 knot。} 把左边那条弧绕到投影球面的背面。
+(1)--(3) 中的数字就是上面用的 crossing 编号，所以
+planar isotopy (2)$\to$(3) 可以逐个编号检查。在 (3) 中沿逆时针方向跟着
+三股走。把每个红色的上穿弧滑过紧挨着它的那个 crossing。
+\input{fig/braid.tex}
+在 (8) 中，外层和内层两对交替地相交，各五次。
+十个 crossing 全为正，所以这个 knot 是 $T(3,5)=10_{124}$。
+
+\pg{A3 and A4. 数 coloring 的个数}
+\problem{A3}{Additional}{证明：knot 的不同 3-coloring（使用同样的 3 种颜色）的个数
+与 diagram 的选取无关。}
+\idea{逐个验证三种 Reidemeister 变换的局部配色都是唯一延拓，再从双射中同时删去三种单色解。}
+把三种颜色固定为 $0,1,2$。模 $3$ 时 crossing 方程变成
+$x+y+z=0$。三个标签全相同或全不同时它成立；若有两个
+相同，比如 $x=y$，方程迫使 $z=x$。所以这恰好就是
+通常的三色规则。
+
+保持所有外部标签不变。对每种 move，我们得到两边 labeling 之间的一个双射。
+\begin{itemize}[leftmargin=1.6em,topsep=2pt,itemsep=2pt]
+\item \textbf{R1.} 在一个 curl 中，上穿弧与其中一个下穿弧共用标签 $x$，
+另一个是 $2x-x=x$。所以加上或去掉这个 curl，
+两个方向的延拓都是唯一的。
+\item \textbf{R2.} 同一股（颜色为 $b$）上穿两次。
+另一股依次经过 $a,\ 2b-a,\ 2b-(2b-a)=a$。中间的标签
+是被迫的，去掉这一对后恢复原来的标签。
+\item \textbf{R3.} 第 4 题对固定的边界标签给出唯一的对应，
+特别地对 $p=3$ 也成立。
+\end{itemize}
+planar isotopy 只是搬运标签。由 Reidemeister 定理，
+这些双射已经足够，并且它们分别保持三个常数 labeling 不变。
+\answer{在三种颜色已命名的前提下，非常数 3-coloring 的个数是 knot invariant。
+不对颜色的置换取商。}
+
+\problem{A4}{Additional}{设 $K_n$ 是 $n$ 个 trefoil 的 connected sum，如图所示。
+\par\centerline{\scan{.35}{a4}}
+证明：当 $n\in\mathbb Z^+$ 变化时，每个 $K_n$ 的 3-coloring 个数都不同。
+由此得出存在无穷多个不同的 knot。}
+\idea{每块两端必同色。固定接线颜色后，每块独立选一个标签，最后减去全图的三种单色解。}
+\par\medskip\centerline{\input{fig/block.tex}\qquad\input{fig/sum.tex}}\medskip
+在左图中，一个 block 的三个 crossing 给出
+\[
+    2x_3=x_1+x_2,\qquad 2x_1=x_2+x_3,\qquad 2x_2=x_3+x_4 .
+\]
+在 $\F_3$ 上，前两个都说 $x_1+x_2+x_3=0$，最后一个给出
+$x_4=-x_2-x_3=x_1$。所以对每个固定的输入 $x_1$，$x_2$ 恰有三种选择，
+$x_3$ 被迫确定，同一个 $x_1$ 传给下一个 block。
+
+右图的例子中，$K_3$ 里 $x_1=0$ 始终不变，各个 block 中依次
+$x_2=1,2,0$。共同的连接颜色有三种选法，
+每个 block 内部的选择相互独立。闭合是自动的。在 $3^{n+1}$ 个
+labeling 中，恰有三个是全局常数的，每个连接颜色一个。$n=1,2,3$ 时的个数是 $6,24,78$。
+\answer{$\#\Cnum_3(K_n)=3(3^n-1)$。它随 $n$ 严格递增。
+由 A3，各个 $K_n$ 两两不同，所以有无穷多个 knot。}
+
+
+\pg{A5. Connected sum 的 colorability}
+\problem{A5}{Additional}{证明：若 $K$ 或 $K'$ 是 $p$-colorable 的，则
+$K\#K'$ 也是。反过来成立吗？请解释。}
+\idea{正向在另一个结上统一填接线的颜色。逆向必须先证剪开的结两端同色，用棋盘染色给交点方程加正负号，让内部边两两抵消。}
+\stephead{延拓一个 coloring}
+设 $K$ 有一个 $p$-coloring。沿一条颜色为 $c$ 的弧把它剪开。
+把 $K'$ 全部标成常数标签 $c$，在它上面剪开任意一条弧，
+再把两对端点接起来，不产生新的 crossing。两条连接的
+弧匹配，所有原来的方程都成立，并且 $K$ 上不同的标签保留下来。
+把 $K$ 与 $K'$ 的角色互换，同样的论证也成立。
+
+\stephead{为什么剪开的两端同色}
+为了证明逆命题，需要一个小事实。把一张开放的 knot diagram 放在
+一个圆盘里，边界上恰有两个自由端点。假设它的标签满足 crossing
+方程，允许常数标签。那么两个端点的标签相等。
+
+若没有 crossing，两端在同一条弧上。否则，在圆盘外用一条没有 crossing
+的弧把两个端点连起来，只是为了封闭这张 diagram 的
+\emph{shadow}（投影）。我们没有给新的弧染任何颜色。
+
+对这个封闭的 shadow 的各个区域做 checkerboard 黑白染色。为说明这是
+可行的，按照从区域出发到无界区域的一条一般位置路径与 shadow 的交点个数的奇偶来染色。
+两条这样的路径合起来是一条闭曲线，它与 shadow 相交偶数次。
+事实上，在自交点处把这条闭曲线拆成若干简单闭曲线，并把它从 shadow 附近稍作扰动。
+沿着封闭的 shadow，进入每个环内部的次数与离开的次数配对。
+所以奇偶性是定义良好的，并且每经过一条边就改变一次。
+
+在每个 crossing 处，暂时把四个 half-edge 都指向\emph{外}。若黑色区域在
+half-edge 的左边，给它符号 $+$，否则符号为 $-$。
+\begin{itemize}[leftmargin=1.65em,topsep=3pt,itemsep=3pt]
+\item 绕 crossing 一圈，符号交替出现。两条上穿的
+half-edge 符号相同，另外两条符号相反。所以四个标签的带符号和是
+$\pm(2x-y-z)=0$。
+\item 在连接两个 crossing 的一条边上，两端朝外的方向
+是相反的。把所有 crossing 方程相加时，它的贡献抵消。
+\item 只剩下两个自由端点。它们的符号相反，因为
+封闭的弧使它们成为 shadow 中同一条边的两端。所以它原来的两个标签 $s,t$
+满足 $\pm(s-t)=0$。
+\end{itemize}
+这就证明了这个事实，而不需要假设开放的 diagram 本来就能作为有色 knot 封闭起来。
+
+\stephead{限制一个 coloring}
+用标准的 sum diagram，这由不变性允许。把两条连接的
+弧剪断。刚证明的事实让我们能把每个加项封闭起来，并且标签匹配。
+若两个封闭后的 labeling 都是常数，它们共同的
+连接标签会使二者是同一个常数，这与它在和上是非常数矛盾。
+所以至少有一个加项是 $p$-colorable 的。
+\answer{成立，逆命题为真。对 knot，
+$K\#K'$ 是 $p$-colorable 的当且仅当 $K,K'$ 中至少有一个是
+$p$-colorable 的。}
+
+\pg{A6. 检验所提议的规则}
+\problem{A6}{Additional}{如果把 $p$-colorability 的定义仿照 3-colorability 来写，
+即对素数 $p$，$p>2$，颜色满足
+(i) 至少使用 2 种，(ii) 每个 crossing 处要么颜色相同，要么三种都不同，
+会发生什么？请解释。}
+\idea{多于三种颜色时，第三种颜色不再唯一。要否定可染性的不变性，给同一个平凡结找一张能染的图和一张不能染的图。}
+
+对 $p=3$，由 A3，这就是通常的规则。对每个奇素数 $p$，真正的
+mod-$p$ coloring 满足 (i) 和 (ii)。若一个
+crossing 处三个标签中有两个相同，则 $2x=y+z$ 迫使第三个也相同：$x=y$ 给出
+$z=x$，而 $y=z$ 给出 $2x=2y$，所以 $x=y$。因此每个 mod-$p$ coloring
+也是所提议意义下的 coloring。对 $p>3$，当上穿弧和进入的下穿弧
+不同时，新规则
+允许第三种颜色任意。例如，上穿弧 $0$ 配下穿弧 $1,2$ 是允许的，
+但 $2\cdot0-1-2=-3$ 模每个这样的 $p$ 都不为零。
+仅仅失去唯一性并不能回答存在性的问题。
+我们给出同一个 knot 的两张 diagram，答案相反。
+
+\input{fig/weak.tex}
+从上往下读 (1)。每个 crossing 处三个标签互不相同，
+底部的一对 $(0,1)$ 与顶部匹配。对每个
+素数 $p\ge5$，四种颜色就够了。
+
+红色那股在 (1) 和 (2) 中各上穿两次，所以两对
+都通过 R2 抵消。去掉右边的 curl 后只剩一个圆，
+它只有一条弧，不能使用两种颜色。
+\answer{对 $p=3$ 这个规则就是通常的规则，给出不变量。对每个
+素数 $p>3$，它比 mod-$p$ coloring 弱，并且\emph{不是} knot
+invariant：unknot 的一张 diagram 在此规则下可染，另一张不可染。}
+
+
+\medskip
+{\small\textbf{检查。} 每张图都由数据通过
+\texttt{fig/gen/build.py} 生成。crossing、符号和 PD code 都是从
+画出的曲线读出来的。每个带标号的弧都对照所画 diagram 的 crossing 关系检查过：
+$T_1$、$P(1,1,1)$、$T(2,5)$、$J$、$4_1$、
+$L_1\setminus U$ 和 $K_3$ 的 coloring，$K$ 上 $x_i$ 的顺序，$J$、$4_1$ 和 A2 的 crossing 编号，以及
+$T_1$、$P(1,1,1)$、$4_1$、$L_1$ 和 $K_n$ block 的符号标记，它们给出了正文所用的方程。每个标签与其他每条弧的距离
+必须至少两倍于其宽度，且不小于 $1.4$\,mm。所画的 $K$、$J$、$4_1$ 和 A2 复现了扫描件中的 crossing 序列，行列式依次为 $7,35,5,1$。
+A2 的序列保持 $\tau=4$，A6 的序列（$5,3,1,0$ 个 crossing）
+保持 Jones polynomial 为 $1$。\texttt{checks/verify.py} 重复了代数验证，包括每一步矩阵运算。\par}
+\end{document}

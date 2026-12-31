@@ -1,0 +1,54 @@
+% Shared preamble for MATH 481 homework solutions (compile with xelatex).
+% Style follows the CS687 course solutions: article, Latin Modern 10pt, Letter,
+% margins 2cm/1cm, problem statements in black, solutions in blue, no boxes.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=1cm,right=1cm]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=none]{ctex}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings,knots,hobby}
+\tikzset{every picture/.append style={color=black}}   % figures stay black inside blue solutions
+\usepackage{booktabs}
+\usepackage{blkarray}   % bordered matrices: row = crossing, column = arc (2026-12-19)
+\usepackage{etoolbox}
+\usepackage[most]{tcolorbox}   % only for compatibility; no colored boxes are used
+\usepackage[hidelinks]{hyperref}
+
+% Solution color (same blue as the CS687 solutions).  Older color names used in the
+% solution files: ideac = solution blue, keyc = second line color in figures only.
+\definecolor{sol}{rgb}{0,0,1}
+\colorlet{ideac}{sol}
+\definecolor{keyc}{HTML}{B03A2E}
+\definecolor{ansbg}{gray}{1}
+
+% Title: \hwtitle{3}
+\newcommand{\hwtitle}[1]{%
+  \begin{center}
+  {\Large MATH 481 Homework #1 Solutions}\\[2pt]
+  Knot Theory, UMass Amherst, Fall 2026
+  \end{center}}
+% A space after a run-in label that may also end the line (if the statement starts with a full-width figure).
+\newcommand{\labelgap}{\hspace{0.5em plus 0.2em}\hskip 0pt plus 1fil\penalty300\hskip 0pt plus -1fil\relax}
+% \problem{1}{Homework}{statement}: statement in black, everything after it in blue.
+\newcommand{\problem}[3]{%
+  \par\bigskip\noindent\color{black}\textbf{Problem #1} (#2).\labelgap #3\par
+  \smallskip\color{sol}}
+% \idea{思路……}: one short paragraph before the solution.
+\newcommand{\idea}[1]{\par\noindent\textbf{思路.}\labelgap #1\par}
+% \answer{...}: final answer, in bold label, no box.
+\newcommand{\answer}[1]{\par\smallskip\noindent\textbf{Answer.}\labelgap #1\par}
+\newcommand{\key}[1]{\textbf{#1}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sign}}
+\newtheorem*{claim}{Claim}
+\newtheorem*{lemma}{Lemma}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}

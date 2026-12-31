@@ -1,0 +1,592 @@
+% Chinese version of hw8_solution.tex (2026-12-18). If the English file changes, update this file too.
+\input{preamble.tex}
+% ---- Chinese labels (same layout and colors as the English macros) ----
+\renewcommand{\hwtitle}[1]{%
+  \begin{center}
+  {\Large MATH 481 作业 #1 解答（中文版）}\\[2pt]
+  Knot Theory · UMass Amherst · 2026 秋
+  \end{center}}
+\renewcommand{\problem}[3]{%
+  \par\bigskip\noindent\color{black}\textbf{第 #1 题（#2）}\labelgap #3\par
+  \smallskip\color{sol}}
+\renewcommand{\answer}[1]{\par\smallskip\noindent\textbf{答案.}\labelgap #1\par}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 作业 8 解答（中文版）}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\trc}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\parthead}[1]{\par\smallskip{\large\bfseries\color{ideac}#1}\par\nopagebreak}
+\newcommand{\matsep}[1]{\csname BA@colsep\endcsname=#1\relax}% column gap of blockarray matrices
+\newcommand{\cropfig}[2]{\raisebox{-.5\height}{\includegraphics[width=#1\textwidth]{fig/#2.png}}}
+\hyphenation{Rei-de-meis-ter}
+\pdfbookmark[0]{作业}{hw}
+\pdfbookmark[1]{1. 置换标号（Permutation labelings）}{p1}
+\hwtitle{8}
+\vspace{-7pt}
+\problem{1}{Homework}{
+\textbf{(a)} 证明图中给出的是右手三叶结（RH trefoil）的一个 $S_4$-labeling。（论证中要验证这些 $4$-轮换确实生成 $S_4$。）
+
+\textbf{(b)} 证明图中给出的是所给结的一个 $S_5$-labeling。
+\par{\centering
+\cropfig{.228}{h1a}\hspace{.105\textwidth}\cropfig{.247}{h1b}\par}}
+\idea{置换从左往右做。先在每个交叉点用共轭给数字换名，再从这些标号中凑出一组相邻换位，证明生成整个对称群。}
+
+\textbf{课程约定.} 在 $fg$ 中先作用 $f$。用 $g$ 表示 over-label（上层弧的标号），$h\to k$ 表示有向的下层弧（under-strand）。两条规则为
+\[
+ k=C_g^+(h)=g^{-1}hg\quad(\mathrm{RH}),\qquad
+ k=C_g^-(h)=ghg^{-1}\quad(\mathrm{LH}).
+\]
+也就是说，$C_g^+$ 把 $h$ 的各个轮换里的每个数字 $i$ 换成 $g(i)$，而 $C_g^-$ 换成 $g^{-1}(i)$。此外，所有标号还必须生成整个群。
+
+\par\centerline{\input{fig/lab1a.tex}\hspace{13mm}\input{fig/lab1b.tex}}
+两张图中的交叉点都编号为 $1,2,3,\ldots$，$x_j$ 表示紧跟在第 $j$ 个交叉点的下穿点之后出发的那条弧的标号。
+
+\textbf{(a)} 扭转部分的两条链都朝上。上穿弧（overpass）从西南走向东北，所以三个交叉点都是正的（positive）。在交叉点 $1,2,3$ 处（从上到下），
+\[
+ C_{x_2}^+(x_3)=(2431)=x_1,\qquad C_{x_3}^+(x_1)=(3412)=x_2,\qquad C_{x_1}^+(x_2)=(2413)=x_3.
+\]
+有 $x_1^2=(14)(23)$，$x_1^2x_3=(34)$。把这个换位反复用 $C_{x_2}^+$ 共轭，得到 $(14),(12),(23)$。于是相邻换位（adjacent transpositions）$(12),(23),(34)$ 全都能得到。它们生成 $S_4$，因为任何排列都可以用相邻换位排序。
+
+\textbf{(b)} 把图顺时针转四分之一圈，这时两条链仍然朝上，每个上穿弧都向右上升，所以五个交叉点都是正的。在交叉点 $1,\ldots,5$ 处（按原图从左到右），
+\[
+ C_{x_2}^+(x_3)=x_1,\quad C_{x_3}^+(x_4)=x_2,\quad C_{x_4}^+(x_5)=x_3,\quad
+ C_{x_5}^+(x_1)=x_4,\quad C_{x_1}^+(x_2)=x_5 .
+\]
+把 $x_2,x_3,x_4,x_5$ 各自取三次方，得到 $(45),(24),(12),(13)$。这四个换位把 $5-4-2-1-3$ 连成一条链，所以把数字 $5,4,2,1,3$ 重命名为 $1,2,3,4,5$ 后，它们就是相邻换位。因此它们生成 $S_5$。把两条回头弧拉直，可以看出这两个结分别是正的两股辫（braid）的闭包（closure）：$\cl(\sigma_1^3)=3_1$ 与 $\cl(\sigma_1^5)=5_1$。\par\nopagebreak
+
+\answer{两个 labeling 在每个交叉点都满足规则，并且分别生成 $S_4$ 与 $S_5$。}
+
+\clearpage
+\pdfbookmark[1]{2. Reidemeister 移动与镜像}{p2}
+\problem{2}{Homework}{
+\textbf{(a)} 验证：对有向图（oriented diagram），$G$-labeling 在下面两种 Reidemeister 移动下保持不变。
+\par\nopagebreak\medskip
+{\centering\cropfig{.265}{r2}\hspace{.09\textwidth}\cropfig{.35}{r3}\par}
+\medskip
+\textbf{(b)} 证明：若 $K$ 有 $G$-labeling，则 $K^m$（$K$ 的镜像，mirror）也有。}
+\idea{沿下穿弧的箭头依次算共轭。第三类移动要追踪中层弧下穿前后的标号。取镜像时把整张图左右翻转，再把每条弧的标号取逆。}
+
+\textbf{(a)} 每一对图都从左往右读。在第二对图中，$w$ 表示从圆盘底部出来的那条弧的标号。
+
+\par\centerline{\input{fig/second.tex}\hspace{13mm}\input{fig/third.tex}}
+\textbf{R2.} 在下面的交叉点，上升的那条弧得到标号 $u=g^{-1}hg$。在上面的交叉点，它的标号回到 $gug^{-1}=h$。
+
+\textbf{R3.} 两边都有 $k'=g^{-1}kg$。红色弧在左图中先从 $k'$ 下面穿过，再从 $g$ 下面穿过；在右图中先从 $g$ 下面穿过，再从 $k$ 下面穿过。因此
+\[
+ u=(k')^{-1}hk',\qquad v=ghg^{-1},\qquad
+ w=gug^{-1}=k^{-1}ghg^{-1}k=k^{-1}vk .
+\]
+每个新标号都由边界上的标号唯一决定，并且属于它们生成的子群。所以移动前后的 labeling 一一对应（双向都成立），并且保持“生成整个群”这一条件。
+
+\textbf{(b)}\par\centerline{\input{fig/mirror.tex}}
+把页面左右翻转，箭头跟着一起翻，上穿弧仍然在上面。这相当于一次空间中的反射。它把每个交叉点的符号（crossing sign）反过来，但保持“入弧、出弧、上层弧”各自的角色。给每条翻转后的弧换成原标号的逆。若原来的符号是 $\epsilon=+1$ 或 $-1$，则
+\[
+ k=g^{-\epsilon}h g^\epsilon
+ \quad\Longrightarrow\quad
+ k^{-1}=g^{-\epsilon}h^{-1}g^\epsilon
+       =(g^{-1})^{-(-\epsilon)}h^{-1}(g^{-1})^{-\epsilon}.
+\]
+这正是符号为 $-\epsilon$、上层标号为 $g^{-1}$ 时的规则。把所有生成元都取逆，不会改变它们生成的子群。
+
+\answer{题中两种移动都保持 $G$-labeling。镜像对应的 labeling 是把每个群元素取逆。}
+
+\clearpage
+\pdfbookmark[1]{3 与 4. 换位与三着色}{p3}
+\problem{3}{Homework}{证明：右手三叶结（RH-trefoil）不能只用换位（transpositions）做 $S_4$-labeling。}
+\idea{三交叉图只需两个标号，两个换位生成的子群至多有六个元素。}
+
+由 conjugacy-class labeling 定理，任何图上的全换位 labeling 都可以搬到第 1(a) 题的三交叉图上。原因是 Reidemeister 移动中出现的新标号都是旧标号的共轭，而换位的逆就是它自己。
+
+沿用第 1(a) 题的交叉点编号和弧的标号 $x_1,x_2,x_3$，现在假设这些标号都是换位。在交叉点 $1$（最上面的那个）处，$x_1=x_2^{-1}x_3x_2=x_2x_3x_2$。因此 $\langle x_1,x_2,x_3\rangle=\langle x_2,x_3\rangle$。把四个字母重新命名后，这个子群恰好只有三种可能。
+\[
+\begin{array}{lclc}
+\toprule
+\text{支撑集}& (x_2,x_3)&\text{子群}&\text{阶}\\ \midrule
+\text{相同}&((12),(12))&\langle(12)\rangle&2\\
+\text{有一个公共字母}&((12),(23))&S_{\{1,2,3\}}\text{，固定 }4&6\\
+\text{不相交}&((12),(34))&\{1,(12),(34),(12)(34)\}&4\\
+\bottomrule
+\end{array}
+\]
+中间一种情形里，两个换位在三个字母上相邻。最后一种情形里，两个换位可交换，并且阶都是二。三种情形的阶都小于 $24$。
+
+\answer{不存在这样的 $S_4$-labeling，因为“生成整个群”的条件不成立。}
+
+\problem{4}{Homework}{证明：结 $K$ 有 $S_3$-labeling，当且仅当 $K$ 是 $3$-colorable（可三着色）的。}
+\idea{沿整条结走一圈，所有标号都在同一共轭类。能生成 $S_3$ 的那一类只有三个换位，恰好对应三种颜色。}
+
+把颜色 $0,1,2$ 分别对应到 $(12),(23),(13)$，并把这些换位记为 $s_0,s_1,s_2$。无论交叉点的符号如何，当上层是 $s_i$、下层入弧是 $s_j$ 时，出弧的标号都是 $s_i s_j s_i$。用一个换位共轭，只是把它的两个数字对调。输出的颜色为
+\[
+\begin{array}{c|ccc}
+ i\backslash j &0&1&2\\ \hline
+ 0&0&2&1\\
+ 1&2&1&0\\
+ 2&1&0&2
+\end{array}
+\qquad
+ k\equiv 2i-j\pmod 3 .
+\]
+所以方程 $2i-j-k\equiv0$ 恰好说明三个颜色要么全相同，要么全不同。
+
+\par\centerline{\input{fig/threecolors.tex}}
+\textbf{由着色得到标号.} 一个 $3$-coloring 至少用到两种颜色。上面的表保证每个交叉点都相容，而 $S_3$ 中两个不同的换位有一个公共字母，因此生成 $S_3$。
+
+\textbf{由标号得到着色.} 沿着这唯一的一个分支（component）走。每次下穿只是做一次共轭，所以所有标号都属于同一个共轭类。单位元的类只生成平凡子群，两个 $3$-轮换只生成 $A_3$。剩下的类就是三个换位。其中至少要出现两个，因为只有一个换位时只生成二阶群。用同一张表就得到一个非常数的 $3$-coloring。
+
+\answer{$K$ 有 $S_3$-labeling，当且仅当它是 $3$-colorable 的。}
+
+\clearpage
+\pdfbookmark[1]{5. 读出并识别闭辫（closed braids）}{p5}
+\problem{5}{Homework}{
+\begin{minipage}[c]{.40\linewidth}\raggedright
+\textbf{(a)} 把 $K$ 和 $K'$ 写成辫的闭包（braid closure）。
+
+\textbf{(b)} 在 knot table 中识别 $J=\cl(\beta)$，其中
+$\beta=(\sigma_1^{-1}\sigma_2\sigma_3^{-1})^2\sigma_3^3\in B_4$。
+\end{minipage}\hfill
+\cropfig{.112}{k}\hspace{4mm}\cropfig{.18}{kp}}
+\idea{红弧标出下一步要动的部分。把各股拉到绕轴同向，再沿虚线剪开，按从上到下的顺序读辫字。}
+圆点表示轴。做球面上的同痕（spherical isotopy）时，让红弧绕到球面的背后。自上而下读：上穿弧在左边记作 $\sigma_i$，在右边记作 $\sigma_i^{-1}$。
+
+\textbf{(a) $K$.} 沿切口顺时针走，各股从轴向外编号。
+\input{fig/eight.tex}
+这对交替的字母出现了两次，所以 $K=\cl((\sigma_1^{-1}\sigma_2)^2)$。它是 $4_1$，因为这张图有四个交叉点，行列式（determinant）为 $5$。
+
+\textbf{$K'$.} 每多出一个 curl（小圈），就腾出位置让一股从它的底部滑过去。
+\input{fig/prime.tex}
+顺时针读得 $K'=\cl(\sigma_1\sigma_3^{-1}\sigma_2\sigma_1^{-1}\sigma_2\sigma_3^2\sigma_2\sigma_1)$。
+
+\clearpage
+\textbf{5(b).} 把九个字母的辫按相同位置接起来做闭包。先在第 6、7 位消去 $\sigma_3^{-1}\sigma_3$，再把剩下的七个交叉点从上到下编号。
+\input{fig/stevedore.tex}
+在第 (4) 幅图中，红弧从第 6 个交叉点下面穿过、从第 7 个交叉点上面穿过。把它滑过第 3 个交叉点后，得到第 (5) 幅图里的 curl。最后一幅图与第 1–5 周讲义第 14 页的 $6_1$ 逐个交叉点吻合，手性（handedness）也一致。
+
+\par\centerline{\input{fig/nine.tex}\quad
+\begin{minipage}{.64\linewidth}
+\textbf{行列式检验.} 左边就是第 (9) 幅图。第 $3$ 个交叉点已经消去，剩下的交叉点是 $1,2,4,5,6,7$。用 $x_j$ 表示紧跟在交叉点 $j$ 的下穿点之后出发的那条弧的颜色。着色在每个交叉点都满足 $2\cdot\text{over}-\text{in}-\text{out}=0$。所以在着色矩阵（coloring matrix）$A$ 的第 $i$ 行中，over 那一列填 $2$，in 和 out 两列填 $-1$。
+\[
+\setlength{\arraycolsep}{3pt}\matsep{4pt}
+\begin{array}{c|*{6}{c}}
+\text{crossing} & 1 & 2 & 4 & 5 & 6 & 7\\\hline
+\text{over} & x_{4} & x_{6} & x_{1} & x_{7} & x_{2} & x_{5}\\
+\text{in} & x_{7} & x_{4} & x_{6} & x_{1} & x_{5} & x_{2}\\
+\text{out} & x_{1} & x_{2} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\end{array}
+\qquad
+A=\ \begin{blockarray}{c*{6}{c}}
+ & x_{1} & x_{2} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\begin{block}{c(*{6}{c})}
+1\;\; & -1 & 0 & 2 & 0 & 0 & -1\\
+2\;\; & 0 & -1 & -1 & 0 & 2 & 0\\
+4\;\; & 2 & 0 & -1 & 0 & -1 & 0\\
+5\;\; & -1 & 0 & 0 & -1 & 0 & 2\\
+6\;\; & 0 & 2 & 0 & -1 & -1 & 0\\
+7\;\; & 0 & -1 & 0 & 2 & 0 & -1\\
+\end{block}
+\end{blockarray}
+\]
+\end{minipage}}
+删去第 $1$ 行和 $x_6$ 列，得到 $A''$。记 $C_j$ 为 $x_j$ 那一列。每一步：挑一行，它在某个 $C_j$ 里是 $-1$；把 $C_j$ 的适当倍数加到其它列，让这一行只剩这个 $-1$（列变换不改变行列式）；再按这一行展开（行列式只差一个正负号）。列变换是
+\[
+\begin{array}{l}
+\text{第 6 行：}C_{2}\leftarrow C_{2}+2\,C_{5};\qquad \text{第 7 行：}C_{2}\leftarrow C_{2}+3\,C_{7};\qquad \text{第 2 行：}C_{4}\leftarrow C_{4}-C_{2}.
+\end{array}
+\]
+\vspace{-3mm}
+\[
+\renewcommand{\arraystretch}{1}\matsep{4pt}
+A''=\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{4} & x_{5} & x_{7}\\
+\begin{block}{c(*{5}{c})}
+2\;\; & 0 & -1 & -1 & 0 & 0\\
+4\;\; & 2 & 0 & -1 & 0 & 0\\
+5\;\; & -1 & 0 & 0 & -1 & 2\\
+6\;\; & 0 & 2 & 0 & -1 & 0\\
+7\;\; & 0 & -1 & 0 & 2 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 6 行}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{4} & x_{7}\\
+\begin{block}{c(*{4}{c})}
+2\;\; & 0 & -1 & -1 & 0\\
+4\;\; & 2 & 0 & -1 & 0\\
+5\;\; & -1 & -2 & 0 & 2\\
+7\;\; & 0 & 3 & 0 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 7 行}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{1} & x_{2} & x_{4}\\
+\begin{block}{c(*{3}{c})}
+2\;\; & 0 & -1 & -1\\
+4\;\; & 2 & 0 & -1\\
+5\;\; & -1 & 4 & 0\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{第 2 行}}\ \begin{blockarray}{c*{2}{c}}
+ & x_{1} & x_{4}\\
+\begin{block}{c(*{2}{c})}
+4\;\; & 2 & -1\\
+5\;\; & -1 & -4\\
+\end{block}
+\end{blockarray}
+\]
+\vspace{-5mm}
+
+最后的行列式是 $2\cdot(-4)-(-1)(-1)=-9$。所以 $\det A''=\pm9$，$\det J=9$（并且 $\Delta_J=2t^2-5t+2$，见最后的 Checks）。
+
+图中的数字是模 $9$ 的一个着色。例如在交叉点 $1$ 处，$2x_4=2\cdot1=2+0=x_7+x_1$。
+这里必须对照图来确认。两个三叶结的连通和（connected sum）也有六个交叉点的图，行列式也是 $3\cdot3=9$。
+
+\answer{(a) $K=\cl((\sigma_1^{-1}\sigma_2)^2)=4_1$，
+$K'=\cl(\sigma_1\sigma_3^{-1}\sigma_2\sigma_1^{-1}\sigma_2\sigma_3^2\sigma_2\sigma_1)=7_4$。
+\par (b) $J=6_1$，即课程 knot table 中画出的 stevedore knot。}
+
+\clearpage
+\pdfbookmark[1]{6. 交换环面结的参数}{p6}
+\problem{6}{Homework}{
+\textbf{(a)} 用 Markov 定理证明：当 $\gcd(m,n)=1$ 时，辫
+\[
+ \beta=(\sigma_1\sigma_2\cdots\sigma_{n-1})^m\in B_n
+ \quad\text{和}\quad
+ \beta'=(\sigma_1\sigma_2\cdots\sigma_{m-1})^n\in B_m
+\]
+在 Markov 移动（stabilization 与 conjugation）下等价。
+
+\textbf{(b)} 对 $m=2$，$n=3$ 直接证明这一点，不使用 Markov 定理。}
+\idea{先证明交换环面结的两个参数可由保持定向的环境同痕实现，再用 Markov 定理。具体的两股、三股情形直接改写辫字。}
+
+\parthead{(a) 有向闭包的同痕}
+对 $n\ge 1$ 记 $\delta_n=\sigma_1\cdots\sigma_{n-1}$，允许空乘积。一份这样的辫让从第 1 个位置出发的那一股依次从其余各股下面穿过，使得底部的顺序为 $2,3,\ldots,n,1$。这就是圆周上 $n$ 个点转一步的辫。
+
+当 $n=1$ 时，单个点在圆盘里绕一整圈可以收缩成常值辫。当 $n\ge2$ 时，把这些点放在一个横截圆盘的上半圆周上，从左端到右端排开。把每个点移到它左边的下一个位置，最左边的点沿下半圆周绕到最右端。让上半圆周在前面。投影中只有回来的那个点会和其他点相交，而且总是从下面穿过，位于第 $1$ 到第 $n-1$ 个槽位。把这些位置沿圆周均匀分布，则得到转角为 $2\pi/n$ 的刚性旋转。位置的间距可以连续改变而不发生碰撞。在顶部改变、在底部再改回来，相当于做一次共轭（conjugation），所以闭辫不变。在标准实心环 $\{(z,w)\in S^3:|w|\le 1/\sqrt{2}\}$ 中，把 $\arg z$ 增大的方向当作向下的时间，$\Re w$ 朝右，$\Im w$ 朝向观察者。这样，刚才描述的旋转使 $\arg w$ 增大。
+
+因此 $\delta_n^m$ 的闭包让横截面上的点每沿纵向走一圈就转 $m$ 步。因为 $\gcd(m,n)=1$，平移 $m$ 步是一个单轮换。沿着结走一遍，绕纵向 $n$ 圈、绕经向（meridian）$m$ 圈。在 $S^3\subset\mathbb C^2$ 的标准环面 $|z|=|w|=1/\sqrt2$ 上，得到的有向环面结（torus knot）的参数化为
+\[
+ \gamma_{n,m}(t)=2^{-1/2}(e^{int},e^{imt}),\qquad 0\le t\le 2\pi .
+\]
+另一个闭包的参数化是 $\gamma_{m,n}$。交换映射 $(z,w)\mapsto
+(w,z)$ 以同样递增的参数把前者变成后者。它与恒等映射是环境同痕（ambient isotopic）的。取坐标 $u=(z+w)/\sqrt2$，$v=(z-w)/\sqrt2$，令
+\[
+ F_s(u,v)=(u,e^{i\pi s}v),\quad 0\le s\le 1 .
+\]
+每个映射都保持单位球面，并且 $s=1$ 时的 $(u,-v)$ 恰好就是原坐标下的交换映射。因此两个闭包是有向同痕的。现在由 Markov 定理就得到所需的移动序列。
+
+\parthead{(b) 直接的移动序列}
+记 $a=\sigma_1$，$b=\sigma_2$，自上而下读。
+\input{fig/markov.tex}
+先把 $bab$ 换成 $aba$。再用 $\alpha\mapsto a\alpha a^{-1}$ 把最后一个 $a$ 移到最前面。这时最后一个 $b$ 是唯一用到第 3 股的交叉点，所以用正的 destabilization 删去这一股和它的交叉点。
+
+\answer{$\delta_n^m\sim_M\delta_m^n$。特别地，由上面的显式序列得 $(\sigma_1\sigma_2)^2\sim_M\sigma_1^3$。}
+
+\clearpage
+\pdfbookmark[0]{附加题}{add}
+\pdfbookmark[1]{A1 与 A2. 构造 labeling}{pa1}
+\problem{A1}{Additional}{
+为 pretzel 结 $P(3,3,3)$ 找一个 $S_4$-labeling，要求用到 $S_4$ 中\emph{所有}的换位。
+（提示：先选好标出的三条弧上的标号。）
+\par\nopagebreak{\centering\cropfig{.241}{pretzel}\par}}
+\idea{上方选三个含 $1$ 的换位。每列经过三次交叉后，标号恢复原序。}
+
+\par\centerline{\input{fig/labA1.tex}\qquad
+\begin{minipage}{.57\linewidth}
+每一列都自上而下读。因为换位是对合（involution），无论哪种定向，都有 $(x,y)\mapsto(y,yxy)$。取 $x=(1i)$，$y=(1j)$，令 $z=(ij)$，则
+\[
+ (x,y)\longmapsto(y,z)\longmapsto(z,x)\longmapsto(x,y).
+\]
+所以底部的桥与顶部的桥标号相同，并且六个换位都出现。它们生成 $S_4$。
+\end{minipage}}
+
+\answer{上方长弧取 $(12)$，两条上方短桥取 $(13),(14)$。图中给出了向 $P(3,3,3)=9_{35}$ 的延拓。}
+
+\problem{A2}{Additional}{为 $K=4_1$ 找一个 $A_4$-labeling。}
+\idea{沿用第 5 题的八字结图。取四个三轮换，逐点核对，再用轨道与稳定子算出生成子群的阶。}
+
+\par\centerline{\input{fig/lab5K.tex}\qquad
+\begin{minipage}{.57\linewidth}
+用 $x_j$ 表示紧跟在交叉点 $j$ 的下穿点之后出发的那条弧的标号。图中各交叉点的规则为
+\[
+ x_1=C_{x_2}^-(x_4),\quad x_2=C_{x_1}^-(x_3),\]\[
+ x_3=C_{x_4}^+(x_1),\quad x_4=C_{x_3}^+(x_2).
+\]
+所有标号都是偶置换。数字 $4$ 的轨道通过 $(134)$ 含有 $1$，再通过 $(123)$ 含有 $2,3$。对 $4$ 的每个像，先作用 $1,(123)$ 或 $(132)$，得到三个不同的元素，它们给出同一个像。于是至少有 $4\cdot3=12=|A_4|$ 个元素。\end{minipage}}
+
+\answer{$(x_1,x_2,x_3,x_4)=((123),(134),(142),(243))$ 生成 $A_4$。}
+
+\clearpage
+\pdfbookmark[1]{A3. Alexander 多项式相同的两个结}{pa3}
+\problem{A3}{Additional}{
+证明下面的结 $K$ 与 $J$\par\nopagebreak
+
+\textbf{(a)} 都有 $S_4$-labeling，其中 $K$ 用 $4$-轮换，$J$ 用换位，\par\nopagebreak
+
+\textbf{(b)} 不会两个都有用换位的 $S_4$-labeling。
+$K$ 不能这样标号。
+\par\nopagebreak\medskip
+{\centering\cropfig{.268}{ak}\hspace{.08\textwidth}\cropfig{.342}{aj}\par}}
+\idea{沿箭头在每次下穿时核对共轭。若左图只用换位，六个标号就都由两条弧决定，可直接用第 3 题。}
+
+\textbf{(a)} 与 A2 一样，$x_j$ 表示紧跟在交叉点 $j$ 的下穿点之后出发的那条弧的标号。
+\par\centerline{\input{fig/labA3K.tex}\hspace{10mm}\input{fig/labA3J.tex}}
+\par\centerline{\makebox[78mm]{$K$ \quad 4-轮换（Four-cycles）}\hspace{10mm}\makebox[84mm]{$J$ \quad 换位（Transpositions）}}
+用第 1 题的规则。在 RH 交叉点 $k=g^{-1}hg$，所以把 $h$ 中的每个数字 $i$ 换成 $g(i)$。在 LH 交叉点 $k=ghg^{-1}$，所以把 $i$ 换成 $g^{-1}(i)$。下面在每个交叉点逐一核对。对 $J$，符号无关紧要，因为 $g^{-1}=g$。
+\[
+\begin{array}[t]{cc|lll}
+\toprule
+K&\text{符号}&g\ (\text{over})&h\ (\text{in})&k\ (\text{out})\\ \midrule
+1&+&x_3=(1243)&x_4=(1423)&x_1=(1234)\\
+2&+&x_4=(1423)&x_3=(1243)&x_2=(1432)\\
+3&-&x_2=(1432)&x_6=(1324)&x_3=(1243)\\
+4&-&x_1=(1234)&x_5=(1342)&x_4=(1423)\\
+5&-&x_6=(1324)&x_2=(1432)&x_5=(1342)\\
+6&-&x_5=(1342)&x_1=(1234)&x_6=(1324)\\
+\bottomrule
+\end{array}
+\qquad
+\begin{array}[t]{c|lll}
+\toprule
+J&g\ (\text{over})&h\ (\text{in})&k=ghg\ (\text{out})\\ \midrule
+1&x_6=(24)&x_3=(23)&x_1=(34)\\
+2&x_6=(24)&x_9=(14)&x_2=(12)\\
+3&x_2=(12)&x_5=(13)&x_3=(23)\\
+4&x_5=(13)&x_2=(12)&x_4=(23)\\
+5&x_4=(23)&x_7=(12)&x_5=(13)\\
+6&x_1=(34)&x_4=(23)&x_6=(24)\\
+7&x_9=(14)&x_6=(24)&x_7=(12)\\
+8&x_4=(23)&x_1=(34)&x_8=(24)\\
+9&x_7=(12)&x_8=(24)&x_9=(14)\\
+\bottomrule
+\end{array}
+\]
+\emph{生成.} 对 $K$，$x_1^2x_3=(1234)^2(1243)=(23)$。用 $x_1=(1234)$ 的各次幂共轭 $(23)$，得到 $(34)$、$(14)$ 和 $(12)$。对 $J$，$x_1=(34)$，$x_2=(12)$，$x_3=(23)$ 都是标号。两种情形下，生成的子群都含 $(12),(23),(34)$，而它们生成 $S_4$。所以两个 labeling 都是 $S_4$-labeling。
+
+\pagebreak
+\textbf{(b)} 假设上面 $K$ 的图用换位标号。每个标号都是自己的逆，所以在每个交叉点都有 $k=ghg$ 和 $h=gkg$。交叉点 $1,2,3,4$ 给出
+\[
+ x_1=x_3x_4x_3,\qquad x_2=x_4x_3x_4,\qquad x_6=x_2x_3x_2,\qquad x_5=x_1x_4x_1 .
+\]
+所以六个标号都在两个换位 $x_3$ 和 $x_4$ 生成的子群里。由第 3 题的表，两个换位生成的群的阶是 $2$、$4$ 或 $6$。由于 $|S_4|=24$，生成条件不成立，所以这张图没有用换位的 $S_4$-labeling。
+
+由 conjugacy class labeling 定理（第 10--13 周讲义第 25 页），如果 $K$ 的某张图有用换位的 $S_4$-labeling，那么 $K$ 的每张图在任一定向下都有，因为每个换位都是自己的逆。所以 $K$ 根本没有这样的 labeling，而由 (a)，$J$ 有。
+
+\answer{$K$ 有用 $4$-轮换的 $S_4$-labeling，$J$ 有用换位的 $S_4$-labeling。$K$ 没有用换位的 $S_4$-labeling，所以 $K\ne J$。（$K$ 是第 5(b) 题中 $6_1$ 的六交叉点镜像，$J$ 是 $9_{46}$。两者的 $\Delta=2t^2-5t+2$ 相同。）}
+
+\medskip
+\pdfbookmark[1]{A4. 二面体群（Dihedral）labeling}{pa4}
+\problem{A4}{Additional}{设 $D_n$ 是 $2n$ 阶二面体群（正 $n$ 边形的对称群）。确定 $K=4_1$ 对哪些 $n$ 有 $D_n$-labeling。}\nopagebreak
+\idea{用 $r^i s$ 表示反射，交叉关系就变成模 $n$ 的着色方程。解出所有颜色差后，还要检查这些差能否生成整个旋转子群。}
+
+\parthead{第 1 步. 化为反射}
+取 $n\ge3$（正多边形的情形）。记 $r$ 为转一步的旋转，$s$ 为一个反射。则 $r^n=s^2=1$，$srs=r^{-1}$。结上所有标号都互相共轭。旋转构成正规子群，所以只要有一个标号是旋转，所有标号就都是旋转，也就不能生成整个群。因此所有标号都是反射 $R_i=r^i s$，$i\in\mathbb Z/n$。由于
+\[
+ R_i^{-1}=R_i,\qquad R_iR_j=r^{i-j},\qquad R_iR_jR_i=R_{2i-j},
+\]
+两条交叉规则是一回事。上层指标 $i$ 与下层指标 $j,k$ 满足 $2i-j-k\equiv0\pmod n$。
+
+\parthead{第 2 步. 不做除法地解同余式}
+用 A2 中的交叉点和弧。现在令 $x_j$ 为紧跟在交叉点 $j$ 的下穿点之后出发的那条弧上反射的指标，也就是说这条弧的标号是 $R_{x_j}=r^{x_j}s$。从图上读出：
+\[\renewcommand{\arraystretch}{1.1}
+\begin{array}{c|*{4}{c}}
+\text{crossing} & 1 & 2 & 3 & 4\\\hline
+\text{符号} & - & - & + & +\\
+\text{over} & x_{2} & x_{1} & x_{4} & x_{3}\\
+\text{in} & x_{4} & x_{3} & x_{1} & x_{2}\\
+\text{out} & x_{1} & x_{2} & x_{3} & x_{4}\\
+\end{array}
+\]
+每个交叉点给出 $2\cdot\text{over}-\text{in}-\text{out}\equiv0\pmod n$。所以在着色矩阵 $A$ 的第 $i$ 行中，over 那一列填 $2$，in 和 out 两列填 $-1$。然后做行变换：把 $2\cdot\text{第 1 行}-\text{第 2 行}$ 加到第 $3$ 行，把 $2\cdot\text{第 2 行}-\text{第 1 行}$ 加到第 $4$ 行，最后把第 $3$ 行加到第 $4$ 行。这里只是把一行的整数倍加到另一行，从不做除法，所以对每个 $n$ 都可以用。
+\[
+\matsep{4pt}
+A=\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{4}{c})}
+1\;\; & -1 & 2 & 0 & -1\\
+2\;\; & 2 & -1 & -1 & 0\\
+3\;\; & -1 & 0 & -1 & 2\\
+4\;\; & 0 & -1 & 2 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{行化简}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{4}{c})}
+1\;\; & -1 & 2 & 0 & -1\\
+2\;\; & 2 & -1 & -1 & 0\\
+3\;\; & -5 & 5 & 0 & 0\\
+4\;\; & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+第 $3$ 行说明 $5(x_2-x_1)\equiv0$。记 $d=x_2-x_1$。第 $1$ 行给出 $x_4=2x_2-x_1=x_1+2d$，第 $2$ 行给出 $x_3=2x_1-x_2=x_1-d$。所以所有解（包括 $d=0$ 的常数解）为
+\[
+ (x_1,x_2,x_3,x_4)=(x_1,\ x_1+d,\ x_1-d,\ x_1+2d),\qquad 5d\equiv0\pmod n .
+\]
+这里 $x_1$ 任意，$n$ 可以是合数。单靠课程中的素数着色判据（prime-coloring criterion），生成性的问题还没有解决。
+
+\par\centerline{\input{fig/colors.tex}\qquad
+\begin{minipage}{.47\linewidth}取 $n=5$，$x_1=0$，$d=1$。图中的数字是 $R_{x_j}=r^{x_j}s$ 里的指标 $x_j$，交叉点的编号与 A2 相同。\end{minipage}}
+\parthead{第 3 步. 加上生成条件}
+四个反射都在 $\langle R_{x_1},r^d\rangle$ 里，并且乘积 $R_{x_2}R_{x_1}=r^{x_2-x_1}=r^d$ 是标号构成的字之一。所以生成的子群恰好是 $\langle R_{x_1},r^d\rangle$。它里面的旋转恰好是 $\langle r^d\rangle$，因为 $R_{x_1}r^dR_{x_1}=r^{-d}$，而含奇数个反射的字是反射。$D_n$ 被生成，当且仅当 $\gcd(d,n)=1$。
+
+此时 $d$ 在模 $n$ 下可逆，所以由 $5d=0$ 得 $n\mid5$。当 $n\ge3$ 时即 $n=5$。反过来，$x_1=0$，$d=1$ 给出模 $5$ 的指标 $(0,1,4,2)$。这些标号中有 $s$ 和 $rs$，按 $(rs)s$ 的顺序相乘得 $r$。它们生成 $D_5$。
+
+\textbf{退化情形.} $D_1\cong\mathbb Z_2$ 是循环群，所以每个结（包括 $4_1$）都有 $D_1$-labeling（所有弧都标成那个反射）。$D_2\cong\mathbb Z_2\times\mathbb Z_2$ 是交换群但不是循环群，所以没有结有 $D_2$-labeling。
+
+\answer{对正多边形（$n\ge3$），恰好是 $n=5$。如果允许抽象群 $D_1$，它也可以。按弧 $x_1,x_2,x_3,x_4$ 的顺序，一个 $D_5$-labeling 是 $(s,rs,r^4s,r^2s)$。这张图上共有 $5\cdot4=20$ 种生成整个群的取法。}
+
+\clearpage
+\pdfbookmark[1]{A5. 八交叉点的三股辫}{pa5}
+\problem{A5}{Additional}{
+找 $\beta\in B_3$，使 $\cl(\beta)=K$。
+\par\nopagebreak{\centering\cropfig{.315}{five}\par}}
+\idea{定向光滑化后得到三个圆。它们在球面上绕同一根轴同向转，所以图本身就是闭辫，沿中间的圆读出辫字。}
+\textbf{约定.} 辫（braid）自上而下读。在 $\sigma_i$ 中，从位置 $i+1$ 走到位置 $i$ 的那一股在上，所以箭头向下时，$\sigma_i$ 是正交叉点，$\sigma_i^{-1}$ 是负交叉点。
+\par\centerline{\input{fig/oriented.tex}\quad{\color{black}$\xrightarrow{\text{定向光滑化}}$}\quad\input{fig/circles.tex}}
+按图给 $K$ 定向。交叉点按沿中间 Seifert 圆遇到的顺序编号为 $1,\ldots,8$（见下）。交叉点 $1,5$ 是负的，$2,3,4,6,7,8$ 是正的。沿箭头把所有交叉点光滑化（oriented smoothing），得到三个 Seifert 圆。中间的圆在 $1,5$ 处与上面的圆相接，在其余六个交叉点处与里面的圆相接。
+
+\textbf{在球面上，这张图已经是闭辫.} 把图看在 $S^2$ 上。中间的圆把上面的圆与里面的圆隔开。里面的圆和中间的圆按逆时针方向走。上面的圆在中间的圆外侧，按顺时针方向走。所以三个圆都绕同一根轴同向转，这根轴与 $S^2$ 交于两点：一点在里面的圆内，一点在上面的圆内。因此 $K$ 是一个三股辫的闭包，每个圆对应一股。令上面的圆为第 $1$ 股，中间的为第 $2$ 股，里面的为第 $3$ 股。于是交叉点 $1,5$ 是 $\sigma_1^{\pm1}$，其余交叉点是 $\sigma_2^{\pm1}$，指数就是交叉点的符号。沿箭头方向绕中间的圆，依次遇到
+\[
+ 1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 7,\ 8,
+ \qquad\text{也就是}\qquad
+ \sigma_1^{-1},\ \sigma_2,\ \sigma_2,\ \sigma_2,\ \sigma_1^{-1},\ \sigma_2,\ \sigma_2,\ \sigma_2 .
+\]
+
+\textbf{用图表示同一个同痕.} 在 (1) 中，上面的弧绕到球面背后。其余各步都是平面同痕，没有交叉点改变。
+\input{fig/eightfive.tex}
+在 (4) 中从虚线切口出发，沿箭头（逆时针）走，并从外向内给各股编号。这就得到 (5)，它是同一个字（word）。writhe 为 $4$，行列式为 $21$。
+
+\answer{$\beta=\sigma_1^{-1}\sigma_2^3\sigma_1^{-1}\sigma_2^3=(\sigma_1^{-1}\sigma_2^3)^2\in B_3$ 的闭包是 $K=8_5$。}
+
+\clearpage
+\pdfbookmark[1]{A6. 两股辫与正闭包}{pa6}
+\problem{A6}{Additional}{
+\textbf{(a)} 证明存在群同构 $B_2\cong\mathbb Z$，且不使用任何关于 $B_n$ 群表示（presentation）的结论。
+（提示：可以用纽结理论。）
+
+\textbf{(b)} 证明 $\cl:\langle\sigma_1^m\mid m\in\mathbb Z^+\rangle
+\longrightarrow\{\text{链环}\}$ 是单射。
+（提示：考虑 $K_m=\cl(\sigma_1^m)=T_{2,m}$ 的 $\Delta_{K_m}$。
+可以使用环面链环（torus link）Alexander 多项式的公式。）}
+\idea{两股辫只有一个交叉槽位。把辫子平方后闭合，用链环数读出指数。正幂闭包再按奇偶分类，偶数用链环数绝对值，奇数用结行列式。}
+
+\parthead{(a) 一个无限阶的生成元}
+在几何两股辫的一般位置投影中，各交叉点的高度互不相同。在相邻高度之间切开。没有交叉点的一段可以拉直成平凡辫。在每个高度，把两个点线性地滑到标准位置。它们永远不会相遇，因为投影后的点自始至终保持严格的从左到右的顺序。在恰好含一个交叉点的一段中，用同样的方式拉直交叉点上方和下方的部分，并保持上穿弧在前面。剩下的要么是 $\sigma_1$，要么是 $\sigma_1^{-1}$。这些形变保持高度顺序，并且不会让两股相遇。
+
+于是每个辫都是这两个基本辫的乘积。相邻的互逆对可以用一次辫的 $R_2$ 移动消去。这就证明了同态 $\phi:\mathbb Z\to B_2$，$m\mapsto\sigma_1^m$ 是满射。
+
+为了从几何上读出指数，把 $\phi(m)$ 的平方闭合。其置换是恒等置换，所以闭包有两个分支，定向沿向下的方向。全部 $2|m|$ 个交叉点都发生在两个分支之间，它们的符号之和为 $2m$。因此
+\[
+ \lk\bigl(\cl(\phi(m)^2)\bigr)=\frac{2m}{2}=m .
+\]
+这也包括 $m=0$ 的情形，即 unlink。相等的辫平方后的闭包是有向同痕的，所以相等的幂有相等的指数。这就不用群表示证明了单射。
+
+\parthead{(b) 从链环中还原正指数}
+把定义域理解为题目中的\key{正幂集合}。置换 $(12)^m$ 在 $m$ 为奇数时给出一个分支，在 $m$ 为偶数时给出两个分支。所以分支数已经区分了这两种情形。
+
+对偶数 $m$，同样的带符号交叉点计数给出 $|\lk|=m/2$，取绝对值后与定向的选择无关。对奇数 $m$，有 $\gcd(2,m)=1$，由环面结公式得
+\[
+ \Delta_{K_m}(t)\doteq
+ \frac{(t^{2m}-1)(t-1)}{(t^2-1)(t^m-1)}
+ =\frac{t^m+1}{t+1}
+ =1-t+t^2-\cdots+t^{m-1}.
+\]
+这里 $\doteq$ 允许相差一个因子 $\pm t^k$。把这个\emph{多项式}在 $-1$ 处取值，得 $\det K_m=m$，$m=1$ 时的 unknot 也包括在内。所以即使是无向链环，$m$ 也被确定。
+
+为了按提示做一个统一的检验，令 $D_m$ 表示按辫的定向、取 Conway 规范化的多项式。改变一个交叉点会抵消一对字母，定向光滑化则删去一个字母。下面是 $m=3$ 的情形。
+\par\centerline{\input{fig/skein.tex}}
+因此对 $m\ge2$，
+\[
+ D_m=D_{m-2}+(t^{-1/2}-t^{1/2})D_{m-1},\qquad
+ D_0=0,\quad D_1=1 .
+\]
+对 unknot 的 curl 用 skein relation 得 $D_0=0$。由递推式归纳得
+\[
+ D_m=t^{(1-m)/2}\sum_{j=0}^{m-1}(-t)^j .
+\]
+当 $m$ 为偶数时，这里的半整数平移是有影响的。对每个 $m>0$，最高次与最低次的指数之差都是 $m-1$。
+
+\answer{$B_2\cong\mathbb Z$，对应为 $\sigma_1\mapsto1$。在正幂上，两个分支时用 $2|\lk|$，一个分支时用 $\det K_m$ 来还原 $m$。}
+
+{\small\textbf{注记.} 如果尖括号表示由正幂生成的子群，那它就是整个 $B_2$。在那个定义域上命题是错的，因为 $\sigma_1$ 和 $\sigma_1^{-1}$ 的闭包都是 unknot。}
+
+\clearpage
+\pdfbookmark[0]{Checks（核对）}{data}
+\begingroup\small\renewcommand{\arraystretch}{1.01}
+\textbf{Checks（核对）.}
+$N$ 与 $w$ 分别是所给图的交叉点数和 writhe，用的是第 5(b) 题中九个字母的闭包。ID 一栏是数值 exterior 查表得到的 knot table 条目。两个环面结用它们的两股闭包来识别。
+\begin{center}
+\begin{tabular}{@{}lrrcccl@{}}
+\toprule
+图 & $N$ & $w$ & 结 & ID & $\det$ & 规范化的 $\Delta(t)$\\ \midrule
+1(a)&3&3&$3_1$&\trc{[]}&3&$1-t+t^2$\\
+1(b)&5&5&$5_1$&\trc{[]}&5&$1-t+t^2-t^3+t^4$\\
+5(a) $K$&4&0&$4_1$&$4_1$&5&$1-3t+t^2$\\
+5(a) $K'$&7&7&$7_4$&$7_4$&15&$4-7t+4t^2$\\
+5(b) $J$&9&1&$6_1$&$6_1$&9&$2-5t+2t^2$\\
+A1&9&$-9$&$9_{35}$&$9_{35}$&27&$7-13t+7t^2$\\
+A3 $K$&6&$-2$&$6_1^m$&$6_1$&9&$2-5t+2t^2$\\
+A3 $J$&9&$-3$&$9_{46}$&$9_{46}$&9&$2-5t+2t^2$\\
+A5&8&4&$8_5$&$8_5$&21&$1-3t+4t^2-5t^3+4t^4-3t^5+t^6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+exterior 查表并不区分镜像。课程里的 $6_1$ 与 A3 的 $K$ 在反射并反转遍历方向之后，投影图是吻合的。
+
+
+\textbf{Alexander 矩阵与着色矩阵.}
+列对应各条弧，每个交叉点给出 $M(t)$ 的一行。在对应 $(g,h,k)$（上层、入下层、出下层）的列中，在 $+$ 处填 $(1-t,-1,t)$，在 $-$ 处填 $(1-t,t,-1)$。同一列中重复出现的项相加，其余位置填零。删去一行一列。把得到的行列式在相差 $\pm t^j$ 的意义下规范化，使最低次幂为 0，常数项为正。
+
+对第 5(a)、A2、A4 题中的 $4_1$，用 A4 的表中的交叉点 $1,2,3,4$ 和弧。删去第 $4$ 行和 $x_4$ 列，再按第一行展开。
+\[
+\matsep{4pt}
+ M(t)=\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{4}{c})}
+1\;\; & -1 & 1-t & 0 & t\\
+2\;\; & 1-t & -1 & t & 0\\
+3\;\; & -1 & 0 & t & 1-t\\
+4\;\; & 0 & -1 & 1-t & t\\
+\end{block}
+\end{blockarray},\qquad
+ \det M_{\widehat4,\widehat4}
+ =t-(1-t)\big[t(1-t)+t\big]=-t(t^2-3t+1).
+\]
+在 $t=-1$ 处得到 A4 中完整的着色方程组。对奇素数 $p$，一个 coloring 就是模 $p$ 的非常数解。相关的着色矩阵 $A''$ 是从完整矩阵删去一行一列得到的。课程中定义 $\det K=|\det A''|$，$\rank_p(K)=\dim_{\mathbb F_p}\ker A''$（\emph{nullity}，零度）。这里按图中的删法 $\det A''=5$。它左上角的 $2\times2$ 子式行列式为 $-3$，所以 $\rank_5(4_1)=1$，而对其他奇素数 $\rank_p(4_1)=0$。
+
+\textbf{Kauffman bracket 与 Jones polynomial.} 在每个交叉点，从入下层边出发，逆时针数。对一组 $(a,b,c,d)$，$A$-smoothing 配对 $ab,cd$，$B$-smoothing 配对 $ad,bc$。记 $\delta=-A^2-A^{-2}$。一个状态（state）若有 $b$ 处选了 $B$-smoothing、得到 $\ell$ 个圆，则因 $\langle O\rangle=1$，它的贡献为 $A^{N-2b}\delta^{\ell-1}$。对 1(a) 中的右手三叶结，八个状态分组如下。
+\[
+\begin{array}{c|rrrr}
+ b&0&1&2&3\\ \hline
+ \ell&2&1&2&3\\
+ \text{重数}&1&3&3&1\\
+ \text{贡献合计}&A^3\delta&3A&3A^{-1}\delta&A^{-3}\delta^2
+\end{array}
+\]
+求和得 $\langle D\rangle=-A^5-A^{-3}+A^{-7}$。于是
+\[
+ X=(-A^3)^{-3}\langle D\rangle=A^{-4}+A^{-12}-A^{-16},
+ \qquad V(t)=X(t^{-1/4})=t+t^3-t^4 .
+\]
+对下面每个图都用 $X=(-A^3)^{-w}\langle D\rangle$。把每一行读成 $V(t)=t^q(c_0+c_1t+\cdots+c_dt^d)$。\par\nopagebreak
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+图 &$q$& $(c_0,\ldots,c_d)$\\
+\midrule
+1(a)&1&$(1,0,1,-1)$\\
+1(b)&2&$(1,0,1,-1,1,-1)$\\
+5(a) $K$&$-2$&$(1,-1,1,-1,1)$\\
+5(a) $K'$&1&$(1,-2,3,-2,3,-2,1,-1)$\\
+5(b) $J$&$-2$&$(1,-1,2,-2,1,-1,1)$\\
+A1&$-10$&$(-1,1,-3,4,-3,5,-4,3,-2,1)$\\
+A3 $K$&$-4$&$(1,-1,1,-2,2,-1,1)$\\
+A3 $J$&$-6$&$(1,-1,1,-2,1,-1,2)$\\
+A5&0&$(1,-1,3,-3,3,-4,3,-2,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small 完整的矩阵与各状态的重数见 \texttt{checks/results.txt}。课程参考页：第 1–5 周第 14、41、45、51–54、60–61 页，以及第 10–13 周第 2、7、9、12、17、19–21、25–29、32–35 页。}
+\endgroup
+\end{document}

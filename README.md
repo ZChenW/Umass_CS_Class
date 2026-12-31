@@ -8,6 +8,7 @@
 | `hwN_professor_answer.pdf` | 教授发布的答案（有才放） |
 | `hwN_codex_answer.pdf`、`hwN_claude_answer.pdf` | AI 写的答案，由另一个 AI 独立检查过；源文件在 `tex/` |
 | `*_cheat_sheet.pdf` | 考试小抄 |
+| [`Notes/`](Notes) | 课堂笔记（中文） |
 
 AI 答案只供参考，可能有错。如果你正在上这些课，请先自己做，并遵守课程的学术诚信规定。
 

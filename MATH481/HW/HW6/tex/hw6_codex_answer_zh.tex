@@ -1,0 +1,541 @@
+% Chinese version of hw6_solution.tex (2026-12-18). If the English file changes, update this file too.
+\input{preamble.tex}
+% ---- Chinese labels (same layout and colors as the preamble) ----
+\renewcommand{\hwtitle}[1]{%
+  \begin{center}
+  {\Large MATH 481 作业 #1 解答（中文版）}\\[2pt]
+  Knot Theory · UMass Amherst · 2026 秋
+  \end{center}}
+\renewcommand{\problem}[3]{%
+  \par\bigskip\noindent\color{black}\textbf{第 #1 题}（#2）\labelgap #3\par
+  \smallskip\color{sol}}
+\renewcommand{\answer}[1]{\par\smallskip\noindent\textbf{答案.}\labelgap #1\par}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 作业 6 解答（中文版）},pdfauthor={MATH 481 study notes}}
+\raggedbottom
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\parthead}[1]{\par\smallskip\textbf{\color{ideac}#1}\enspace}
+\newcommand{\norm}[1]{\operatorname{norm}\!\left(#1\right)}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\coursefig}[2]{\begin{minipage}[c]{.615\linewidth}#1\end{minipage}\hfill
+  \raisebox{-.5\height}{\includegraphics[width=.34\textwidth]{fig/#2.png}}}
+\newcommand{\sectpage}[2]{\par\pdfbookmark[1]{#1}{#2}}
+\newcommand{\beside}[3]{\par\begin{minipage}[c]{#1\linewidth}#2\end{minipage}\hfill
+  \raisebox{-.5\height}{#3}\par}
+\newcommand{\half}{\tfrac12}
+\pdfbookmark[0]{Homework}{hw}
+\pdfbookmark[1]{1. 两个结的连通和}{hw1}
+\hwtitle{6}
+{\small 记号：$V_{ij}=\lk(x_i,x_j^+)$，$\sigma(K)=\sgn(V+V\tr)$。写 $f\doteq g$ 表示 $f=\pm t^k g$。
+归一化（normalize）的做法：去掉 $t$ 的最低次幂，并使常数项为正。}
+
+\problem{1}{Homework}{(a) 把 $K=K_1\mathbin{\#} K_2$ 的亏格为 2 的 Seifert surface 画成带若干 band 的平面圆盘 $D^2$，并求一个相应的 Seifert matrix，其中 $K_1=\mathrm{RH}\ 3_1$，$K_2=4_1$。\\
+(b) 利用 (a) 计算 $K$ 的 Alexander polynomial。}
+\idea{每一对带脚交错，组成一个把手。把两对带分放在圆盘两端，跨组的环绕数都是零，行列式就能分成两个二阶行列式。}
+\centerline{\input{fig/surface1.tex}}
+沿虚线弧剪开。两行分别表示左、右两部分的边界。红色表示下一步要移动的弧，虚线圆圈标出要滑过的交叉点。
+\input{fig/rh.tex}
+\input{fig/eight.tex}
+把圆盘接起来后边界只有一个分量，且 $1-2g=1-4$，所以 $g=2$。把圆盘收缩成点后，四条有向的核心曲线（core）就是一组基。
+
+在圆盘上向我们这一侧推出（push-off）。每一对中，左边的 band 从右边的 band 上方越过，使两个混合交叉数之和都 $+1$。在圆盘上它们的交点处，右曲线的推出贡献 $+1$，左曲线的推出贡献 $-1$。除以 2 后得 $V_{12}=V_{34}=1$，$V_{21}=V_{43}=0$。整圈扭转（full twist）使平行核心曲线上的自环绕数依次为 $-1,-1,-1,+1$。不同对之间的环绕数为零。
+\[
+ R=\begin{pmatrix}-1&1\\0&-1\end{pmatrix},\quad
+ F=\begin{pmatrix}-1&1\\0&1\end{pmatrix},\qquad
+ V=R\oplus F=\begin{pmatrix}-1&1&0&0\\0&-1&0&0\\0&0&-1&1\\0&0&0&1\end{pmatrix}.
+\]
+\parthead{(b) 按分块取行列式。}
+\[
+ \det(V-tV\tr)=
+ \begin{vmatrix}t-1&1\\-t&t-1\end{vmatrix}
+ \begin{vmatrix}t-1&1\\-t&1-t\end{vmatrix}
+ =(t^2-t+1)(-t^2+3t-1).
+\]
+\answer{$V=R\oplus F$ 如上，$\Delta_K(t)=t^4-4t^3+5t^2-4t+1$。}
+
+\newpage
+\sectpage{2. 四个 band 的曲面与 cinquefoil}{hw2}
+\problem{2}{Homework}{\coursefig{(a) 证明 $\partial S=K=T(2,5)$，即 $(2,5)$ torus knot。\\
+(b) 求 $S$ 的一个 Seifert matrix。\\
+(c) 利用 (a) 和 (b) 计算 $\Delta_{T(2,5)}(t)$。\\
+(d) 对哪些奇素数 $p$，$T(2,5)$ 是 $p$-colorable？}{2}}
+\idea{先解开三处小圈。每次把红弧滑过虚圈内的交点，就能连续拉开两个二边形。}
+\input{fig/five.tex}
+最后一幅图是一个有五个正交叉的二股 braid 的 closure，所以 $\partial S=T(2,5)$。
+
+\beside{.36}{\parthead{(b) 核心曲线两两配对。}
+把圆盘收缩。每条基曲线的 framing 为 $-1$。相邻的两条曲线给出与第 1 题相同的混合项，其余各对可以分开。
+\[
+ V=\begin{pmatrix}-1&1&0&0\\0&-1&1&0\\0&0&-1&1\\0&0&0&-1\end{pmatrix}.
+\]}{\input{fig/surface2.tex}}
+\newpage\parthead{2(c) 沿最后一行展开。}
+$V-tV\tr$ 的次对角线、对角线、超对角线分别是 $-t,t-1,1$。
+对顺序主子式 $D_j$，令 $d=t-1$。则 $D_0=1$，$D_1=d$，$D_j=dD_{j-1}+tD_{j-2}$。于是 $D_2=d^2+t$，$D_3=d^3+2td$，且
+\[
+ \det(V-tV\tr)=D_4=d^4+3td^2+t^2=(t-1)^4+3t(t-1)^2+t^2=t^4-t^3+t^2-t+1 .
+\]
+
+\parthead{(d) 检验 colorability。}
+代入 $t=-1$ 后每个 crossing 给出 $(2,-1,-1)$，所以 $p$-colorable 当且仅当 $p\mid |D_4(-1)|=5$。从左到右给 crossing 编号。用 $x_i$ 记 crossing $i$ 处上穿弧的颜色。第 $i$ 行给出 $2x_i-x_{i-1}-x_{i+1}=0$，下标循环取值。
+\beside{.69}{\small
+\[
+\setlength{\arraycolsep}{2.5pt}
+\begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5}\\
+\begin{block}{c(*{5}{c})}
+1 & 2 & -1 & 0 & 0 & -1\\
+2 & -1 & 2 & -1 & 0 & 0\\
+3 & 0 & -1 & 2 & -1 & 0\\
+4 & 0 & 0 & -1 & 2 & -1\\
+5 & -1 & 0 & 0 & -1 & 2\\
+\end{block}
+\end{blockarray}
+\ \xrightarrow{\text{模 5 行化简}}\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5}\\
+\begin{block}{c(*{5}{c})}
+ & 1 & 0 & 0 & 1 & -2\\
+ & 0 & 1 & 0 & 2 & 2\\
+ & 0 & 0 & 1 & -2 & 1\\
+ & 0 & 0 & 0 & 0 & 0\\
+ & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+}{\input{fig/colors5.tex}}
+有两列没有主元，所以非常数 coloring 有 $5^2-5=20$ 种。各行说明相邻颜色之差相等。因此颜色构成公差为 $h$ 的等差数列，且 $5h=0$。例如可以取 $(0,1,2,3,4)$。
+\answer{$\partial S=T(2,5)$，$V$ 如上。$\Delta(t)=t^4-t^3+t^2-t+1$。只有 $p=5$ 可行。}
+
+\sectpage{3. 奇数 twist knot}{hw3}
+\problem{3}{Homework}{\begin{minipage}[c]{.71\linewidth}{(a) 利用所给的亏格 1 的 Seifert surface，计算 $K=T_{2n+1}$（$(2n+1)$-twist knot，$n\in\mathbb N$）的 $\Delta_K(t)$。\\
+(b) 对哪些奇素数 $p$，$T_{2n+1}$ 是 $p$-colorable？\\
+(c) 对每个 $K=T_{2n+1}$ 计算 $\sigma(K)$。}\end{minipage}\hfill\raisebox{-.5\height}{\includegraphics[width=.26\textwidth]{fig/3.png}}}
+\idea{把扣环上下两处半扭分开。两条曲线都向左经过下带 $L$，在左盘相交一次。}
+\beside{.51}{\parthead{(a) 读出各条带。}
+记 $h=2n+1$。图中画的是 $h=5$。把 $U,M,L$ 都定向为向右。在平行股线上，它们带符号的半扭（half-twist）个数分别为 $h,1,1$。边界的股线方向相反，因此有 $h+2$ 个负交叉。
+
+原图中的蓝、红两个圈是 $x_1=x=U-L$ 和 $x_2=y=M-L$。把两个圆盘各收缩成一点，得到一个图（graph），$L$ 是它的 spanning tree，所以这两个圈构成一组基。}{\input{fig/surface3.tex}}
+在左盘上向我们这一侧推出。在它们的交点处，$x$ 向左，$y$ 向上，所以 $y^+$ 贡献 $+1$，$x^+$ 贡献 $-1$。两者一起经过 $L$ 时，两个和各加 $+1$。自环绕数则用各带中的平行副本计算。于是
+\[
+ V=\tfrac12\begin{pmatrix}h+1&1+1\\1-1&1+1\end{pmatrix}
+ =\begin{pmatrix}n+1&1\\0&1\end{pmatrix},\qquad
+ \det(V-tV\tr)=\begin{vmatrix}(n+1)(1-t)&1\\-t&1-t\end{vmatrix}
+ =(n+1)(1-t)^2+t.
+\]
+\beside{.69}{\parthead{(b) Colorability。}
+有 $\det K=|\Delta_K(-1)|=4(n+1)-1=4n+3$。所以 $K$ 是 $p$-colorable 当且仅当 $p\mid4n+3$。
+
+取 $n=2$，用 $x_i$ 记 crossing $i$ 处上穿弧的颜色。向量 $(0,1,2,3,4,10,5)$ 给出一个模 $11$ 的 coloring。行化简见第~\pageref{checkJ}~页。
+\parthead{(c) Signature。}
+$V+V\tr=\left(\begin{smallmatrix}2n+2&1\\1&2\end{smallmatrix}\right)$ 的顺序主子式为 $2n+2$ 和 $4n+3$，均为正，所以该二次型正定（positive definite）。}{\input{fig/colors11.tex}}
+\answer{$\Delta_{T_{2n+1}}(t)=(n+1)t^2-(2n+1)t+(n+1)$，$\ p$-colorable 当且仅当 $p\mid4n+3$，且 $\sigma=+2$。}
+
+\newpage
+\sectpage{4. 为什么 V 的行列式会变}{hw4}
+\problem{4}{Homework}{(a) 说明：对同一个结 $K$ 的两个 Seifert surface $S_1$、$S_2$ 所对应的 Seifert matrix $V_1$、$V_2$，可能有 $|\det V_1|\ne|\det V_2|$。也就是说，Seifert matrix 的 $|\det|$ 不是结不变量。\\
+(b) 对 (a) 中的例子，验证仍有 $\det(V_1-tV_1\tr)=\det(V_2-tV_2\tr)$（相差一个 $\pm t^m$）。}
+\idea{给三叶结的曲面加一个平凡把手。新增的二阶块行列式为零，但放进 Alexander 行列式后只多出一个因子 $t$。}
+\parthead{(a) 保持边界结不变。}\par
+\centerline{\input{fig/s1.tex}\qquad\input{fig/s2.tex}}
+\centerline{\makebox[55mm]{$S_1$}\qquad\makebox[117mm]{$S_2=S_1\mathbin{\natural}P$}}
+左图给出 $V_1=R=\left(\begin{smallmatrix}-1&1\\0&-1\end{smallmatrix}\right)$，$|\det V_1|=1$。右图沿虚线弧剪开。新加的带孔环面（punctured torus）$P$ 有两条没有扭转的 band，其边界按下面的步骤化简。
+\input{fig/handle.tex}
+因此 $\partial S_2=3_1^{\rm RH}\mathbin{\#}U=3_1^{\rm RH}$。$P$ 上的基 $(\lambda,\mu)$ 的 framing 为零，混合交叉数与第 1 题相同。取圆盘上朝向我们的法向，
+\[
+ H=
+ \begin{pmatrix}
+ \lk(\lambda,\lambda^+)&\lk(\lambda,\mu^+)\\
+ \lk(\mu,\lambda^+)&\lk(\mu,\mu^+)
+ \end{pmatrix}
+ =
+ \begin{pmatrix}0&1\\0&0\end{pmatrix}.
+\]
+连接用的带可以收缩成一条弧。两对曲线位于互不相交的球内，所以混合块为零。
+\[
+ V_2=V_1\oplus H=\begin{pmatrix}-1&1&0&0\\0&-1&0&0\\0&0&0&1\\0&0&0&0\end{pmatrix},\qquad
+ |\det V_2|=1\cdot0=0.
+\]
+
+\parthead{(b) 检验两个多项式。}
+因为 $\det(H-tH\tr)=\left|\begin{smallmatrix}0&1\\-t&0\end{smallmatrix}\right|=t$，各块的行列式为
+\[
+ \det(V_1-tV_1\tr)=(t-1)^2+t=t^2-t+1,\qquad
+ \det(V_2-tV_2\tr)=t(t^2-t+1).
+\]
+\answer{同一个三叶结（trefoil）给出 $|\det V_1|=1$、$|\det V_2|=0$。两个 Alexander 行列式归一化后都是 $t^2-t+1$。}
+
+\newpage
+\par\vbox{%
+\sectpage{5. Signature 与 unknotting number}{hw5}
+\problem{5}{Homework}{(a) 证明 $\sigma(K_1\mathbin{\#}K_2)=\sigma(K_1)+\sigma(K_2)$。\\[2pt]
+\coursefig{(b) 设 $K_n$ 是 $n$ 个 LH trefoil 的连通和（如图）。证明 $u(K_n)=n$。}{5}}}
+\idea{连通和的 Seifert 矩阵可以取成分块对角矩阵。签名给出换交叉次数的下界，再在每个三叶结中各换一次，达到下界。}
+\parthead{(a) 可加性。}
+把有向的 Seifert surface $S_1,S_2$ 放在互不相交的球中，再用一条窄的、没有扭转的带把它们的边界连起来。所得曲面以 $K_1\mathbin{\#}K_2$ 为边界。把带收缩成一条连接弧，可见两个同调基合起来是一组基。很小的推出曲线仍留在各自的球内，所以所有混合环绕数都是零。因此
+\[
+ V=\begin{pmatrix}V_1&0\\0&V_2\end{pmatrix},\qquad
+ V+V\tr=\begin{pmatrix}V_1+V_1\tr&0\\0&V_2+V_2\tr\end{pmatrix}.
+\]
+每个块各自贡献它的特征值（连重数计入），所以正、负特征值的个数都相加。
+
+\parthead{(b) 下界。}
+对一个 left-handed trefoil，课上的矩阵及其对称化为
+\[
+ V_L=\begin{pmatrix}1&0\\-1&1\end{pmatrix},\qquad
+ V_L+V_L\tr=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+\]
+特征值为 $1,3$，由 (a) 得 $\sigma(K_n)=2n$。课上的不等式 $2u(K)\ge|\sigma(K)|$（weeks 6--10, p.~44）给出
+\[
+ u(K_n)\ \ge\ \frac{|\sigma(K_n)|}{2}=n .
+\]
+
+\parthead{为什么换一个交叉，signature 最多变 2。}
+有向的光滑化（oriented smoothing）不会因换交叉而改变。在 Seifert 构造中，只有一条 band 变了，变化是转一整圈。把圆盘收缩成顶点、band 收缩成边。若这条边是桥（bridge），则所有圈都可以避开它。否则取一棵避开它的 spanning tree。往树上加一条边得到的 fundamental cycle 中，只有一个用到被改变的 band。其余曲线及其推出曲线都不碰换交叉处的小球。因此两个二次型在一个余维数至多为一的公共子空间上一致。
+
+正定子空间与这个公共子空间相交，维数至多少一。把两个二次型对调，可知它们的正惯性指数至多相差 1，负惯性指数同理。所以每换一次交叉 $|\Delta\sigma|\le 2$。unknot 的 signature 为零，因此换 $u$ 次变成 unknot 就迫使 $|\sigma|\le2u$。
+
+\parthead{图中的上界。}
+\input{fig/kn.tex}
+图中 $n=3$，依次换穿标出的 crossing $1,2,3$。每换一次，就用 R2 和 R1 解开对应的加项，两端保持不动。对全部 $n$ 个加项重复，最后只剩一个圆，所以 $u(K_n)\le n$。
+\answer{连通和下 signature 可加。这里 $\sigma(K_n)=2n$，$u(K_n)=n$。}
+
+\newpage
+\sectpage{6. 镜像与无穷多个 chiral prime knot}{hw6}
+\problem{6}{Homework}{(a) 设 $K^m$ 是结 $K$ 的镜像（mirror），证明 $\sigma(K^m)=-\sigma(K)$。\\*
+(\emph{提示：}把 $K$ 的 Seifert surface $S$ 以圆盘加 band 的形式取镜像。)\\
+(b) 由此推出任何 amphichiral 的结 $K$ 都有 $\sigma(K)=0$。（若 $K=K^m$，则称 $K$ 为 amphichiral，或 achiral。）\\
+(c) 找一族 $\sigma\ne0$ 的互不相同的 prime knot，从而得出存在无穷多个 chiral prime knot。}
+\idea{镜像会改变环境空间的定向，环绕数变号，正侧也会交换。第 3 题的奇数扭结都具有亏格一，用亏格可加性证素性，再用行列式区分它们。}
+\parthead{(a) 镜像曲面。}
+设 $f$ 是关于投影平面的反射。给 $f(S)$ 赋予从 $S$ 搬运过来的定向，曲线取 $f(x_i)$ 及其搬运过来的方向。曲面的定向被搬运过来，但环境空间的定向被反转了。因此 $f(S)$ 的正法向指向原来负侧的像。另外，反射使两个分量之间每个交叉的符号都变号，所以它们的环绕数变号。
+
+如 A3 那样，保持间距不变，把 $(x_i,x_j^-)$ 平移成 $(x_i^+,x_j)$。由环绕数的对称性，
+\begin{align*}
+ V^m_{ij}
+ &=\lk(f(x_i), f(x_j^-))\\
+ &=-\lk(x_i,x_j^-)=-\lk(x_i^+,x_j)\\
+ &=-\lk(x_j,x_i^+)=-V_{ji}.
+\end{align*}
+所以 $V^m=-V\tr$，且
+\[
+ V^m+(V^m)\tr=-(V+V\tr).
+\]
+把实对称矩阵取负，会使 signature 计数中的正、负特征值互换。因此 $\sigma(K^m)=-\sigma(K)$。
+
+\parthead{(b) Amphichirality。}
+如果与镜像之间的等价同时还反转了结的定向，那么也把曲面的定向反转。这会使 Seifert matrix 转置（A3），而对称二次型不变。无论哪种情形，由不变性得
+\[
+ \sigma(K)=\sigma(K^m)=-\sigma(K),\qquad \sigma(K)=0.
+\]
+
+\parthead{(c) 一族可直接证明 prime 的结。}
+取 $J_n=T_{2n+1}$，$n=1,2,\ldots$，同第 3 题。
+\begin{itemize}[leftmargin=1.5em,topsep=3pt,itemsep=4pt]
+\item \textbf{Chiral。}每个的 signature 都是 $+2$。由 (b)，它们不可能是 amphichiral。
+\item \textbf{两两不同。}行列式 $4n+3$ 严格递增。
+\item \textbf{Prime。}图中的曲面亏格为一。由于 $\det J_n>1$，该结非平凡，不可能亏格为零，故 $g(J_n)=1$。若它分解成两个非平凡的结，则由亏格可加性定理（genus additivity）得 $g(J_n)=g(K')+g(K'')\ge 1+1$，矛盾。
+\end{itemize}
+\answer{$\sigma(K^m)=-\sigma(K)$，所以每个 amphichiral 的结的 signature 都为零。奇数 twist knot $T_3,T_5,T_7,\ldots$ 给出无穷多个互不相同的 chiral prime knot。}
+
+\par
+\newpage\pdfbookmark[0]{Additional}{add}
+\pdfbookmark[1]{A1. 三个奇数 pretzel 参数}{a1}
+\problem{A1}{Additional}{\coursefig{(a) 对所给的 Seifert surface，求 $K=P(p,q,r)$（pretzel knot，$p,q,r$ 均为奇数）的一个 Seifert matrix。\\
+(b) 利用 (a) 的结果计算 $K=P(p,q,r)$ 的 Alexander polynomial。}{a1}}
+\idea{两条曲线反向经过中间的 $q$ 带，贡献 $-q$ 个带符号的交叉。下盘还有一个交点，换推出的曲线会使这一项变号。最后检查常数项的符号以及它为零的情形。}
+\beside{.54}{\parthead{(a) 确定符号。}
+图中展开了 $(p,q,r)=(3,-3,3)$ 的三个扭转框（twist box）。参数为正时，上升的对角线在上。取下盘的法向朝向我们。每个奇数扭转框都会交换可见的一侧，所以上盘的法向背向我们。
+
+用 $e_p,e_q,e_r$ 表示向下的 band 核心曲线。红色曲线是 $x_1=x=e_p-e_q$ 和 $x_2=y=e_q-e_r$。把圆盘收缩后，中间那条边是 spanning tree，这两个圈构成一组基。奇数扭转会交换每条带的两侧，所以边界连通，且 $\chi=2-3=-1$。
+
+两个圈在 $q$ 上方向相反。在下方的交点处，$x$ 向右上，$y$ 向右下。把 $y$ 推到 $x$ 之上加 $+1$，把 $x$ 推到 $y$ 之上加 $-1$。在上盘上它们不相交。}{\input{fig/pretzel.tex}}
+\[
+\begin{array}{c|rr|r}
+ \toprule
+ \text{pair}&\text{bands}&\text{lower disk}&2\lk\\\midrule
+ x,x^+&p+q&0&p+q\\
+ x,y^+&-q&1&1-q\\
+ y,x^+&-q&-1&-1-q\\
+ y,y^+&q+r&0&q+r\\\bottomrule
+\end{array}
+\qquad
+ V=\frac12\begin{pmatrix}p+q&1-q\\-1-q&q+r\end{pmatrix}.
+\]
+各项都是整数，且 $V_{12}-V_{21}=1$，与只有一个横截交点（transverse intersection）的预期一致。
+
+\parthead{(b) 计算行列式。}
+令 $D=pq+qr+rp$。则
+\[
+ a=\det V=\frac{(p+q)(q+r)-(q^2-1)}4=\frac{D+1}4\in\mathbb Z .
+\]
+对任意矩阵 $B=\left(\begin{smallmatrix}u&v\\w&z\end{smallmatrix}\right)$，
+\begin{align*}
+ \det(B-tB\tr)&=uz(1-t)^2-(v-tw)(w-tv)\\
+ &=(uz-vw)(1-t)^2+t(v-w)^2 .
+\end{align*}
+由此 $f(t)=\det(V-tV\tr)=a(1-t)^2+t$。特别地 $f(1)=1$，$|f(-1)|=|D|$。参数为负时 $a$ 可能为负或为零，所以归一化这一步很重要。
+\answer{$V$ 如上，则 $\Delta_K(t)\doteq a t^2+(1-2a)t+a$，其中 $a=(pq+qr+rp+1)/4$。归一化的答案是：$a\ne0$ 时为 $\sgn(a)\,[a(1-t)^2+t]$，$a=0$ 时为 $1$。}
+
+\newpage
+\sectpage{A2. 辨认 J}{a2}
+\problem{A2}{Additional}{\coursefig{在结表中辨认所给的结 $J$：(1) 计算 $\Delta_J(t)$；(2) 化简图（diagram），使交叉点更少；(3) 把你算出的 Alexander polynomial 与 (L) 中的列表比较。}{a2}}
+\idea{由两条带的半扭数求矩阵，再把十二个交叉化到七个。用 Alexander 多项式查表，用签名判手性。}
+\beside{.61}{\parthead{(1) 读出两条带。}
+两条带都是反斜线在上的扭转，所以 framing 为 $2/2=1$ 和 $6/2=3$。左边的带从右边的带上方越过。取与第 1 题相同的基方向和法向，外部核心曲线的交叉为正，圆盘贡献 $+1$ 或 $-1$。}{\input{fig/surfacej.tex}}
+\[
+ V_J=\begin{pmatrix}1&1\\0&3\end{pmatrix},\qquad
+ \det(V_J-tV_J\tr)=\begin{vmatrix}1-t&1\\-t&3(1-t)\end{vmatrix}
+ =3(1-t)^2+t=3t^2-5t+3.
+\]
+四个带脚交替出现，所以曲面只有一个边界分量，$\chi=1-2=-1$，因而亏格为一。又 $\det J=|\Delta_J(-1)|=11>1$。因此 $g(J)=1$，由第 6 题的方法可知 $J$ 是 prime。
+
+\parthead{(2) 化简十二个交叉。}
+\input{fig/j.tex}
+最后一步平面同痕（planar isotopy）把 clasp 放到五个扭转的下方，与第 3 题 $n=2$ 的情形一样。七个交叉全是负的。
+
+\begin{samepage}
+\parthead{(3) 对照 Livingston, \emph{Knot Theory}, \href{https://doi.org/10.5948/UPO9781614440239.013}{附录 2（Appendix 2），第 229 页}。}
+在至多七个交叉的 prime knot 中，二次的条目如下：
+\[
+\begin{array}{c|rrrrrr}
+ K&3_1&4_1&5_2&6_1&7_2&7_4\\\hline
+ {[t^2]}\Delta&1&1&2&2&3&4\\
+ {[t]}\Delta&-1&-3&-3&-5&-5&-7
+\end{array}
+\]
+\end{samepage}
+每种情形下常数项都等于首项系数。只有 $7_2$ 吻合。为确定是哪个镜像，注意 $V_J+V_J\tr$ 的顺序主子式为 $2,11$，均为正，所以 $\sigma(J)=+2$。
+\answer{$J$ 是全负交叉的 $7_2=T_5$，$\Delta_J(t)=3t^2-5t+3$，$\sigma(J)=+2$。}
+
+\newpage
+\sectpage{A3. 交换推出的方向}{a3}
+\problem{A3}{Additional}{设 $V$ 是用 Seifert surface $S$ 上的有向曲线 $x_1,\ldots,x_{2g}$ 及其推出曲线 $x_1^*,\ldots,x_{2g}^*$ 算出的 Seifert matrix。证明：如果把 $S$ 的定向反过来，即交换我们当作上侧的 $S$ 的那一面，从而改向另一个方向取推出曲线 $x'_1,\ldots,x'_{2g}$，那么得到的新 Seifert matrix 是 $V\tr$。}
+\idea{固定曲线编号与方向。将原曲线和负侧副本一起向正侧平移，保持高度差，再用环绕数的对称性。}
+\parthead{把两个高度分开。}
+取曲面的一个乘积邻域，法向坐标为 $s\in(-2\varepsilon,2\varepsilon)$。用 $x_i(s)$ 表示 $x_i$ 在高度 $s$ 处的副本，保持原来的定向。在这个记号下
+\[
+ x_i=x_i(0),\qquad x_i^*=x_i(\varepsilon),\qquad x_i'=x_i(-\varepsilon).
+\]
+为计算新矩阵的元素 $W_{ij}$，令 $0\le u\le1$，把两条曲线一起移动：
+\[
+ L_u=x_i(u\varepsilon)\ \cup\ x_j((u-1)\varepsilon).
+\]
+两者的高度恰好差 $\varepsilon$，所以这两个分量始终不相交，即使在它们于 $S$ 上相交，或 $i=j$ 时也是如此。这是这一对曲线的一个同痕（isotopy）。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\foreach \y/\lab in {1/{+\varepsilon},0/{0},-1/{-\varepsilon}}{
+  \draw[dashed,black!30] (0,\y)--(10.6,\y);
+  \node[left] at (0,\y) {$\lab$};}
+\foreach \x/\y/\lab in {1.4/0/0,5.3/.5/{1/2},9.2/1/1}{
+ \draw[ideac,line width=1.6pt] (\x-.85,\y)--(\x+.85,\y) node[right,fill=white,inner sep=1.5pt] {$x_i$};
+ \draw[keyc,line width=1.6pt] (\x-.85,\y-1)--(\x+.85,\y-1) node[right,fill=white,inner sep=1.5pt] {$x_j$};
+ \node[below] at (\x,-1.15) {$u=\lab$};}
+\foreach \x/\y in {2.9/0,6.8/.5}{
+ \draw[->,ideac] (\x,\y+.08)--++(1.25,.35);
+ \draw[->,keyc] (\x,\y-.92)--++(1.25,.35);}
+\end{tikzpicture}
+\end{center}
+$u=0$ 时第二条曲线被推到下方，$u=1$ 时第一条曲线被推到上方。由同痕不变性和环绕数的对称性，
+\[
+ W_{ij}=\lk(x_i(0),x_j(-\varepsilon))
+ =\lk(x_i(\varepsilon),x_j(0))
+ =\lk(x_j(0),x_i(\varepsilon))=V_{ji}.
+\]
+
+\parthead{用不变量检查。}
+例如，trefoil 的矩阵变成 $R\tr=\left(\begin{smallmatrix}-1&0\\1&-1\end{smallmatrix}\right)$。一般地 $W+W\tr=V+V\tr$，$W-tW\tr=(V-tV\tr)\tr$，所以 signature 和 Alexander 行列式都不变。
+\answer{保持有向基不变，把 $S$ 所选的一侧反过来，得到 $W=V\tr$。}
+
+\newpage
+\par\vbox{%
+\sectpage{A4. 二股 torus knot 族的递推}{a4}
+\problem{A4}{Additional}{\begin{minipage}[c]{.75\linewidth}利用所给的 Seifert surface，计算 torus knot $K=T(2,2m+1)$（$m\in\mathbb N$）的 $\Delta_K(t)$。\end{minipage}\hfill
+  \raisebox{-.5\height}{\includegraphics[width=.21\textwidth]{fig/a4.png}}}}
+\idea{相邻两带给一条回路，共 $2m$ 条。将三对角行列式沿末行展开，先求递推通式，再代入偶数阶。}
+\parthead{在所给曲面上选一组基。}
+记 $N=2m+1$，把 band 从左到右编号为 $B_1,\ldots,B_N$。它们的边界是有 $N$ 个正交叉的二股 braid 的 closure。因为 $N$ 是奇数，所以这是一个 knot。曲面由两个圆盘和 $N$ 条带组成，所以 $1-2g=2-N$，$g=m$。
+
+\beside{.43}{图中画的是 $m=2$。把每条带都定向为向下。图中标出的圈 $x_i=e_i-e_{i+1}$ 对每个 $m$ 都构成一组基。事实上，把圆盘收缩后，一个圈就是一个向量 $(a_1,\ldots,a_N)$，满足 $\sum a_i=0$。它在 $x_i$ 上的唯一系数是 $a_1+\cdots+a_i$。}{\input{fig/torus.tex}}
+
+\parthead{数环绕数。}
+取下盘的法向朝向我们。每个反斜线在上的扭转，在方向相反的边界边上符号为 $+1$，在核心曲线的平行副本上符号为 $-1$。每个圈有两个这样的扭转，所以 $V_{ii}=-1$。相邻的圈在共用的带中方向相反，使交叉之和 $+1$。与 A1 一样，推出右边的圈时下盘贡献 $+1$，推出左边的圈时贡献 $-1$。不相邻的圈可以分开。因此 $V$ 的对角线为 $-1$，超对角线为 $1$，其余元素为零。
+
+\parthead{解行列式的递推。}
+令 $D_0=1$（即圆盘的情形 $m=0$）。对 $1\le j\le 2m$，令 $D_j$ 为下面这个矩阵的 $j$ 阶顺序主子式：
+\[
+ V-tV\tr=\begin{pmatrix}
+ t-1&1&&&\\
+ -t&t-1&1&&\\
+ &\ddots&\ddots&\ddots&\\
+ &&-t&t-1&1\\
+ &&&-t&t-1
+ \end{pmatrix}_{2m\times2m}.
+\]
+最后一个对角元给出 $(t-1)D_{j-1}$。元素 $-t$ 的余子式符号为负，留下的子式在其最后一列中只有一个 $1$。因此
+\[
+ D_1=t-1,\qquad D_j=(t-1)D_{j-1}+tD_{j-2}.
+\]
+等价地 $D_j+D_{j-1}=t(D_{j-1}+D_{j-2})$。由 $D_1+D_0=t$，归纳得 $D_j+D_{j-1}=t^j$。每一步都减去前一个行列式，得 $D_j=t^j-t^{j-1}+\cdots+(-1)^j$。当 $j=2m$ 时常数项为 $1$。
+\answer{$\displaystyle\Delta_{T(2,2m+1)}(t)=\sum_{k=0}^{2m}(-1)^k t^k
+=\frac{t^{2m+1}+1}{t+1}$。取 $m=2$ 就得到第 2 题的结果。}
+
+\newpage
+\sectpage{A5. 偶数次数}{a5}
+\problem{A5}{Additional}{证明：任何结的归一化 Alexander polynomial $\Delta_K(t)$ 的次数都是偶数。\\*
+\emph{提示：}先证明 $\Delta_K(1)$ 总是奇数，再用对称性 $\Delta_K(t^{-1})=\Delta_K(t)$。}
+\idea{先由交叉配对得到 $\Delta_K(1)=\pm1$。普通多项式的对称性要带上 $t^d$，若次数 $d$ 为奇数，所有系数就能配对，代入 $1$ 得偶数。}
+\parthead{在 1 处取奇数值。}
+对亏格为 $g$ 的曲面，令 $f(t)=\det(V-tV\tr)$。矩阵 $V-V\tr$ 就是有向相交形式（intersection form），至多差一个整体符号。事实上，由 A3，$V_{ji}=\lk(x_i,x_j^-)$。把 $x_j^-$ 移到 $x_j^+$，会使它与 $x_i$ 的环绕数在每个横截交点处改变一次 $\pm1$，符号是局部相交符号（至多差一个固定的约定）。这就对处于横截位置的不同基曲线给出了所说的差。两个形式在对角线上都为零。
+
+在每个把手上选一对恰好相交一次的曲线，并使它们与其他对不相交。这组基给出 $g$ 个块 $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$（至多差符号）。在任何整系数基下行列式都是 $1$，因为换基会使它乘上 $(\pm1)^2$。于是 $f(1)=1$，$\Delta_K(1)=\pm1$。对圆盘，空行列式为 $1$。
+
+\parthead{把系数配对。}
+转置，再利用矩阵阶数为偶数，得
+\[
+ f(t)=\det(V\tr-tV)=(-t)^{2g}\det(V-t^{-1}V\tr)=t^{2g}f(t^{-1}).
+\]
+写 $f(t)=\pm t^s\Delta_K(t)$，其中 $\Delta_K(t)=\sum_{k=0}^d a_k t^k$，$a_0>0$，$a_d\ne0$。代入得
+\[
+  \Delta_K(t)=t^{2g-2s}\Delta_K(t^{-1}).
+\]
+因为 $a_0\ne0$，右边的最高次幂是 $t^{2g-2s}$，所以 $d=2(g-s)$，是偶数。这也使提示中的对称性变得精确：$\Delta_K(t)=t^d\Delta_K(t^{-1})$，即 $a_k=a_{d-k}$。
+
+提示只用对称性 $a_k=a_{d-k}$ 和奇数值也能得到同一结论。若 $d$ 为奇数，所有系数两两配对，$\Delta_K(1)=2\sum_{k=0}^{(d-1)/2}a_k$ 就是偶数，与 $\Delta_K(1)=\pm1$ 矛盾。
+\answer{$d=\deg\Delta_K$ 是偶数。居中形式 $t^{-d/2}\Delta_K(t)$ 在 $t\mapsto t^{-1}$ 下不变。}
+
+\par\vbox{%
+\pdfbookmark[1]{A6. 亏格的上界}{a6}
+\problem{A6}{Additional}{证明 $\deg\Delta_K(t)\le 2g(K)$ 且 $|\sigma(K)|\le 2g(K)$。}
+\idea{直接选最小亏格曲面。行列式每项最多有 $2g$ 个一次因子，对称矩阵也只有 $2g$ 个特征值。}
+\par}
+取使亏格最小的 Seifert surface，记 $g=g(K)$。它的矩阵 $V$ 的阶数是 $2g$。
+$V-tV\tr$ 的每个非零元素的次数至多为一。行列式的每一项是 $2g$ 个元素的乘积，所以行列式的次数至多为 $2g$。由 A5 它不为零。归一化时去掉 $t$ 的某个幂不会使次数增大。
+
+实对称矩阵 $V+V\tr$ 有 $2g$ 个实特征值（连重数计入）。设正的有 $n_+$ 个，负的有 $n_-$ 个，则 $|\sigma(K)|=|n_+-n_-|\le n_++n_-\le2g$。两个论证对 $g=0$ 同样成立。
+\answer{两个上界可以合写为 $\max\{\deg\Delta_K(t),|\sigma(K)|\}\le2g(K)$。}
+
+\newpage
+\pdfbookmark[0]{Checks}{checks}
+\label{checkJ}
+\parthead{验算 A2 和第 3 题 (b)。}
+A2 的图 (8) 画的是 $J=T_5$，对应第 3 题的 $n=2$。扭转区的 crossing 从左到右编号为 $1$--$5$，clasp 的两个 crossing 从上到下编号为 $6,7$。弧 $x_i$ 在 crossing $i$ 处上穿。沿 $x_7$ 上的箭头走，读出各处进入和离开的下穿弧。
+\par\medskip
+\centerline{\raisebox{-.5\height}{\input{fig/colors11.tex}}\qquad
+$\renewcommand{\arraystretch}{1.16}
+\begin{array}{c|ccccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\hline
+\text{符号} & - & - & - & - & - & - & -\\
+\text{over} & x_1 & x_2 & x_3 & x_4 & x_5 & x_6 & x_7\\
+\text{in} & x_2 & x_1 & x_4 & x_3 & x_7 & x_5 & x_6\\
+\text{out} & x_6 & x_3 & x_2 & x_5 & x_4 & x_7 & x_1\\
+\end{array}$}
+\parthead{Alexander 矩阵。}
+每个 crossing 都是负的。记 $s=1-t$，在第 $i$ 行的 over、in、out 三列填 $(s,t,-1)$。例如，第 $1$ 行在 $x_1$ 列填 $s$，在 $x_2$ 列填 $t$，在 $x_6$ 列填 $-1$。
+\[
+\setlength{\arraycolsep}{3pt}
+M=\ \begin{blockarray}{c*{7}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\begin{block}{c(*{7}{c})}
+1 & s & t & 0 & 0 & 0 & -1 & 0\\
+2 & t & s & -1 & 0 & 0 & 0 & 0\\
+3 & 0 & -1 & s & t & 0 & 0 & 0\\
+4 & 0 & 0 & t & s & -1 & 0 & 0\\
+5 & 0 & 0 & 0 & -1 & s & 0 & t\\
+6 & 0 & 0 & 0 & 0 & t & s & -1\\
+7 & -1 & 0 & 0 & 0 & 0 & t & s\\
+\end{block}
+\end{blockarray}
+\]
+\parthead{行列式。}
+删去第 $1$ 行和 $x_5$ 列得到 $M''$，于是 $\Delta_J\doteq\det M''$。始终用 $C_j$ 表示 $x_j$ 所在的列。每一步都用指定行中 $-1$ 所在的列消去该行其余各项。列变换不改变行列式。再按该行展开，行列式至多变一个符号。
+\[
+\setlength{\arraycolsep}{3pt}
+\text{第 3 行}\quad C_3\leftarrow C_3+s\,C_2,\quad C_4\leftarrow C_4+t\,C_2
+\qquad \text{第 5 行}\quad C_7\leftarrow C_7+t\,C_4
+\qquad \text{第 6 行}\quad C_6\leftarrow C_6+s\,C_7.
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+M''=\ \begin{blockarray}{c*{6}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{6} & x_{7}\\
+\begin{block}{c(*{6}{c})}
+2 & t & s & -1 & 0 & 0 & 0\\
+3 & 0 & -1 & s & t & 0 & 0\\
+4 & 0 & 0 & t & s & 0 & 0\\
+5 & 0 & 0 & 0 & -1 & 0 & t\\
+6 & 0 & 0 & 0 & 0 & s & -1\\
+7 & -1 & 0 & 0 & 0 & t & s\\
+\end{block}
+\end{blockarray}
+\xrightarrow{\text{第 3 行}}\begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{3} & x_{4} & x_{6} & x_{7}\\
+\begin{block}{c(*{5}{c})}
+2 & t & s^{2}-1 & st & 0 & 0\\
+4 & 0 & t & s & 0 & 0\\
+5 & 0 & 0 & -1 & 0 & t\\
+6 & 0 & 0 & 0 & s & -1\\
+7 & -1 & 0 & 0 & t & s\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\xrightarrow{\text{第 5 行}}\begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{3} & x_{6} & x_{7}\\
+\begin{block}{c(*{4}{c})}
+2 & t & s^{2}-1 & 0 & st^{2}\\
+4 & 0 & t & 0 & st\\
+6 & 0 & 0 & s & -1\\
+7 & -1 & 0 & t & s\\
+\end{block}
+\end{blockarray}
+\xrightarrow{\text{第 6 行}}\begin{blockarray}{c*{3}{c}}
+ & x_{1} & x_{3} & x_{6}\\
+\begin{block}{c(*{3}{c})}
+2 & t & s^{2}-1 & s^{2}t^{2}\\
+4 & 0 & t & s^{2}t\\
+7 & -1 & 0 & s^{2}+t\\
+\end{block}
+\end{blockarray}
+\]
+三次展开的因子依次是 $-1,-1,+1$。按最后一个矩阵的末行展开（由 $s+t=1$ 得 $1-s^2+t^2=2t$）。
+\[
+\begin{aligned}
+ \det M''&=-\big[(s^2-1)s^2t-t\cdot s^2t^2\big]+(s^2+t)t^2\\
+ &=s^2t(1-s^2+t^2)+(s^2+t)t^2=t^2(3s^2+t).
+\end{aligned}
+\]
+代入 $s=1-t$，去掉因子 $t^2$。得到 $\Delta_J(t)=3(1-t)^2+t=3t^2-5t+3$，且 $|\Delta_J(-1)|=11$，与之前一致。
+\parthead{模 $11$ 的 coloring。}在完整矩阵中代入 $t=-1$，再模 $11$ 做行化简。
+\[
+\setlength{\arraycolsep}{3pt}
+M(-1)=\ \begin{blockarray}{c*{7}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\begin{block}{c(*{7}{c})}
+1 & 2 & -1 & 0 & 0 & 0 & -1 & 0\\
+2 & -1 & 2 & -1 & 0 & 0 & 0 & 0\\
+3 & 0 & -1 & 2 & -1 & 0 & 0 & 0\\
+4 & 0 & 0 & -1 & 2 & -1 & 0 & 0\\
+5 & 0 & 0 & 0 & -1 & 2 & 0 & -1\\
+6 & 0 & 0 & 0 & 0 & -1 & 2 & -1\\
+7 & -1 & 0 & 0 & 0 & 0 & -1 & 2\\
+\end{block}
+\end{blockarray}
+\ \xrightarrow{\text{模 11 行化简}}\ \begin{blockarray}{c*{7}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\begin{block}{c(*{7}{c})}
+ & 1 & 0 & 0 & 0 & 0 & 1 & -2\\
+ & 0 & 1 & 0 & 0 & 0 & 3 & -4\\
+ & 0 & 0 & 1 & 0 & 0 & 5 & 5\\
+ & 0 & 0 & 0 & 1 & 0 & -4 & 3\\
+ & 0 & 0 & 0 & 0 & 1 & -2 & 1\\
+ & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+ & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+有五个主元和两个自由列。第 3 题 (b) 的向量 $(0,1,2,3,4,10,5)^{\mathsf T}$ 与每一行的内积模 $11$ 都为零，且各分量不全相等。
+\end{document}

@@ -1,0 +1,354 @@
+\input{preamble.tex}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 — Homework 5 Solutions},pdfauthor={MATH 481}}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\step}[1]{\par\smallskip{\color{ideac}\bfseries #1}\par\nobreak}
+\newcommand{\cont}[1]{\noindent{\large\bfseries #1}\par\smallskip}
+\newcommand{\RP}{\mathbb{RP}^{2}}
+\newcommand{\Kb}{\mathrm{Kb}}
+\newcommand{\gen}[1]{\Sigma_{#1}^{1}}
+\newcommand{\non}[1]{N_{#1}^{1}}
+\hwtitle{5}
+\pdfbookmark[1]{1  Triangulations of a hexagon}{problem1}
+\problem{1}{Homework}{Let $S_1,S_2$ be the polyhedral surfaces
+\par\centerline{\includegraphics[width=.35\textwidth]{fig/hexagons.png}}
+Show that
+\begin{enumerate}[label=\textup{(\alph*)},nosep,leftmargin=1.9em]
+\item there is no combinatorial homeomorphism between $S_1$ and $S_2$ with the given triangulations,
+\item there still is a homeomorphism between them after subdividing the given triangulations.
+\end{enumerate}}
+\idea{先比较每个顶点连出的边数。再把两个六边形按顶点对齐，只需在中间四边形的两条对角线交点处加一个顶点。}
+
+Label the six vertices $A,B,C,D,E,F$ clockwise from the upper left in each picture. The boundary edges form the same six-cycle. The interior edges are
+\[
+ S_1:\quad BF,\ BD,\ BE
+ \qquad\qquad S_2:\quad BF,\ BD,\ FD.
+\]
+\step{(a) A vertex obstruction}
+Each vertex already has two boundary edges. Adding the incidences of the three diagonals gives
+\[
+\begin{array}{c|rrrrrr}
+  & A&B&C&D&E&F\\\hline
+ S_1 &2&5&2&3&3&3\\
+ S_2 &2&4&2&4&2&4
+\end{array}
+\]
+A triangle-preserving vertex bijection in both directions preserves edges, hence vertex degrees. The degree-five vertex $B$ of $S_1$ has no possible image in $S_2$.
+
+\step{(b) A common subdivision}
+\begin{minipage}[c]{.32\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.02,thick]
+\foreach \n/\a in {A/120,B/60,C/0,D/-60,E/-120,F/180}{
+ \coordinate (\n) at (\a:1.75);
+ \node at (\a:2.05) {$\n$};}
+\draw (A)--(B)--(C)--(D)--(E)--(F)--cycle (F)--(B)--(D);
+\coordinate (P) at (-0.4375,-0.75777);
+\draw[ideac] (E)--(B);
+\draw[keyc] (F)--(D);
+\fill (P) circle(1.7pt) node[above=4pt,xshift=-3pt] {$P$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.65\linewidth}
+Realize both abstract hexagons on the same convex hexagon. In the quadrilateral $FBDE$, let $P=BE\cap FD$.
+\begin{itemize}[nosep,leftmargin=1.3em]
+\item In $S_1$, split $BE$ at $P$ and join $P$ to $F,D$.
+\item In $S_2$, split $FD$ at $P$ and join $P$ to $B,E$.
+\end{itemize}
+The two lists of triangles now agree exactly.
+\[
+ ABF,\ BCD,\ BFP,\ BPD,\ DPE,\ EPF.
+\]
+\end{minipage}
+
+Send each vertex to its namesake and extend affinely on every triangle. Adjacent extensions agree on their common edge because they have the same endpoint values. The maps therefore paste to a continuous map, and the reverse correspondence supplies its continuous inverse.
+\answer{The original triangulations have different degree multisets. One new vertex on each of the two different diagonals gives isomorphic subdivisions, hence $S_1\cong S_2$.}
+
+\clearpage
+
+\pdfbookmark[1]{2  Disk and band models}{problem2}
+\problem{2}{Homework}{Show that any connected surface $S$ with $\partial S\ne\varnothing$ is homeomorphic to one of the following surfaces.
+\par\centerline{\includegraphics[width=.35\textwidth]{fig/orientable.png}\qquad
+\includegraphics[width=.35\textwidth]{fig/nonorientable.png}}
+\emph{Hint.} Classification of surfaces and disk-and-band decomposition to calculate the Euler characteristic.}
+\idea{红色短线标出下一条带的两个接脚。先看上面的带怎样改变边界，再把下方的平带逐条接上。}
+\input{fig/models.tex}
+
+Cutting two attaching intervals out of one boundary circle leaves two arcs. An untwisted attachment closes them separately. A band between different circles joins them. A half-twist on one circle reconnects its two cut arcs into one circle and gives a Möbius strip together with a strip in the disk.
+
+\textbf{Top row.} Band $A$ separates the two feet of $B$ onto different circles, so $B$ rejoins them. Both bands extend the disk orientation. Repeat this interleaved pair on $g$ disjoint blocks of the rim to get $\gen{g}$.
+
+\textbf{Bottom row.} Each $X_i$ has one half-twist. After $k\ge1$ such bands the surface is nonorientable and still has one boundary circle, giving $\non{k}$.
+
+\input{fig/families.tex}
+In either row each lower band $F_i$ has consecutive feet on the main circle and splits off one new boundary circle. Attach $b-1$ of them. Each band contributes $1-2=-1$ to $\chi$ since its two attaching intervals are already present. Hence the two counts are
+\[
+ 1-2g-(b-1)=2-2g-b,\qquad 1-k-(b-1)=2-k-b.
+\]
+Capping the $b$ boundary circles of a compact connected surface adds $b$ to $\chi$ and preserves orientability. Closed surface classification therefore determines the original surface by orientability, $b$ and $\chi$.
+\answer{The two models realize $\Sigma_g^b$ for $g\ge0$ and $N_k^b$ for $k\ge1$, for every $b\ge1$.}
+
+\clearpage
+
+\pdfbookmark[1]{3  Checkerboard surfaces}{problem3}
+\problem{3}{Homework}{Construct the two checkerboard surfaces for each knot diagram in (Livingston) up to 6 crossings and identify the surfaces as $\Sigma_g^1$ or $N_k^1$.
+
+(Here you are allowed to build the ``outside'' checker surface, as explained in class.)}
+\idea{每块灰色区域是一张盘，深灰色标出半扭带。穿过带子就要翻面，试给两端的盘标上相反的符号。}
+\input{fig/checkerboards.tex}
+
+Each pair shades complementary regions on $S^2$. Gray extending beyond the knot includes infinity. The counts are disks $d$, bands $e$ and boundary circles $b$. Every band follows the indicated overpass, so the boundary is the original knot.
+
+A choice of disk normals extends precisely when every band joins opposite signs. In each unsigned picture the dotted disks form an odd cycle of bands, so the signs would conflict. With $b=1$ and $\chi=d-e$ we get the labels above.
+\answer{The signed surfaces have type $\gen{(1-d+e)/2}$ and the dotted ones have type $\non{1-d+e}$.}
+
+{\small By the flyping theorem, reduced alternating diagrams of a prime knot differ by flypes. Each flype Whitney-twists the disk graphs, preserving vertex counts and cycles. Reflection keeps the regions, so these types apply up to mirror and color exchange.}
+
+\clearpage
+
+\pdfbookmark[1]{4  Genera through six crossings}{problem4}
+\problem{4}{Homework}{When the Seifert algorithm is applied to an alternating knot diagram, the resulting surface $S$ has $g(S)=g(K)$. Using this fact, calculate the genus of each knot with at most 6 crossings.}
+\idea{沿箭头把每个交叉平滑成两段同向的弧（红色）。数出圈数 $s$，再把 $s$ 张盘用原来的 $c$ 条带接起来。}
+\input{fig/seifert.tex}
+
+Nested circles bound disks at different heights. Reattaching the bands gives a connected oriented surface with one boundary component. Thus $1-2g(S)=s-c$, and alternation gives $g(K)=g(S)=(c+1-s)/2$. Mirroring preserves the smoothing.
+
+\step{Composite knots}
+The \href{https://mathworld.wolfram.com/CompositeKnot.html}{small crossing table of composites} adds the granny knot $3_1\#3_1$ and the square knot $3_1\#\overline{3_1}$ up to mirror. Join two alternating trefoil diagrams along arcs chosen so that over and under visits still alternate across the joins. This merges two smoothed circles into one. Thus $c=6$, $s=2+2-1=3$ and $g=(7-3)/2=2$ for each.
+\answer{$g(U)=0$. Genus one occurs for $3_1,4_1,5_2,6_1$. Genus two occurs for $5_1,6_2,6_3$ and both trefoil sums. All mirror images have the same genera.}
+\clearpage
+
+\pdfbookmark[1]{5  Twist knots}{problem5}
+\problem{5}{Homework}{Show that for any twist knot $T_n\ne U$, $g(T_n)=1$.
+
+\emph{Hint.} Tweak the standard diagram if needed.}
+\idea{把讲义第 20 页的扭转盒展开。先消去零扭转图中的两个小圈，再对正整数 $n$ 按奇偶性观察扣环的平滑方式。}
+\input{fig/zero.tex}
+
+For $n\ge1$ the clasp returns each strand to its own side. The passes through the row are opposite, so each of the $n-1$ gaps closes into a circle.
+\input{fig/twists.tex}
+
+For odd $n$ both strands point down through the clasp, giving one circle on each side. For even $n$ one points up, so the clasp gives one small circle inside one large circle. Thus $s=(n-1)+2=n+1$ in both cases.
+\answer{With $c=n+2$ the surface has genus $(c+1-s)/2=1$. Only the unknot bounds a disk, so $g(T_n)=1$ whenever $T_n\ne U$.}
+
+\pdfbookmark[1]{6  Seifert circles and crossing number}{problem6}
+\problem{6}{Homework}{Let $D$ be an oriented diagram of a knot $K$ with $c$ crossings and $s$ Seifert circles.
+
+(a) Show that if $K\ne U$, then $s\ge2$.
+
+(b) Deduce that for any $K\ne U$, we have $c(K)\ge2g(K)+1$.}
+\idea{同一交叉平滑出的两段弧平行同向。若属于同一条简单闭曲线，中间的窄条区域会同时在圈内和圈外。最后取交叉数最少的图。}
+
+\textbf{(a)} Since a crossing-free diagram bounds a planar disk, $D$ has a crossing. In a small disk about it, the two incoming endpoints are adjacent. After smoothing, the two local arcs can therefore be drawn parallel and pointing the same way. The open strip between them is on the right of one and the left of the other.
+
+If these arcs belonged to one oriented Seifert circle $C$, the interior of the Jordan curve $C$ would lie consistently on one side along $C$. The strip would meet both the interior and the exterior. This is impossible since it is connected and misses $C$. Hence the arcs lie on distinct circles.
+
+\textbf{(b)} Choose $D$ with $c=c(K)$. Its algorithm surface $S$ has $g(S)\ge g(K)$. By (a),
+\[
+ c(K)=2g(S)+s-1\ \ge\ 2g(K)+2-1.
+\]
+\answer{$s\ge2$ and $c(K)\ge2g(K)+1$ for $K\ne U$. Alternation is unnecessary.}
+
+\clearpage
+
+\pdfbookmark[1]{A1  Three proofs of a surface identity}{problemA1}
+\problem{A1}{Additional}{Prove that $T^2\#\RP\cong\Kb\#\RP$, using
+
+(a) classification of surfaces,
+
+(b) cut-paste arguments to describe a continuous map that is a homeomorphism,
+
+(c) triangulations and a combinatorial homeomorphism.}
+\idea{找一个公共六边形。沿两条不同的对角线分别剪开，再按箭头粘回，就得到两种连通和。把两条切线同时画上，细分后还能直接给出顶点对应。}
+
+\textbf{(a) Classification.} Both sums are closed, connected and nonorientable since a punctured projective plane supplies a Möbius band. The torus and Klein bottle have $\chi=0$, and $\chi(\RP)=1$. Removing two open disks and gluing along circles gives $\chi=0+1-2=-1$ for either sum. Since $2-k=-1$, both are $N_3$.
+
+\step{(b) An explicit cutting and gluing map}
+Read polygon edges around the boundary, matching equal letters along their arrows. A bar reverses an arrow. For a word $P$, $\overline P$ reverses the order and all arrows. The move
+\[
+                 d\,P\,d\,Q \quad\longleftrightarrow\quad z\,z\,\overline P\,Q
+\]
+cuts from the start of the first $d$ to the start of the second, calling the diagonal $z$. The pieces read $dP\bar z$ and $zdQ$. Turn the first over to read $z\overline P\bar d$, then glue the two $d$ edges respecting the arrows. The outside word is $z\overline P Qz$, a cyclic shift of the claimed word.
+
+\begin{minipage}[c]{.29\linewidth}
+\centering
+\begin{tikzpicture}[scale=.94,thick]
+\foreach \i in {0,...,5}{
+ \coordinate (v\i) at ({180-60*\i}:1.65);
+ \node at ({180-60*\i}:2.01) {\small$v_{\i}$};}
+\draw (v0)--node[above left]{$x$}(v1)--node[above]{$\bar b$}(v2)--node[above right]{$\bar a$}(v3)--node[below right]{$x$}(v4)--node[below]{$\bar a$}(v5)--node[below left]{$\bar b$}(v0);
+\coordinate (o) at (-.825,0);
+\draw[gray,dashed] (v2)--(o)--(v4);
+\draw[ideac] (v0)--(v3);
+\draw[keyc] (v1)--(v5);
+\fill (o) circle(1.5pt) node[above=14pt,xshift=6pt,inner sep=1pt]{$O$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.685\linewidth}
+Start with the common word $W=x\bar b\bar a x\bar a\bar b$. The two choices of repeated side give
+\[
+\begin{array}{c|ccl}
+ \text{Cut}&d&P&\text{New word}\\\hline
+ \color{ideac}v_0v_3&x&\bar b\bar a&cc\,ab\bar a\bar b\\
+ \color{keyc}v_1v_5&\bar b&\bar a x\bar a&yy\,a\bar x a x
+\end{array}
+\]
+Read the second line from $v_1$, using $\bar b$ as $d$. The repeated pair gives $\RP$. The remaining square gives $T^2$ in the first row and $\Kb$ in the second (one pair of opposite sides is reversed).
+\end{minipage}
+
+To see why the blocks concatenate, puncture each factor by a small disk touching just one polygon corner and otherwise inside the polygon. Cutting open at that corner gives one extra free side tracing the hole. Its endpoints coincide after the original pairings. Gluing the two free sides joins the polygons, leaving exactly the two boundary words in succession.
+
+Let $q_L,q_R$ send the quotient of $W$ to the two new quotients by these piece motions. Each is continuous by pasting on the two closed pieces, since the cuts are reidentified pointwise in the quotient. Reversing the moves gives continuous inverses. The required map is $q_R q_L^{-1}$.
+
+\textbf{(c) A vertex map.} Put $O=v_0v_3\cap v_1v_5$ and use the six sectors $Ov_i v_{i+1}$ (indices mod 6). Both cuts are unions of edges. Transport these same labeled sectors by $q_L$ and $q_R$. On the quotient all six old corners coincide, so subdivide barycentrically twice. After the first subdivision each small triangle has distinct vertices of types vertex, edge center and face center, and is embedded. After the second, simplices are chains of these embedded faces, uniquely determined by their vertices. This gives genuine triangulations. Match the centers of corresponding first-subdivision faces, including the vertices themselves. This bijection preserves every inclusion chain both ways, hence all triangles.
+\answer{Both surfaces are $N_3$. The map $q_Rq_L^{-1}$ is simplicial on the common subdivision.}
+
+\clearpage
+
+\pdfbookmark[1]{A2  Euler characteristics of both colors}{problemA2}
+\problem{A2}{Additional}{Given a knot diagram $D$, checkerboard color the regions as black and white. Let $b$ be the number of black regions, $w$ the number of white regions, and let $S_b$ and $S_w$ be the checkerboard surfaces obtained from these regions.
+
+(a) Prove that $\chi(S_b)+\chi(S_w)=2-c$, where $c$ is the number of crossings in $D$.
+
+(b) Deduce that a knot diagram with odd $c$ cannot have both $S_b$ and $S_w$ orientable.
+
+\emph{Hint.} View them all on a sphere and consider the genus for each surface.}
+\idea{在球面上数区域。每个交叉在两种颜色中各给一条带，而可定向且只有一条边界的曲面有奇数欧拉示性数。}
+\input{fig/euler.tex}
+
+\textbf{(a)} For $c>0$ the shadow is a connected graph on $S^2$ with $c$ vertices of degree four and $2c$ edges. Thus $b+w=c+2$ by Euler's formula. This also holds at $c=0$ since a circle bounds two disks on the sphere. Counting disks and bands gives
+\[
+ \chi(S_b)+\chi(S_w)=(b-c)+(w-c)=(c+2)-2c=2-c.
+\]
+\textbf{(b)} Each component of either surface meets the knot along a disk edge. The knot is the only boundary circle, so each surface is connected. If both were orientable, $2-c=(1-2g_b)+(1-2g_w)$ would give $c=2(g_b+g_w)$.
+\answer{The sum is $2-c$. Odd $c$ forces at least one of the two checkerboard surfaces to be nonorientable.}
+
+\pdfbookmark[1]{A3  Unknot surfaces of every genus}{problemA3}
+\problem{A3}{Additional}{Prove that the Seifert algorithm produces surfaces of any genus as a Seifert surface of the unknot.}
+\idea{上排每次用 R2 拉开一对交叉，最后用 R1 解开单圈。下排分别平滑正上方的原图，圈数始终是二。}
+\input{fig/unknots.tex}
+
+For $g\ge0$ close the two-strand braid $(\sigma_1\sigma_1^{-1})^g\sigma_1$. After $g$ moves of type R2 and one R1 we get $U$. Smoothing the original crossings vertically gives two circles. Cap them with disks and restore all $2g+1$ bands.
+\answer{The algorithm gives genus $(1+(2g+1)-2)/2=g$ for every $g\ge0$, although $g(U)=0$.}
+
+\clearpage
+
+\pdfbookmark[1]{A4  Repeated connected sums}{problemA4}
+\problem{A4}{Additional}{Let $K_n$ be the connected sum of $n$ copies of the same knot $K\ne U$. Then the crossing number of $K_n$ satisfies $c(K_n)\ge2n+1$.}
+\idea{对亏格用连通和可加性，再对整个结用第 6 题的不等式，无需假设交叉数可加。}
+
+The genus additivity theorem (weeks 6–10, pp.~23–25) gives
+$g(K_n)=n\,g(K)$ by induction. Since $K$ is nontrivial, $g(K)\ge1$. Thus for $n\ge1$ we have $g(K_n)\ge n>0$, so $K_n\ne U$ and Problem 6 applies.
+\answer{$c(K_n)\ge2g(K_n)+1=2n\,g(K)+1\ge2n+1$.}
+
+\pdfbookmark[1]{A5  Alexander polynomials and genus}{problemA5}
+\problem{A5}{Additional}{(a) Check the Alexander polynomials for the knots with at most seven crossings (from the appendix in (L)) and see if there is any relation to the genera of these knots.
+
+(b) Apply the Seifert algorithm to $K=8_{19}$ to get a Seifert surface $S$. Is there a similar relation between $\Delta_K(t)$ and $S$?}
+\idea{先把多项式归一化，使最低次数为零且常数项为正。比较次数与 $2g$。对非交替的 $8_{19}$，用三股辫子给上界，再用多项式次数给下界。}
+
+\step{(a) The table through seven crossings}
+Use Livingston, Appendix 2, pp.~229–230, with the normalization of weeks 1–5, p.~61. Multiplication by $\pm t^j$ leaves the difference of largest and smallest exponents unchanged. This difference is the degree after normalization. The column $s$ comes from smoothing the alternating diagrams, so $2g(K)=c+1-s$ independently of the polynomial.
+\begin{center}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{c c l r c c}
+\toprule
+$K$ & $s$ & Normalized $\Delta_K(t)$ & $|\Delta_K(-1)|$ & $\deg\Delta_K$ & $g(K)$\\
+\midrule
+$U$   &1& $1$ &1&0&0\\
+$3_1$ &2& $t^2-t+1$ &3&2&1\\
+$4_1$ &3& $t^2-3t+1$ &5&2&1\\
+$5_1$ &2& $t^4-t^3+t^2-t+1$ &5&4&2\\
+$5_2$ &4& $2t^2-3t+2$ &7&2&1\\
+$6_1$ &5& $2t^2-5t+2$ &9&2&1\\
+$6_2$ &3& $t^4-3t^3+3t^2-3t+1$ &11&4&2\\
+$6_3$ &3& $t^4-3t^3+5t^2-3t+1$ &13&4&2\\
+\midrule
+$7_1$ &2& $t^6-t^5+t^4-t^3+t^2-t+1$&7&6&3\\
+$7_2$ &6& $3t^2-5t+3$&11&2&1\\
+$7_3$ &4& $2t^4-3t^3+3t^2-3t+2$&13&4&2\\
+$7_4$ &6& $4t^2-7t+4$&15&2&1\\
+$7_5$ &4& $2t^4-4t^3+5t^2-4t+2$&17&4&2\\
+$7_6$ &4& $t^4-5t^3+7t^2-5t+1$&19&4&2\\
+$7_7$ &4& $t^4-5t^3+9t^2-5t+1$&21&4&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{https://mathworld.wolfram.com/CompositeKnot.html}{composite entries} are the two trefoil sums in Problem 4 and $3_1\#4_1$, up to mirror. Their $s$ values are $3,3,4$ and all have genus two. Their polynomials are $(t^2-t+1)^2$ for the first two and $(t^2-t+1)(t^2-3t+1)$ for the last. Indeed, joining surfaces in separate balls gives a block diagonal Seifert matrix in the two combined bases, since curves in different balls have linking number zero. The determinant therefore multiplies. Reflection preserves the normalized polynomial by reciprocity.
+
+\clearpage
+\cont{Problem A5 \enspace / \enspace Checking the calculation}
+\step{How to reconstruct the matrices}
+Number underpasses in travel order. Let $x_i$ be the arc from underpass $i$ to the next, with $x_0=x_c$. Write $h_i$ for the index of the overpassing arc at crossing $i$. The complete input for the table is in \texttt{checks/diagrams.py}.
+
+At crossing $i$ the overstrand is $x_{h_i}$, the incoming understrand $x_{i-1}$ and the outgoing understrand $x_i$. In this order, the course Alexander row (weeks 1–5, p.~60) has coefficients
+\[
+\begin{array}{c|ccc}
+ &x_{h_i}&x_{i-1}&x_i\\\hline
+ + &1-t&-1&t\\
+ - &1-t&t&-1
+\end{array}
+\]
+\begin{minipage}[c]{.34\linewidth}
+\input{fig/alexander.tex}
+\end{minipage}\hfill
+\begin{minipage}[c]{.64\linewidth}
+Add contributions if labels coincide. Delete the last row and column, take the determinant, and normalize. For $4_1$, $h=3412$ and signs $+,-,+,-$ give
+\[
+ A''=\begin{pmatrix}t&0&1-t\\ t&-1&0\\ 1-t&-1&t\end{pmatrix},
+\quad \det A''=-t^2+(1-t)(1-2t)=t^2-3t+1.
+\]
+At $t=-1$ the coefficients are $2,-1,-1$ in either case, so the absolute value checks the knot determinant via the associated coloring matrix.
+\end{minipage}
+
+\step{(b) A nonalternating example}
+\begin{minipage}[c]{.45\linewidth}
+\input{fig/torus.tex}
+\end{minipage}\hfill
+\begin{minipage}[c]{.53\linewidth}
+Use the \href{https://katlas.org/wiki/8_19}{identification $8_{19}=T(3,4)$} up to mirror. With strands directed down, $\sigma_i$ takes strand $i+1$ over strand $i$ at that level. In the closed three-strand braid, the fourth power of a three-cycle still has one orbit. The three smoothed circles give three disks. Restore the eight positive half-twists, alternating between disks $1,2$ and $2,3$. Thus
+\[
+ \chi(S)=3-8=-5,\qquad g(S)=3.
+\]
+\end{minipage}
+
+The course torus-knot formula (weeks 1–5, p.~19) gives
+\[
+ \Delta_{8_{19}}(t)=\frac{(t^{12}-1)(t-1)}{(t^3-1)(t^4-1)}
+ =\frac{t^8+t^4+1}{t^2+t+1}=t^6-t^5+t^3-t+1.
+\]
+For any genus-$h$ Seifert surface, $V_{ij}=\lk(x_i,x_j^+)$ gives a $2h$ by $2h$ matrix. Each factor in a determinant term of $\det(V-tV^T)$ is at most linear, so normalization gives $\deg\Delta_K\le2h$. Applying this to a minimal surface gives $3\le g(K)\le g(S)=3$. The same holds for any eight-crossing diagram of this knot, such as the one in Livingston's table. Its Seifert surface $S'$ has $s\ge2$ circles by Problem 6 and satisfies $9-s=2g(S')\ge2g(K)=6$. Since $9-s$ is even, $s=3$ and $g(S')=3$.
+\answer{Through seven crossings $\deg\Delta_K=2g(K)$. For $8_{19}$ the degree is $6=2g(S)=2g(K)$. For general knots the determinant argument guarantees only the upper bound on degree.}
+
+\par
+\clearpage
+\pdfbookmark[1]{A6  Primeness of torus knots}{problemA6}
+\problem{A6}{Additional}{Argue that all torus knots $T(p,q)$ ($p,q\ge2$ and relatively prime) are prime knots.
+
+\emph{Hint.} Consider how a separating sphere $\Sigma$ can intersect the torus $T^2$ that $T(p,q)$ lies on.}
+\idea{先消去与结不相交的交圈。若两个交点分属两圈，就会出现只与结交一次的子午线。若在同一圈，该圈在环面上围成的圆盘会把一侧的结弧推到球面上。}
+
+Let $T$ be the standard unknotted torus in $S^3$. Its two sides are solid tori $V,W$ whose meridians form a basis on $T$. In these coordinates $K=T(p,q)$ has relatively prime winding numbers $p,q$ up to order and signs. The torus-knot formula gives
+\[
+ \deg\Delta_K=pq+1-p-q=(p-1)(q-1)>0.
+\]
+The quotient has constant term one, so this degree survives normalization. Hence $K\ne U$.
+
+\step{Two facts about curves on the torus}
+An essential (noncontractible) simple closed curve on $T$ cuts it into an annulus. Indeed, a separating curve would bound a disk by surface classification, and a nonseparating cut gives two boundary circles and $\chi=0$. An arc across the annulus joining corresponding endpoints gives, after gluing, a loop crossing the curve once. Thus its winding vector is primitive, since a common divisor would divide this signed intersection of $\pm1$. Also any essential curve disjoint from $K$ is parallel to $K$, since it is an essential circle in the annulus obtained by cutting along $K$.
+
+An essential curve bounding a disk in $V$ has zero longitudinal winding in $V$ by projection onto its core circle. Primitivity makes it a meridian. The same holds in $W$, with the two coordinates exchanged. A meridian on either side meets $K$ at least $\min(p,q)$ times, since the absolute algebraic intersection is $p$ or $q$ (count signed passages across a meridian).
+
+\step{Remove circles missing the knot}
+Suppose a sphere $\Sigma$ realizes a sum of two nontrivial knots. Make it transverse to $T$ and $K$, retaining its two points on $K$. The intersection $\Sigma\cap T$ consists of disjoint circles. A circle missing $K$ cannot be essential on $T$, for it would be parallel to $K$ yet bound a disk on $\Sigma$, making $K$ trivial.
+
+Hence each circle missing $K$ bounds a disk on $T$ missing $K$, as $K$ is essential. Choose an innermost such disk $E$ so $\operatorname{int}E$ misses $\Sigma$. Each of the two disks on $\Sigma$ bounded by $\partial E$, capped with $E$, forms a sphere, meeting the closed curve $K$ evenly. Thus one disk on $\Sigma$ misses $K$. Replace that disk by $E$ and push slightly off $T$ toward the retained sheet, rounding the seam. This removes the circle without creating any. The same path in the retained disk closes each knot arc both before and after surgery, preserving both summands. Repeat until every circle meets $K$.
+
+\step{Use the two intersection points}
+If two circles remain, each meets $K$ once and is essential on $T$ (a disk boundary meets $K$ evenly). Either bounds a disk on $\Sigma$ missing the other circle in its interior. This disk lies on one side of $T$, so its boundary is a meridian, impossible since $\min(p,q)\ge2$.
+
+If one circle $C$ remains, the disks it bounds on $\Sigma$ lie on opposite sides of $T$. An essential $C$ would be a meridian of both solid tori, impossible for two independent slopes. Hence $C$ bounds a disk $B$ on $T$. Its interior misses $\Sigma$, and $K\cap B$ is one arc joining the two intersection points. That arc and either subarc of $C$ between its endpoints bound a subdisk of $B$. Closing this summand on $\Sigma$ therefore gives the unknot, a contradiction.
+\answer{Every separating sphere meeting $T(p,q)$ twice cuts off a trivial summand. Since the knot is nontrivial, it is prime.}
+
+\end{document}

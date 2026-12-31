@@ -1,0 +1,379 @@
+% Chinese version of hw2_solution.tex (2026-12-18). If the English file changes, update this file too.
+\input{preamble.tex}
+% ---- Chinese labels (same layout and colors as the preamble) ----
+\renewcommand{\hwtitle}[1]{%
+  \begin{center}
+  {\Large MATH 481 作业 #1 解答（中文版）}\\[2pt]
+  Knot Theory\ \textperiodcentered\ UMass Amherst\ \textperiodcentered\ 2026 秋
+  \end{center}}
+\renewcommand{\problem}[3]{%
+  \par\bigskip\noindent\color{black}\textbf{第 #1 题}（#2）\labelgap #3\par
+  \smallskip\color{sol}}
+\renewcommand{\answer}[1]{\par\smallskip\noindent\textbf{答案}\labelgap #1\par}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 Homework 2 Solutions (Chinese)},pdfauthor={MATH 481 study notes}}
+\raggedbottom
+\setlength{\emergencystretch}{1.3em}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=3pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\subhead}[1]{\par\smallskip{\color{ideac}\bfseries #1}\par\nopagebreak}
+\newcommand{\scan}[2]{\includegraphics[width=#2\textwidth]{fig/#1.png}}
+\newcommand{\piece}[2]{\begin{minipage}[c]{#1\linewidth}#2\end{minipage}}
+
+\hwtitle{2}
+\problem{1}{Homework}{%
+\piece{.70}{(a) 论证图 $D$ 与 $D'$ 表示同一个 knot。\par
+(b) 证明 $D$ 与 $D'$ \emph{不是} planar isotopic（平面同痕）。}\hfill
+\piece{.26}{\centering\includegraphics[width=.92\linewidth]{fig/1.png}}}
+\idea{先把 $D$ 的四个小圈逐一解开，再在外圈内添两个卷曲，把上圈的一段拉过下圈，得到 $D'$。红线标出下一步移动的弧。}
+\input{fig/one.tex}
+
+\textbf{(a)} 在图 (8) 中，把红色的弧向下拉过下圈的左侧，
+并在两个新 crossing 处都让它保持在那条弧的上方。
+这样就在右侧产生了图 (9) 中那个细长的 bigon。
+
+\textbf{(b)} Planar isotopy 保持嵌入平面的图结构，因此也保持
+“两端落在同一顶点上的边”的条数。图 (1) 中的红圈就是这样一条边，
+四个卷曲（curl）各给出一条。而在图 (9) 中，从任一 crossing 出发沿任何一条边走，
+都会到达另一个不同的 crossing。
+\answer{两个图都表示 $0_1$（unknot）。它们的环形边（loop-edge）数分别为 $4$ 和 $0$，所以不可能 planar isotopic。}
+
+\clearpage
+\begingroup
+\setlength{\parskip}{2pt}
+\problem{2}{Homework}{证明 Reidemeister move 的其他变体
+\par\centerline{\scan{2ab}{.21}\quad\scan{2cde}{.434}}
+都可以由下面三个基本 move 与 planar isotopy 得到。
+\par\centerline{\scan{2main}{.40}}
+\small 做完这道题之后，凡涉及一股、两股或三股的这类 move，
+就可以分别称为 $R1$、$R2$、$R3$ move。}
+\idea{先把弧弯成发夹，用题给的 $R2$ 造出一正一负两个圈。三股图中，(c) 可直接旋转题给的模板，(d)、(e) 先添一对交叉，再滑动。}
+\input{fig/two.tex}
+
+\textbf{(a)} 右边的那条腿两次都从上方经过。上面的 curl 是题给的 $R1$
+逆时针转四分之一圈的结果。把它消去后，剩下的就是方向相反的另一个 curl。
+\textbf{(b)} 把题给的 $R2$ 模板旋转 $180^\circ$，使左腿在上。
+
+\textbf{(c)} 把六个端点均匀排开，将题给的 $R3$ 模板顺时针旋转两格（$120^\circ$）。
+这时最上面的一股从上方中间出发，最下面的一股从上方左侧出发。
+把模板与圆盘上固定的端点对齐即可。
+
+\textbf{(d)、(e)} 在每一组中间的一对图里，只用中间的三个 crossing。
+(d) 反向使用 (c)；(e) 反向使用题给的 $R3$。
+\answer{这五个变体都可以由题给的三个 move 与 planar isotopy 得到。}
+\endgroup
+
+\clearpage
+\begingroup
+\setlength{\parskip}{3pt}
+\problem{3}{Homework}{%
+\piece{.51}{注意这两个局部图有相同的端点，
+并且各股之间上下关系也都相同。证明这种局部替换
+\emph{不一定}保持 knot type。}\hfill
+\piece{.30}{\centering\includegraphics[width=.95\linewidth]{fig/3.png}}}
+\idea{圆盘外的接法保持不变。把上排左边两端相连，下排也一样，最右两端沿圆盘外侧相连。}
+\input{fig/three-left.tex}
+\piece{.49}{\input{fig/three-right.tex}}\hfill\piece{.49}{
+虚线圆盘准确标出了替换发生的位置。两个 closure 都只有一个分量（component）。
+左边的三条外弧各自封闭成一个 curl；
+右边的三个 crossing 全是正的，三个“花瓣”构成一个 trefoil。
+
+对 Fox 3-coloring（即模 3 的 p-coloring）：两条下弧的颜色之和等于上弧颜色的两倍（模 $3$）。
+圆只有常数染色。在 trefoil 中，每个 crossing 处三条弧都出现，
+所以每处的方程都是 $x+y+z=0\pmod 3$。把 $0,1,2$ 以任意顺序分配，
+共得到六种非常数染色。可染性（colorability）是不变量。}
+\answer{左边的 closure 是 $0_1$，右边的 closure 是右手 trefoil（RH $3_1$）。所以这种替换可以改变 knot。}
+
+\problem{4}{Homework}{%
+\piece{.51}{在这两个\emph{有向}（oriented）的右手 trefoil 图之间，找一串 Reidemeister move。\par 照常进行 $R1,R2,R3$ move，同时记录方向，例如让方向箭头远离正在做 $R$-move 的位置。}\hfill
+\piece{.30}{\centering\includegraphics[width=.94\linewidth]{fig/4.png}}}
+\idea{沿结补上左侧箭头，把三个交叉排齐。跟着右边的红弧在纸面内转两个直角。}
+\input{fig/four.tex}
+开始时两条外弧都指向上方。在图 (2) 中，绕中间的 crossing 转半圈，
+会交换最上和最下的两个 crossing，并保持每条“上方对角线”不变。
+原来左边的箭头到达右边时指向下。再按图 (5) 把各弧整理好即可。
+\answer{只用 planar isotopy 就够了。转半圈得到方向符合要求的 $D'$。}
+
+\clearpage
+\endgroup
+\problem{5}{Homework}{%
+\piece{.60}{在这两个 unknot 的图之间找一串 Reidemeister move。
+并证明：这两个图之间的任何一串 Reidemeister move
+都必须经过一个 crossing 数多于 7 的图。}\hfill
+\piece{.36}{\centering\includegraphics[width=.96\linewidth]{fig/5.png}}}
+\idea{先把右外弧向左压过内弧，造出两个交叉。接着做五次 $R3$，每次把红弧从灰色虚圈标出的交叉上方滑过去。}
+\input{fig/five.tex}
+\medskip
+\piece{.30}{\centering\input{fig/faces.tex}}\hfill
+\piece{.68}{\textbf{为什么第一步必须增加 crossing 数。}
+图中的数字标出了 $D$ 中每个至多有三条边的有界 face 的各条边。
+追踪其余的有界 face，得到三个四边形和一个五边形。
+再加上外部区域，正好是全部 $7+2=9$ 个 face。
+
+图中没有 monogon。在每个标出的 bigon 中，每条边都是一次在上、一次在下，
+所以不能用 $R2$ 消去。唯一的三角形上，每条边的高度都在变化，
+所以没有“最上面的一股”，不能做 $R3$。
+
+两条长的外弧确实围出一个 bigon，其两端都是同一边在上。
+但它空的一侧是无界的，因此不能作为 planar $R2$ 的圆盘。
+Planar isotopy 保持上述所有事实。所以第一个改变 crossing 的 move
+必然增加一个或两个 crossing。}
+\answer{这一串共用 12 步，crossing 数最多到 9。任何一串 move 都必须超过 7。}
+
+\clearpage
+\problem{6}{Homework}{设 $L=K_1\cup K_2\cup K_3$，每个 $K_i$ 是一个 knot。
+任取定向，并定义
+\[
+ I(L):=\lk(\vec K_1,\vec K_2)\lk(\vec K_2,\vec K_3)\lk(\vec K_3,\vec K_1).
+\]
+(a) 证明 $I(L)$ 与定向的选取以及各分量的编号无关。\par
+(b) 证明 $I(L^m)=-I(L)$。\par
+(c) 由此推出 pretzel link $P(2,4,6)$ 是 chiral（手性）的。}
+\idea{反向一个分量会让两个因子变号，取镜像会让三个因子变号。偶数扭转盒不交换左右端点，先沿着边把三个分量认清。}
+
+\subhead{(a) 为什么这些选择都不影响结果}
+记 $\ell_{ij}=\lk(\vec K_i,\vec K_j)$。$2\ell_{ij}$ 的每一项
+都来自这两个分量之间的一个 crossing。交换它们的\emph{名字}
+不影响 crossing 的符号，所以 $\ell_{ij}=\ell_{ji}$。乘积恰好用到
+三个无序对各一次。因此任何置换都只是把这些因子重新排列。
+
+在一个 crossing 处把一条切向量反向，该 crossing 的符号变号。
+设 $\epsilon_i=-1$ 表示反转 $K_i$，$\epsilon_i=1$ 表示不变，则
+\[
+ \ell'_{ij}=\epsilon_i\epsilon_j\ell_{ij},\qquad
+ I'=(\epsilon_1\epsilon_2)(\epsilon_2\epsilon_3)
+     (\epsilon_3\epsilon_1)I=I .
+\]
+这个论证也适用于某些因子为零的情形。每个有向 linking number 都是不变量，
+所以 $I$ 是无向、无编号 link 的不变量。
+
+\subhead{(b) 镜像使乘积反号}
+保持所选箭头不变，把每个 crossing 都换成相反的。每个混合 crossing 的
+手性（handedness）都变了，因此每个 $\ell_{ij}$ 都变号，
+得到 $I(L^m)=(-1)^3 I(L)=-I(L)$。由 (a)，镜像上用哪种定向都没有关系。
+
+\subhead{(c) 读出三个 pretzel 盒}
+采用讲义第 20 页的标准 pretzel 连接方式。把三个盒按循环顺序编号 $1,2,3$。
+每个盒的右端点与下一个盒的左端点相连，上、下两处都是如此。
+偶数个扭转使两股回到原来的两侧。
+于是 $K_i$ 可以沿盒 $i$ 的左股向下走，再沿盒 $i-1$ 的右股向上走回来
+（下标按模 3 理解）。这样所有的股都用到了，恰好得到三个分量。
+
+课上所说的正盒是平行方向下的右手（RH）扭转。
+这里每个盒中恰有一股相对于平行方向被反向，
+所以它所有的混合 crossing 符号都是 $-1$。
+这幅图中不再有分量之间的其他 crossing。
+表中三列依次为：盒的编号、涉及的分量对、带符号的 crossing 之和，以及对应的 linking number。
+\[
+\begin{array}{c|ccc}
+\text{box}&1&2&3\\ \hline
+\text{pair}& K_1,K_2& K_2,K_3& K_3,K_1\\
+\text{signed sum}&-2&-4&-6\\
+\ell_{ij}&-1&-2&-3
+\end{array}
+\qquad
+ (\ell_{ij})_{i\ne j}=
+ \begin{pmatrix} *&-1&-3\\-1&*&-2\\-3&-2&*\end{pmatrix}.
+\]
+特别地，$|I|=(2/2)(4/2)(6/2)=6$。如果它与自己的镜像等价，
+就会有 $I=-I$，从而 $I=0$，矛盾。
+\answer{$I$ 与所有这些选择无关，且在取镜像时变号。
+这里 $I(P(2,4,6))=-6$，镜像给出 $+6$。所以该 link 是 chiral 的。}
+
+
+\clearpage
+\begingroup
+\setlength{\parskip}{2.5pt}
+\problem{A1}{Additional}{%
+\piece{.51}{在这两个 unknot 的图之间找一串 Reidemeister move。
+最少需要多少步 $R$-move？证明你的结论。}\hfill
+\piece{.30}{\centering\includegraphics[width=.96\linewidth]{fig/A1.png}}}
+\idea{每步至多消去两个交叉。若四步就能消去七个交叉，每一步都得减少交叉数，所以只需检查图中哪些小圈和二边形能消掉。}
+\input{fig/aone.tex}
+
+如果四步就够，就需要三次减少 crossing 的 $R2$ 和一次减少 crossing 的 $R1$。
+在 (1)--(4) 中，右上角的那个透镜（lens）始终存在。
+在它两侧，高度都从“在上”变成“在下”（或相反），
+所以这个透镜永远不允许用 $R2$ 来化简。
+
+再来追踪其余只有一条或两条边的有界 face。
+在 (1) 中只有左上角的 bigon；在 (2) 中是露出来的 curl；
+在 (3) 中是左下角的 bigon。因此前三步化简在 planar isotopy 意义下都是被迫的。
+在 (4) 中，两个 crossing 的符号相同，所以一次 $R2$ 不能同时把它们消去，
+每个 curl 都需要各自的一步。
+\answer{最少需要 \key{五} 步 Reidemeister move。}
+
+\endgroup
+\problem{A2}{Additional}{证明：对任意两个不相交的有向 knot
+$\vec K$ 和 $\vec J$，linking number
+$\lk(\vec K,\vec J)$ 总是整数。}
+\idea{把 $K$ 的自交点局部光滑化，得到若干条平面简单闭曲线。$J$ 每进入一次内部，就必须再走出来一次。}
+\subhead{先数交点个数，再谈符号}
+取一个正则图（regular diagram）。设 $r$ 和 $\ell$ 分别是两个分量之间
+右手和左手 crossing 的个数。我们需要 $r-\ell$ 为偶数，
+这等价于 $r+\ell$ 为偶数。
+
+先忽略投影中的上下信息。在 $K$ 的每个自交点周围，
+取一个很小的圆盘，使它与 $J$ 的投影以及所有其他 crossing 都不相交。
+在每个圆盘中把两条弧光滑化，消去它们的交点。
+这样，投影中的 $K$ 被换成互不相交的简单闭曲线
+$C_1,\ldots,C_s$，而与 $J$ 的交点既没有增加也没有减少。
+
+由 Jordan 曲线定理，每条 $C_i$ 都有内部和外部。
+从 $J$ 上远离所有 $C_i$ 的一点出发，沿它走一圈。每次与 $C_i$ 横截相交，
+都会在内部和外部之间切换一次，即使 $J$ 在别处有自交也一样。
+回到起点时，对每个 $i$ 都必须切换偶数次。
+所以它们的总和 $r+\ell$ 是偶数。
+\answer{$\displaystyle \lk(\vec K,\vec J)=\frac{r-\ell}{2}
+=\frac{r+\ell}{2}-\ell\in\mathbb Z$.}
+
+
+\clearpage
+\problem{A3}{Additional}{设 $\vec A\cup\vec B$ 是一个有向的
+2-分量 link 图。在 $A$ 从上方经过 $B$ 的那些 crossing 中，
+设 $r_A$ 和 $\ell_A$ 分别是右手和左手 crossing 的个数。
+对 $B$ 从上方经过 $A$ 的那些 crossing，类似地定义 $r_B$ 和 $\ell_B$。
+证明
+\[
+ \lk(\vec A,\vec B)=r_A-\ell_A=r_B-\ell_B .
+\]}
+\idea{只翻转 $B$ 在上方的混合交叉，得到可以上下分开的链环。新图的带符号总和为零，正好给出原图两组计数相等。}
+
+记 $s_A=r_A-\ell_A$，$s_B=r_B-\ell_B$。由定义，
+$2\lk(\vec A,\vec B)=s_A+s_B$。
+
+构造一个辅助图：恰好把 $B$ 在 $A$ 上方的那些 crossing 全部翻转。
+这使第二组的符号反号，
+所以辅助图中混合 crossing 的带符号总和是 $s_A-s_B$。
+现在在每个混合 crossing 处都是 $A$ 在 $B$ 上方。
+沿高度方向把 $A$ 整体向上平移，直到它完全位于 $B$ 之上。
+在每个可能的接触点处，高度差只会越来越大。
+再把 $A$ 水平移开，直到两者的投影不相交。这个图的 linking number
+为零，所以对辅助 link 应用不变性，得到
+\[
+ 0=\tfrac12(s_A-s_B),\qquad
+ \lk(\vec A,\vec B)=\tfrac12(s_A+s_B)=s_A=s_B .
+\]
+原来的 linking number 只有在换回原来的符号之后才计算。
+\answer{只数其中一个分量在上方的 crossing 就够了：
+$\lk(\vec A,\vec B)=r_A-\ell_A=r_B-\ell_B$，不需要 $1/2$ 的系数。}
+
+\par
+\problem{A4}{Additional}{(a) 忽略箭头，通过至多三次 Reidemeister move
+再加上 planar isotopy，证明这两个图表示等价的 link。\par
+(b) 现在保留图中标出的定向。证明这两个有向 link 不等价。
+并说明在 (a) 的那一串 move 中，各分量的定向发生了什么变化。
+\par\centerline{\scan{A4}{.5}}}
+\idea{在左环的内弧上向右加圈，让右环滑过新交叉，再消去左边的大圈。图中箭头跟着原来的弧走，方便比较方向。}
+\input{fig/afour.tex}
+
+\textbf{(a)} 把左、右两个分量分别记作 $X$ 和 $Y$。
+在图 (2) 中，$Y$ 的内弧从 $X$ 的两条分支之间穿过。
+把它滑过它们的交叉处。这时左边的大圈围出一个空圆盘，
+而小圈上带着全部两个混合 crossing。
+
+\textbf{(b)} 按\emph{图中标出}的箭头，两个圆都是逆时针方向。
+第一个图有两个正的混合 crossing。第二个图把上下关系互换了，
+所以两个符号都是负的。因此 linking number 分别是
+$+1$ 和 $-1$，即使交换分量的名字也是如此。
+
+在图 (4) 中，$Y$ 上被带过来的箭头在右侧仍然指向上。
+$X$ 上的箭头在左侧指向上，与它在目标图中标出的方向相反。
+所以这一串 move 全程保持 linking number 为 $+1$。
+\answer{不考虑箭头时，三步就够。两个有向 link 不等价。
+最后只有 $X$ 相对于目标图被反向了。}
+
+\clearpage
+\problem{A5}{Additional}{%
+\piece{.60}{借助 Perko pair（同一个 knot 的两个图 $D$ 和 $D'$），
+说明：同一个 knot $K$ 的两个图，即使 crossing 数都达到最小值
+（即 $c(K)$），writhe 也可能不同。}\hfill
+\piece{.36}{\centering\includegraphics[width=.96\linewidth]{fig/A5.png}}}
+\idea{顺着箭头读每个交叉的上、下两股。右手交叉记 $+1$，左手交叉记 $-1$，再把图中的符号相加。}
+\input{fig/afive.tex}
+
+取东和北为正方向。crossing 的符号就是
+$\det(v_{\rm over},v_{\rm under})$ 的符号。例如在 $D$ 的最上方，
+上股朝东北，下股朝东南，行列式为负。
+$D$ 中其余的每个 crossing，以及 $D'$ 中全部十个 crossing 都是正的。
+把整个 knot 反向会使两个向量都变号，因此每个 crossing 的符号都不变。
+
+这一对图等价是题目给出的。标准 knot table 把它们共同的类型记作
+$10_{161}$（至多相差一个镜像），其 $c(K)=10$。
+两个图都达到了这个最小值。
+\answer{这两个 crossing 数最小的图有 $w(D)=9-1=+8$ 和 $w(D')=10-0=+10$。}
+
+\clearpage
+\problem{A6}{Additional}{(a) 设 $L=K_1\cup K_2$ 是一个 2-分量 link。
+证明
+\[
+ c(L)\ge c(K_1)+c(K_2)+2|\lk(K_1,K_2)|.
+\]
+(b) 设 $\vec A,\vec B,\vec J$ 是三个互不相交的有向 knot。
+用一条与它们定向相容的带子（band）把 $A$ 和 $B$ 连起来，得到一个
+新的有向 knot $\vec K$。假设带子与 $\vec J$ 不相交。证明
+\[
+ \lk(\vec K,\vec J)=\lk(\vec A,\vec J)+\lk(\vec B,\vec J).
+\]}
+\idea{(a) 把交叉分成两类自交和一类混合交叉，分别取下界。(b) 比较带接前后的有向弧，差恰好是带子的边界。它围出的圆盘与 $J$ 不交。}
+
+\subhead{(a) 对任意图的每一部分分别取下界}
+任取定向。反转一个分量会使 $\lk$ 变号，所以它的绝对值
+不依赖于箭头的选择。取这个 link 的任意一个图 $D$。
+记 $s_i$ 为 $K_i$ 的自交 crossing 个数，
+$r,\ell$ 分别为正、负混合 crossing 的个数。
+每个 crossing 恰好被数了一次。
+表中三列依次为：crossing 的类型、个数、下界。
+\[
+\begin{array}{l|c|l}
+ \text{crossing class}&\text{number}&\text{lower bound}\\\midrule
+ K_1\text{ with itself}&s_1&c(K_1)\\
+ K_2\text{ with itself}&s_2&c(K_2)\\
+ K_1\text{ with }K_2&r+\ell& |r-\ell|=2|\lk(K_1,K_2)|
+\end{array}
+\]
+确实，删去另一个分量后，剩下的是 $K_i$ 的一个图，
+恰有 $s_i$ 个 crossing。把缺失的那一股的空隙补上之后，混合 crossing 就消失了。
+最后一行由三角不等式和 linking number 的定义得到。把三个下界相加，
+再对 $D$ 取左边的最小值，就证明了 (a)。
+不需要同时为两个分量选取最小图。
+
+\subhead{(b) 考察带子的四条边}
+设 $R$ 是嵌入的矩形带子。把两条短的连接弧记作
+$\alpha\subset A$ 和 $\beta\subset B$，保持它们原来的方向；
+把两条新的长边记作 $u,v$，方向与它们在 $K$ 中的方向一致。
+“相容”意味着我们可以给 $R$ 的边界定向，
+使它沿 $\alpha,\beta$ 时与原方向相同，
+沿 $u,v$ 时与它们的新方向相反。
+作为有向弧的形式和，
+\[
+ \partial R=\alpha+\beta-u-v=A+B-K .
+\]
+确实，$A$ 和 $B$ 在连接弧之外的所有部分在 $K$ 中方向不变，彼此抵消。
+
+取一个公共的正则投影，使拐角都不落在 crossing 上。
+与 $J$ 的带符号计数对各段弧可加，并且弧反向时变号。
+对上面的恒等式取这个计数的一半，得到
+\[
+ \lk(\partial R,J)=\lk(A,J)+\lk(B,J)-\lk(K,J).
+\]
+因为整个圆盘 $R$ 都不碰 $J$，可以沿着圆盘把它的边界收缩成
+一个落在小球内的小圆，这个小球与 $J$ 不相交，再把小球滑到远离 $J$ 的地方。
+这是在 $J$ 的补空间中的 isotopy，
+最终得到的图里这两条曲线之间没有 crossing，所以
+$\lk(\partial R,J)=0$。这个论证允许
+带子与 $J$ 的\emph{投影}相交许多次。
+\answer{(a) $c(L)\ge c(K_1)+c(K_2)+2|\lk(K_1,K_2)|$。\par
+(b) $\lk(\vec K,\vec J)=\lk(\vec A,\vec J)+\lk(\vec B,\vec J)$。}
+
+
+\medskip
+{\small
+\textbf{验算。} 每个面板中的曲线决定了验算所用的 crossing 数据。
+对第 2 题，验算所用的外弧在每一行内保持不动。
+第 3、4 题中的右手 trefoil 给出 $V(t)=t+t^3-t^4$ 以及 $\tau=1$。
+对两个 Perko 图，行列式为 $5$，$\tau=3$，
+且 $V(t)=t^3+t^6-t^7+t^8-t^9+t^{10}-t^{11}$。
+这些验算佐证了图的画法。Perko 两图的等价性来自题目本身。\par}
+\end{document}

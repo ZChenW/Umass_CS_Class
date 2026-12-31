@@ -1,0 +1,1152 @@
+\input{preamble.tex}
+\usepackage{needspace}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 — Homework 4 Solutions},pdfsubject={Knot Theory, Fall 2026}}
+\raggedbottom
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Rlaur}{\mathbb Z[t,t^{-1}]}
+\newcommand{\eqd}{\doteq}
+\newcommand{\topic}[1]{\par\needspace{4\baselineskip}\smallskip{\color{ideac}\bfseries #1}\par\nobreak}
+\newcommand{\refnote}[1]{{\small\color{ideac}#1}}
+\newlength{\pagew}\setlength{\pagew}{\textwidth}
+\newcommand{\scan}[2]{\includegraphics[width=#2\pagew]{fig/#1.png}}
+\newcommand{\links}[2]{\par\smallskip{\centering #1\hspace{.075\linewidth}#2\par}}
+\newcommand{\piece}[2]{\begin{minipage}[c]{#1\linewidth}#2\end{minipage}}
+\newcommand{\sectmark}[2]{\pdfbookmark[1]{#1}{#2}}
+\sectmark{Homework 1 — Colorings}{h1}
+\hwtitle{4}
+\problem{1}{Homework}{%
+(a) Show that the knot $K$ is $p$-colorable for no $p$.\\
+(b) Show that the link $L$ is $p$-colorable for any $p$.
+\links{\scan{1a}{.25}}{\scan{1b}{.252}}}
+\idea{染色规则：每个交叉处，上穿弧标号的两倍等于两条下穿弧标号之和。(a) 中间那条竖线始终在最下层，把它往右抽出去，再做几步 R2、R1 就得到平凡结；平凡结只有单色标号。再用原图的 coloring 矩阵做行化简核对。(b) 直接在图上写出一组整数标号，其中同时有 $0$ 和 $1$。}
+
+\textbf{(a)} $K$ is the unknot. The red strand passes under everything it meets, so in
+(1)--(7) it slides to the right below the rest of $K$, which does not move. From (8) on,
+three R2 moves and one R1 move are left.
+\input{fig/unknot.tex}
+Reidemeister moves preserve $p$-colorability (lecture PDF pp.~42, 48), and the circle (12)
+has a single arc, so only constant labelings. Hence $K$ is $p$-colorable for no $p$.
+
+\newpage
+\textbf{Conventions.} Follow the arrow and number the crossings $1,2,\ldots$ in the order of the \key{underpasses}.
+Arc $x_i$ starts just after crossing $i$. At every crossing we need $2x_{\rm over}=x_{\rm in}+x_{\rm out}$.
+A $p$-coloring is a nonconstant labeling modulo $p$ (lecture PDF pp.~45--46).
+Both arguments work for every $p\ge2$.
+
+\topic{(a) A second check on the original diagram}
+\piece{.43}{\input{fig/one-a.tex}}\hfill
+\piece{.55}{The table records the sign and the three arcs at each crossing.
+The coloring row has coefficients $2,-1,-1$ in the over, in and out columns, regardless of sign.
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c|cccccccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\\hline
+\text{sign} & - & + & + & - & - & + & - & - & - & +\\
+\text{over} & x_{6} & x_{5} & x_{1} & x_{8} & x_{7} & x_{2} & x_{4} & x_{5} & x_{3} & x_{5}\\
+\text{in} & x_{10} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9}\\
+\text{out} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9} & x_{10}\\
+\end{array}
+\]
+Subtract the color of $x_5$ from every arc. This preserves the rule.
+To test for a nonconstant coloring, delete column $x_5$ and row $4$.
+The remaining rows and columns are ordered below to put seven $-1$ pivots on the diagonal.}
+
+Work modulo $p$. Negate each of the first seven rows in turn and clear the entries below its pivot.
+For example, after negating $R_1$, use $R_2\leftarrow R_2+R_1$ and $R_3\leftarrow R_3-2R_1$.
+\begingroup\small
+\[
+C''=\ \begin{blockarray}{c*{9}{c}}
+ & x_{2} & x_{3} & x_{6} & x_{4} & x_{8} & x_{9} & x_{10} & x_{1} & x_{7}\\
+\begin{block}{c(*{9}{c})}
+2 & -1 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & 0\\
+3 & -1 & -1 & 0 & 0 & 0 & 0 & 0 & 2 & 0\\
+6 & 2 & 0 & -1 & 0 & 0 & 0 & 0 & 0 & 0\\
+5 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & 0 & 2\\
+8 & 0 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & -1\\
+9 & 0 & 2 & 0 & 0 & -1 & -1 & 0 & 0 & 0\\
+10 & 0 & 0 & 0 & 0 & 0 & -1 & -1 & 0 & 0\\
+1 & 0 & 0 & 2 & 0 & 0 & 0 & -1 & -1 & 0\\
+7 & 0 & 0 & -1 & 2 & 0 & 0 & 0 & 0 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{7 pivots}}\ \begin{blockarray}{c*{9}{c}}
+ & x_{2} & x_{3} & x_{6} & x_{4} & x_{8} & x_{9} & x_{10} & x_{1} & x_{7}\\
+\begin{block}{c(*{9}{c})}
+ & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0\\
+ & 0 & 1 & 0 & 0 & 0 & 0 & 0 & -3 & 0\\
+ & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 2 & 0\\
+ & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & -2\\
+ & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 1\\
+ & 0 & 0 & 0 & 0 & 0 & 1 & 0 & -6 & -1\\
+ & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 6 & 1\\
+ & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1\\
+ & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 2 & 3\\
+\end{block}
+\end{blockarray}\ \longrightarrow\ I_9
+\]
+\endgroup
+Here $R_i$ means row $i$ counting from the top. Finish with $R_9\leftarrow R_9-2R_8$,
+then $R_8\leftarrow R_8-R_9$. Use these two rows to clear the entries above them in the last two columns.
+No division was needed. Thus $|\det C''|=1$, and after this translation all entries vanish modulo every $p$.
+
+\needspace{7cm}
+\topic{(b) An integer labeling of the link}
+\input{fig/one-b.tex}
+On the left, $x_1,\ldots,x_4$ lie on one component and $x_5,\ldots,x_{12}$ on the other.
+On the right the colors in that order are
+\[
+ (-2,0,-2,0,\ 3,-1,1,-1,3,-1,1,-1).
+\]
+At crossings $1$--$4$ we have $2(-1)=0+(-2)$. Crossings $5,6,9,10$ give $2\cdot1=3+(-1)$,
+and $7,8,11,12$ give $2\cdot0=(-1)+1$. These integer equalities hold modulo every $p$.
+The colors $0$ and $1$ remain distinct. This also agrees with $\det L=0$.
+\answer{(a) $K=U$, so modulo every $p$ only constant labelings exist ($\det K=1$): $K$ is
+$p$-colorable for no $p$. \ (b) The integer labeling works modulo every $p$
+(also $p=2$): $L$ is $p$-colorable for every $p$.}
+
+\par
+\newpage
+\sectmark{Homework 2 — Parity}{h2}
+\problem{2}{Homework}{(a) Prove that $\det(K)$ is odd for any knot $K$.\\
+(b) Let the link $L$ have at least two components. Prove that $\det(L)$ is even.}
+\idea{在 $\mathbb F_2$ 中，上穿的系数 $2$ 消失了，所以下穿前后相等。每个分支只剩一个自由变量，删掉一列就固定了一个分支。}
+
+Let $C$ have one row $2x_o-x_i-x_j$ per crossing, with coefficients added
+when a variable occurs more than once. Give any component without an underpass
+a small R1 curl on a free segment. Then every component has as many arcs as
+underpasses, so $C$ is square. Delete one row and one column to get $C''$.
+The definitions in the lecture PDF (pp.~51--55) are
+\[
+  \det(L)=|\det C''|,\qquad
+  \rank_p(L)=\dim_{\Fp}\ker (C''\bmod p).
+\]
+Thus $\rank_p$ denotes \key{nullity}. Here we use $\mathbb F_2$ only to test parity.
+
+\textbf{Why the row deletion is harmless modulo $2$.}
+At each underpass the row reduces to $x_i+x_j=0$, i.e.\ $x_i=x_j$ in
+$\mathbb F_2$. Going around one component gives a cycle of equalities.
+Removing one edge of this cycle still connects all its variables, even when
+the component has just one variable and the deleted equation was $0=0$.
+Consequently the solutions after row deletion are exactly the labelings
+constant on each component.
+
+\textbf{(a)} Deleting a column sets that variable equal to zero. For a knot this
+forces every label to vanish. The square reduced matrix is invertible modulo $2$,
+so its integer determinant is odd. The crossingless unknot also has determinant $1$.
+
+\textbf{(b)} For $\mu\ge2$ components, set the component of the deleted variable
+to zero. Each other component can still be labeled independently. The reduced
+nullity over $\mathbb F_2$ is $\mu-1>0$, so the determinant vanishes modulo $2$.
+\answer{The determinant is odd for a knot and even (possibly zero) for $\mu\ge 2$.}
+
+\sectmark{Homework 3 — Split links}{h3}
+\problem{3}{Homework}{Prove that $\Delta_L(t)=0$ for a splittable link.}
+\idea{选一张两部分分开的图。完整 Alexander 矩阵有两个独立的核向量，因此删任意一行一列后仍不满秩。}
+
+Choose a split diagram with nonempty subdiagrams $D_1,D_2$ in disjoint
+disks. Add curls within the disks if needed as above (lecture PDF pp.~59, 63).
+With rows and columns grouped by disk, the full Alexander matrix has the form
+\[
+ M=\begin{pmatrix} M_1&0\\0&M_2\end{pmatrix},\qquad
+ M\binom{\mathbf1}{0}=M\binom{0}{\mathbf1}=0 .
+\]
+Indeed each crossing belongs entirely to one disk and its coefficients sum to
+$(1-t)-1+t=0$, even for repeated variables. The two indicated vectors are
+independent over $\mathbb Q(t)$. Hence an $N\times N$ matrix $M$ has rank at most
+$N-2$. Every minor of size $N-1$ therefore vanishes, also over the subring $\Rlaur$.
+\answer{Every associated Alexander determinant is zero, so $\Delta_L(t)=0$.}
+
+
+\newpage
+\sectmark{Homework 4 — Equal determinants}{h4}
+\problem{4}{Homework}{%
+\piece{.47}{(a) Construct reduced coloring matrices for $K$ and $J$.\\
+(b) Prove that $\det K=\det J$.\\
+(c) Prove that $\rank_3 K\ne\rank_3 J$ and conclude that $K\ne J$.}\hfill
+\piece{.32}{\hfill\scan{4K}{.16}\hspace{.02\pagew}\scan{4J}{.135}}}
+\idea{按图列出每个 crossing 的三条弧，写出 coloring 矩阵。用列变换和按行展开算行列式，再对原来的约化矩阵模 $3$ 做行化简，比较 nullity。}
+
+\topic{(a) From the diagrams to the coloring matrices}
+\input{fig/four.tex}
+The square knot $K=3_1\#3_1^m$ has a positive trefoil on the left and a negative one on the right.
+The stevedore knot $J=6_1$ is $T_4$ in A1. The superscript gives the sign.
+At crossing $1$ the under-strand goes from $x_6$ to $x_1$ in both diagrams.
+\[
+\setlength{\arraycolsep}{4pt}
+K\quad \begin{array}{c|cccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6\\\hline
+\text{sign} & + & + & - & - & - & +\\
+\text{over} & x_{5} & x_{6} & x_{4} & x_{5} & x_{3} & x_{1}\\
+\text{in} & x_{6} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5}\\
+\text{out} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\end{array},\qquad J\quad \begin{array}{c|cccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6\\\hline
+\text{sign} & - & - & + & - & - & +\\
+\text{over} & x_{4} & x_{3} & x_{5} & x_{1} & x_{6} & x_{2}\\
+\text{in} & x_{6} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5}\\
+\text{out} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\end{array}
+\]
+For either sign, put $2$ in the over column and $-1$ in each under column.
+For example, row $1$ of $C_K$ represents $2x_5-x_6-x_1=0$. The full coloring matrices are
+\[
+\setlength{\arraycolsep}{4pt}
+C_K=\begin{blockarray}{c*{6}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{6}{c})}
+1 & -1 & 0 & 0 & 0 & 2 & -1\\
+2 & -1 & -1 & 0 & 0 & 0 & 2\\
+3 & 0 & -1 & -1 & 2 & 0 & 0\\
+4 & 0 & 0 & -1 & -1 & 2 & 0\\
+5 & 0 & 0 & 2 & -1 & -1 & 0\\
+6 & 2 & 0 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray},\qquad C_J=\begin{blockarray}{c*{6}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{6}{c})}
+1 & -1 & 0 & 0 & 2 & 0 & -1\\
+2 & -1 & -1 & 2 & 0 & 0 & 0\\
+3 & 0 & -1 & -1 & 0 & 2 & 0\\
+4 & 2 & 0 & -1 & -1 & 0 & 0\\
+5 & 0 & 0 & 0 & -1 & -1 & 2\\
+6 & 0 & 2 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}
+\]
+For $K$ delete row $2$ and column $x_5$. For $J$ delete row $1$ and column $x_2$.
+The reduced matrices are
+\[
+C_K''=\begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{6}\\
+\begin{block}{c(*{5}{c})}
+1 & -1 & 0 & 0 & 0 & -1\\
+3 & 0 & -1 & -1 & 2 & 0\\
+4 & 0 & 0 & -1 & -1 & 0\\
+5 & 0 & 0 & 2 & -1 & 0\\
+6 & 2 & 0 & 0 & 0 & -1\\
+\end{block}
+\end{blockarray},\qquad C_J''=\begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{5}{c})}
+2 & -1 & 2 & 0 & 0 & 0\\
+3 & 0 & -1 & 0 & 2 & 0\\
+4 & 2 & -1 & -1 & 0 & 0\\
+5 & 0 & 0 & -1 & -1 & 2\\
+6 & 0 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}
+\]
+
+\newpage
+\topic{(b) Column operations and cofactor expansion}
+Keep the original row numbers and write $C_j$ for the column labeled $x_j$.
+If a row has $-1$ in $C_j$ and $c$ in $C_k$, then $C_k\leftarrow C_k+c\,C_j$ clears $c$ without changing the determinant.
+Once only $-1$ remains, expand along that row. Each arrow includes both steps, so it preserves the absolute determinant.
+
+\textbf{$K$.} In row $1$, subtracting $C_1$ from $C_6$ changes its entry from $-1$ to $0$. The three operations are
+\[
+ \text{row 1}\quad C_6\leftarrow C_6-C_1,\qquad \text{row 4}\quad C_4\leftarrow C_4-C_3,\qquad \text{row 3}\quad C_4\leftarrow C_4+3C_2.
+\]
+\begingroup\small
+\[
+C_K''=\begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{6}\\
+\begin{block}{c(*{5}{c})}
+1 & -1 & 0 & 0 & 0 & -1\\
+3 & 0 & -1 & -1 & 2 & 0\\
+4 & 0 & 0 & -1 & -1 & 0\\
+5 & 0 & 0 & 2 & -1 & 0\\
+6 & 2 & 0 & 0 & 0 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 1}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{2} & x_{3} & x_{4} & x_{6}\\
+\begin{block}{c(*{4}{c})}
+3 & -1 & -1 & 2 & 0\\
+4 & 0 & -1 & -1 & 0\\
+5 & 0 & 2 & -1 & 0\\
+6 & 0 & 0 & 0 & -3\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 4}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{2} & x_{4} & x_{6}\\
+\begin{block}{c(*{3}{c})}
+3 & -1 & 3 & 0\\
+5 & 0 & -3 & 0\\
+6 & 0 & 0 & -3\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 3}}\ \begin{blockarray}{c*{2}{c}}
+ & x_{4} & x_{6}\\
+\begin{block}{c(*{2}{c})}
+5 & -3 & 0\\
+6 & 0 & -3\\
+\end{block}
+\end{blockarray}
+\]
+\endgroup
+\[
+ \det K=|\det C_K''|=|(-3)(-3)-0\cdot0|=9.
+\]
+
+\textbf{$J$.} Use the following operations in order.
+\[
+ \text{row 2}\quad C_3\leftarrow C_3+2C_1,\qquad \text{row 4}\quad C_3\leftarrow C_3+3C_4,\qquad \text{row 6}\quad C_6\leftarrow C_6-C_5.
+\]
+\begingroup\small
+\[
+C_J''=\begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{5}{c})}
+2 & -1 & 2 & 0 & 0 & 0\\
+3 & 0 & -1 & 0 & 2 & 0\\
+4 & 2 & -1 & -1 & 0 & 0\\
+5 & 0 & 0 & -1 & -1 & 2\\
+6 & 0 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 2}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{4}{c})}
+3 & -1 & 0 & 2 & 0\\
+4 & 3 & -1 & 0 & 0\\
+5 & 0 & -1 & -1 & 2\\
+6 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 4}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{3} & x_{5} & x_{6}\\
+\begin{block}{c(*{3}{c})}
+3 & -1 & 2 & 0\\
+5 & -3 & -1 & 2\\
+6 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 6}}\ \begin{blockarray}{c*{2}{c}}
+ & x_{3} & x_{6}\\
+\begin{block}{c(*{2}{c})}
+3 & -1 & -2\\
+5 & -3 & 3\\
+\end{block}
+\end{blockarray}
+\]
+\endgroup
+\[
+ \det J=|\det C_J''|=|(-1)\cdot3-(-2)(-3)|=|-9|=9.
+\]
+
+\needspace{8cm}
+\topic{(c) Row reduction modulo 3}
+Return to the two $5\times5$ matrices. Multiplying every row by $-1$ changes both $2$ and $-1$ to $1$ modulo $3$.
+Row reduction gives
+\[
+\setlength{\arraycolsep}{3pt}
+-C_K''\equiv\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{6}\\
+\begin{block}{c(*{5}{c})}
+1 & 1 & 0 & 0 & 0 & 1\\
+3 & 0 & 1 & 1 & 1 & 0\\
+4 & 0 & 0 & 1 & 1 & 0\\
+5 & 0 & 0 & 1 & 1 & 0\\
+6 & 1 & 0 & 0 & 0 & 1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row reduce}}\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{6}\\
+\begin{block}{c(*{5}{c})}
+ & 1 & 0 & 0 & 0 & 1\\
+ & 0 & 1 & 0 & 0 & 0\\
+ & 0 & 0 & 1 & 1 & 0\\
+ & 0 & 0 & 0 & 0 & 0\\
+ & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+-C_J''\equiv\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{5}{c})}
+2 & 1 & 1 & 0 & 0 & 0\\
+3 & 0 & 1 & 0 & 1 & 0\\
+4 & 1 & 1 & 1 & 0 & 0\\
+5 & 0 & 0 & 1 & 1 & 1\\
+6 & 0 & 0 & 0 & 1 & 1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row reduce}}\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{5}{c})}
+ & 1 & 0 & 0 & 0 & 1\\
+ & 0 & 1 & 0 & 0 & -1\\
+ & 0 & 0 & 1 & 0 & 0\\
+ & 0 & 0 & 0 & 1 & 1\\
+ & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+The first matrix has three pivots and the second has four.
+Thus the reduced nullities are $5-3=2$ and $5-4=1$. This nullity is a knot invariant (lecture PDF p.~54).
+\answer{$\det K=\det J=9$, but $\rank_3 K=2$ and $\rank_3 J=1$. Therefore $K\ne J$.}
+
+\newpage
+\sectmark{Homework 5 — R1}{h5}
+\problem{5}{Homework}{Let $D'$ be obtained from the knot diagram $D$ by an R1
+move. Compare their suitably chosen Alexander matrices and prove directly that
+the determinants of their reduced matrices agree up to multiplication by $\pm t^k$.
+
+\emph{Hint.} Carefully compare the new matrix you get with the old one after
+appropriate row and column operations.}
+\idea{新卷曲把旧弧分为 $u,v$。交点处有两个变量重合，合并系数后得到单位元乘 $v-u$。删去 $u$ 列，再沿新行展开。}
+
+\topic{The Alexander row rule}
+Work in $\Rlaur$, write $s=1-t$, and let $\eqd$ mean equality up to $\pm t^k$.
+The lecture rules (PDF pp.~60--63) give each arc at a crossing its coefficient in the row:
+
+\piece{.44}{\input{fig/rule.tex}}\hfill
+\piece{.5}{\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{c|ccc}
+ &\text{over}&\text{incoming under}&\text{outgoing under}\\\hline
+ \text{RH }(+)&s&-1&t\\
+ \text{LH }(-)&s&t&-1
+\end{array}
+\]}
+
+Add coefficients in a common column. The determinant of any one-row, one-column
+deletion represents $\Delta$. Normalize a nonzero answer by putting its lowest
+power at $0$ with positive coefficient. At $t=-1$ the matrix becomes $C$, so
+$\det K=|\Delta_K(-1)|$.
+
+\topic{Insert a curl}
+\input{fig/five.tex}
+The old arc $x$ splits into the incoming $u$ and the outgoing $v$ at the new
+underpass; the loop belongs to whichever of the two passes over. Under each curl is
+its new row. For instance, a positive crossing with $u$ over has row
+$(1-t)u-u+tv=t(v-u)$, while with $v$ over it is $(1-t)v-u+tv=v-u$. In every case
+the new equation is $\lambda(v-u)=0$ with a unit $\lambda\in\{t,1,-1,-t\}$, and
+\[
+ M_D=(B\ \ c),\qquad
+ M_{D'}=\begin{pmatrix}B&c_u&c_v\\0&-\lambda&\lambda\end{pmatrix},
+ \qquad c_u+c_v=c .
+\]
+Here each old occurrence of $x$ goes into exactly one of the split columns.
+Adding column $v$ to column $u$ restores $c$ and clears its new entry.
+For each old row $i$, subtract $(c_v)_i/\lambda$ times the last row.
+This is legal over $\Rlaur$ because $\lambda$ is a unit. Explicitly,
+\[
+ M_{D'}\ \longrightarrow\
+ \begin{pmatrix}B&c&c_v\\0&0&\lambda\end{pmatrix}
+ \ \longrightarrow\
+ \begin{pmatrix}M_D&0\\0&\lambda\end{pmatrix}.
+\]
+\topic{Compare the actual minors}
+To see the effect on a particular minor directly, delete an old row $r$ in both and delete column $x$ in $D$,
+$u$ in $D'$. With the new row and $v$ last, expansion gives
+\[
+ \det M_{D'}^{\widehat r,\widehat u}
+ =\det\begin{pmatrix}B_{\widehat r}&(c_v)_{\widehat r}\\0&\lambda\end{pmatrix}
+ =\lambda\det M_D^{\widehat r,\widehat x}.
+\]
+All four factors are units. Removal reverses the comparison. From a bare circle
+the first curl gives $[0]$, whose empty minor is $1=\Delta_U$.
+\answer{R1 preserves the reduced Alexander determinant up to $\pm t^k$.}
+
+\newpage
+\sectmark{Homework 6 — Different polynomials}{h6}
+\problem{6}{Homework}{%
+\piece{.43}{Show that $\det K=\det J$ but $\Delta_K(t)\ne\Delta_J(t)$.}\hfill
+\piece{.35}{\hfill\scan{6K}{.135}\hspace{.02\pagew}\scan{6J}{.165}}}
+\idea{按交点正负写 Alexander 矩阵，先归一化，再代 $t=-1$。一次取值相同并不能确定整个多项式。}
+
+$K=4_1$ is the figure-eight knot. The two strands of the star $J$ cross five times,
+all negatively. In the annulus around its central face this is the closure of
+$\sigma_1^{-5}$, the left-handed cinquefoil $5_1=T(2,-5)$. The superscripts on the crossing numbers give their signs.
+The arrows determine the incoming and outgoing under-arcs.
+\par
+\piece{.53}{\input{fig/six.tex}}\hfill
+\piece{.45}{\[
+\setlength{\arraycolsep}{4pt}
+K\quad \begin{array}{c|cccc}
+\text{crossing} & 1 & 2 & 3 & 4\\\hline
+\text{sign} & - & + & - & +\\
+\text{over} & x_{3} & x_{4} & x_{1} & x_{2}\\
+\text{in} & x_{4} & x_{1} & x_{2} & x_{3}\\
+\text{out} & x_{1} & x_{2} & x_{3} & x_{4}\\
+\end{array}
+\]
+\[
+\setlength{\arraycolsep}{4pt}
+J\quad \begin{array}{c|ccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5\\\hline
+\text{sign} & - & - & - & - & -\\
+\text{over} & x_{3} & x_{4} & x_{5} & x_{1} & x_{2}\\
+\text{in} & x_{5} & x_{1} & x_{2} & x_{3} & x_{4}\\
+\text{out} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5}\\
+\end{array}
+\]}
+\topic{Build the two Alexander matrices}
+Write $s=1-t$. By Problem 5 the coefficients in the order (over, in, out) are $(s,-1,t)$ for a positive crossing and $(s,t,-1)$ for a negative one.
+In $K$, crossing $1$ gives $s x_3+t x_4-x_1=0$, while crossing $2$ gives $s x_4-x_1+t x_2=0$.
+For $K$ delete row $4$ and column $x_4$. For $J$ delete row $5$ and column $x_5$.
+\begingroup
+\makeatletter\setlength{\BA@colsep}{3.8pt}\makeatother
+\[
+M_K=\begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{4}{c})}
+1 & -1 & 0 & s & t\\
+2 & -1 & t & 0 & s\\
+3 & s & t & -1 & 0\\
+4 & 0 & s & -1 & t\\
+\end{block}
+\end{blockarray},\quad M_J=\begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5}\\
+\begin{block}{c(*{5}{c})}
+1 & -1 & 0 & s & 0 & t\\
+2 & t & -1 & 0 & s & 0\\
+3 & 0 & t & -1 & 0 & s\\
+4 & s & 0 & t & -1 & 0\\
+5 & 0 & s & 0 & t & -1\\
+\end{block}
+\end{blockarray},\qquad M_K''=\begin{blockarray}{c*{3}{c}}
+ & x_{1} & x_{2} & x_{3}\\
+\begin{block}{c(*{3}{c})}
+1 & -1 & 0 & s\\
+2 & -1 & t & 0\\
+3 & s & t & -1\\
+\end{block}
+\end{blockarray},\quad M_J''=\begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{4}{c})}
+1 & -1 & 0 & s & 0\\
+2 & t & -1 & 0 & s\\
+3 & 0 & t & -1 & 0\\
+4 & s & 0 & t & -1\\
+\end{block}
+\end{blockarray}
+\]
+\endgroup
+\topic{Expand along the first row}
+Both nonzero entries have positive cofactor signs. For $K$ we get
+\[
+ \det M_K''=-\begin{vmatrix}t&0\\t&-1\end{vmatrix}
+ +s\begin{vmatrix}-1&t\\s&t\end{vmatrix}
+ =t+s(-t-st)=t(1-s-s^2).
+\]
+For $J$ the two minors are
+\[
+ \begin{vmatrix}-1&0&s\\t&-1&0\\0&t&-1\end{vmatrix}
+ =-1+st^2,\qquad
+ \begin{vmatrix}t&-1&s\\0&t&0\\s&0&-1\end{vmatrix}
+ =t(-t-s^2).
+\]
+Thus $\det M_J''=-(-1+st^2)+st(-t-s^2)=1-2st^2-s^3t$. Substitute $s=1-t$ in both determinants.
+\[
+\begin{aligned}
+\det M_K''&=t\big[1-(1-t)-(1-t)^2\big]=-t(t^2-3t+1),\\
+\det M_J''&=1-2(1-t)t^2-(1-t)^3t=t^4-t^3+t^2-t+1.
+\end{aligned}
+\]
+Discard the unit $-t$ for $K$. Both normalized polynomials have constant
+coefficient $1$. At $-1$ their values are $1+3+1$ and $1+1+1+1+1$.
+
+\answer{$\Delta_K=t^2-3t+1$ and $\Delta_J=t^4-t^3+t^2-t+1$ have different
+degrees after normalization. Both evaluate to $5$ at $-1$. Since
+$\det=|\Delta(-1)|$ (lecture PDF p.~63), both determinants are $5$.}
+
+
+\newpage
+\sectmark{Additional 1 — Twist knots}{a1}
+\problem{A1}{Additional}{%
+\piece{.48}{Calculate $\det(T_n)$ for the twist knot $T_n$, for
+any $n\in\mathbb N$. Conclude that for each prime $p\in\mathbb Z^+$, there
+exists a knot that is $p$-colorable.}\hfill
+\piece{.25}{\hfill\scan{A1}{.21}}}
+\idea{按扭转区从左到右的顺序编号。每次用一个 $-1$ 主元做列变换并展开，最后只需算一个 $2\times2$ 行列式。再代 $t=-1$ 核对讲义公式。}
+
+\input{fig/twist.tex}
+\topic{The coloring matrix}
+Number the twists $1,\ldots,n$ from left to right and the upper and lower clasp crossings $n+1,n+2$.
+Arc $x_1$ passes over the upper clasp, $x_{i+1}$ over twist $i$, and $x_{n+2}$ over the lower clasp.
+Read the two under-arcs in either order. The coloring rows are
+\[
+ \begin{array}{c|ccc|l}
+ \text{crossing}&\text{over}&\text{under}&\text{under}&\text{row}\\\hline
+ i\ (1\le i\le n)&x_{i+1}&x_i&x_{i+2}&-x_i+2x_{i+1}-x_{i+2}\\
+ n+1&x_1&x_{n+1}&x_{n+2}&2x_1-x_{n+1}-x_{n+2}\\
+ n+2&x_{n+2}&x_1&x_2&2x_{n+2}-x_1-x_2
+ \end{array}
+\]
+For the diagram on the left, $n=4$. The full matrix is
+\[
+\setlength{\arraycolsep}{3pt}
+C=\begin{blockarray}{c*{6}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{6}{c})}
+1 & -1 & 2 & -1 & 0 & 0 & 0\\
+2 & 0 & -1 & 2 & -1 & 0 & 0\\
+3 & 0 & 0 & -1 & 2 & -1 & 0\\
+4 & 0 & 0 & 0 & -1 & 2 & -1\\
+5 & 2 & 0 & 0 & 0 & -1 & -1\\
+6 & -1 & -1 & 0 & 0 & 0 & 2\\
+\end{block}
+\end{blockarray}
+\]
+Delete row $6$ and column $x_1$. In each of the first three rows, clear the entry in $C_2$ and expand at the remaining $-1$.
+\[
+ \text{row 1}\quad C_2\leftarrow C_2+2C_3,\qquad \text{row 2}\quad C_2\leftarrow C_2+3C_4,\qquad \text{row 3}\quad C_2\leftarrow C_2+4C_5.
+\]
+\begingroup\small
+\[
+C''=\begin{blockarray}{c*{5}{c}}
+ & x_{2} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{5}{c})}
+1 & 2 & -1 & 0 & 0 & 0\\
+2 & -1 & 2 & -1 & 0 & 0\\
+3 & 0 & -1 & 2 & -1 & 0\\
+4 & 0 & 0 & -1 & 2 & -1\\
+5 & 0 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 1}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{2} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{4}{c})}
+2 & 3 & -1 & 0 & 0\\
+3 & -2 & 2 & -1 & 0\\
+4 & 0 & -1 & 2 & -1\\
+5 & 0 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 2}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{2} & x_{5} & x_{6}\\
+\begin{block}{c(*{3}{c})}
+3 & 4 & -1 & 0\\
+4 & -3 & 2 & -1\\
+5 & 0 & -1 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 3}}\ \begin{blockarray}{c*{2}{c}}
+ & x_{2} & x_{6}\\
+\begin{block}{c(*{2}{c})}
+4 & 5 & -1\\
+5 & -4 & -1\\
+\end{block}
+\end{blockarray}
+\]
+\endgroup
+The last determinant is $5(-1)-(-1)(-4)=-9$, so $\det T_4=9$.
+
+\topic{The same steps for any $n$}
+For $n\ge1$ delete row $n+2$ and column $x_1$. For $i=1,\ldots,n-1$ use
+$C_2\leftarrow C_2+(i+1)C_{i+2}$ and expand along row $i$.
+Column $C_2$ starts with $2,-1$. At step $i$ its first two entries are $i+1,-i$.
+Column $C_{i+2}$ starts with $-1,2,-1$. The operation clears the first entry of $C_2$.
+The next two become $-i+2(i+1)=i+2$ and $-(i+1)$.
+Expansion therefore repeats the pattern, ending with
+\[
+ \det T_n=\Biggl|\det\begin{blockarray}{c*{2}{c}}
+ &x_2&x_{n+2}\\
+ \begin{block}{c(*{2}{c})}
+ n&n+1&-1\\
+ n+1&-n&-1\\
+ \end{block}
+ \end{blockarray}\Biggr|
+ =|-(n+1)-n|=2n+1.
+\]
+For $n=1$ this is already the reduced matrix. For $n=0$ it is $[-1]$, giving determinant $1$.
+
+\newpage
+\topic{Cross-check with the lecture formula}
+The lecture formula (PDF p.~20, also \texttt{02\_MATH481.md}, \S11) together with
+$\det K=|\Delta_K(-1)|$ (p.~63) gives the same value.
+\[
+\begin{array}{c|c|c}
+ &\Delta_{T_n}(t)\ \text{up to a unit}&\text{value of this representative at }-1\\\hline
+ n=2m+1 &(m+1)t^2-(2m+1)t+(m+1)&  2(m+1)+2m+1=4m+3\\
+ n=2m   &mt^2-(2m+1)t+m&2m+2m+1=4m+1
+\end{array}
+\]
+Both give $2n+1$. If $0\in\mathbb N$, the representative for $T_0$ is $-t$,
+a unit, in agreement with the unknot. For $n=1,2$ this gives a trefoil and
+the figure-eight, with determinants $3,5$.
+
+For an odd prime $p$, let $n=(p-1)/2$. Then the determinant is $p$, so the
+reduced coloring matrix is singular modulo $p$. By the coloring criterion
+(lecture PDF p.~54) a nonconstant labeling exists. In fact $x_j\equiv j-1\pmod p$ satisfies the twist rows because $2i=(i-1)+(i+1)$.
+At the clasp the two differences are $\pm(2n+1)\equiv0$.
+The colors include $0$ and $1$. The right picture shows $p=7$, with $2\cdot0\equiv3+4$ and $2\cdot4\equiv0+1\pmod7$.
+\answer{$\det(T_n)=2n+1$ and $T_{(p-1)/2}$ works for every odd prime $p$.
+The course restricts $p$ to odd primes (pp.~46, 58). If the statement includes
+$2$ literally, that case is false by Problem 2(a).}
+
+\needspace{4cm}
+\sectmark{Additional 2 — Number of colorings}{a2}
+\problem{A2}{Additional}{Show that if $\rank_p(K)=n\in\mathbb N$, then the
+number of $p$-colorings of $K$ is $p(p^n-1)$.}
+\idea{先把一条指定弧的颜色平移到 $0$，在约化矩阵的核里去掉零向量，最后恢复 $p$ 种整体平移。}
+
+Deleting column $b$ fixes $x_b=0$. Any one row is redundant (lecture PDF
+pp.~52--54). Orient the knot and checkerboard-color the regions by the
+parity of their winding numbers. Sign each edge $\pm1$ by the color on its
+left. Signs flip at each crossing and the two incoming edges have opposite signs.
+
+Weight each row by its incoming under-edge sign. On an arc from a crossing
+of weight $a$ to one of weight $c$, the edge sign starts at $-a$ and ends at
+$c$. Each overpass of weight $b'$ adds $2b'$ to this sign. Hence the weighted
+column sum is $-a+\sum 2b'-c=0$. All row weights are units.
+
+Thus the reduced kernel gives all labelings with $x_b=0$. Its $p^n-1$ nonzero
+vectors give precisely the nonconstant ones with that base value. Every
+nonconstant labeling has a unique decomposition
+\[
+ x=(x-x_b\mathbf1)+x_b\mathbf1 .
+\]
+The first term is one of these based labelings. The second has $p$ choices,
+all allowed since $2-1-1=0$. This includes $n=0$ for the unknot.
+\answer{There are $p(p^n-1)=p^{n+1}-p$ colorings, excluding the $p$ constant assignments.}
+
+\newpage
+\sectmark{Additional 3 — R2}{a3}
+\problem{A3}{Additional}{Show that $\Delta_K(t)$ is invariant (up to
+multiplication by a monomial $\pm t^k$) under the R2-move.}
+\idea{同一条弧两次上穿，交点异号。沿下穿弧先作变换再作逆变换，两端变量相等。}
+
+\input{fig/athree.tex}
+Insert an empty bigon by pushing the strand $z$ over the other strand twice. Along
+the under-strand its pieces are $u,v,w$, with $v$ between the crossings. The two
+signs are opposite (reversing $z$ swaps them). By Problem 5 the
+row with incoming $u$ and outgoing $v$ can be divided by a unit to read
+\[
+ v-qu-(1-q)z=0,\qquad
+ q=\begin{cases}t^{-1}&\text{positive crossing},\\ t&\text{negative crossing}.\end{cases}
+\]
+Indeed the positive row is $(1-t)z-u+tv$ and the negative row is
+$(1-t)z+tu-v$. The next crossing has parameter $q^{-1}$, regardless of
+the orientation of the over-strand.
+
+In columns $u,v,w,z$, perform one row addition on the scaled equations.
+\[
+ \begin{pmatrix}-q&1&0&q-1\\0&-q^{-1}&1&q^{-1}-1\end{pmatrix}
+ \xrightarrow{\ R_2\leftarrow R_2+q^{-1}R_1\ }
+ \begin{pmatrix}-q&1&0&q-1\\-1&0&1&0\end{pmatrix}.
+\]
+If $z$ also labels $u$ or $w$ outside the disk, add those columns' coefficients
+in the original row expressions. The second equation is still $w-u=0$.
+
+\topic{The reduced determinant}
+For a diagram with an old underpass, delete the same old row on both sides.
+Delete the column of the original under-arc before the move and column $u$
+after it. In the new minor the second new row now has just a $1$ in column $w$.
+Expand there. The middle arc $v$ meets no old crossing, so its column now has
+just a $1$ in the first new row. Expand there as well. The remaining old rows
+have lost all occurrences of $u,w$, exactly the occurrences of the deleted old
+arc. This is the old minor. The expansions contribute only signs and the row scalings contribute units.
+
+For a bare circle, $w=u=z$. Keeping only the first new row and column $v$
+gives $t$ or $-1$, a unit. Removal reverses the argument.
+\answer{$\Delta_{D'}(t)\eqd\Delta_D(t)$ for both orientations of an R2 move.}
+
+\needspace{7cm}
+\sectmark{Additional 4 — Orientation reversal}{a4}
+\problem{A4}{Additional}{Show that calculating the Alexander polynomial
+for an oriented diagram $\vec D$ of $\vec K$ and then calculating it for the
+reversely oriented diagram $\vec D^{\,r}$ of $\vec K^{\,r}$, one obtains two
+polynomials that are related by substituting $t^{-1}$ for $t$ (up to
+multiplication by some $\pm t^m$).}
+\idea{把列固定在原来的几何弧上。全部反向后交点符号不变，入弧和出弧互换。逐行比较即可。}
+
+\input{fig/reverse.tex}
+Keep the same rows and the same geometric arcs. Reversing both strands preserves the
+crossing sign, and in the picture only the two under-coefficients change places. Listing
+the coefficients in the order (over, old incoming, old outgoing), the reversed row is
+\[
+\begin{aligned}
+ \mathrm{RH}\quad (1-t,t,-1)&=-t(1-t^{-1},-1,t^{-1}),\\
+ \mathrm{LH}\quad (1-t,-1,t)&=-t(1-t^{-1},t^{-1},-1).
+\end{aligned}
+\]
+Thus $M_{D^r}(t)=-t M_D(t^{-1})$, also when entries in a common column are
+added. Delete corresponding rows and columns. For $N\ge1$ crossings the
+determinant picks up the factor $(-t)^{N-1}$. For a circle both polynomials
+are $1$.
+\answer{$\Delta_{D^r}(t)\eqd\Delta_D(t^{-1})$. This argument needs no symmetry theorem.}
+
+
+\newpage
+\sectmark{Additional 5 — Connected sum}{a5}
+\problem{A5}{Additional}{For any two knots $K$ and $J$ show that
+$\Delta_{K\#J}(t)=\Delta_K(t)\cdot\Delta_J(t)$.}
+\idea{在 $K$ 的下穿后、$J$ 的下穿前紧挨着剪开。接好后有一条新弧中途不经过任何交点，沿它所在的列展开，便得到两个约化矩阵。}
+
+If a summand is an unknot, use $U\#J=J$ and $\Delta_U=1$.
+Otherwise orient both diagrams. Number the two chosen crossings $1$ in $K$ and $2$ in $J$.
+Cut $x_1$ just after underpass $1$ and $x_2$ just before underpass $2$.
+On the sphere both cuts can be moved to the outside face. Join the ends without new crossings.
+The picture uses $K=3_1$ and $J=4_1$.
+\input{fig/joined-numbered.tex}
+In the sum, the short red arc $x_1$ runs from crossing $1$ to crossing $2$. The other joined arc is $x_2$.
+The red arc passes over nothing. Delete row $1$ and column $x_2$.
+Column $x_1$ has just one surviving entry, the incoming under-coefficient $\lambda=-1$ or $t$ in row $2$.
+Expanding there removes row $2$ and column $x_1$. Each remaining row involves only internal arcs of $K$ or only internal arcs of $J$. This gives
+\[
+ \det M_{K\#J}^{\widehat 1,\widehat{x_2}}
+ =\pm\lambda\det\begin{pmatrix}
+ M_K^{\widehat 1,\widehat{x_1}}&0\\0&M_J^{\widehat 2,\widehat{x_2}}
+ \end{pmatrix}
+ \eqd \Delta_K(t)\Delta_J(t).
+\]
+The product of normalized polynomials has lowest exponent $0$ and positive
+constant coefficient, so the unit disappears upon normalization.
+\answer{$\Delta_{K\#J}(t)=\Delta_K(t)\Delta_J(t)$ in the lecture normalization.}
+
+\needspace{10cm}
+\sectmark{Additional 6 — Equal Alexander polynomials}{a6}
+\problem{A6}{Additional}{%
+\piece{.38}{For the knots $K$ and $J$ below show that
+$\Delta_K(t)=\Delta_J(t)$, but $\rank_3(K)\ne\rank_3(J)$, so $K\ne J$.}\hfill
+\piece{.35}{\hfill\scan{A6K}{.155}\hspace{.015\pagew}\scan{A6J}{.16}}}
+\idea{从图读出每个 crossing 的符号和三条弧。用列变换和按行展开算 Alexander 多项式。代入 $t=-1$ 后，对约化 coloring 矩阵模 $3$ 做行化简。}
+
+\input{fig/asix.tex}
+These are $8_{18}$ and $9_{24}$, respectively (lecture PDF pp.~57, 64). In a diagram with $n$ crossings, the numbers $1,\ldots,n$ carry the crossing signs as superscripts.
+Following the arrow, the last arc leads into crossing $1$. Arc $x_i$ leaves crossing $i$ at the underpass.
+
+\newpage
+\topic{Method}
+\begin{enumerate}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+\item \textbf{Write the matrix.} Crossing $i$ gives row $i$ of the Alexander matrix $M$, and arc $x_j$ gives column $j$. With $s=1-t$, the lecture rule (PDF pp.~60--63) is
+\[
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{c|ccc}
+ &\text{over arc}&\text{incoming under arc}&\text{outgoing under arc}\\\hline
+ \text{RH }(+)&s&-1&t\\
+ \text{LH }(-)&s&t&-1
+\end{array}
+\]
+\item \textbf{Compute $\Delta$.} Delete any one row and one column to get $M''$. Then $\Delta\doteq\det M''$, where $\doteq$ means equal up to $\pm t^k$.
+\item \textbf{Compute $\rank_3$.} At $t=-1$ every row becomes the coloring equation $2x_{\mathrm{over}}-x_{\mathrm{in}}-x_{\mathrm{out}}=0$. So $M''(-1)$ is a reduced coloring matrix, and $\rank_3$ is its nullity modulo $3$.
+\end{enumerate}
+The determinants use only two ordinary moves. Write $C_j$ for the column of $x_j$.
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+\item A column operation $C_k\leftarrow C_k+c\,C_j$ does not change the determinant.
+\item If a row has a single nonzero entry $-1$, expand along that row. The determinant changes only by a sign, and the matrix loses that row and that column.
+\end{itemize}
+Each arrow combines the two moves. Clear the other entries in the indicated row using its $-1$ pivot.
+Then expand along that row. Keep all original row and column labels.
+
+\topic{The Alexander matrix of $K$}
+Read the sign and the three arcs of each crossing from the diagram.
+\[\renewcommand{\arraystretch}{1.1}\begin{array}{c|cccccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\hline
+\text{sign} & + & - & + & - & + & - & + & -\\
+\text{over} & x_{6} & x_{7} & x_{8} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5}\\
+\text{in} & x_{8} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\text{out} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8}\\
+\end{array}\]
+Filling in the rule gives
+\[
+\setlength{\arraycolsep}{3pt}
+M_K=\ \begin{blockarray}{c*{8}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8}\\
+\begin{block}{c(*{8}{c})}
+1 & t & 0 & 0 & 0 & 0 & s & 0 & -1\\
+2 & t & -1 & 0 & 0 & 0 & 0 & s & 0\\
+3 & 0 & -1 & t & 0 & 0 & 0 & 0 & s\\
+4 & s & 0 & t & -1 & 0 & 0 & 0 & 0\\
+5 & 0 & s & 0 & -1 & t & 0 & 0 & 0\\
+6 & 0 & 0 & s & 0 & t & -1 & 0 & 0\\
+7 & 0 & 0 & 0 & s & 0 & -1 & t & 0\\
+8 & 0 & 0 & 0 & 0 & s & 0 & t & -1\\
+\end{block}
+\end{blockarray}
+\]
+
+\newpage
+\topic{Computing $\det M_K''$}
+Delete row $1$ and column $x_1$. For the negative crossings $2,4,6,8$, the $-1$ pivots lie in $C_2,C_4,C_6,C_8$, respectively. Apply the following column operations.
+\[
+\begin{array}{ll}
+\text{row 2}\quad C_7\leftarrow C_7+s\,C_2 & \text{row 4}\quad C_3\leftarrow C_3+t\,C_4\\
+\text{row 6}\quad C_3\leftarrow C_3+s\,C_6,\ C_5\leftarrow C_5+t\,C_6 & \text{row 8}\quad C_5\leftarrow C_5+s\,C_8,\ C_7\leftarrow C_7+t\,C_8.
+\end{array}
+\]
+For example, the first operation clears the $s$ in row $2$, column $x_7$. Expanding removes row $2$ and column $x_2$. (We use $st-s=-s^2$ since $s+t=1$.)
+\[
+\setlength{\arraycolsep}{3pt}
+M_K''=\ \begin{blockarray}{c*{7}{c}}
+ & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8}\\
+\begin{block}{c(*{7}{c})}
+2 & -1 & 0 & 0 & 0 & 0 & s & 0\\
+3 & -1 & t & 0 & 0 & 0 & 0 & s\\
+4 & 0 & t & -1 & 0 & 0 & 0 & 0\\
+5 & s & 0 & -1 & t & 0 & 0 & 0\\
+6 & 0 & s & 0 & t & -1 & 0 & 0\\
+7 & 0 & 0 & s & 0 & -1 & t & 0\\
+8 & 0 & 0 & 0 & s & 0 & t & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 2}}\ \begin{blockarray}{c*{6}{c}}
+ & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8}\\
+\begin{block}{c(*{6}{c})}
+3 & t & 0 & 0 & 0 & -s & s\\
+4 & t & -1 & 0 & 0 & 0 & 0\\
+5 & 0 & -1 & t & 0 & s^{2} & 0\\
+6 & s & 0 & t & -1 & 0 & 0\\
+7 & 0 & s & 0 & -1 & t & 0\\
+8 & 0 & 0 & s & 0 & t & -1\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{row 4}}\ \begin{blockarray}{c*{5}{c}}
+ & x_{3} & x_{5} & x_{6} & x_{7} & x_{8}\\
+\begin{block}{c(*{5}{c})}
+3 & t & 0 & 0 & -s & s\\
+5 & -t & t & 0 & s^{2} & 0\\
+6 & s & t & -1 & 0 & 0\\
+7 & st & 0 & -1 & t & 0\\
+8 & 0 & s & 0 & t & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 6}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{3} & x_{5} & x_{7} & x_{8}\\
+\begin{block}{c(*{4}{c})}
+3 & t & 0 & -s & s\\
+5 & -t & t & s^{2} & 0\\
+7 & -s^{2} & -t & t & 0\\
+8 & 0 & s & t & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 8}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{3} & x_{5} & x_{7}\\
+\begin{block}{c(*{3}{c})}
+3 & t & s^{2} & -s^{2}\\
+5 & -t & t & s^{2}\\
+7 & -s^{2} & -t & t\\
+\end{block}
+\end{blockarray}
+\]
+Expand the last $3\times3$ determinant along its first row.
+\[
+\begin{aligned}
+ \det&=t\,(t^2+s^2t)-s^2\,(-t^2+s^4)-s^2\,(t^2+s^2t)\\
+ &=t^3+s^2t^2-s^4t-s^6=(t+s^2)(t^2-s^4)=(s^2+t)^2\,(t-s^2).
+\end{aligned}
+\]
+So $\det M_K''=\pm(s^2+t)^2(t-s^2)$.
+
+\topic{The Alexander matrix of $J$}
+\[\renewcommand{\arraystretch}{1.1}\begin{array}{c|ccccccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\\hline
+\text{sign} & + & + & - & + & - & + & - & - & -\\
+\text{over} & x_{3} & x_{4} & x_{6} & x_{1} & x_{8} & x_{7} & x_{2} & x_{9} & x_{5}\\
+\text{in} & x_{9} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8}\\
+\text{out} & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9}\\
+\end{array}\]
+\[
+\setlength{\arraycolsep}{3pt}
+M_J=\ \begin{blockarray}{c*{9}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9}\\
+\begin{block}{c(*{9}{c})}
+1 & t & 0 & s & 0 & 0 & 0 & 0 & 0 & -1\\
+2 & -1 & t & 0 & s & 0 & 0 & 0 & 0 & 0\\
+3 & 0 & t & -1 & 0 & 0 & s & 0 & 0 & 0\\
+4 & s & 0 & -1 & t & 0 & 0 & 0 & 0 & 0\\
+5 & 0 & 0 & 0 & t & -1 & 0 & 0 & s & 0\\
+6 & 0 & 0 & 0 & 0 & -1 & t & s & 0 & 0\\
+7 & 0 & s & 0 & 0 & 0 & t & -1 & 0 & 0\\
+8 & 0 & 0 & 0 & 0 & 0 & 0 & t & -1 & s\\
+9 & 0 & 0 & 0 & 0 & s & 0 & 0 & t & -1\\
+\end{block}
+\end{blockarray}
+\]
+
+\newpage
+\topic{Computing $\det M_J''$}
+Delete row $8$ and column $x_2$. Expand along rows $2,3,5,7,1$ in that order. Use the indicated column operations before each expansion.
+\[
+\begin{array}{ll}
+\text{row 2}\quad C_4\leftarrow C_4+s\,C_1 & \text{row 3}\quad C_6\leftarrow C_6+s\,C_3\\
+\text{row 5}\quad C_4\leftarrow C_4+t\,C_5,\ C_8\leftarrow C_8+s\,C_5 & \text{row 7}\quad C_6\leftarrow C_6+t\,C_7\\
+\text{row 1}\quad C_4\leftarrow C_4+st\,C_9,\ C_6\leftarrow C_6+s^2C_9. &
+\end{array}
+\]
+Each arrow again includes the expansion along the indicated row.
+\[
+\setlength{\arraycolsep}{3pt}
+M_J''=\ \begin{blockarray}{c*{8}{c}}
+ & x_{1} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9}\\
+\begin{block}{c(*{8}{c})}
+1 & t & s & 0 & 0 & 0 & 0 & 0 & -1\\
+2 & -1 & 0 & s & 0 & 0 & 0 & 0 & 0\\
+3 & 0 & -1 & 0 & 0 & s & 0 & 0 & 0\\
+4 & s & -1 & t & 0 & 0 & 0 & 0 & 0\\
+5 & 0 & 0 & t & -1 & 0 & 0 & s & 0\\
+6 & 0 & 0 & 0 & -1 & t & s & 0 & 0\\
+7 & 0 & 0 & 0 & 0 & t & -1 & 0 & 0\\
+9 & 0 & 0 & 0 & s & 0 & 0 & t & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 2}}\ \begin{blockarray}{c*{7}{c}}
+ & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9}\\
+\begin{block}{c(*{7}{c})}
+1 & s & st & 0 & 0 & 0 & 0 & -1\\
+3 & -1 & 0 & 0 & s & 0 & 0 & 0\\
+4 & -1 & s^{2}+t & 0 & 0 & 0 & 0 & 0\\
+5 & 0 & t & -1 & 0 & 0 & s & 0\\
+6 & 0 & 0 & -1 & t & s & 0 & 0\\
+7 & 0 & 0 & 0 & t & -1 & 0 & 0\\
+9 & 0 & 0 & s & 0 & 0 & t & -1\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{row 3}}\ \begin{blockarray}{c*{6}{c}}
+ & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9}\\
+\begin{block}{c(*{6}{c})}
+1 & st & 0 & s^{2} & 0 & 0 & -1\\
+4 & s^{2}+t & 0 & -s & 0 & 0 & 0\\
+5 & t & -1 & 0 & 0 & s & 0\\
+6 & 0 & -1 & t & s & 0 & 0\\
+7 & 0 & 0 & t & -1 & 0 & 0\\
+9 & 0 & s & 0 & 0 & t & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 5}}\ \begin{blockarray}{c*{5}{c}}
+ & x_{4} & x_{6} & x_{7} & x_{8} & x_{9}\\
+\begin{block}{c(*{5}{c})}
+1 & st & s^{2} & 0 & 0 & -1\\
+4 & s^{2}+t & -s & 0 & 0 & 0\\
+6 & -t & t & s & -s & 0\\
+7 & 0 & t & -1 & 0 & 0\\
+9 & st & 0 & 0 & s^{2}+t & -1\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{row 7}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{4} & x_{6} & x_{8} & x_{9}\\
+\begin{block}{c(*{4}{c})}
+1 & st & s^{2} & 0 & -1\\
+4 & s^{2}+t & -s & 0 & 0\\
+6 & -t & t(s+1) & -s & 0\\
+9 & st & 0 & s^{2}+t & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 1}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{4} & x_{6} & x_{8}\\
+\begin{block}{c(*{3}{c})}
+4 & s^{2}+t & -s & 0\\
+6 & -t & t(s+1) & -s\\
+9 & 0 & -s^{2} & s^{2}+t\\
+\end{block}
+\end{blockarray}
+\]
+Expand the last $3\times3$ determinant along its first row. Use $s^3+st=s(s^2+t)$.
+\[
+\begin{aligned}
+ \det&=(s^2+t)\big[t(s+1)(s^2+t)-s^3\big]+s\big[-t(s^2+t)\big]\\
+ &=(s^2+t)\big[t(s+1)(s^2+t)-s(s^2+t)\big]\\
+ &=(s^2+t)^2\,(ts+t-s)=(s^2+t)^2\,(t-s^2)\qquad(ts-s=-s^2).
+\end{aligned}
+\]
+So $\det M_J''=\pm(s^2+t)^2(t-s^2)$, the same as for $K$.
+
+\topic{The Alexander polynomials agree}
+Put $s=1-t$. Then $s^2+t=t^2-t+1$ and $t-s^2=-(t^2-3t+1)$, so
+\[
+ \Delta_K\doteq\Delta_J\doteq(t^2-t+1)^2(t^2-3t+1)=1-5t+10t^2-13t^3+10t^4-5t^5+t^6 .
+\]
+(In particular $\det K=\det J=|\Delta(-1)|=3^2\cdot5=45$.)
+
+\newpage
+\topic{The $3$-ranks differ}
+Return to the original minors. At $t=-1$ we get $s=2\equiv-1\pmod 3$. Every nonzero entry of $M''(-1)$ is $-1$ modulo $3$. Multiply by $-1$, which does not change the nullity. The surviving over, in and out entries are now $1$. The full coloring equation is $x_{\mathrm{over}}+x_{\mathrm{in}}+x_{\mathrm{out}}\equiv0$. Row reduction modulo $3$ gives
+\[
+\setlength{\arraycolsep}{3pt}
+-M_K''(-1)\equiv\ \begin{blockarray}{c*{7}{c}}
+ & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8}\\
+\begin{block}{c(*{7}{c})}
+2 & 1 & 0 & 0 & 0 & 0 & 1 & 0\\
+3 & 1 & 1 & 0 & 0 & 0 & 0 & 1\\
+4 & 0 & 1 & 1 & 0 & 0 & 0 & 0\\
+5 & 1 & 0 & 1 & 1 & 0 & 0 & 0\\
+6 & 0 & 1 & 0 & 1 & 1 & 0 & 0\\
+7 & 0 & 0 & 1 & 0 & 1 & 1 & 0\\
+8 & 0 & 0 & 0 & 1 & 0 & 1 & 1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row reduce}}\ \begin{blockarray}{c*{7}{c}}
+ & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8}\\
+\begin{block}{c(*{7}{c})}
+ & 1 & 0 & 0 & 0 & 0 & 1 & 0\\
+ & 0 & 1 & 0 & 0 & 0 & -1 & 1\\
+ & 0 & 0 & 1 & 0 & 0 & 1 & -1\\
+ & 0 & 0 & 0 & 1 & 0 & 1 & 1\\
+ & 0 & 0 & 0 & 0 & 1 & 0 & 1\\
+ & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+ & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+There are $5$ pivots, so the nullity is $7-5=2$ and $\rank_3K=2$.
+\[
+\setlength{\arraycolsep}{3pt}
+-M_J''(-1)\equiv\ \begin{blockarray}{c*{8}{c}}
+ & x_{1} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9}\\
+\begin{block}{c(*{8}{c})}
+1 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 1\\
+2 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0\\
+3 & 0 & 1 & 0 & 0 & 1 & 0 & 0 & 0\\
+4 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 0\\
+5 & 0 & 0 & 1 & 1 & 0 & 0 & 1 & 0\\
+6 & 0 & 0 & 0 & 1 & 1 & 1 & 0 & 0\\
+7 & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 0\\
+9 & 0 & 0 & 0 & 1 & 0 & 0 & 1 & 1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row reduce}}\ \begin{blockarray}{c*{8}{c}}
+ & x_{1} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9}\\
+\begin{block}{c(*{8}{c})}
+ & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1\\
+ & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0\\
+ & 0 & 0 & 1 & 0 & 0 & 0 & 0 & -1\\
+ & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0\\
+ & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0\\
+ & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0\\
+ & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1\\
+ & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+There are $7$ pivots, so the nullity is $8-7=1$ and $\rank_3J=1$.
+
+\answer{$\Delta_K=\Delta_J=(t^2-t+1)^2(t^2-3t+1)$, but $\rank_3K=2\ne1=\rank_3J$. Hence $K\ne J$.}
+
+\sectmark{Checks}{checks}
+\label{checks}
+\begingroup\small
+\textbf{Checks.} The labelled curves follow the scans. The script \texttt{fig/gen/build.py} uses \texttt{knotdraw} to regenerate the diagrams.
+It checks the crossing data and matrices against the geometry. It also checks the colors in 1(b) and A1, the R1 and R2 rows, the coefficients in Problem 5 and A4, and the single surviving entry of column $x_1$ in A5.
+Each arrow in 1(a) is one facial Reidemeister move. The panels have $10,12,12,12,10,10,9,7,5,3,1,0$ crossings.
+Each has the Jones polynomial and knot Floer data of the unknot.
+
+In each word, $i$ means an underpass at crossing $i$ and $\overline{i}$ an overpass.
+The bar $\mid$ separates components. Signs are listed in crossing order.
+The words agree with the independent reading in \texttt{checks/diagrams.py} after renumbering.
+Knot types come from SnapPy \texttt{identify} or the construction.
+\[
+\setlength{\arraycolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{lrrrlll}
+\toprule
+ \text{figure}&N&\det&\rank_3&\text{type}&\text{word}&\text{signs}\\\midrule
+\text{1(a)}&10&1&0&\text{unknot}&1\,\overline{3}\,2\,\overline{6}\,3\,\overline{9}\,4\,\overline{7}\,5\,\overline{8}\,\overline{10}\,\overline{2}\,6\,\overline{1}\,7\,\overline{5}\,8\,\overline{4}\,9\,10&\texttt{-++--+---+}\\
+\text{1(b)}&12&0&3&\texttt{L12n1181}&\overline{12}\,\overline{7}\,1\,2\,\overline{8}\,\overline{11}\,3\,4\mid \overline{4}\,5\,6\,\overline{1}\,7\,\overline{6}\,\overline{9}\,8\,\overline{2}\,9\,10\,\overline{3}\,11\,\overline{10}\,\overline{5}\,12&\texttt{-+-+-+-+-+-+}\\
+\text{4}\ K&6&9&2&3_1\#3_1^m&1\,\overline{6}\,2\,3\,\overline{5}\,4\,\overline{3}\,5\,\overline{4}\,\overline{1}\,6\,\overline{2}&\texttt{++---+}\\
+\text{4}\ J&6&9&1&6_1&1\,\overline{4}\,2\,\overline{6}\,3\,\overline{2}\,4\,\overline{1}\,5\,\overline{3}\,6\,\overline{5}&\texttt{--+--+}\\
+\text{6}\ K&4&5&0&4_1&1\,\overline{3}\,2\,\overline{4}\,3\,\overline{1}\,4\,\overline{2}&\texttt{-+-+}\\
+\text{6}\ J&5&5&0&5_1\ \text{(left-handed)}&1\,\overline{4}\,2\,\overline{5}\,3\,\overline{1}\,4\,\overline{2}\,5\,\overline{3}&\texttt{-----}\\
+\text{A6}\ K&8&45&2&8_{18}&1\,\overline{4}\,2\,\overline{5}\,3\,\overline{6}\,4\,\overline{7}\,5\,\overline{8}\,6\,\overline{1}\,7\,\overline{2}\,8\,\overline{3}&\texttt{+-+-+-+-}\\
+\text{A6}\ J&9&45&1&9_{24}&1\,\overline{4}\,2\,\overline{7}\,3\,\overline{1}\,4\,\overline{2}\,5\,\overline{9}\,6\,\overline{3}\,7\,\overline{6}\,8\,\overline{5}\,9\,\overline{8}&\texttt{++-+-+---}\\\bottomrule
+\end{array}
+\]
+The $T_n$ drawings for $1\le n\le6$ are the same planar diagrams as the PD family of
+\texttt{checks/diagrams.py} ($n=2,3,4,5$ give $4_1,5_2,6_1,7_2$), and their arcs
+give exactly the rows used in A1. For 1(b) the mixed crossings have total sign $0$
+($\lk=0$). The strand that moves in 1(a) is the one passing under $9,10,1$.
+\par\smallskip
+\refnote{Lecture PDF page numbers refer to \emph{481 F26 lecture notes (weeks 1--5)}.
+\texttt{checks/review\_check.py} is an independent review of all calculations.}
+\endgroup
+\end{document}

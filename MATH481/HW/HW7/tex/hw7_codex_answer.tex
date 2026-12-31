@@ -1,0 +1,789 @@
+\input{preamble.tex}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 — Homework 7 Solutions},bookmarksopen=true}
+\raggedbottom
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\U}{\bigcirc}
+\newcommand{\step}[1]{\par\smallskip{\bfseries\color{ideac}#1}\enspace}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize #1\par}}
+\newcommand{\entry}[2]{\pdfbookmark[0]{#2}{p#1}}
+\newcommand{\figrow}[1]{\par\noindent\makebox[\linewidth][c]{#1}\par}
+\hwtitle{7}
+\entry{1}{1. The figure-eight knot}
+\problem{1}{Homework}{
+\begin{minipage}[c]{.73\linewidth}
+Calculate $X_K(A)$ of the knot $K$ shown in two ways.\\[3pt]
+\textbf{a.} Using the 3 axioms for the Kauffman bracket and the writhe correction.\\
+\textbf{b.} Using the skein relation for crossing change.
+\end{minipage}\hfill
+\raisebox{-.5\height}{\input{fig/eight.tex}}}
+\idea{从树的中央出发，按 crossing $1,2,3,4$ 的顺序消解。第二种算法只需在 crossing $1$ 处换穿或定向消解。}
+\step{a. Bracket.}
+The signs are $-,-,+,+$, so $w=0$. Use $\br{\U}=1$, $\br{\U\sqcup D}=\delta\br D$ with $\delta=-A^2-A^{-2}$, and
+$\br{\text{crossing}}=A\br{A\text{-smoothing}}+A^{-1}\br{B\text{-smoothing}}$.
+At the root, go left for $A$ or right for $B$. At every later fork go up for $A$ or down for $B$. The red strand marks the next crossing, and red at a leaf marks its last smoothing.
+\figrow{\input{fig/states.tex}}
+With $b$ choices of type $B$ and $s$ circles the leaf contributes $A^{4-2b}\delta^{s-1}$. Only one of the six two-$B$ states has three circles. Adding the leaves and using $(A^2+A^{-2})\delta=-\delta^2$ gives
+\[
+\begin{aligned}
+ X_K&=(-A^3)^{-w}\br D=(A^4+1+A^{-4})\delta^2+4(A^2+A^{-2})\delta+5\\
+    &=(A^4-3+A^{-4})(A^4+2+A^{-4})+5=A^8-A^4+1-A^{-4}+A^{-8}.
+\end{aligned}
+\]
+\newpage
+\step{1(b). Skein calculation.}
+Read each triple from the middle, following the arrows outwards. The relation is
+$A^4X_+-A^{-4}X_-=(A^{-2}-A^2)X_0$.
+\figrow{\input{fig/change.tex}}
+The left branch ends in two curls on one strand. The right branch gives the positive Hopf link.
+\figrow{\input{fig/curls.tex}}
+Now use the same relation at crossing $3$ in $H_+$. The switched branch gives the two-component unlink and the smoothed branch gives the unknot.
+\figrow{\input{fig/hopf.tex}}
+\[
+\begin{aligned}
+ X_{H_+}&=A^{-4}\big[A^{-4}\delta+(A^{-2}-A^2)\big]=-A^{-2}-A^{-10},\\
+ X_K&=A^4\big[A^4X_+-(A^{-2}-A^2)X_0\big]
+ =A^8-A^4(A^{-2}-A^2)X_{H_+}=A^8-A^4+1-A^{-4}+A^{-8}.
+\end{aligned}
+\]
+\answer{Both methods give $X_K(A)=A^8-A^4+1-A^{-4}+A^{-8}$.}
+
+\par
+\entry{2}{2. Exponents modulo four}
+\problem{2}{Homework}{Show that for any $n$-link $L$, any exponent $m$ of $A$ in the polynomial $X_L(A)$ satisfies $m\equiv 2n+2\pmod 4$. In particular, for a knot $K$, all exponents are divisible by $4$.}
+\idea{先用定向消解算出一组状态的次数模 $4$。改一个消解，权重次数与圈数产生的次数各改变 $\pm2$，总余数不变。}
+Give $L$ an orientation. Let $p,q$ count positive and negative crossings, $w=p-q$ and $c=p+q$. A state with $b$ choices of type $B$ and $s$ circles contributes
+\[
+ (-1)^{-w}A^{-3w+c-2b}\delta^{s-1}.
+\]
+Here $\delta^{s-1}=(-1)^{s-1}(A^2+A^{-2})^{s-1}$ has exponents $2(s-1)-4j$, $0\le j\le s-1$. So all exponents of this term are congruent to
+$-3w+c-2b+2(s-1)\pmod 4$. Changing one choice splits a circle or merges two circles. Indeed, the four ends outside the smoothing disk are paired without intersections, so one local pairing makes two circles there and the other makes one. Both $b$ and $s$ change by one in absolute value. The residue therefore stays fixed. Single changes connect all states.
+
+In the oriented state the positive crossings use $A$ and the negative ones $B$. Thus $c-2b=w$. Each oriented smoothing cuts and rejoins two directed strands, merging two components or splitting one. The final circle count $s_0$ satisfies $s_0\equiv n+c\pmod 2$. Since $c\equiv w\pmod2$,
+\[
+ -3w+w+2(s_0-1)=2(s_0-w-1)\equiv 2(n-1)\equiv 2n+2\pmod4.
+\]
+Cancellation in the sum can only remove powers.
+\answer{Every exponent is $2n+2\bmod 4$. For a knot, $m\equiv0\pmod4$.}
+
+\newpage
+\entry{3}{3. Twist knots and amphichirality}
+\problem{3}{Homework}{
+Calculate the Jones polynomial $V_K(t)$ for any $n$-twist knot $T_n$. For which $n\in\mathbb N=\{0,1,2,3,\ldots\}$ is $T_n$ amphichiral?
+}
+\idea{扭转区两股反向，交叉全负。换最右一处可消掉两处，定向消解则留下 Hopf 链。最后比较最高次和最低次。}
+\step{Signs and reduction.}
+In the course diagram (weeks 1--5, p.~20) the upper-left to lower-right strand passes over at every twist. The strands run in opposite directions. An odd number of twists interchanges the right ends, reversing the right clasp strand. Thus the two clasp signs are both $+$ for even $n$ and both $-$ for odd $n$, with writhe $2-n$ or $-2-n$ respectively.
+
+For $n\ge2$, follow the two branches from crossing $6$, the last twist. The picture uses $n=4$.
+\figrow{\input{fig/twist.tex}}
+On the smoothed branch each R1 moves the cap one place left. After $n-1$ such moves only the clasp remains, giving $H_+$ for even $n$ and $H_-$ for odd $n$.
+\figrow{\input{fig/caps.tex}}
+For the mirror, switching all crossings exchanges the two smoothing weights and negates $w$, so $X_{\bar L}(A)=X_L(A^{-1})$ and $V_{\bar L}(t)=V_L(t^{-1})$. In particular Problem 1 gives
+\[
+ V_{H_+}=-t^{1/2}-t^{5/2},\qquad V_{H_-}=-t^{-1/2}-t^{-5/2}.
+\]
+Write $J_n=V_{T_n}(t)$. The substitution $A=t^{-1/4}$ gives $t^{-1}V_+-tV_-=(t^{1/2}-t^{-1/2})V_0$. Here $V_-=J_n$. Solving gives $J_n=t^{-2}J_{n-2}+C$, where $C=-t^{-1}(t^{1/2}-t^{-1/2})V_0$ is
+\[
+ C_e=t^2-t+1-t^{-1}\quad(n\text{ even}),\qquad
+ C_o=t^{-1}-t^{-2}+t^{-3}-t^{-4}\quad(n\text{ odd}).
+\]
+\step{Base cases.}
+The two clasp curls of $T_0$ give $J_0=1$.
+\figrow{\input{fig/zero.tex}}
+For $T_1$ start at (2). Smoothing gives $H_-$ and switching gives the unknot. Thus the left-handed trefoil has $J_1=t^{-2}+C_o=t^{-1}+t^{-3}-t^{-4}$.
+\figrow{\input{fig/base.tex}}
+\newpage\step{3 continued. Testing the mirror.}
+Iterating the recurrence gives the formulas in the answer below. If $T_n$ is amphichiral then $V(t)=V_{\bar T_n}(t)=V(t^{-1})$, so the top and bottom degrees of $V$ must be opposite. In the odd case all powers are negative, so $V(t^{-1})$ has only positive powers and cannot equal $V(t)\neq0$. In the even case $k\ge1$ the top power is $2$, from $C_e$. The bottom power is $-2k$, from $t^{-2k}$, since $C_eS_k$ only reaches degree $1-2k$. These are opposite only for $k=1$. Only $n=0,2$ remain.
+
+The unknot is amphichiral. For $T_2$, keep the crossing numbers fixed and slide the red exterior arc around the back of the projection sphere. Straighten the picture with crossing $3$ at the bottom.
+\figrow{\input{fig/mirror.tex}}
+The two twist crossings have become the clasp, and conversely. The last picture has every overpass of the first reversed, so this gives the mirror of $T_2=4_1$.
+\answer{Put $S_k=\sum_{j=0}^{k-1}t^{-2j}$, with $S_0=0$. For $k\ge0$,
+\[
+ J_{2k}=t^{-2k}+C_eS_k,\qquad
+ J_{2k+1}=t^{-2k}(t^{-1}+t^{-3}-t^{-4})+C_oS_k.
+\]
+Exactly $T_0$ (the unknot) and $T_2$ (the figure-eight knot) are amphichiral; $T_n$ is chiral for $n=1$ and all $n\ge3$.}
+
+\entry{4}{4. Jones polynomial of a connected sum}
+\problem{4}{Homework}{Show that for any two knots $K_1,K_2$ and their connected sum $K=K_1\#K_2$,
+\[V_K(t)=V_{K_1}(t)\cdot V_{K_2}(t).\]}
+\idea{接和处没有新交叉。两边状态各有一个圈经过切口，粘接后这两个圈合成一个，恰好抵消去圈公式中的偏移。}
+Cut a crossing-free exterior arc in each of two disjoint diagrams and join the ends compatibly by two parallel arcs. States of the sum are pairs of states. If the weights are $A^{e_i}$ and the circle counts $s_i$, exactly the two circles through the cuts merge. The term becomes
+\[
+ A^{e_1+e_2}\delta^{s_1+s_2-2}=(A^{e_1}\delta^{s_1-1})(A^{e_2}\delta^{s_2-1}).
+\]
+Summing independently factors the bracket. No crossing is created, so writhes add and the factors $(-A^3)^{-w}$ multiply. Now put $A=t^{-1/4}$.
+\answer{$V_{K_1\# K_2}(t)=V_{K_1}(t)V_{K_2}(t)$.}
+
+\par
+\newpage\entry{5}{5. A half-turn of a tangle}
+\problem{5}{Homework}{
+\textbf{a.} Suppose a knot diagram $D$ contains a subdiagram $R$ which has exactly 4 strings emerging from it. Let $D'$ be the new diagram obtained by rotating $R$ by $\pi$ as shown. Show that $\br D=\br{D'}$.
+
+\textbf{b.} Let $K$ and $K'$ be two knots with diagrams $D$ and $D'$ related to each other by the above (mutation) operation. Show that $X_K(A)=X_{K'}(A)$.
+}
+\idea{只消解圆盘内的交叉。去掉闭圈后，四个端点只可能有两种平面配对，半转后都不变。再固定外部方向，检查内部是否需要两股一起反向。}
+
+\figrow{\input{fig/mutation.tex}}
+\step{a. Keep the exterior fixed.}
+The curl makes the half-turn visible. The argument works for any $R$. After smoothing inside $R$, the state consists of closed circles and two disjoint arcs. Their endpoints cannot alternate, leaving just these two pairings.
+\figrow{\input{fig/pairings.tex}}
+For each pairing sum the weights $A^{a-b}\delta^\ell$, where $a,b$ count the two local smoothing choices and $\ell$ counts closed circles wholly inside $R$. There is no $-1$ in the exponent of $\delta$ here. The two arcs will still make at least one circle upon closing with any exterior state. Write the result as $h(A)H+v(A)V$.
+
+The half-turn $\rho=(13)(24)$ matches each state with its rotated state, preserving its choices and $\ell$. A rotation of the plane keeps the $A$ and $B$ regions of every crossing. It fixes both pairings individually, even when it exchanges the two arcs. Thus the same two coefficients occur after rotation. Gluing on the fixed exterior and evaluating linearly proves $\br D=\br{D'}$.
+
+The course also allows a half-turn about the horizontal or vertical axis in the page. Then the projection is reflected and every crossing is switched. Each of these exchanges the $A$ and $B$ regions, so together they keep every choice. The boundary permutation is $(14)(23)$ or $(12)(34)$, which again fixes $H$ and $V$. The same argument applies.
+
+\step{b. Match the arrows before counting signs.}
+Orient $D$ and keep the exterior orientation for $D'$. Let $I$ be the set of the two boundary points directed into $R$. For $\rho=(13)(24)$, opposite inputs give $\rho(I)=I$, so keep the arrows. Adjacent inputs give $\rho(I)=I^c$, so reverse both arcs. The other two half-turns also send $I$ to $I$ or $I^c$. A planar rotation preserves crossing signs. A half-turn about an axis in the page reflects the projection and switches every crossing, and the two sign changes cancel. Reversing both tangents at a crossing also preserves its sign, including at a self-crossing. The outside signs are unchanged, so $w(D')=w(D)$. Apply the normalization to part a.
+\answer{$\br{D'}=\br D$ and $X_{K'}(A)=(-A^3)^{-w(D')}\br{D'}=X_K(A)$.}
+\src{Problems 1--5 use weeks 10--13, PDF pp.~1--10, especially the skein relation on p.~7 and mutation on p.~8.}
+
+\par
+\newpage
+\entry{6}{6. Alexander skein axioms}
+\problem{6}{Homework}{Using the axioms prove the following facts about $\Delta_K(t)$.\\
+\textbf{a.} If $K$ is a knot, $\Delta_K(1)=1$. \qquad
+\textbf{b.} $\Delta_L(t)=0$ for any splittable link $L$.}
+\idea{取 $t^{1/2}=1$ 后换穿不改值。先用卷曲推出分离平凡圈的情形，再用下降图归纳。}
+With $s=t^{1/2}$ and $z=s^{-1}-s$, the course axioms (weeks 10--13, pp.~12--13) fix the representative
+\[
+ \Delta_U=1,\qquad \Delta_+-\Delta_-=z\Delta_0\qquad\text{in }\mathbb Z[s,s^{-1}].
+\]
+
+\step{a. Crossing changes.}
+At $s=1$, $z=0$, so switching preserves $\Delta(1)$. Traverse from a basepoint, switching every crossing first met underneath. The resulting descending knot bounds a disk. Lay the traversed arc at strictly decreasing heights and close it by a vertical return at the basepoint, using short connectors in a crossing-free neighborhood. Horizontal segments joining the descending arc to the return sweep out an embedded disk, since distinct levels are disjoint. Thus $\Delta_K(1)=\Delta_U(1)=1$.
+
+\step{b. Split links.}
+Put a curl on any nonempty link $J$. The box stands for the rest of $J$.
+\figrow{\input{fig/infty.tex}}
+ Either crossing choice gives $J$ by RI, and the oriented smoothing gives $J\sqcup U$. Hence $0=z\Delta_{J\sqcup U}$ and $\Delta_{J\sqcup U}=0$ since the Laurent ring has no zero divisors.
+
+Draw $J\sqcup M$ in disjoint disks, both parts nonempty. Keep $J$ fixed and work at one crossing of $M$ as shown.
+\figrow{\input{fig/split.tex}}
+Order and base the components of $M$. Call a crossing bad if first met underneath. Induct lexicographically on (crossings of $M$, bad crossings). With none bad, place earlier components above later ones. Each is descending, so $M$ is an unlink and the curl argument applies. Switching a bad crossing lowers the second count. Smoothing lowers the first and leaves both parts nonempty, with fresh basepoints if needed. Both smaller values vanish, so the skein relation proves the claim.
+\answer{$\Delta_K(1)=1$ for knots, and $\Delta_L(t)=0$ for every split link.}
+
+\entry{a1}{A1. Jones evaluations}
+\problem{A1}{Additional}{\textbf{a.} Show that $V_K(1)=1$ for any knot $K$.\\
+\textbf{b.} Prove that $|V_K(-1)|=\det(K)$ for any knot $K$.}
+\idea{取 $t^{1/2}=i$，两种多项式的绞关系和初值相同。再将 Alexander 矩阵代入 $-1$。}
+Write $s=t^{1/2}$. Putting $A=t^{-1/4}$ in the skein relation of Problem 1 gives the Jones relation $t^{-1}V_+-tV_-=(s-s^{-1})V_0$, with $V_U=1$ and $V_{U^r}=(-s-s^{-1})^{r-1}$ for the $r$-component unlink.
+
+\textbf{a.} At $s=1$ the Jones relation gives $V_+(1)=V_-(1)$. Descend as in 6a to get $V_K(1)=V_U(1)=1$.
+
+\textbf{b.} At $s=i$ (so $t=-1$) the Jones relation reads $-V_++V_-=2iV_0$, that is $V_+-V_-=-2iV_0$. The Alexander relation reads $\Delta_+-\Delta_-=(-i-i)\Delta_0=-2i\Delta_0$. So both evaluations satisfy $F_+-F_-=-2iF_0$. Both equal $1$ on $U$. Both vanish on unlinks with $r\ge2$ components: the Alexander value by 6b, and the Jones value because $-(s+s^{-1})=-(i-i)=0$. Apply the induction of 6b to their difference on the entire diagram. It vanishes on descending diagrams and hence everywhere. So $V_L(-1)=\Delta_L(-1)$ for every link, and in particular for every knot.
+
+The skein $\Delta_K$ agrees with the matrix Alexander polynomial up to a unit $\pm t^j$ (weeks 10--13, p.~12), and $|\pm(-1)^j|=1$. At $t=-1$ each Alexander row becomes $(2,-1,-1)$ in over/under/under order, for either crossing sign. So deleting the same row and column gives a minor of the associated coloring matrix, whose absolute determinant is $\det(K)$ (weeks 1--5, pp.~54 and 63).
+\answer{$V_K(1)=1$ and $|V_K(-1)|=|\Delta_K(-1)|=\det(K)$.}
+
+\par
+\newpage
+\entry{a2}{A2. Alexander polynomial and mutation}
+\problem{A2}{Additional}{Prove that mutant knots have the same Alexander polynomial (i.e.\ knots related by the mutation as explained in \#5 above).}
+\idea{Alexander 公理允许换穿和定向消解。固定外部，把内部化为分层的两条简单弧。端点交错时还会剩一个交叉，必须检查半转是否保留上下关系。}
+
+\step{Fix the boundary orientations.}
+Place the tangle in a ball with its four endpoints on the equator, numbered as in Problem 5. Fix the oriented exterior $E$. For an oriented interior $T$, let $T^\rho$ be its half-turn with all interior orientations reversed if necessary, exactly as in Problem 5. The decision to reverse depends only on the input set. We will allow closed components inside $T$ as well, since smoothing can create them. Define
+\[
+ F(T)=\Delta(E\cup T)-\Delta(E\cup T^\rho).
+\]
+Here $\cup$ means glue at corresponding endpoints. It suffices to show that $F$ vanishes for every such tangle.
+
+\step{The relation survives the half-turn.}
+An interior crossing keeps its sign under the rotation and under simultaneous reversal of both local arrows. Oriented smoothing commutes with these operations. Since the input set stays fixed in an interior skein triple, we use the same reversal decision in all three diagrams. Subtracting the two skein relations gives
+\[
+ F(T_+)-F(T_-)=z F(T_0),\qquad z=t^{-1/2}-t^{1/2}.
+\]
+We can therefore use the induction in Problem 6, provided we check the descending cases with endpoints held fixed.
+
+\step{Descending tangles.}
+Order the two arcs and then the closed components, putting a basepoint on each closed component. Traverse each arc from its input. If every crossing is first seen from above, the pieces can be placed in disjoint height slabs in order, with short collars to their prescribed endpoints. Realize each arc at strictly decreasing heights away from the collars. This realizes all specified overpasses. At fixed heights we can now straighten its projection to a chord by moving each point horizontally in the disk. Different heights prevent self-intersections, and collars can be confined to tiny disjoint boundary neighborhoods. Each closed component, placed below the arcs, is a descending unknot separated from the rest. If any occurs, both closures are split, so $F=0$ by Problem 6.
+
+It remains to compare the two straightened arcs. The half-turn is an ambient rotation of the ball, so we can compare the simple tangle directly with its rotated copy. There are three underlying pairings.
+\figrow{\input{fig/chords.tex}}
+In the first two cases heights no longer matter. In the last case the same diameter goes over after rotation. Each arc's direction is determined by its endpoints and the fixed inputs, so the two oriented tangles agree up to isotopy relative to the boundary. Thus $F=0$ in every descending case.
+
+\step{Induction.}
+For a bad interior crossing the switched tangle has one fewer bad crossing and the smoothed tangle has fewer crossings. Choose new traversal data for the latter as needed. The displayed relation expresses $F(T)$ in terms of these two smaller values, finishing the induction.
+\answer{For the mutation of Problem 5, $\Delta_{K'}(t)=\Delta_K(t)$ in the skein convention, hence also up to units in the matrix convention.}
+
+\par
+\newpage\entry{a3}{A3. Alexander polynomial from the axioms}
+\problem{A3}{Additional}{Using the axioms prove the following facts about $\Delta_K(t)$.\\
+\textbf{a.} $\Delta_K(-1)$ is odd for $K$ a knot.\\
+\textbf{b.} $\Delta_K(t)=\Delta_K(t^{-1})$ for $K$ a knot.\\
+\textbf{c.} $\Delta_{K_1\#K_2}(t)=\Delta_{K_1}(t)\Delta_{K_2}(t)$ for all knots $K_1,K_2$.}
+\idea{每消解一次，分支数的奇偶性改变一次，也多乘一次 $z$。结只出现 $z$ 的偶次幂。证明乘法时在接和处做标记，递归只动第一边。}
+\step{A parity consequence of the axioms.}
+Set $s=t^{1/2}$ and $z=s^{-1}-s$. Use the descending procedure of Problem 6 to expand $\Delta_L$ by writing the value at a bad crossing as the switched value plus or minus $z$ times the smoothed value. Each branch terminates by the same induction on crossings and bad crossings. The leaves are unlinks. Only the one-component leaves contribute, each with initial value $1$.
+
+Switching keeps the number of components fixed. Oriented smoothing either cuts a component into two or splices two into one. Thus on a surviving branch starting with $r$ components, the number $j$ of smoothings satisfies $j\equiv r-1\pmod2$. Its contribution is $\pm z^j$. In particular for a knot there is an integer polynomial $P_K$ such that
+\[
+ \Delta_K(t)=P_K(z^2)=P_K(t^{-1}-2+t),\qquad P_K(0)=\Delta_K(1)=1.
+\]
+\step{a. Oddness.}
+At $t=-1$ the argument of $P_K$ is $-4$. Consequently $\Delta_K(-1)=P_K(-4)\equiv P_K(0)=1\pmod4$, which gives the required oddness.
+
+\step{b. Symmetry.}
+The expression $t^{-1}-2+t$ is unchanged by $t\mapsto t^{-1}$. This proves the exact equality for the representative fixed by the axioms.
+
+\step{c. Connected sum.}
+Fix $K_2$ and put a mark on a short arc of $K_1$ where the sum is to be formed. For any oriented link diagram $D$ carrying this mark, let $D^*$ be obtained by tying $K_2$ locally into the marked arc. Consider
+\[
+ G(D)=\Delta_{D^*}-\Delta_D\Delta_{K_2}.
+\]
+Away from the mark the insertion commutes with switching and smoothing, so $G_+-G_-=zG_0$ with the mark carried along. It always remains on one component, even when a smoothing splits that component.
+
+On a descending unlink with one component, inserting $K_2$ gives $U\# K_2=K_2$, so $G=0$. For more components the other circles remain split from the marked component, and both terms vanish by Problem 6. Indeed the small insertion ball can be carried along as the unlink is straightened. The descending induction now gives $G(D)=0$ for all marked diagrams. Take $D$ to be $K_1$.
+\answer{In the skein convention, $\Delta_K(-1)$ is odd, $\Delta_K(t)=\Delta_K(t^{-1})$, and $\Delta_{K_1\#K_2}=\Delta_{K_1}\Delta_{K_2}$.}
+
+\step{Matrix convention for A4--A6.}
+Start at the arc $x_1$ and follow the arrow. The index goes up by one at each underpass, so the arcs are $x_1,x_2,\ldots,x_n$ in this order. Crossing $i$ gives row $i$ of the Alexander matrix $M$, and arc $x_j$ gives column $j$. With $q=1-t$ the lecture rule is
+\[
+ \renewcommand{\arraystretch}{1.15}
+ \begin{array}{c|ccc}
+ &\text{over arc}&\text{incoming under arc}&\text{outgoing under arc}\\\hline
+ \text{RH }(+)&q&-1&t\\
+ \text{LH }(-)&q&t&-1
+ \end{array}
+\]
+Delete one row and one column of $M$ to get $M''$. Then $\Delta\doteq\det M''$, where $\doteq$ means equal up to a unit $\pm t^j$. Write $C_j$ for the column of $x_j$. The determinant uses only two moves.
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+\item A column operation $C_k\leftarrow C_k+c\,C_j$ does not change the determinant.
+\item If a row (or a column) has a single nonzero entry $-1$, expand along it. The determinant changes only by a sign, and the matrix loses that row and that column.
+\end{itemize}
+So each step picks a row with a $-1$ in some $C_j$, clears the rest of the row with multiples of $C_j$, and expands along the row. At the end we center the powers and choose the sign giving value $1$ at $t=1$ to recover the skein representative.
+\src{Weeks 1--5, PDF pp.~51, 54, 60--63. The early ordinary polynomial instead has lowest exponent zero and positive constant coefficient.}
+
+\par
+\newpage
+\entry{a4}{A4. Signature zero and chirality}
+\problem{A4}{Additional}{Show that the following knot has $\sigma=0$ but it is chiral.
+\figrow{\input{fig/stevedore.tex}}}
+\idea{把下方四个扭转转到上方，就能用第 3 题的公式。定向消解得到五个圈，故 Seifert 矩阵只有两行。}
+\figrow{\input{fig/turn.tex}}
+Two quarter-turns and a stretch give $6_1=T_4$, with the two positive clasp crossings $1,2$ and the four negative twists $3,4,5,6$.
+\step{Alexander polynomial.}
+The crossings are numbered $1,\ldots,6$ and the arcs $x_1,\ldots,x_6$ as in the picture. Orient the knot by the arrow on $x_6$. The two strands of the twist region run in opposite directions, so $3,4,5,6$ are negative. Reading the arcs off the picture:
+\[\renewcommand{\arraystretch}{1.1}\begin{array}{c|cccccc}
+\text{crossing} & 1&2&3&4&5&6\\\hline
+\text{sign} & +&+&-&-&-&-\\
+\text{over} & x_6&x_3&x_1&x_5&x_2&x_4\\
+\text{in} & x_3&x_6&x_5&x_1&x_4&x_2\\
+\text{out} & x_4&x_1&x_6&x_2&x_5&x_3
+\end{array}\]
+\[
+\setlength{\arraycolsep}{3pt}
+M=\ \begin{blockarray}{c*{6}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{6}{c})}
+1 & 0 & 0 & -1 & t & 0 & q\\
+2 & t & 0 & q & 0 & 0 & -1\\
+3 & q & 0 & 0 & 0 & t & -1\\
+4 & t & -1 & 0 & 0 & q & 0\\
+5 & 0 & q & 0 & t & -1 & 0\\
+6 & 0 & t & -1 & q & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+Delete row $1$ and column $x_4$. The column operations are
+\[
+\begin{array}{l}
+\text{row 2: }C_1\leftarrow C_1+t\,C_6,\ C_3\leftarrow C_3+q\,C_6;\qquad
+\text{row 5: }C_2\leftarrow C_2+q\,C_5;\qquad
+\text{row 6: }C_2\leftarrow C_2+t\,C_3.
+\end{array}
+\]
+and the matrices are
+\[
+\setlength{\arraycolsep}{3pt}
+M''=\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{5} & x_{6}\\
+\begin{block}{c(*{5}{c})}
+2 & t & 0 & q & 0 & -1\\
+3 & q & 0 & 0 & t & -1\\
+4 & t & -1 & 0 & q & 0\\
+5 & 0 & q & 0 & -1 & 0\\
+6 & 0 & t & -1 & 0 & 0\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 2}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{5}\\
+\begin{block}{c(*{4}{c})}
+3 & q-t & 0 & -q & t\\
+4 & t & -1 & 0 & q\\
+5 & 0 & q & 0 & -1\\
+6 & 0 & t & -1 & 0\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{row 5}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{1} & x_{2} & x_{3}\\
+\begin{block}{c(*{3}{c})}
+3 & q-t & qt & -q\\
+4 & t & q^{2}-1 & 0\\
+6 & 0 & t & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 6}}\ \begin{blockarray}{c*{2}{c}}
+ & x_{1} & x_{2}\\
+\begin{block}{c(*{2}{c})}
+3 & q-t & 0\\
+4 & t & q^{2}-1\\
+\end{block}
+\end{blockarray}
+\]
+The last matrix is triangular, so
+\[
+ \det M''=\pm(q-t)(q^2-1),\qquad q-t=1-2t,\qquad q^2-1=(q-1)(q+1)=-t(2-t).
+\]
+So $\det M''=\pm t(1-2t)(2-t)=\pm t(-2t^2+5t-2)$. Centering gives $\Delta_K=5-2(t+t^{-1})$, and $\det(K)=|\Delta_K(-1)|=9$.
+
+\step{Signature.}
+Use the $A$ smoothing at the clasp and $B$ at the four twists. The small upper disk lies at a different height from the large disk surrounding it.
+\figrow{\input{fig/surface.tex}}
+Five disks and six bands give $1-2g=5-6=-1$, so $g=1$ and the Seifert matrix $S$ is $2\times2$. Let $f(t)=\det(S-tS^T)$. It has degree at most $2$, and $f\doteq\Delta_K$, so $f=\pm(-2t^2+5t-2)$. Since $S-S^T$ is a skew-symmetric $2\times2$ matrix, $f(1)=\det(S-S^T)=(S_{12}-S_{21})^2\ge0$. The polynomial $-2t^2+5t-2$ has value $1$ at $t=1$, so the sign is $+$. Hence
+\[
+ \det(S+S^T)=f(-1)=-2-5-2=-9<0 .
+\]
+A symmetric real $2\times2$ matrix with negative determinant has one positive and one negative eigenvalue, so $\sigma(K)=0$.
+
+\step{Chirality.}
+From Problem 3 with $k=2$,
+\[
+ V_K=t^{-4}+(t^2-t+1-t^{-1})(1+t^{-2})
+     =t^2-t+2-2t^{-1}+t^{-2}-t^{-3}+t^{-4}.
+\]
+The extreme powers $2,-4$ exclude equality with $V_K(t^{-1})$, the polynomial of the mirror.
+\answer{The knot is $6_1=T_4$ in the pictured convention. It is chiral and $\sigma(K)=0$.}
+
+\par
+\newpage
+\entry{a5}{A5. The Conway knot}
+\problem{A5}{Additional}{Show that the Conway knot has the same Alexander polynomial as the unknot but different Jones polynomial.
+\figrow{\input{fig/conway.tex}}}
+\idea{先按弧标号列 Alexander 矩阵，用 $-1$ 主元做列变换并展开。算 Jones 时沿虚线切开，分别统计两侧的端点配对，再粘回。}
+The crossings are numbered $1,\ldots,11$ and the arcs $x_1,\ldots,x_{11}$ as in the left picture. Crossings $1$ through $5$ are positive and $6$ through $11$ negative, so $w=-1$.
+\step{Alexander matrix.}
+Read the sign and the three arcs of each crossing off the left picture:
+\[\renewcommand{\arraystretch}{1.1}\begin{array}{c|ccccccccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11\\\hline
+\text{sign} & + & + & + & + & + & - & - & - & - & - & -\\
+\text{over} & x_{7} & x_{1} & x_{1} & x_{4} & x_{2} & x_{5} & x_{8} & x_{6} & x_{3} & x_{10} & x_{5}\\
+\text{in} & x_{11} & x_{6} & x_{3} & x_{1} & x_{10} & x_{7} & x_{5} & x_{8} & x_{9} & x_{4} & x_{2}\\
+\text{out} & x_{1} & x_{7} & x_{4} & x_{2} & x_{11} & x_{8} & x_{6} & x_{9} & x_{10} & x_{5} & x_{3}\\
+\end{array}\]
+Filling in the rule of the matrix convention gives
+\[
+\setlength{\arraycolsep}{3pt}
+M=\ \begin{blockarray}{c*{11}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9} & x_{10} & x_{11}\\
+\begin{block}{c(*{11}{c})}
+1 & t & 0 & 0 & 0 & 0 & 0 & q & 0 & 0 & 0 & -1\\
+2 & q & 0 & 0 & 0 & 0 & -1 & t & 0 & 0 & 0 & 0\\
+3 & q & 0 & -1 & t & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+4 & -1 & t & 0 & q & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+5 & 0 & q & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & t\\
+6 & 0 & 0 & 0 & 0 & q & 0 & t & -1 & 0 & 0 & 0\\
+7 & 0 & 0 & 0 & 0 & t & -1 & 0 & q & 0 & 0 & 0\\
+8 & 0 & 0 & 0 & 0 & 0 & q & 0 & t & -1 & 0 & 0\\
+9 & 0 & 0 & q & 0 & 0 & 0 & 0 & 0 & t & -1 & 0\\
+10 & 0 & 0 & 0 & t & -1 & 0 & 0 & 0 & 0 & q & 0\\
+11 & 0 & t & -1 & 0 & q & 0 & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+\step{The determinant.}
+Delete row $9$ and column $x_4$. Then use rows $1,2,3,4,6,8,10$ in turn; their $-1$ is in $C_{11}$, $C_6$, $C_3$, $C_1$, $C_8$, $C_9$, $C_5$. The column operations are
+\[
+\begin{array}{ll}
+\text{row 1: }C_1\leftarrow C_1+t\,C_{11},\ C_7\leftarrow C_7+q\,C_{11}; & \text{row 2: }C_1\leftarrow C_1+q\,C_6,\ C_7\leftarrow C_7+t\,C_6;\\
+\text{row 3: }C_1\leftarrow C_1+q\,C_3; & \text{row 4: }C_2\leftarrow C_2+t\,C_1;\\
+\text{row 6: }C_5\leftarrow C_5+q\,C_8,\ C_7\leftarrow C_7+t\,C_8; & \text{row 8: none ($C_9$ has only this $-1$; expand along $C_9$);}\\
+\text{row 10: }C_{10}\leftarrow C_{10}+q\,C_5. &
+\end{array}
+\]
+The matrices are, in order,
+\[
+\csname BA@colsep\endcsname=4.5pt
+M''=\ \begin{blockarray}{c*{10}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9} & x_{10} & x_{11}\\
+\begin{block}{c(*{10}{c})}
+1 & t & 0 & 0 & 0 & 0 & q & 0 & 0 & 0 & -1\\
+2 & q & 0 & 0 & 0 & -1 & t & 0 & 0 & 0 & 0\\
+3 & q & 0 & -1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+4 & -1 & t & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+5 & 0 & q & 0 & 0 & 0 & 0 & 0 & 0 & -1 & t\\
+6 & 0 & 0 & 0 & q & 0 & t & -1 & 0 & 0 & 0\\
+7 & 0 & 0 & 0 & t & -1 & 0 & q & 0 & 0 & 0\\
+8 & 0 & 0 & 0 & 0 & q & 0 & t & -1 & 0 & 0\\
+10 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & 0 & q & 0\\
+11 & 0 & t & -1 & q & 0 & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 1}}\ \begin{blockarray}{c*{9}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{9}{c})}
+2 & q & 0 & 0 & 0 & -1 & t & 0 & 0 & 0\\
+3 & q & 0 & -1 & 0 & 0 & 0 & 0 & 0 & 0\\
+4 & -1 & t & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+5 & t^{2} & q & 0 & 0 & 0 & qt & 0 & 0 & -1\\
+6 & 0 & 0 & 0 & q & 0 & t & -1 & 0 & 0\\
+7 & 0 & 0 & 0 & t & -1 & 0 & q & 0 & 0\\
+8 & 0 & 0 & 0 & 0 & q & 0 & t & -1 & 0\\
+10 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & 0 & q\\
+11 & 0 & t & -1 & q & 0 & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{row 2}}\ \begin{blockarray}{c*{8}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{5} & x_{7} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{8}{c})}
+3 & q & 0 & -1 & 0 & 0 & 0 & 0 & 0\\
+4 & -1 & t & 0 & 0 & 0 & 0 & 0 & 0\\
+5 & t^{2} & q & 0 & 0 & qt & 0 & 0 & -1\\
+6 & 0 & 0 & 0 & q & t & -1 & 0 & 0\\
+7 & -q & 0 & 0 & t & -t & q & 0 & 0\\
+8 & q^{2} & 0 & 0 & 0 & qt & t & -1 & 0\\
+10 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & q\\
+11 & 0 & t & -1 & q & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 3}}\ \begin{blockarray}{c*{7}{c}}
+ & x_{1} & x_{2} & x_{5} & x_{7} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{7}{c})}
+4 & -1 & t & 0 & 0 & 0 & 0 & 0\\
+5 & t^{2} & q & 0 & qt & 0 & 0 & -1\\
+6 & 0 & 0 & q & t & -1 & 0 & 0\\
+7 & -q & 0 & t & -t & q & 0 & 0\\
+8 & q^{2} & 0 & 0 & qt & t & -1 & 0\\
+10 & 0 & 0 & -1 & 0 & 0 & 0 & q\\
+11 & -q & t & q & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{row 4}}\ \begin{blockarray}{c*{6}{c}}
+ & x_{2} & x_{5} & x_{7} & x_{8} & x_{9} & x_{10}\\
+\begin{block}{c(*{6}{c})}
+5 & q+t^{3} & 0 & qt & 0 & 0 & -1\\
+6 & 0 & q & t & -1 & 0 & 0\\
+7 & -qt & t & -t & q & 0 & 0\\
+8 & q^{2}t & 0 & qt & t & -1 & 0\\
+10 & 0 & -1 & 0 & 0 & 0 & q\\
+11 & t^{2} & q & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 6}}\ \begin{blockarray}{c*{5}{c}}
+ & x_{2} & x_{5} & x_{7} & x_{9} & x_{10}\\
+\begin{block}{c(*{5}{c})}
+5 & q+t^{3} & 0 & qt & 0 & -1\\
+7 & -qt & q^{2}+t & -t^{2} & 0 & 0\\
+8 & q^{2}t & qt & t & -1 & 0\\
+10 & 0 & -1 & 0 & 0 & q\\
+11 & t^{2} & q & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{row 8}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{2} & x_{5} & x_{7} & x_{10}\\
+\begin{block}{c(*{4}{c})}
+5 & q+t^{3} & 0 & qt & -1\\
+7 & -qt & q^{2}+t & -t^{2} & 0\\
+10 & 0 & -1 & 0 & q\\
+11 & t^{2} & q & 0 & 0\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 10}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{2} & x_{7} & x_{10}\\
+\begin{block}{c(*{3}{c})}
+5 & q+t^{3} & qt & -1\\
+7 & -qt & -t^{2} & q(q^{2}+t)\\
+11 & t^{2} & 0 & q^{2}\\
+\end{block}
+\end{blockarray}
+\]
+(The steps for rows $4$ and $6$ use $q+t=1$: $t-qt=t^2$, $qt-t=-t^2$ and $qt+t^2=t$.)
+
+Expand the last $3\times3$ determinant along its last row (row $11$):
+\[
+\begin{aligned}
+ \det&=t^2\begin{vmatrix}qt&-1\\-t^2&q(q^2+t)\end{vmatrix}+q^2\begin{vmatrix}q+t^3&qt\\-qt&-t^2\end{vmatrix}\\
+ &=t^2\big[q^2t(q^2+t)-t^2\big]+q^2t^2\big[q^2-q-t^3\big]\\
+ &=t^3\big[q^4+q^2t-t\big]-q^2t^3\big[q+t^2\big]\\
+ &=t^3\big[(q^4-q^3)+(q^2t-q^2t^2)-t\big]=t^3\big[-q^3t+q^3t-t\big]=-t^4 .
+\end{aligned}
+\]
+(Here $q^2-q=-qt$, $q^4-q^3=-q^3t$ and $q^2t-q^2t^2=q^3t$, again because $q+t=1$.) So $\det M''=\pm t^4$ and $\Delta_K\doteq1$. Centering and fixing the sign gives $\Delta_K(t)=1$, and $\det(K)=1$. We still need to distinguish $K$ from $U$.
+
+\par
+\step{Bracket states.}
+Write $x=A^{-2}$ and $y=\delta=-A^2-A^{-2}$. Factor out $A$ per crossing. In each piece give a state the weight $x^b y^\ell$ for $b$ choices of type $B$ and $\ell$ closed circles internal to the piece. The right picture above marks the points $p_1,\ldots,p_9$ where we cut. The dashed cut goes through $p_1,p_2,p_3,p_4$ and has two pairings. Each arrow gives the crossing and its smoothing; $1\to B$ means that crossing $1$ gets the $B$-smoothing.
+\[
+ P=(p_1,p_2)(p_3,p_4),\qquad Q=(p_1,p_4)(p_2,p_3).
+\]
+\figrow{\input{fig/a5cuta.tex}}
+\step{A5 continued. Gluing the pieces.}
+Panel (6) completes the left half. The last arrow changes only the smoothing at crossing $5$.
+\figrow{\input{fig/a5cutb.tex}}
+\figrow{\input{fig/a5cutc.tex}}
+Let $L$ be the piece with the crossings $1,2,6,7,8$ and $R$ the piece with $3,4,5,9,10,11$. Matching pairs close two circles and unlike pairs close one. The first circle is free, so
+\[
+ \br D=A^N\big[y(L_PR_P+L_QR_Q)+L_PR_Q+L_QR_P\big]. \tag{*}
+\]
+\step{Left piece.}
+Put $a=y+2x$ and $b=y^2+3xy+3x^2$. The points $p_5,p_6$ separate the crossings $1,2$ from $6,7,8$.
+\[
+\begin{array}{c|cc|cc}
+\toprule
+ &\text{Pairing}&\text{Weight}&\text{Pairing}&\text{Weight}\\ \midrule
+ 1,2 &(p_1,p_6)(p_2,p_5)&a&(p_1,p_2)(p_5,p_6)&x^2\\
+ 6,7,8&(p_3,p_5)(p_4,p_6)&b&(p_3,p_4)(p_5,p_6)&x^3\\ \bottomrule
+\end{array}
+\]
+Among $6,7,8$, choosing $B$ at $j<3$ crossings gives $2-j$ circles in the first pairing, with multiplicity $\binom3j$. Gluing at $p_5,p_6$ adds a circle only for two second pairings. Hence
+\[
+ L_P=ax^3+bx^2+yx^5,\qquad L_Q=ab.
+\]
+\step{Right piece.}
+The points $p_7,p_8,p_9$ separate the crossings $3,4$ from $5,9,10,11$. The choices at $3,4$ give $(p_2,p_7)(p_8,p_9)$ of weight $1$ or $(p_2,p_8)(p_7,p_9)$ of weight $z'=2x+x^2y$. For $5,9,10,11$, list the sets of crossings with the $B$-smoothing, starring those with an internal circle. The last columns give the result after gluing each choice at $3,4$, before its weight.
+\[
+\begin{array}{ccllcc}
+\toprule
+i&\text{Pairing on }5,9,10,11&\text{Sets with }B&r_i&1&z'\\ \midrule
+1&(p_1,p_7)(p_3,p_4)(p_8,p_9)&\varnothing^*,\{5\},\{10\},\{11\}&y+3x&yP&P\\
+2&(p_1,p_7)(p_3,p_8)(p_4,p_9)&\{9\}^*,\{5,9\},\{9,10\},\{9,11\},\{10,11\},\{9,10,11\}^*&xy+4x^2+x^3y&P&Q\\
+3&(p_1,p_4)(p_3,p_7)(p_8,p_9)&\{5,11\}&x^2&yQ&Q\\
+4&(p_1,p_8)(p_3,p_4)(p_7,p_9)&\{5,10\}&x^2&P&yP\\
+5&(p_1,p_4)(p_3,p_8)(p_7,p_9)&\{5,9,10\},\{5,9,11\},\{5,10,11\},\{5,9,10,11\}^*&3x^3+x^4y&Q&yQ\\
+\bottomrule
+\end{array}
+\]
+In row 1 the first choice closes $p_8,p_9$, giving $yP$. Thus
+\[
+ R_P=(y+z')r_1+r_2+(1+z'y)r_4,\qquad
+ R_Q=z'r_2+(y+z')r_3+(1+z'y)r_5 .
+\]
+At $x=y=1$ the totals are $32$ and $64$, accounting for all $2^{11}$ states. With $y=-x^{-1}-x$,
+\[
+\begin{aligned}
+ L_P&=1-2x^2+x^4-x^6,& L_Q&=-x^{-3}+2x^{-1}-2x+x^3,\\
+ R_P&=x^{-2}-3+3x^2-3x^4+x^6,& R_Q&=-2x+3x^3-4x^5+3x^7-x^9 .
+\end{aligned}
+\]
+In $(*)$ put $N=11$, $x=A^{-2}$. Multiply by $-A^3$ since $w=-1$, then set $A=t^{-1/4}$.
+\answer{$\Delta_K=\Delta_U=1$, whereas $V_U=1$ and
+\[
+ V_K=t^{-6}-2t^{-5}+2t^{-4}-2t^{-3}+t^{-2}+2t-2t^2+2t^3-t^4\ne1.
+\]}
+
+\par
+\newpage
+\entry{a6}{A6. Equal Jones polynomials, distinct Alexander polynomials}
+\problem{A6}{Additional}{Show that $V_{K_1}(t)=V_{K_2}(t)$ but $\Delta_{K_1}(t)\ne\Delta_{K_2}(t)$ for the following knots.
+\figrow{\input{fig/knots.tex}}}
+\idea{左图沿中间切开是两个八字结的接和。右图把八个交叉分成两组，用 A5 的配对公式。两个行列式都等于 $25$，要比较整个 Alexander 多项式。}
+The crossings are numbered $1,\ldots,8$ (the superscript is the sign), and the arcs are $x_1,\ldots,x_8$ in the order in which the arrow runs through them. The crossings $1,\ldots,8$ have signs $+,+,-,-,+,+,-,-$ in $K_1$ and $-,-,-,-,+,+,+,+$ in $K_2$, so both writhes are zero. Cut $K_1$ on the dashed line and close the two sides separately. After a quarter turn, $1,2$ (and $7,8$) already form a clasp at the bottom. Rounding off gives $T_2=4_1$ of Problem 3 and its mirror, which is again $4_1$.
+\figrow{\input{fig/sum.tex}}
+\step{Jones polynomials.}
+By Problems 1 and 4, $V_{K_1}=(t^2-t+1-t^{-1}+t^{-2})^2$.
+For $K_2$, cut the diagram along the dashed line into the part with the crossings $1,2,3,4$ and the part with $5,6,7,8$. The line meets the diagram in four points, which are $p_1,p_2,p_3,p_4$ from left to right. After smoothing all crossings on one side, that side consists of closed loops and two arcs, and the arcs join the four points in one of two ways:
+\[
+ P=(p_1,p_4)(p_2,p_3),\qquad Q=(p_1,p_2)(p_3,p_4).
+\]
+Follow the indicated smoothings; $1\to B$ means that crossing $1$ gets the $B$-smoothing. The last two states differ only at crossing $5$.
+\figrow{\input{fig/k2cuta.tex}}
+\figrow{\input{fig/k2cutb.tex}}
+\newpage
+\step{A6 continued. Close the states.}
+Give a smoothed side the weight $x^by^\ell$, where $x=A^{-2}$, $y=\delta$, $b$ is the number of $B$-smoothings and $\ell$ is the number of closed loops on that side. The next table lists all $16$ states of each side. Here $j$ is the number of $B$-smoothings among the crossings $1,2,3$ on the first side, and among $6,7,8$ on the second. The result depends only on $j$ and on the smoothing at the fourth crossing.
+\[
+\begin{array}{c|c|cc|cc}
+\toprule
+ & & \multicolumn{2}{c|}{\text{crossings 1--4}}&\multicolumn{2}{c}{\text{crossings 5--8}}\\
+ j&\text{number}&4\to A&4\to B&5\to A&5\to B\\ \midrule
+ 0&1&P:\ y^2&Q:\ xy^2&P:\ y&P:\ x\\
+ 1&3&P:\ xy&Q:\ x^2y&P:\ x&Q:\ x^2\\
+ 2&3&P:\ x^2&Q:\ x^3&P:\ x^2y&Q:\ x^3y\\
+ 3&1&Q:\ x^3&Q:\ x^4y&P:\ x^3y^2&Q:\ x^4y^2\\
+\bottomrule
+\end{array}
+\]
+Adding up, with $L$ for the side of crossings $1$--$4$ and $R$ for the side of crossings $5$--$8$,
+\[
+\begin{aligned}
+ L_P&=y^2+3xy+3x^2,& L_Q&=xy^2+3x^2y+4x^3+x^4y,\\
+ R_P&=y+4x+3x^2y+x^3y^2,& R_Q&=3x^2+3x^3y+x^4y^2 .
+\end{aligned}
+\]
+As in A5, two equal pairings close up to two circles and two different pairings close up to one circle. Inserting these sums in $(*)$ with $N=8$, and using $w=0$, gives
+\[
+\begin{aligned}
+ X_{K_2}
+ &=A^8\big[y(L_PR_P+L_QR_Q)+L_PR_Q+L_QR_P\big]\\
+ &=A^{16}-2A^{12}+3A^8-4A^4+5-4A^{-4}+3A^{-8}-2A^{-12}+A^{-16}\\
+ &=(A^8-A^4+1-A^{-4}+A^{-8})^2.
+\end{aligned}
+\]
+This is precisely $X_{K_1}$, hence the Jones polynomials agree.
+
+\step{Alexander polynomial of the connected sum.}
+In Problem 1 the crossings $1,2,3,4$ have signs $-,-,+,+$, and the arcs $x_1,\ldots,x_4$ are labelled in the picture there. Its crossing table and Alexander matrix are
+\[
+{\renewcommand{\arraystretch}{1.1}\begin{array}{c|cccc}
+\text{crossing} & 1 & 2 & 3 & 4\\\hline
+\text{sign} & - & - & + & +\\
+\text{over} & x_{3} & x_{1} & x_{4} & x_{2}\\
+\text{in} & x_{4} & x_{2} & x_{1} & x_{3}\\
+\text{out} & x_{1} & x_{3} & x_{2} & x_{4}
+\end{array}}
+\qquad
+\setlength{\arraycolsep}{3pt}
+M=\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{4}{c})}
+1 & -1 & 0 & q & t\\
+2 & q & t & -1 & 0\\
+3 & -1 & t & 0 & q\\
+4 & 0 & q & -1 & t\\
+\end{block}
+\end{blockarray}
+\]
+Delete row $4$ and column $x_4$, and expand along the first row:
+\[
+ \det\begin{pmatrix}-1&0&q\\q&t&-1\\-1&t&0\end{pmatrix}
+ =-1\cdot\big(t\cdot0-(-1)\cdot t\big)+q\big(q\cdot t-t\cdot(-1)\big)
+ =-t+qt(q+1)=t(t^2-3t+1).
+\]
+Consequently $\Delta_{4_1}=3-t-t^{-1}$. By A3,
+\[
+ \Delta_{K_1}=(3-t-t^{-1})^2=t^2-6t+11-6t^{-1}+t^{-2}.
+\]
+
+\step{Alexander polynomial of $K_2=8_9$: the matrix.}
+Read the sign and the three arcs of each crossing of $K_2$ off the picture, and fill in the rule:
+\[
+{\renewcommand{\arraystretch}{1.1}\begin{array}{c|cccccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\hline
+\text{sign} & - & - & - & - & + & + & + & +\\
+\text{over} & x_{4} & x_{1} & x_{5} & x_{8} & x_{2} & x_{6} & x_{3} & x_{7}\\
+\text{in} & x_{8} & x_{4} & x_{1} & x_{5} & x_{7} & x_{2} & x_{6} & x_{3}\\
+\text{out} & x_{1} & x_{5} & x_{2} & x_{6} & x_{8} & x_{3} & x_{7} & x_{4}\\
+\end{array}}
+\qquad
+\setlength{\arraycolsep}{3pt}
+M=\ \begin{blockarray}{c*{8}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8}\\
+\begin{block}{c(*{8}{c})}
+1 & -1 & 0 & 0 & q & 0 & 0 & 0 & t\\
+2 & q & 0 & 0 & t & -1 & 0 & 0 & 0\\
+3 & t & -1 & 0 & 0 & q & 0 & 0 & 0\\
+4 & 0 & 0 & 0 & 0 & t & -1 & 0 & q\\
+5 & 0 & q & 0 & 0 & 0 & 0 & -1 & t\\
+6 & 0 & -1 & t & 0 & 0 & q & 0 & 0\\
+7 & 0 & 0 & q & 0 & 0 & -1 & t & 0\\
+8 & 0 & 0 & -1 & t & 0 & 0 & q & 0\\
+\end{block}
+\end{blockarray}
+\]
+
+\step{Alexander polynomial of $K_2=8_9$: the determinant.}
+Delete row $6$ and column $x_8$. Then use rows $1,4,8,2$ in turn (their $-1$ is in $C_1,C_6,C_3,C_5$):
+\[
+\begin{array}{ll}
+\text{row 1: }C_4\leftarrow C_4+q\,C_1; & \text{row 4: }C_5\leftarrow C_5+t\,C_6;\\
+\text{row 8: }C_4\leftarrow C_4+t\,C_3,\ C_7\leftarrow C_7+q\,C_3; & \text{row 2: }C_4\leftarrow C_4+(q^2+t)\,C_5.
+\end{array}
+\]
+After finishing each row, expand along it. The matrices are, in order,
+\[
+\setlength{\arraycolsep}{3pt}
+M''=\ \begin{blockarray}{c*{7}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\begin{block}{c(*{7}{c})}
+1 & -1 & 0 & 0 & q & 0 & 0 & 0\\
+2 & q & 0 & 0 & t & -1 & 0 & 0\\
+3 & t & -1 & 0 & 0 & q & 0 & 0\\
+4 & 0 & 0 & 0 & 0 & t & -1 & 0\\
+5 & 0 & q & 0 & 0 & 0 & 0 & -1\\
+7 & 0 & 0 & q & 0 & 0 & -1 & t\\
+8 & 0 & 0 & -1 & t & 0 & 0 & q\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 1}}\ \begin{blockarray}{c*{6}{c}}
+ & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\begin{block}{c(*{6}{c})}
+2 & 0 & 0 & q^{2}+t & -1 & 0 & 0\\
+3 & -1 & 0 & qt & q & 0 & 0\\
+4 & 0 & 0 & 0 & t & -1 & 0\\
+5 & q & 0 & 0 & 0 & 0 & -1\\
+7 & 0 & q & 0 & 0 & -1 & t\\
+8 & 0 & -1 & t & 0 & 0 & q\\
+\end{block}
+\end{blockarray}
+\]
+\[
+\setlength{\arraycolsep}{3pt}
+\ \xrightarrow{\text{row 4}}\ \begin{blockarray}{c*{5}{c}}
+ & x_{2} & x_{3} & x_{4} & x_{5} & x_{7}\\
+\begin{block}{c(*{5}{c})}
+2 & 0 & 0 & q^{2}+t & -1 & 0\\
+3 & -1 & 0 & qt & q & 0\\
+5 & q & 0 & 0 & 0 & -1\\
+7 & 0 & q & 0 & -t & t\\
+8 & 0 & -1 & t & 0 & q\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 8}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{2} & x_{4} & x_{5} & x_{7}\\
+\begin{block}{c(*{4}{c})}
+2 & 0 & q^{2}+t & -1 & 0\\
+3 & -1 & qt & q & 0\\
+5 & q & 0 & 0 & -1\\
+7 & 0 & qt & -t & q^{2}+t\,\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 2}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{2} & x_{4} & x_{7}\\
+\begin{block}{c(*{3}{c})}
+3 & -1 & q(1+t^{2}) & 0\\
+5 & q & 0 & -1\\
+7 & 0 & -t^{3} & q^{2}+t\,\\
+\end{block}
+\end{blockarray}
+\]
+(The last step uses $q+t=1$. It gives $q^2+t=1-qt$, so $qt+q(q^2+t)=q(1+t^2)$ and $qt-t(q^2+t)=-t^3$.)
+
+Expand the last $3\times3$ determinant along its first row:
+\[
+\begin{aligned}
+ \det&=-1\cdot\big[0\cdot(q^2+t)-(-1)(-t^3)\big]-q(1+t^2)\big[q(q^2+t)-(-1)\cdot0\big]\\
+ &=t^3-q^2(1+t^2)(q^2+t).
+\end{aligned}
+\]
+Now substitute $q=1-t$. Then $q^2(1+t^2)=1-2t+2t^2-2t^3+t^4$ and $q^2+t=1-t+t^2$, so
+\[
+\begin{aligned}
+ q^2(1+t^2)(q^2+t)&=(1-2t+2t^2-2t^3+t^4)(1-t+t^2)\\
+ &=1-3t+5t^2-6t^3+5t^4-3t^5+t^6 .
+\end{aligned}
+\]
+Subtracting this from $t^3$ gives $\det M''=\pm(t^6-3t^5+5t^4-7t^3+5t^2-3t+1)$. Hence
+\[
+ \Delta_{K_2}\doteq t^6-3t^5+5t^4-7t^3+5t^2-3t+1=(t^3-t^2+2t-1)(t^3-2t^2+t-1).
+\]
+This product has value $-1$ at $t=1$, so centering and fixing the sign gives
+\[
+ \Delta_{K_2}=-t^3+3t^2-5t+7-5t^{-1}+3t^{-2}-t^{-3}.
+\]
+The spans are $4$ and $6$, which no factor $\pm t^j$ can reconcile. Both give $25$ at $t=-1$, so the determinant alone would miss the difference.
+\answer{$V_{K_1}=V_{K_2}=(t^2-t+1-t^{-1}+t^{-2})^2$, but $\Delta_{K_1}\ne\Delta_{K_2}$ even up to units.}
+
+\pdfbookmark[0]{Checks}{checks}
+{\small
+\step{Checks.} Every knot picture is drawn from control points, and its PD code is computed from the drawn curves. The given diagrams match the traced scans crossing for crossing. In the Gauss codes below, $i$ means that the knot passes over crossing $i$ and $-i$ that it passes under it: Problem 1 $(-1,\allowbreak 2,\allowbreak -3,\allowbreak 4,\allowbreak -2,\allowbreak 1,\allowbreak -4,\allowbreak 3)$ ($--++$), A4 $(1,\allowbreak -2,\allowbreak 3,\allowbreak -4,\allowbreak 5,\allowbreak -6,\allowbreak 2,\allowbreak -1,\allowbreak 6,\allowbreak -5,\allowbreak 4,\allowbreak -3)$ ($++----$), A5 $(-1,\allowbreak 2,\allowbreak 3,\allowbreak -4,\allowbreak 5,\allowbreak -11,\allowbreak 9,\allowbreak -3,\allowbreak 4,\allowbreak -10,\allowbreak 11,\allowbreak 6,\allowbreak -7,\allowbreak 8,\allowbreak -2,\allowbreak 1,\allowbreak -6,\allowbreak 7,\allowbreak -8,\allowbreak -9,\allowbreak 10,\allowbreak -5)$ ($+^5-^6$), $K_1$ $(-1,\allowbreak 2,\allowbreak -4,\allowbreak 3,\allowbreak -2,\allowbreak 1,\allowbreak -3,\allowbreak 4,\allowbreak 5,\allowbreak -6,\allowbreak 8,\allowbreak -7,\allowbreak 6,\allowbreak -5,\allowbreak 7,\allowbreak -8)$ ($++--++--$), $K_2$ $(-1,\allowbreak 2,\allowbreak -3,\allowbreak 5,\allowbreak -6,\allowbreak 7,\allowbreak -8,\allowbreak 1,\allowbreak -2,\allowbreak 3,\allowbreak -4,\allowbreak 6,\allowbreak -7,\allowbreak 8,\allowbreak -5,\allowbreak 4)$ ($-^4+^4$). SnapPy identifies them as $4_1$, $6_1$, K11n34 and $8_9$, and both halves of $K_1$ as $4_1$. Each R1 or R2 arrow is an actual face move changing the crossing count by $1$ or $2$. Each planar isotopy keeps the planar diagram, and each 换 or 消解 arrow changes only the named crossing. The skein relation holds on every drawn triple. Along every chain the normalized bracket stays constant, and for knots so do the knot Floer genus, $\tau$ and rank. The $16$ leaves of 1(a) add up to the bracket, A4 has $5$ Seifert circles, and the last two states in A5 and A6 close into $2$ and $1$ circles. Direct state sums for $T_0,\dots,T_{10}$ match the formulas of Problem 3. The labels in the figures were renumbered by hand after generation. Scripts: \texttt{fig/gen/build.py}, \texttt{checks/verify.py}, \texttt{checks/review\_check.py}, \texttt{checks/relabel\_check.py}.
+\par}
+\end{document}

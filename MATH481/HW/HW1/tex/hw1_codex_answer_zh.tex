@@ -1,0 +1,443 @@
+% Chinese version of hw1_solution.tex (2026-12-18). If the English file changes, update this file too.
+\input{preamble.tex}
+% ---- Chinese labels (same layout and colors as preamble.tex) ----
+\renewcommand{\hwtitle}[1]{%
+  \begin{center}
+  {\Large MATH 481 作业 #1 解答（中文版）}\\[2pt]
+  Knot Theory · UMass Amherst · 2026 秋
+  \end{center}}
+\renewcommand{\problem}[3]{%
+  \par\bigskip\noindent\color{black}\textbf{第 #1 题}（#2）\labelgap #3\par
+  \smallskip\color{sol}}
+\renewcommand{\answer}[1]{\par\smallskip\noindent\textbf{答案.}\labelgap #1\par}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 作业 1 解答（中文版）}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ideac}#1}\par\nobreak}
+\newcommand{\step}[1]{\par\smallskip\textbf{#1}\enspace}
+\newcommand{\scan}[2]{\begin{minipage}[c]{.63\linewidth}#2\end{minipage}\hfill
+  \input{fig/#1.tex}\hspace{.04\linewidth}}
+
+\newcommand{\src}[1]{\par{\footnotesize 第 1--5 周讲义，PDF #1。}\par}
+\newcommand{\pairpics}[3]{\par\centerline{\input{fig/#1.tex}\quad
+  {\color{black}$\xrightarrow{\text{#2}}$}\quad\input{fig/#3.tex}}\par}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\pdfbookmark[0]{Homework}{homework}
+\hwtitle{1}
+
+\pdfbookmark[1]{Problem 1}{prob1}
+\problem{1}{Homework}{\scan{h1}{证明 $K=U$。（画出一列 knot diagram，每一个都由前一个经过一次容易看出的形变得到。）}}
+\idea{把右边的弧从外面拉到底边，先增加两个交点，再连续三次把红弧滑过一个交点。接下来依次拉开二边形，解掉小圈。}
+
+\input{fig/unknot.tex}
+按从左到右的顺序阅读，到右边缘的箭头处接着看下一行。红色表示下一步要移动的弧。在 (1) 中，让红弧\emph{从上方}越过左下角的小圈再绕回来。在 (2)--(4) 中，红弧滑动时始终在两条线的上方。
+\answer{最后一幅图是一个圆。这十一步变形都不改变 knot 类型，所以 $K=U$。}
+\src{第 31--34 页（planar isotopy 与 Reidemeister moves）}
+\clearpage
+\pdfbookmark[1]{Problem 2}{prob2}
+\problem{2}{Homework}{\scan{h2}{通过一系列形变证明：Whitehead link 与交换两个分量后的自身相同。}}
+\idea{把外面的大三角形翻到图内，消去一个小圈。盯住黑色分量的下封口，翻面后它会变成上封口。}
+\input{fig/exchange.tex}
+
+在 (1)--(2) 中，把红弧绕到投影球面的背面，使无穷远处的大三角形区域出现在图中。黑色和蓝色分别跟踪两个分量。在 (4) 中，绕水平轴把 link 整体翻过来，这既把图形镜像，也把上下穿关系反过来。
+
+在 (5) 中，把圈出的两交点 tangle 绕它的竖直轴转 $180^\circ$，四个远端保持不动。这个 \emph{flype}（翻扭）消去上面的交点，并在下面放上同样的扭。圈内的这一对作为 diagram 没有变化。在 (6)--(9) 中撤销开头的那些步骤。
+\answer{原来的图重新出现，只是黑色和蓝色互换了位置。因此 Whitehead link 允许所要求的交换。}
+
+\pdfbookmark[1]{Problem 3}{prob3}
+\problem{3}{Homework}{证明：如果 knot $K$ 有一个三交点的 diagram，那么 $K$ 要么是 unknot，要么是某个 trefoil。}
+\idea{先忘掉上下穿，分类四价平面图。有环边就消去一个小圈。无环边时三个顶点之间各有两条边，最后只需检查三个交点的正负。}
+
+\step{Shadow（投影图）。} 忘掉上下信息，只保留平面嵌入，以及“一条线沿相对的半边直穿过交点”这一规则。这样得到球面上的一个连通 $4$ 价图，它有三个顶点、六条边（重边按重数计）。
+
+\step{环边（loop）。} 一条回到同一交点的边围成一条简单闭曲线。它的两个端点在该顶点的循环顺序中必须相邻。否则另外两个半边分处曲线两侧，每一侧剩下奇数个端点，要靠边和四价顶点两两配对，这是不可能的。端点相邻时，这个连通图的其余部分都在曲线的一侧，另一侧是一个空的 monogon，无论该交点怎么取上下，都可以用 RI 消去。
+
+一交点的 diagram 必有这样的环边。两个交点且无环边时，两个顶点之间有四条平行边，由平面性，它们在两端点处的循环顺序相反。因此第一个顶点处每一对相对的边在第二个顶点处仍然相对。沿着走一遍会得到\emph{两个}分量。所以至多两个交点的 knot diagram 都能用 RI 化成一个圆；原来的三交点 diagram 只要有环边，结论也一样。
+
+\step{无环边的情形。} 给顶点编号 $1,2,3$，设 $a,b,c$ 分别是 $12,23,31$ 之间的边数。度数方程为
+\[
+       a+c=4,\qquad a+b=4,\qquad b+c=4,
+       \qquad\text{所以 }a=b=c=2.
+\]
+\begin{minipage}{.79\linewidth}每条双边在远离第三个顶点的一侧围成一个空的 bigon。其余的边都通向那个顶点，进不了空的一侧。把三个 bigon 各收成一条边，就得到一个嵌入的三角形。再把它们展开，shadow 在球面同胚意义下被唯一确定，它恰好是三交点二股 braid 的 closure 的 shadow。
+\end{minipage}\hfill\input{fig/three.tex}\hspace{4mm}
+
+\step{恢复上下信息。} 让 braid 的两股都朝下。每个交点贡献 $\sigma_1^{\epsilon_i}$，其中 $\epsilon_i=\pm1$。相邻且指数相反的两项可由 RII 消去。closed braid 的起点可以绕圈移动，所以首尾两个交点也算相邻。
+\[
+\begin{array}{cccc}
+\toprule
+\#\{i:\epsilon_i=+1\}&\text{取法数}&\text{化简后的 braid}&\text{Closure}\\
+\midrule
+0&1&\sigma_1^{-3}&\text{左手 trefoil}\\
+1&3&\sigma_1^{-1}&U\\
+2&3&\sigma_1&U\\
+3&1&\sigma_1^3&\text{右手 trefoil}\\
+\bottomrule
+\end{array}
+\]
+一个交点的 closure 用 RI 消去唯一的小圈。这样就涵盖了全部 $2^3$ 种上下取法和所有可能的 shadow。
+\answer{$K$ 是 unknot、右手 trefoil 或左手 trefoil。}
+\src{第 2, 5--6 页（小交点数与平面图视角）}
+
+\par
+\pdfbookmark[1]{Problem 4}{prob4}
+\problem{4}{Homework}{\scan{h4}{证明 $K$ 是 composite knot，并列出它的 prime 因子。}}
+\idea{先解开左侧和底部的二边形，再移动右上方两条弧。拉开最后两对交点后，把最外面的大弧从背面绕到右边。}
+\input{fig/sum.tex}
+
+(8) 中的虚线圆恰好截断两条线。把断口两边的端点各自沿圆封起来。右边三个交点交错出现且都是正的，得到右手 trefoil。左边四个交点交错出现，得到 figure-eight knot。这两个 knot 都是 prime knot。
+\answer{$K=3_1^{\rm RH}\mathbin{\#}4_1$。它的 prime 因子是右手 trefoil 和 figure-eight knot。}
+\src{第 10--14 页（connected sum、prime 分解与 knot 表）}
+
+\clearpage
+\pdfbookmark[1]{Problem 5}{prob5}
+\problem{5}{Homework}{查出 $6_1$ knot 的 Alexander polynomial，并利用公式
+\[
+ \Delta_{T(p,q)}(t)=\frac{(t^{pq}-1)(t-1)}{(t^p-1)(t^q-1)},
+\]
+证明它不是 torus knot。}
+\idea{把 Alexander 多项式归一化为常数项为正的普通多项式。环面结公式的分子、分母都是首一的，而 $6_1$ 的首项系数为 $2$。}
+
+\step{查表与归一化。} \href{https://katlas.org/wiki/6_1}{Knot Atlas 上 $6_1$ 的条目}（stevedore's knot）给出 $-2t+5-2t^{-1}$。Alexander 多项式只确定到相差一个 $\pm t^k$ 因子。乘以 $-t$ 就得到课上的归一化形式
+\[
+                  \Delta_{6_1}(t)=2t^2-5t+2=(2t-1)(t-2).
+\]
+
+\step{为什么这排除了所有 torus knot。} 令 $a=|p|$，$b=|q|$。用 $t^{-m}-1=-t^{-m}(t^m-1)$ 把负指数换成正指数，只会让公式差一个 unit。当 $a,b>1$ 互素时，这个商是多项式。分子和分母都是首一的，且常数项系数为 $1$。比较最高次项，再令 $t=0$，可知商也是首一的，常数项系数为 $1$。两端系数的绝对值不会因乘以 $\pm t^k$ 而改变，而 $6_1$ 的两端系数都是 $2$。如果某个参数的绝对值为 1，knot 就是 unknot，多项式为 $1$。含有 0 的互素数对给出的也是圆。
+
+\step{用 $T_4$ 的 diagram 验算。}讲义第 20 页的 twist knot $T_4$ 就是 $6_1$。在偶数扭转公式中取 $n=4$，得到 $\frac n2t^2-(n+1)t+\frac n2=2t^2-5t+2$。也可以直接从图上算出这个多项式。
+
+沿 $x_6$ 上的箭头走。弧 $x_i$ 从 crossing $i$ 的 underpass 出发。例如在 crossing $1$ 处，$x_6$ 从上方经过，下穿的线从 $x_3$ 走到 $x_1$。
+\begingroup\small
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+Alexander 矩阵 $M$ 的每一行对应一个 crossing，每一列对应一条弧。记 $s=1-t$。在 over、in、out 三列中，负 crossing 填 $(s,t,-1)$，正 crossing 填 $(s,-1,t)$。
+\par\medskip\centerline{\input{fig/clasp.tex}\quad
+$\setlength{\arraycolsep}{3.5pt}\renewcommand{\arraystretch}{1.18}
+\begin{array}{c|cccccc}
+\text{crossing} & 1 & 2 & 3 & 4 & 5 & 6\\\hline
+\text{符号} & - & - & - & - & + & +\\
+\text{over} & x_6 & x_3 & x_2 & x_5 & x_1 & x_4\\
+\text{in} & x_3 & x_6 & x_5 & x_2 & x_4 & x_1\\
+\text{out} & x_1 & x_2 & x_3 & x_4 & x_5 & x_6\\
+\end{array}\quad
+\setlength{\arraycolsep}{3pt}\renewcommand{\arraystretch}{1}
+M=\ \begin{blockarray}{c*{6}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6}\\
+\begin{block}{c(*{6}{c})}
+1 & -1 & 0 & t & 0 & 0 & s\\
+2 & 0 & -1 & s & 0 & 0 & t\\
+3 & 0 & s & -1 & 0 & t & 0\\
+4 & 0 & t & 0 & -1 & s & 0\\
+5 & s & 0 & 0 & -1 & t & 0\\
+6 & -1 & 0 & 0 & s & 0 & t\\
+\end{block}
+\end{blockarray}$}
+\par\smallskip
+删去第 $6$ 行和 $x_6$ 列，得到 $M''$。其行列式与 $\Delta_{6_1}$ 至多相差一个因子 $\pm t^k$。保留原编号，记 $x_j$ 所在的列为 $C_j$。每一步都用指定行中 $-1$ 所在的列消去该行其余各项。这样的列变换不改变行列式。再按该行展开，行列式至多变一个符号。
+\[
+\setlength{\arraycolsep}{3pt}
+\text{第 1 行}\quad C_3\leftarrow C_3+t\,C_1
+\qquad \text{第 2 行}\quad C_3\leftarrow C_3+s\,C_2
+\qquad \text{第 4 行}\quad C_3\leftarrow C_3+st\,C_4,\quad C_5\leftarrow C_5+s\,C_4.
+\]
+\[
+\setlength{\arraycolsep}{2.1pt}
+M''=\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4} & x_{5}\\
+\begin{block}{c(*{5}{c})}
+1 & -1 & 0 & t & 0 & 0\\
+2 & 0 & -1 & s & 0 & 0\\
+3 & 0 & s & -1 & 0 & t\\
+4 & 0 & t & 0 & -1 & s\\
+5 & s & 0 & 0 & -1 & t\\
+\end{block}
+\end{blockarray}
+\xrightarrow{\text{第 1 行}}\begin{blockarray}{c*{4}{c}}
+ & x_{2} & x_{3} & x_{4} & x_{5}\\
+\begin{block}{c(*{4}{c})}
+2 & -1 & s & 0 & 0\\
+3 & s & -1 & 0 & t\\
+4 & t & 0 & -1 & s\\
+5 & 0 & st & -1 & t\\
+\end{block}
+\end{blockarray}
+\xrightarrow{\text{第 2 行}}\begin{blockarray}{c*{3}{c}}
+ & x_{3} & x_{4} & x_{5}\\
+\begin{block}{c(*{3}{c})}
+3 & s^{2}-1 & 0 & t\\
+4 & st & -1 & s\\
+5 & st & -1 & t\\
+\end{block}
+\end{blockarray}
+\xrightarrow{\text{第 4 行}}\begin{blockarray}{c*{2}{c}}
+ & x_{3} & x_{5}\\
+\begin{block}{c(*{2}{c})}
+3 & s^{2}-1 & t\\
+5 & 0 & t-s\\
+\end{block}
+\end{blockarray}
+\]
+三个主元都在对角线上，所以每次展开都乘以 $-1$。展开最后的二阶行列式，再代入 $s=1-t$。
+\[
+\begin{aligned}
+ \det M''&=(-1)^3\big[(s^2-1)(t-s)-t\cdot0\big]=-(s-1)(s+1)(t-s)\\
+ &=t(2-t)(2t-1)=-t(2t^2-5t+2),\qquad |\Delta_{6_1}(-1)|=9.
+\end{aligned}
+\]
+\endgroup
+\answer{$\Delta_{6_1}(t)=2t^2-5t+2$。它的首项系数排除了所有 torus knot。}
+\src{第 19--20, 60--63 页（torus 与 twist 族，minor 与归一化）}
+
+\par
+\clearpage
+\pdfbookmark[1]{Problem 6}{prob6}
+\problem{6}{Homework}{(a) 对互素的 $p,q$，证明 $f:[0,2\pi]\to\R^3$，
+\[
+ f(t)=\big((2+\cos pt)\cos qt,\ (2+\cos pt)\sin qt,\ \sin pt\big)
+\]
+是 torus knot $T(p,q)$ 的一个光滑嵌入。
+
+(b) 证明 $(x,y,z)\mapsto(x,-y,-z)$ 把 $f(t)$ 的像变成 $f(-t)$。这对 $T(p,q)$ 说明了什么？}
+\idea{把首尾粘成 $S^1$。用柱坐标恢复 $e^{ipt}$ 和 $e^{iqt}$，再用 Bézout 等式证明单射。绕 $x$ 轴转半圈正好把参数反向。}
+
+\step{(a) 定义域与环面。} 把参数看成 $t\in\R/2\pi\Z$。在闭区间上，这个映射两端取值相同，所以不可能是区间的嵌入。对整数 $p,q$，端点处各阶导数都相等，这正是光滑闭曲线所要求的。令 $\rho=\sqrt{x^2+y^2}$。由于 $2+\cos pt\ge1$，
+\[
+ \rho=2+\cos pt,\qquad (\rho-2)^2+z^2=1,\qquad
+ \left((\rho-2)+iz,\ \frac{x+iy}{\rho}\right)=(e^{ipt},e^{iqt}).
+\]
+第二个等式是大半径为 $2$、小半径为 $1$ 的标准环面。最后一对给出上述坐标下的 meridian 参数和 longitude 参数。
+
+\step{单射性。} 若 $f(s)=f(t)$，则存在整数 $m,n$ 使 $p(s-t)=2\pi m$，$q(s-t)=2\pi n$。取 $a,b\in\Z$ 使 $ap+bq=1$，则 $s-t=2\pi(am+bn)$，所以 $s,t$ 代表圆上的同一个点。
+
+\step{正则性。} 在标准正交的柱坐标标架下，速度为
+\[
+ f'(t)=-p\sin(pt)\,e_\rho+q(2+\cos pt)\,e_\theta+p\cos(pt)\,e_z.
+\]
+于是 $\|f'(t)\|^2=p^2+q^2(2+\cos pt)^2>0$，因为 $p,q$ 不会同时为零。紧空间到 Hausdorff 空间的连续单射是到像上的同胚。再加上正则性，这就证明了它是光滑嵌入。它的像是一条 primitive 的环面曲线，缠绕次数正如题中所述。
+
+\step{是哪个 torus knot。} 像绕 $z$ 轴 $q$ 圈（longitude 角 $\theta=qt$），绕核心圆 $p$ 圈（meridian 角 $pt$），所以它是 $(p,q)$ 环面曲线，即 torus knot $T(p,q)$（至多差一个镜像）。\emph{手性说明。} 按讲义的约定（第 18 页：$q>0$ 表示右手，扭为正），当 $p,q>0$ 时，题中所印的 $+\sin pt$ 在标准右手坐标下实际给出左手 knot $T(q,-p)=T(p,-q)$，换成 $-\sin pt$ 才是右手的 $T(p,q)$；见下一页的符号检验。嵌入性和 (b) 中的对称性对两种取法都成立。
+
+\step{(b) 一个旋转。} 绕 $x$ 轴转 $\pi$ 的旋转 $R_x(\pi)$ 给出
+\[
+ R_x(\pi)f(t)=\big((2+\cos pt)\cos qt,-(2+\cos pt)\sin qt,-\sin pt\big)=f(-t).
+\]
+\pairpics{beforeturn}{\textnormal{翻面}}{afterturn}
+旋转 $R_x(s\pi)$，$0\le s\le1$，给出从恒同映射出发的 ambient isotopy。它的终点保持像不变，并把参数化反向。把高度符号反过来之后，结论同样成立。
+\answer{(a) 把端点粘起来后，$f$ 是圆到环面 $(\rho-2)^2+z^2=1$ 上 $(p,q)$ 曲线的光滑嵌入，即 torus knot $T(p,q)$（按题中所印的符号，$p,q>0$ 时是左手的）。(b) 绕 $x$ 轴的半圈旋转把 knot 变到它自身，同时反转定向，所以每个 torus knot $T(p,q)$ 都是 reversible 的。}
+
+\par
+\clearpage
+\pdfbookmark[2]{Torus signs and exchanging the parameters}{torus}
+\head{第 6 题\quad 如何检验 torus 的符号约定}\label{torus}
+\step{哪个方向是正的？} 在右手柱坐标标架 $(e_\rho,e_\theta,e_z)$ 中，核心圆随 longitude 增大沿 $e_\theta$ 方向前进。绕这条切线作正的右手旋转，会把向外的半径起初转向
+\[
+                  e_\theta\times e_\rho=-e_z.
+\]
+题中的公式在 $p>0$ 时把向外的半径起初转向 $+e_z$。在固定的 longitude $\theta=qt$（$q>0$）处，meridian 圆盘上的 $q$ 个点的角度为
+\[
+          p\theta/q+2\pi pk/q,\qquad 0\le k<q,
+\]
+角度从向外方向量向上方。由互素性，它们等间距分布。绕一圈后，这组点旋转了 $p$ 个 $2\pi/q$ 的步长，每一步都是左手的。这就是指数为 $-p$ 的闭 $q$ 股 torus braid。若 $q<0$，把 $t$ 换成 $-t$，对 $(-p,-q)$ 用同样的论证。若某个参数为零，则另一个必为 $\pm1$，像是一个圆。
+
+\step{用 trefoil 检验。} 取 $(p,q)=(3,2)$，从 $+z$ 方向投影。位于同一 longitude 上的点，其参数为 $t,t+\pi$。半径相等要求 $\cos 3t=0$，模 $\pi$ 后有三个交点。上方的点满足 $\sin 3t=1$。在正定向的 $(e_\rho,e_\theta)$ 平面里，两个投影速度为
+\[
+           v_{\rm over}=(-3,4),\qquad v_{\rm under}=(3,4),\qquad
+           \det\begin{pmatrix}-3&4\\3&4\end{pmatrix}=-24.
+\]
+讲义第 36 页的右手图，其（over，under）有序行列式为正。因此这里三个交点都是负的。这个具体例子解释了 (a) 中关于符号的说明。
+
+\head{为什么两个 torus 参数可以交换}
+这个论证在 A4 中也会用到。把 $S^3$ 看成 $\mathbb C^2$ 中的 $|u|^2+|v|^2=1$。在环面 $|u|=a$，$|v|=b$（$a,b>0$）上，标准的正 braid 约定给出曲线
+\[
+                        (a e^{imt},b e^{int})\qquad\text{对于 }T(m,n).
+\]
+为了直接看出符号，用球极投影坐标 $(x+iy,z)=(u,\Re v)/(1-\Im v)$。当 $v=b e^{i\phi}$ 时，$\rho=a/(1-b\sin\phi)$，$z=b\cos\phi/(1-b\sin\phi)$。于是 $(\rho-1/a)^2+z^2=(b/a)^2$。longitude 是 $\arg u$；当 $\phi$ 增大时，meridian 从它在 $\phi=\pi/2$ 处的最外点\emph{向下}运动。通过对它角度参数的递增提升做插值，可以把沿这个圆的速度连续地变成常速。让 $a,b$ 在正数范围内变化，也给出一个 isotopy。
+
+对固定的角 $\alpha$，用旋转
+\[
+ (u,v)\longmapsto (u\cos s-e^{i\alpha}v\sin s,\ e^{-i\alpha}u\sin s+v\cos s),
+ \qquad 0\le s\le\pi/2.
+\]
+它们终止于 $(-e^{i\alpha}v,e^{-i\alpha}u)$。再把每个复坐标乘上一个常相位，就得到 $(v,u)$。这同时交换了指数和半径。
+
+为完整起见，还要让投影点 $(0,i)$ 不落在运动的 knot 上。如果第一个坐标为零，则 $a\cos s=b\sin s$，且 $e^{imt}=e^{i\alpha}e^{int}$。此时第二个坐标等于 $e^{int}$。当 $n\ne0$ 时，满足 $e^{int}=i$ 的 $t$ 只有有限个，所以选取 $\alpha$ 避开相应的有限集合即可。当 $n=0$ 时，那里的第二个坐标为 $1$。最后的相位调整保持两个非零半径不变。因此整个形变投影到 $\R^3$ 中是一个 knot isotopy。这就证明了 $T(m,n)=T(n,m)$。
+\src{第 18--19, 27--28, 36 页（扭的方向、正则性、isotopy 与交点符号）}
+
+
+\par
+\clearpage
+\pdfbookmark[0]{Additional}{additional}
+\pdfbookmark[1]{Problem A1}{probA1}
+\problem{A1}{Additional}{\scan{a1}{(a) 证明图中所画的 $K$ 满足 $u(K)\le3$。
+
+(b) 能否用 $2$ 次 crossing change 把同一个 $K$ 解开（在它的\emph{任意}一个 diagram 上！）？}}
+\idea{在左扭区换两处，在中间换一处。随后拉开三个二边形，依次解掉四个小圈。}
+\input{fig/switch.tex}
+
+
+\begingroup\small\setlength{\parskip}{2pt}
+
+\step{(b) 所画的 diagram 能证明什么。} 按扭转区把 crossing 分成 $1$--$3$、$4$--$6$ 和 $7$--$10$ 三组。$10_{11}$ 的 diagram 是 $R^{-3}B^3R^{-4}$ 的上下封口。其中 $R$ 表示右端点处的扭（上面的线在上），$B$ 表示底部端点处的扭（右边的线在上）。从两条水平弧开始，从左到右依次作这些操作。设三组中分别换了 $i,j,k$ 个交点，相反的扭会相消。令 $a=3-2i$，$b=3-2j$，$c=4-2k$。
+
+对从左上角起顺时针排列的边界颜色 $x,y,z,w$，令 $u=y-x=z-w$，$v=y-z=x-w$。coloring 规则 $2\,\mathrm{over}=\mathrm{under}_{\rm in}+\mathrm{under}_{\rm out}$ 给出 $R^n(u,v)=(u+nv,v)$ 和 $B^n(u,v)=(u,v-nu)$。减去一个常数，并令初始差为 $1$。上下两个封口要求 $u=0$。它最后的系数给出 determinant，因为每个被消去的颜色的系数都是 $\pm1$，而两个封口方程至多差一个符号。
+\[
+ (0,1)\to(-a,1)\to(-a,1+ab)\to(-a-c(1+ab),1+ab),\qquad
+ \det=|a+abc+c|.
+\]
+
+\[
+\begin{array}{c|ccc|cccccc}
+(i,j,k)&100&010&001&200&020&002&110&101&011\\ \hline
+\text{取法数}&3&3&4&3&3&6&9&12&12\\
+\det&17&19&23&9&5&3&9&9&11
+\end{array}
+\]
+这里 $101$ 表示 $(1,0,1)$。全部十种单个交点的改变，以及全部 $\binom{10}{2}=45$ 种两个交点的改变，得到的 determinant 都大于 1。
+
+\step{量词的位置很关键。} 讲义第 7 页记录了独立的下界 $u(10_{11})>1$，并把 $2$ 与 $3$ 之间的取舍标为未解决。\href{https://mathworld.wolfram.com/UnknottingNumber.html}{MathWorld 的 unknotting number 条目}也把 $10_{11}$ 列为未解决。只检验一个固定的 diagram，不能排除在另一个投影上存在两次改变的解法。
+\answer{(a) 换穿 crossing $1,3,4$ 得到 $u(K)\le3$。(b) 在这个 diagram 上，两次改变不够。课上给出 $2\le u(10_{11})\le3$，并把 $2$ 与 $3$ 的取舍留作未解。}
+
+\par
+\par\endgroup\clearpage
+\pdfbookmark[1]{Problem A2}{probA2}
+\problem{A2}{Additional}{\scan{a2}{证明 $K$ 是\\[4pt]
+(a) amphichiral 的，\\[4pt]
+(b) reversible 的。}}
+\idea{镜像看左侧外弧，反向看两边封口上的箭头。翻面时图形上下对调，每个交点的上下穿也一起对调。}
+\step{(a) Amphichirality。} 跟踪左侧长弧两端的 crossing $1$ 和 $6$。
+\input{fig/mirror.tex}
+
+把长弧绕到球面背后。在页面内把 (2) 转半圈，并把两个瓣展开。标出的两个端点互换了位置。在页面的相同位置比较 (1) 和 (3)：shadow 完全相同，六个交点全部被换了上下。
+
+\step{(b) Reversal。} 把两侧的封口拉直，跟着它们的箭头看。
+\input{fig/reverse.tex}
+
+在 (2) 的半圈翻转之后，把上面的两个扭逐个移到下面。每个 flype 把该交点下方的 tangle 绕竖直轴旋转，使它的左右两侧互换。在 (5) 中，只对里面的两交点 tangle 重复这一步。在这些 flype 中，两个封口都没有移动。现在两个箭头都朝下而不是朝上，所以恢复到原来的形状后，整个 knot 的定向就反过来了。
+\answer{knot $6_3$ 既是 amphichiral 的，也是 reversible 的。}
+\src{第 8, 14--15 页（mirror、reversal、knot 表与对称性）}
+
+\clearpage
+\pdfbookmark[1]{Problem A3}{probA3}
+\problem{A3}{Additional}{对 pretzel knot 和 link 证明下列结论。
+
+(a) 对所有 $p,q,r\in\Z$，$P(p,q,r)=P(q,r,p)=P(p,r,q)$。
+
+(b) 对所有 $p,q\in\Z$，$P(p,p,q)$ 是 reversible 的。}
+\idea{把三个扭盒沿球面赤道排成一圈，改变从哪里展开，再把整张图转半圈。要判断方向是否反转，只需在每个分量上跟踪一条弧。}
+
+\step{(a) 置换。} 上下两组连接线都把相继的盒子首尾相连。
+\input{fig/permute.tex}
+沿赤道多展开一个盒子，就得到 $(q,r,p)$。在页面内转半圈把这个顺序反过来，得到 $(p,r,q)$。把一个扭首尾对调，不改变它的手性。这两个置换生成全部六种顺序。
+
+\step{(b) 至少有一个偶盒。} 例子画的是 $P(2,2,4)$。绕页面内的水平轴翻转。
+\input{fig/even.tex}
+关于这根轴的反射再加上上下穿互换，合起来保持每个带符号的扭不变。偶盒中的每条线都直接穿到同一侧，所以翻转使它的两个端点互换，扭数为零的盒子也是如此。顺着连接线走一遍可知，每个分量都含有这样的一条线。
+\[
+\begin{array}{ccl}
+\toprule
+\#\text{偶盒数}&\#\text{分量数}&\text{弧如何连接}\\
+\midrule
+1&1&\text{两个奇盒把偶盒的两侧连起来。}\\
+2&2&\text{相对的偶盒的线组成一个圈，其余的组成另一个。}\\
+3&3&\text{每一对相邻的盒子贡献一个圈。}\\
+\bottomrule
+\end{array}
+\]
+\step{所有盒子都是奇的。} 把第一个 $p$ 移到右边，绕竖直轴翻转，再把移动撤销。这里 $p=3,q=1$。
+\input{fig/odd.tex}
+每个奇盒使两侧互换，所以顺着连接线走只得到一个分量。在中间两幅图里，两个相等的外侧盒子互换。最外面的上弧回到它自身，只是两个端点互换了，所以 knot 被反向。
+\answer{作为无定向的 link，六种置换都相同。对 $P(p,p,q)$，所指的翻转使每个分量各自反向。}
+\src{第 15, 20 页（reversal 与 pretzel diagram）}
+
+\clearpage
+\pdfbookmark[1]{Problem A4}{probA4}
+\problem{A4}{Additional}{证明 twist knot $T_4$ 以及 torus knot $T(4,3),T(5,3)$ 都是（三股）pretzel knot。}
+\idea{把扣环的两个交点分开，就得到两个单扭盒。环面结则从反方向画，把中间的负双扭拉开成一个内圈，每次使红弧越过一个交点。}
+\step{Twist knot。} 在一个正的竖直扭中，右上方的线从上面穿到左下方。把水平的扭顺时针旋转，就能看出这个约定。
+\input{fig/twist.tex}
+clasp 的两个交点变成左边的两个单扭。
+
+\step{Torus knot。} 对 $n=3,5$，从 $P(-2,3,n)$ 出发。用 A3 把负的那一对放到中间。把它的 bigon 展开成一个圆，并把两个外侧的扭区弯过来绕着它。这时 braid 绕着中心顺时针前进。
+\par\smallskip
+\input{fig/torus4.tex}
+在最后一幅图中，外面一对与里面一对交替交叉，符号始终为正。重复四次，就得到闭的三股 torus braid $T(3,4)$。
+
+\par\medskip
+\clearpage
+当最后一个盒子有五个扭时，同样的开头步骤会产生更长的外侧扭区。
+\input{fig/torus5.tex}
+每一次 R3 都把红色的 overpass 推过附近的顶点。最后的圆里重复五次，得到 $T(3,5)$。两个参数的交换见第~\pageref{torus} 页的证明。
+\answer{$T_4=P(1,1,4)$,\quad $T(4,3)=P(-2,3,3)$,\quad $T(5,3)=P(-2,3,5)$。}
+
+\clearpage
+\pdfbookmark[1]{Problem A5}{probA5}
+\problem{A5}{Additional}{论证：通过把某些交点从 over 改成 under（或反过来），任何 knot 的 diagram 都可以变成某个 knot 的 alternating diagram。}
+\idea{沿结依次标上“上、下、上、下”。关键是同一交点的两次出现必须一奇一偶。把该点分开成两条闭曲线，用平面上交点数的奇偶性证明。}
+
+\step{可能的障碍。} 有 $n>0$ 个交点的 diagram，沿 knot 走一圈有 $2n$ 次经过交点。暂时忽略高度，在某条边上选一个基点和一个方向，把这些经过依次编号为 $1,\ldots,2n$。我们希望奇数次经过时在上，偶数次经过时在下。这当且仅当每个交点的两次经过奇偶性相反时才一致。
+
+\step{平面上交点数的奇偶性。} 两条平面闭曲线横截相交于有限个点（且避开自交点），则它们的互相交点数是偶数。若第一条曲线是简单的，这由 Jordan 曲线定理得出：第二条曲线每穿过第一条一次就换到另一侧，而它最终回到出发时所在的一侧。若第一条曲线是只有普通二重点的浸入曲线，就在互不相交、且避开第二条曲线的小圆盘中把它的自交点分开。这样得到若干条简单闭曲线的并，它与第二条曲线的交点总数不变。再把各个偶数相加即可。
+
+\step{把这个事实用到一个交点上。} 任选一个 crossing，记两次经过的编号为 $i<j$。挖去以它为中心的一个小圆盘。从刚过 $i$ 走到刚到 $j$ 的那一段是一条弧，其余部分是另一条弧。因为两次经过用的是不同的分支，每条弧的两个端点在圆盘边界上是相邻的。在圆盘内用两条不相交的 smoothing 弧，把每条弧各自连成闭曲线。记得到的两条平面闭曲线为 $C_1,C_2$。
+
+\pairpics{resolve1}{\textnormal{平滑}}{resolve2}
+数一数严格位于 $i$ 与 $j$ 之间的经过次数。$C_1$ 的一个自交点贡献两次，$C_1$ 与 $C_2$ 的一个交点贡献一次，$C_2$ 的自交点不贡献。因此
+\[
+ \underbrace{j-i-1}_{\text{中间的经过次数}}
+       =2\,\#\{C_1\text{ 的自交点}\}+\#(C_1\cap C_2)
+       \equiv 0\pmod 2 .
+\]
+特别地，$j-i$ 是奇数。这个证明对每个交点都成立，包括中间经过次数为零的小圈。
+
+\step{进行改变。} 恢复原来的 shadow。在每个交点处，当且仅当它的奇数次经过原来在下时，才把该点的上下信息互换。由奇偶性结果，偶数次经过自动就在下。因为一共有 $2n$ 次经过，最后一次 underpass 之后循环地接上第一次 overpass。shadow 仍然是一个分量。没有交点的 diagram 在空泛的意义下已经是 alternating 的。
+
+\answer{每个 knot 的 shadow 都存在 alternating 的上下赋值。选择相反的起始高度，则得到镜像的赋值。得到的 knot 类型可能与原来的不同。}
+\src{第 16 页（alternating diagram）}
+
+\par
+\clearpage
+\pdfbookmark[1]{Problem A6}{probA6}
+\problem{A6}{Additional}{若 $K=(p_1,\ldots,p_n)$ 是一个 polygonal knot，证明存在 $\varepsilon>0$，使得把每个 $p_i$ 移动不超过 $\varepsilon$ 后，得到的 polygonal knot 仍与 $K$ 等价。}
+\idea{先用有限条边的距离和相邻射线方向，选出统一的安全半径。再逐个移动顶点，借助一个辅助点把每次移动分解成课程定义中的空三角形变形。}
+
+\step{1. 简单多边形的一个邻域。} 用循环指标，并令 $E_i=[p_i,p_{i+1}]$。每条边的长度为正。不相邻的边是互不相交的紧集，所以每一对的距离为正。取 $\varepsilon>0$ 小于最短边长以及所有这类距离的最小值的四分之一；若没有这样的边对，则省略后一个条件。
+
+把两个端点都移动不到 $\varepsilon$，边上仿射参数为 $\lambda\in[0,1]$ 的固定点最多移动
+\[
+ (1-\lambda)\|p_i'-p_i\|+\lambda\|p_{i+1}'-p_{i+1}\|<\varepsilon.
+\]
+因此所有新的边长度仍为正，不相邻的边仍不相交。对相邻的边，考虑公共顶点处的两个单位向量
+\[
+  \frac{p_{i-1}-p_i}{\|p_{i-1}-p_i\|},\qquad
+  \frac{p_{i+1}-p_i}{\|p_{i+1}-p_i\|}.
+\]
+它们互不相同，因为两条射线相同的话就会重叠。由连续性和有限性，缩小 $\varepsilon$，使得对\emph{每一个}允许的顶点组，所有这样的向量对仍然互不相同。这包括平角的情形，此时两个向量方向相反。两条不同的射线只在它们共同的端点相交。因此，这些开球的乘积中的每一个顶点组都给出一个简单多边形。
+
+\step{2. 用 elementary move 改变一个顶点。} 把其他所有顶点固定在允许的位置。设 $a,x,b$ 是三个相继的顶点，$x'$ 是同一个球内对 $x$ 的目标替换点。在该球内选一个点 $y$，使它不在仿射span $\operatorname{aff}(a,x,b)$ 和 $\operatorname{aff}(a,x',b)$ 中。这样的点存在，因为在 $\R^3$ 中每个 span 的维数至多为二。
+
+先用
+\[
+        (a,x,b)\ \longrightarrow\ (a,y,x,b)\
+                    \longrightarrow\ (a,y,b).
+\]
+把 $a,x,b$ 换成 $a,y,b$。
+\par\centerline{\input{fig/triangles.tex}}
+这是先在 $[a,x]$ 一侧插入 $y$，再在 $[y,b]$ 一侧删去 $x$。两个三角形都是非退化的。为了验证它们是空的，让 $z$ 沿 $[x,y]$ 运动。由球的凸性，局部路径为 $a,z,b$ 的每个多边形由第 1 步都是简单的。线段 $[a,z]$ 扫过三角形 $axy$，$[z,b]$ 扫过 $xyb$。因此多边形其余固定的部分与这些三角形分别只在 $a$ 和 $b$ 处相交。
+
+还要检查另一条局部的边。这两个三角形恰好交于 $[x,y]$。若 $a,x,b$ 不共线，它们的两个三角形所在平面不同，交于直线 $xy$。若 $a,x,b$ 共线，由简单性，$x$ 严格位于 $a,b$ 之间，所以这两个三角形在它们共同的平面内位于 $xy$ 的两侧。无论哪种情形，$[x,b]$ 与第一个三角形只交于 $x$，$[a,y]$ 与第二个三角形只交于 $y$。这恰好是讲义第 24 页的空三角形条件。
+
+\step{3. 收尾。} 同样的论证把 $x'$ 变到 $y$。把这些步骤反过来，就从 $y$ 变到 $x'$。现在逐个移动顶点。每个中间的 $n$ 元组都留在所选的球内，所以论证在每个阶段都适用，即使直接移动是共线的也一样。
+\answer{同一个 $\varepsilon$ 对所有同时进行的扰动都有效。得到的每个多边形都是简单的，并且经有限次 elementary deformation 与 $K$ 相连。}
+
+
+\par
+\pdfbookmark[0]{Checks}{appendix}
+{\small
+\step{检验。} 五个初始投影分别有 $10,6,15,10,6$ 个交点，determinant 分别为 $1,8,15,43,13$。它们的带符号交点数与扫描图一致。归一化的 bracket，以及对 knot 而言的 knot Floer genus、$\tau$ 与秩，在所有形变中都一致。A1 中的三次改变给出相继的 determinant $17,9,1$。在第 4 题中，分隔用的圆恰好有两个横截交点。最后的 torus braid 满足 $\tau=3,4$。
+\par}
+
+\end{document}

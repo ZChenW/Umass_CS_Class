@@ -1,0 +1,775 @@
+\input{preamble.tex}
+\begin{document}
+\hypersetup{pdftitle={MATH 481 — Homework 8 Solutions}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\trc}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\parthead}[1]{\par\smallskip{\large\bfseries\color{ideac}#1}\par\nopagebreak}
+\newcommand{\matsep}[1]{\csname BA@colsep\endcsname=#1\relax}% column gap of blockarray matrices
+\newcommand{\cropfig}[2]{\raisebox{-.5\height}{\includegraphics[width=#1\textwidth]{fig/#2.png}}}
+\hyphenation{Rei-de-meis-ter}
+\pdfbookmark[0]{Homework}{hw}
+\pdfbookmark[1]{1. Permutation labelings}{p1}
+\hwtitle{8}
+\vspace{-7pt}
+\problem{1}{Homework}{
+\textbf{(a)} Show that this is an $S_4$-labeling of the RH trefoil. (Your arguments should
+include confirming that these $4$-cycles do generate $S_4$.)
+
+\textbf{(b)} Show that this is an $S_5$-labeling of the given knot.
+\par{\centering
+\cropfig{.228}{h1a}\hspace{.105\textwidth}\cropfig{.247}{h1b}\par}}
+\idea{置换从左往右做。先在每个交叉点用共轭给数字换名，再从这些标号中凑出一组相邻换位，证明生成整个对称群。}
+
+\textbf{Course convention.} In $fg$ apply $f$ first. Write $g$ for the over-label and
+$h\to k$ for the oriented under-strand. The two rules are
+\[
+ k=C_g^+(h)=g^{-1}hg\quad(\mathrm{RH}),\qquad
+ k=C_g^-(h)=ghg^{-1}\quad(\mathrm{LH}).
+\]
+Thus $C_g^+$ replaces each digit $i$ in the cycles of $h$ by $g(i)$, and $C_g^-$ uses
+$g^{-1}(i)$. The labels must also generate the whole group.
+
+\par\centerline{\input{fig/lab1a.tex}\hspace{13mm}\input{fig/lab1b.tex}}
+In both pictures the crossings are numbered $1,2,3,\ldots$, and $x_j$ is the label of the arc
+that starts just after the underpass at crossing $j$.
+
+\textbf{(a)} Both strands point up in the twist. The overpass goes from southwest
+to northeast, so all three crossings are positive. At crossings $1,2,3$ (from top to bottom),
+\[
+ C_{x_2}^+(x_3)=(2431)=x_1,\qquad C_{x_3}^+(x_1)=(3412)=x_2,\qquad C_{x_1}^+(x_2)=(2413)=x_3.
+\]
+We have $x_1^2=(14)(23)$ and $x_1^2x_3=(34)$. Repeatedly conjugating this transposition
+by $C_{x_2}^+$ gives $(14),(12),(23)$. Thus the adjacent transpositions (swaps)
+$(12),(23),(34)$ are all available. These generate $S_4$ since any list can be
+sorted by adjacent swaps.
+
+\textbf{(b)} Turn the drawing clockwise a quarter turn. Again both strands point up and
+each overpass rises to the right, so all five crossings are positive. At crossings
+$1,\ldots,5$ (from left to right in the original drawing),
+\[
+ C_{x_2}^+(x_3)=x_1,\quad C_{x_3}^+(x_4)=x_2,\quad C_{x_4}^+(x_5)=x_3,\quad
+ C_{x_5}^+(x_1)=x_4,\quad C_{x_1}^+(x_2)=x_5 .
+\]
+Cubing $x_2,x_3,x_4,x_5$ gives $(45),(24),(12),(13)$. These four swaps join
+$5-4-2-1-3$ in a chain, so after renaming the digits $5,4,2,1,3$ as $1,2,3,4,5$
+they become the adjacent swaps. Hence they generate $S_5$. Straightening the two
+return arcs exhibits the positive two-braid closures $\cl(\sigma_1^3)=3_1$ and
+$\cl(\sigma_1^5)=5_1$.\par\nopagebreak
+
+\answer{Both labelings satisfy every crossing rule and generate $S_4$ and $S_5$, respectively.}
+
+\clearpage
+\pdfbookmark[1]{2. Reidemeister moves and reflection}{p2}
+\problem{2}{Homework}{
+\textbf{(a)} Check that $G$-labeling is preserved under the two following Reidemeister
+moves for oriented diagrams.
+\par\nopagebreak\medskip
+{\centering\cropfig{.265}{r2}\hspace{.09\textwidth}\cropfig{.35}{r3}\par}
+\medskip
+\textbf{(b)} Prove that if $K$ can be $G$-labeled, then so can $K^m$ (mirror of $K$).}
+\idea{沿下穿弧的箭头依次算共轭。第三类移动要追踪中层弧下穿前后的标号。取镜像时把整张图左右翻转，再把每条弧的标号取逆。}
+
+\textbf{(a)} Read each pair from left to right. In the second pair, $w$ denotes
+the label leaving the bottom of the disk.
+
+\par\centerline{\input{fig/second.tex}\hspace{13mm}\input{fig/third.tex}}
+\textbf{R2.} At the lower crossing the rising strand acquires $u=g^{-1}hg$.
+At the upper crossing its label returns to $gug^{-1}=h$.
+
+\textbf{R3.} On both sides $k'=g^{-1}kg$. The red strand goes under $k'$ and
+then $g$ on the left. On the right it goes under $g$ and then $k$. Thus
+\[
+ u=(k')^{-1}hk',\qquad v=ghg^{-1},\qquad
+ w=gug^{-1}=k^{-1}ghg^{-1}k=k^{-1}vk .
+\]
+Each new label is forced by boundary labels and belongs to their subgroup.
+The correspondence therefore works both ways and preserves generation.
+
+\textbf{(b)}\par\centerline{\input{fig/mirror.tex}}
+Reflect the page left to right, carrying the arrows along and keeping the overpass
+on top. This realizes a spatial reflection. It reverses every crossing sign
+while preserving the roles of incoming, outgoing and over-strands. Give each
+reflected arc the inverse of its old label. If $\epsilon=+1$ or $-1$ was the
+original sign, then
+\[
+ k=g^{-\epsilon}h g^\epsilon
+ \quad\Longrightarrow\quad
+ k^{-1}=g^{-\epsilon}h^{-1}g^\epsilon
+       =(g^{-1})^{-(-\epsilon)}h^{-1}(g^{-1})^{-\epsilon}.
+\]
+This is precisely the rule for sign $-\epsilon$ and over-label $g^{-1}$.
+Inverting all generators leaves their subgroup unchanged.
+
+\answer{Both displayed moves preserve $G$-labelings. The mirror carries the
+reflected labeling with each group element inverted.}
+
+\clearpage
+\pdfbookmark[1]{3 and 4. Transpositions and three colors}{p3}
+\problem{3}{Homework}{Prove that the RH-trefoil cannot be $S_4$-labeled using only transpositions.}
+\idea{三交叉图只需两个标号，两个换位生成的子群至多有六个元素。}
+
+By the conjugacy-class labeling theorem, an all-transposition labeling on any
+diagram could be carried to the three-crossing diagram in Problem 1(a).
+Indeed, the new labels in Reidemeister moves are conjugates of old ones, and
+the inverse of a transposition is itself.
+
+Use the crossing numbers and the arc labels $x_1,x_2,x_3$ of Problem 1(a). The labels are now
+assumed to be transpositions. At crossing $1$ (the top one) $x_1=x_2^{-1}x_3x_2=x_2x_3x_2$. Hence
+$\langle x_1,x_2,x_3\rangle=\langle x_2,x_3\rangle$. Relabeling the four letters gives
+exactly three possibilities for this last group.
+\[
+\begin{array}{lclc}
+\toprule
+\text{Supports}& (x_2,x_3)&\text{Subgroup}&\text{Order}\\ \midrule
+\text{Equal}&((12),(12))&\langle(12)\rangle&2\\
+\text{One common letter}&((12),(23))&S_{\{1,2,3\}}\text{ fixing }4&6\\
+\text{Disjoint}&((12),(34))&\{1,(12),(34),(12)(34)\}&4\\
+\bottomrule
+\end{array}
+\]
+In the middle case the two swaps are adjacent on three letters. In the last
+case they commute and each has order two. All three orders are smaller than $24$.
+
+\answer{No such $S_4$-labeling exists. The generation condition fails.}
+
+\problem{4}{Homework}{Prove that a knot $K$ admits an $S_3$-labeling if and only if
+$K$ is $3$-colorable.}
+\idea{沿整条结走一圈，所有标号都在同一共轭类。能生成 $S_3$ 的那一类只有三个换位，恰好对应三种颜色。}
+
+Associate colors $0,1,2$ to $(12),(23),(13)$, respectively, and call the
+corresponding transpositions $s_0,s_1,s_2$. At either crossing sign the
+outgoing label for inputs $s_i$ over and $s_j$ under is $s_i s_j s_i$.
+Conjugating by a swap just interchanges its two digits. The output color is
+\[
+\begin{array}{c|ccc}
+ i\backslash j &0&1&2\\ \hline
+ 0&0&2&1\\
+ 1&2&1&0\\
+ 2&1&0&2
+\end{array}
+\qquad
+ k\equiv 2i-j\pmod 3 .
+\]
+Thus the equation $2i-j-k\equiv0$ means precisely that all three colors
+coincide or all three are different.
+
+\par\centerline{\input{fig/threecolors.tex}}
+\textbf{From colors to labels.} A $3$-coloring uses at least two colors. The
+table proves consistency, and two distinct transpositions in $S_3$ share a
+letter and generate $S_3$.
+
+\textbf{From labels to colors.} Follow the single component. Each underpass
+only conjugates the label, so all labels belong to one conjugacy class.
+The identity class generates the trivial subgroup and the two $3$-cycles
+generate only $A_3$. The remaining class consists of the three transpositions.
+At least two must occur, since one alone generates a group of order two.
+The same table now gives a nonconstant $3$-coloring.
+
+\answer{$K$ admits an $S_3$-labeling exactly when it is $3$-colorable.}
+
+\clearpage
+\pdfbookmark[1]{5. Reading and recognizing closed braids}{p5}
+\problem{5}{Homework}{
+\begin{minipage}[c]{.40\linewidth}\raggedright
+\textbf{(a)} Express $K$ and $K'$ as braid closures.
+
+\textbf{(b)} Identify $J=\cl(\beta)$ in the knot table, where
+$\beta=(\sigma_1^{-1}\sigma_2\sigma_3^{-1})^2\sigma_3^3\in B_4$.
+\end{minipage}\hfill
+\cropfig{.112}{k}\hspace{4mm}\cropfig{.18}{kp}}
+\idea{红弧标出下一步要动的部分。把各股拉到绕轴同向，再沿虚线剪开，按从上到下的顺序读辫字。}
+The dot marks the axis. For a spherical isotopy take the red arc around the back of the sphere.
+Read downwards. An overpass to the left gives $\sigma_i$, one to the right gives $\sigma_i^{-1}$.
+
+\textbf{(a) $K$.} Follow the cut clockwise, numbering strands from the axis out.
+\input{fig/eight.tex}
+The alternating pair occurs twice, so $K=\cl((\sigma_1^{-1}\sigma_2)^2)$.
+This is $4_1$ since the diagram has four crossings and determinant $5$.
+
+\textbf{$K'$.} Each new curl makes room for one strand to slide across its base.
+\input{fig/prime.tex}
+Reading clockwise gives $K'=\cl(\sigma_1\sigma_3^{-1}\sigma_2\sigma_1^{-1}\sigma_2\sigma_3^2\sigma_2\sigma_1)$.
+
+\clearpage
+\textbf{5(b).} Close the nine-letter braid by joining equal positions. Cancel
+$\sigma_3^{-1}\sigma_3$ at 6 and 7, then number the seven remaining crossings
+from top to bottom.
+\input{fig/stevedore.tex}
+In panel (4) the red arc passes under 6 and over 7. Sliding it past 3 leaves the
+curl in (5). The last panel agrees crossing for crossing with $6_1$ in the
+weeks 1--5 notes, p.~14, including handedness.
+
+\par\centerline{\input{fig/nine.tex}\quad
+\begin{minipage}{.64\linewidth}
+\textbf{Determinant check.} The picture is panel (9) again. Crossing $3$ is gone, so the crossings are
+$1,2,4,5,6,7$. Write $x_j$ for the color of the arc that starts just after the underpass at crossing $j$.
+A coloring satisfies $2\cdot\text{over}-\text{in}-\text{out}=0$ at every crossing. So row $i$ of the
+coloring matrix $A$ has $2$ in the over column and $-1$ in the in and out columns.
+\[
+\setlength{\arraycolsep}{3pt}\matsep{4pt}
+\begin{array}{c|*{6}{c}}
+\text{crossing} & 1 & 2 & 4 & 5 & 6 & 7\\\hline
+\text{over} & x_{4} & x_{6} & x_{1} & x_{7} & x_{2} & x_{5}\\
+\text{in} & x_{7} & x_{4} & x_{6} & x_{1} & x_{5} & x_{2}\\
+\text{out} & x_{1} & x_{2} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\end{array}
+\qquad
+A=\ \begin{blockarray}{c*{6}{c}}
+ & x_{1} & x_{2} & x_{4} & x_{5} & x_{6} & x_{7}\\
+\begin{block}{c(*{6}{c})}
+1\;\; & -1 & 0 & 2 & 0 & 0 & -1\\
+2\;\; & 0 & -1 & -1 & 0 & 2 & 0\\
+4\;\; & 2 & 0 & -1 & 0 & -1 & 0\\
+5\;\; & -1 & 0 & 0 & -1 & 0 & 2\\
+6\;\; & 0 & 2 & 0 & -1 & -1 & 0\\
+7\;\; & 0 & -1 & 0 & 2 & 0 & -1\\
+\end{block}
+\end{blockarray}
+\]
+\end{minipage}}
+Delete row $1$ and column $x_6$ to get $A''$. Write $C_j$ for the column of $x_j$. Each step adds
+multiples of one column to the others until a row has only one entry $-1$ left, and then expands along that row.
+Only the sign of the determinant can change.
+\[
+\begin{array}{l}
+\text{row 6: }C_{2}\leftarrow C_{2}+2\,C_{5};\qquad \text{row 7: }C_{2}\leftarrow C_{2}+3\,C_{7};\qquad \text{row 2: }C_{4}\leftarrow C_{4}-C_{2}.
+\end{array}
+\]
+\vspace{-3mm}
+\[
+\renewcommand{\arraystretch}{1}\matsep{4pt}
+A''=\ \begin{blockarray}{c*{5}{c}}
+ & x_{1} & x_{2} & x_{4} & x_{5} & x_{7}\\
+\begin{block}{c(*{5}{c})}
+2\;\; & 0 & -1 & -1 & 0 & 0\\
+4\;\; & 2 & 0 & -1 & 0 & 0\\
+5\;\; & -1 & 0 & 0 & -1 & 2\\
+6\;\; & 0 & 2 & 0 & -1 & 0\\
+7\;\; & 0 & -1 & 0 & 2 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 6}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{4} & x_{7}\\
+\begin{block}{c(*{4}{c})}
+2\;\; & 0 & -1 & -1 & 0\\
+4\;\; & 2 & 0 & -1 & 0\\
+5\;\; & -1 & -2 & 0 & 2\\
+7\;\; & 0 & 3 & 0 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 7}}\ \begin{blockarray}{c*{3}{c}}
+ & x_{1} & x_{2} & x_{4}\\
+\begin{block}{c(*{3}{c})}
+2\;\; & 0 & -1 & -1\\
+4\;\; & 2 & 0 & -1\\
+5\;\; & -1 & 4 & 0\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row 2}}\ \begin{blockarray}{c*{2}{c}}
+ & x_{1} & x_{4}\\
+\begin{block}{c(*{2}{c})}
+4\;\; & 2 & -1\\
+5\;\; & -1 & -4\\
+\end{block}
+\end{blockarray}
+\]
+\vspace{-5mm}
+
+The last determinant is $2\cdot(-4)-(-1)(-1)=-9$. So $\det A''=\pm9$ and $\det J=9$ (and
+$\Delta_J=2t^2-5t+2$, Checks).
+The numbers in the picture are a coloring modulo $9$. For example, at crossing $1$ we have
+$2x_4=2\cdot1=2+0=x_7+x_1$.
+The diagram comparison is essential here. A connected sum of two trefoils
+also has a six-crossing diagram and determinant $3\cdot3=9$.
+
+\answer{(a) $K=\cl((\sigma_1^{-1}\sigma_2)^2)=4_1$ and
+$K'=\cl(\sigma_1\sigma_3^{-1}\sigma_2\sigma_1^{-1}\sigma_2\sigma_3^2\sigma_2\sigma_1)=7_4$.
+\par (b) $J=6_1$, the stevedore knot as drawn in the course table.}
+
+\clearpage
+\pdfbookmark[1]{6. Interchanging torus parameters}{p6}
+\problem{6}{Homework}{
+\textbf{(a)} Prove, using Markov's theorem, that the braids
+\[
+ \beta=(\sigma_1\sigma_2\cdots\sigma_{n-1})^m\in B_n
+ \quad\text{and}\quad
+ \beta'=(\sigma_1\sigma_2\cdots\sigma_{m-1})^n\in B_m
+\]
+with $\gcd(m,n)=1$ are equivalent up to Markov moves (stabilizations and
+conjugations).
+
+\textbf{(b)} Prove this directly for $m=2$, $n=3$, without invoking Markov's theorem.}
+\idea{先证明交换环面结的两个参数可由保持定向的环境同痕实现，再用 Markov 定理。具体的两股、三股情形直接改写辫字。}
+
+\parthead{(a) Isotopy of the oriented closures}
+Write $\delta_n=\sigma_1\cdots\sigma_{n-1}$ for $n\ge 1$, with the empty
+product allowed. One copy moves the strand starting in position 1 under
+each of the others successively, giving bottom order $2,3,\ldots,n,1$.
+This is the braid of a one-step rotation of $n$ points on a circle.
+
+For $n=1$, one full turn of a single point in a disk contracts to the
+constant braid. For $n\ge2$, place the points around the upper
+semicircle of a transverse disk, from the left end to the right end. Move
+each point to the next site on its left, moving the leftmost one around the
+lower semicircle to the far right. View the upper semicircle in front.
+Only the returning point crosses the others in projection, always under,
+in slots $1$ through $n-1$. Spacing the sites evenly around the circle
+instead gives a rigid rotation through $2\pi/n$. The spacing can be changed
+continuously without collisions. Doing so at the top and undoing it at the bottom
+is a conjugation, so the closed braid is unchanged. In the standard solid torus
+$\{(z,w)\in S^3:|w|\le 1/\sqrt{2}\}$ use increasing $\arg z$ as downward
+time, with $\Re w$ to the right and $\Im w$ toward the viewer. Then the
+rotation just described increases $\arg w$.
+
+The closure of $\delta_n^m$ therefore rotates the transverse points through
+$m$ steps per longitudinal circuit. The shift by $m$ is one cycle because
+$\gcd(m,n)=1$. Following the knot gives $n$ longitudinal turns and $m$
+meridional turns. On the standard torus $|z|=|w|=1/\sqrt2$ in $S^3\subset
+\mathbb C^2$ the resulting oriented torus knot has parametrization
+\[
+ \gamma_{n,m}(t)=2^{-1/2}(e^{int},e^{imt}),\qquad 0\le t\le 2\pi .
+\]
+The other closure has parametrization $\gamma_{m,n}$. The swap $(z,w)\mapsto
+(w,z)$ carries the first to the second with the same increasing parameter.
+It is ambient isotopic to the identity. In coordinates
+$u=(z+w)/\sqrt2$, $v=(z-w)/\sqrt2$, take
+\[
+ F_s(u,v)=(u,e^{i\pi s}v),\quad 0\le s\le 1 .
+\]
+Each map preserves the unit sphere, and $(u,-v)$ at $s=1$ is precisely
+the swap in the original coordinates. The closures are thus oriented
+isotopic. Markov's theorem now supplies the desired sequence of moves.
+
+\parthead{(b) A direct sequence}
+Put $a=\sigma_1$, $b=\sigma_2$. Read downwards.
+\input{fig/markov.tex}
+First replace $bab$ by $aba$. Move the last $a$ to the front by
+$\alpha\mapsto a\alpha a^{-1}$. The final $b$ is now the only crossing
+using strand 3, so delete that strand and its crossing by positive destabilization.
+
+\answer{$\delta_n^m\sim_M\delta_m^n$. In particular $(\sigma_1\sigma_2)^2\sim_M\sigma_1^3$
+by the explicit sequence above.}
+
+\clearpage
+\pdfbookmark[0]{Additional}{add}
+\pdfbookmark[1]{A1 and A2. Constructing labelings}{pa1}
+\problem{A1}{Additional}{
+Find an $S_4$-labeling for the pretzel knot $P(3,3,3)$ using \emph{all}
+the transpositions from $S_4$.
+(Hint: pick your labels for the three indicated strands first.)
+\par\nopagebreak{\centering\cropfig{.241}{pretzel}\par}}
+\idea{上方选三个含 $1$ 的换位。每列经过三次交叉后，标号恢复原序。}
+
+\par\centerline{\input{fig/labA1.tex}\qquad
+\begin{minipage}{.57\linewidth}
+Read each column downwards. Since transpositions are involutions, either
+orientation gives $(x,y)\mapsto(y,yxy)$. For $x=(1i)$ and $y=(1j)$,
+put $z=(ij)$. Then
+\[
+ (x,y)\longmapsto(y,z)\longmapsto(z,x)\longmapsto(x,y).
+\]
+The bottom bridges therefore match the top ones, and all six transpositions
+occur. They generate $S_4$.
+\end{minipage}}
+
+\answer{Start with $(12)$ on the long upper arc and $(13),(14)$ on the two
+short upper bridges. The drawing gives the extension on $P(3,3,3)=9_{35}$.}
+
+\problem{A2}{Additional}{Find an $A_4$-labeling of $K=4_1$.}
+\idea{沿用第 5 题的八字结图。取四个三轮换，逐点核对，再用轨道与稳定子算出生成子群的阶。}
+
+\par\centerline{\input{fig/lab5K.tex}\qquad
+\begin{minipage}{.57\linewidth}
+Write $x_j$ for the label of the arc that starts just after the underpass at crossing $j$.
+The crossing rules in the drawing are
+\[
+ x_1=C_{x_2}^-(x_4),\quad x_2=C_{x_1}^-(x_3),\]\[
+ x_3=C_{x_4}^+(x_1),\quad x_4=C_{x_3}^+(x_2).
+\]
+All labels are even. The orbit of $4$ contains $1$ via $(134)$ and then $2,3$ via $(123)$. For each image of $4$, first applying
+$1,(123)$ or $(132)$ gives three distinct elements with that same image.
+Thus we have at least $4\cdot3=12=|A_4|$ elements.\end{minipage}}
+
+\answer{$(x_1,x_2,x_3,x_4)=((123),(134),(142),(243))$ generates $A_4$.}
+
+\clearpage
+\pdfbookmark[1]{A3. Two knots with the same Alexander polynomial}{pa3}
+\problem{A3}{Additional}{
+Show that the knots $K$ and $J$ below\par\nopagebreak
+
+\textbf{(a)} both admit $S_4$-labelings, $K$ with $4$-cycles, $J$ with transpositions,\par\nopagebreak
+
+\textbf{(b)} do not both admit $S_4$-labelings with transpositions.
+$K$ cannot be labeled that way.
+\par\nopagebreak\medskip
+{\centering\cropfig{.268}{ak}\hspace{.08\textwidth}\cropfig{.342}{aj}\par}}
+\idea{沿箭头在每次下穿时核对共轭。若左图只用换位，六个标号就都由两条弧决定，可直接用第 3 题。}
+
+\textbf{(a)} As in A2, $x_j$ is the label of the arc that starts just after the underpass at crossing $j$.
+\par\centerline{\input{fig/labA3K.tex}\hspace{10mm}\input{fig/labA3J.tex}}
+\par\centerline{\makebox[78mm]{$K$ \quad Four-cycles}\hspace{10mm}\makebox[84mm]{$J$ \quad Transpositions}}
+Use the rules of Problem 1. At a RH crossing $k=g^{-1}hg$, so replace each digit $i$ of $h$ by $g(i)$. At a LH
+crossing $k=ghg^{-1}$, so replace $i$ by $g^{-1}(i)$. Here is the check at every crossing. For $J$ the sign does
+not matter, since $g^{-1}=g$.
+\[
+\begin{array}[t]{cc|lll}
+\toprule
+K&\text{sign}&g\ (\text{over})&h\ (\text{in})&k\ (\text{out})\\ \midrule
+1&+&x_3=(1243)&x_4=(1423)&x_1=(1234)\\
+2&+&x_4=(1423)&x_3=(1243)&x_2=(1432)\\
+3&-&x_2=(1432)&x_6=(1324)&x_3=(1243)\\
+4&-&x_1=(1234)&x_5=(1342)&x_4=(1423)\\
+5&-&x_6=(1324)&x_2=(1432)&x_5=(1342)\\
+6&-&x_5=(1342)&x_1=(1234)&x_6=(1324)\\
+\bottomrule
+\end{array}
+\qquad
+\begin{array}[t]{c|lll}
+\toprule
+J&g\ (\text{over})&h\ (\text{in})&k=ghg\ (\text{out})\\ \midrule
+1&x_6=(24)&x_3=(23)&x_1=(34)\\
+2&x_6=(24)&x_9=(14)&x_2=(12)\\
+3&x_2=(12)&x_5=(13)&x_3=(23)\\
+4&x_5=(13)&x_2=(12)&x_4=(23)\\
+5&x_4=(23)&x_7=(12)&x_5=(13)\\
+6&x_1=(34)&x_4=(23)&x_6=(24)\\
+7&x_9=(14)&x_6=(24)&x_7=(12)\\
+8&x_4=(23)&x_1=(34)&x_8=(24)\\
+9&x_7=(12)&x_8=(24)&x_9=(14)\\
+\bottomrule
+\end{array}
+\]
+\emph{Generation.} For $K$, $x_1^2x_3=(1234)^2(1243)=(23)$. Conjugating $(23)$ by powers of $x_1=(1234)$ gives
+$(34)$, $(14)$ and $(12)$. For $J$, $x_1=(34)$, $x_2=(12)$, $x_3=(23)$ are labels. In both cases the subgroup
+contains $(12),(23),(34)$, and these generate $S_4$. So both labelings are $S_4$-labelings.
+
+\pagebreak
+\textbf{(b)} Suppose the diagram of $K$ above is labeled by transpositions. Every label is its own inverse, so
+$k=ghg$ and $h=gkg$ at every crossing. Crossings $1,2,3,4$ give
+\[
+ x_1=x_3x_4x_3,\qquad x_2=x_4x_3x_4,\qquad x_6=x_2x_3x_2,\qquad x_5=x_1x_4x_1 .
+\]
+So all six labels lie in the subgroup generated by the two transpositions $x_3$ and $x_4$. By the table in
+Problem 3, two transpositions generate a group of order $2$, $4$ or $6$. Since $|S_4|=24$, the generation
+condition fails, and this diagram has no $S_4$-labeling by transpositions.
+
+By the conjugacy class labeling theorem (weeks 10--13, p.~25), if some diagram of $K$ had an $S_4$-labeling by
+transpositions, then every diagram of $K$ would have one, for either orientation, since each transposition is
+its own inverse. So $K$ has no such labeling at all, while $J$ has one by (a).
+
+\answer{$K$ has an $S_4$-labeling by $4$-cycles and $J$ has one by transpositions. $K$ has no $S_4$-labeling by
+transpositions, so $K\ne J$. ($K$ is the six-crossing mirror of the $6_1$ in 5(b) and $J$ is $9_{46}$. Both have
+$\Delta=2t^2-5t+2$.)}
+
+\medskip
+\pdfbookmark[1]{A4. Dihedral labelings}{pa4}
+\problem{A4}{Additional}{Determine for which $n$ does $K=4_1$ admit a $D_n$-labeling
+for $D_n$ the dihedral group of order $2n$ (symmetry group of a regular $n$-gon).}\nopagebreak
+\idea{用 $r^i s$ 表示反射，交叉关系就变成模 $n$ 的着色方程。解出所有颜色差后，还要检查这些差能否生成整个旋转子群。}
+
+\parthead{Step 1. Reduce to reflections}
+Take $n\ge3$, as for a regular polygon. Write $r$ for a rotation through one
+step and $s$ for a reflection. Then $r^n=s^2=1$ and $srs=r^{-1}$.
+All labels on a knot are conjugate. The rotations form a normal subgroup,
+so if one label were a rotation, every label would be a rotation and generation
+would fail. Thus all labels are reflections $R_i=r^i s$, $i\in\mathbb Z/n$.
+Since
+\[
+ R_i^{-1}=R_i,\qquad R_iR_j=r^{i-j},\qquad R_iR_jR_i=R_{2i-j},
+\]
+the two crossing rules coincide. The over-index $i$ and under-indices $j,k$
+obey $2i-j-k\equiv0\pmod n$.
+
+\parthead{Step 2. Solve the congruences without dividing}
+Use the crossings and arcs of A2. Now let $x_j$ be the index of the reflection on the arc that starts just
+after the underpass at crossing $j$. So this arc is labeled $R_{x_j}=r^{x_j}s$. Read the arcs off the picture:
+\[\renewcommand{\arraystretch}{1.1}
+\begin{array}{c|*{4}{c}}
+\text{crossing} & 1 & 2 & 3 & 4\\\hline
+\text{sign} & - & - & + & +\\
+\text{over} & x_{2} & x_{1} & x_{4} & x_{3}\\
+\text{in} & x_{4} & x_{3} & x_{1} & x_{2}\\
+\text{out} & x_{1} & x_{2} & x_{3} & x_{4}\\
+\end{array}
+\]
+Each crossing gives $2\cdot\text{over}-\text{in}-\text{out}\equiv0\pmod n$. So row $i$ of the coloring matrix
+$A$ has $2$ in the over column and $-1$ in the in and out columns. Now use row operations.
+Add $2\cdot\text{row }1-\text{row }2$ to row $3$, and add $2\cdot\text{row }2-\text{row }1$ to row $4$. Then add row
+$3$ to row $4$. We only add integer multiples of rows to other rows and never divide, so this works for every $n$.
+\[
+\matsep{4pt}
+A=\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{4}{c})}
+1\;\; & -1 & 2 & 0 & -1\\
+2\;\; & 2 & -1 & -1 & 0\\
+3\;\; & -1 & 0 & -1 & 2\\
+4\;\; & 0 & -1 & 2 & -1\\
+\end{block}
+\end{blockarray}\ \xrightarrow{\text{row reduce}}\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{4}{c})}
+1\;\; & -1 & 2 & 0 & -1\\
+2\;\; & 2 & -1 & -1 & 0\\
+3\;\; & -5 & 5 & 0 & 0\\
+4\;\; & 0 & 0 & 0 & 0\\
+\end{block}
+\end{blockarray}
+\]
+Row $3$ says $5(x_2-x_1)\equiv0$. Put $d=x_2-x_1$. Row $1$ gives $x_4=2x_2-x_1=x_1+2d$, and row $2$ gives
+$x_3=2x_1-x_2=x_1-d$. So all solutions, including the constant ones ($d=0$), are
+\[
+ (x_1,x_2,x_3,x_4)=(x_1,\ x_1+d,\ x_1-d,\ x_1+2d),\qquad 5d\equiv0\pmod n .
+\]
+Here $x_1$ is arbitrary, and $n$ may be composite. The course's prime-coloring criterion alone
+would leave the generation question open.
+
+\par\centerline{\input{fig/colors.tex}\qquad
+\begin{minipage}{.47\linewidth}For $n=5$, take $x_1=0$, $d=1$. The numbers are the
+indices $x_j$ in $R_{x_j}=r^{x_j}s$. The crossings are numbered as in A2.\end{minipage}}
+\parthead{Step 3. Impose generation}
+All four reflections lie in $\langle R_{x_1},r^d\rangle$, and the product
+$R_{x_2}R_{x_1}=r^{x_2-x_1}=r^d$ is among the words in the labels. Hence the subgroup
+is exactly $\langle R_{x_1},r^d\rangle$. Its rotations are precisely
+$\langle r^d\rangle$, since $R_{x_1}r^dR_{x_1}=r^{-d}$ and a word containing an
+odd number of reflections is a reflection. Generation of $D_n$ is equivalent
+to $\gcd(d,n)=1$.
+
+Now $d$ is invertible modulo $n$, so $5d=0$ forces $n\mid5$. For $n\ge3$
+this gives $n=5$. Conversely $x_1=0$, $d=1$ gives indices $(0,1,4,2)$
+modulo $5$. Their labels include $s$ and $rs$, whose product in the order
+$(rs)s$ is $r$. They generate $D_5$.
+
+\textbf{Degenerate cases.} $D_1\cong\mathbb Z_2$ is cyclic, so every knot,
+$4_1$ included, has a $D_1$-labeling (all arcs labeled by the reflection).
+$D_2\cong\mathbb Z_2\times\mathbb Z_2$ is abelian but not cyclic, so no knot has
+a $D_2$-labeling.
+
+\answer{Exactly $n=5$ for regular polygons ($n\ge3$). If the abstract group
+$D_1$ is allowed, it works as well. One $D_5$
+labeling in arc order $x_1,x_2,x_3,x_4$ is $(s,rs,r^4s,r^2s)$. There are $5\cdot4=20$
+generating choices on this diagram.}
+
+\clearpage
+\pdfbookmark[1]{A5. An eight-crossing three-braid}{pa5}
+\problem{A5}{Additional}{
+Find $\beta\in B_3$ such that $\cl(\beta)=K$.
+\par\nopagebreak{\centering\cropfig{.315}{five}\par}}
+\idea{定向光滑化后得到三个圆。它们在球面上绕同一根轴同向转，所以图本身就是闭辫，沿中间的圆读出辫字。}
+\textbf{Convention.} Braids are read downwards. In $\sigma_i$ the strand going from position $i+1$ to position $i$
+passes over, so with downward arrows $\sigma_i$ is a positive crossing and $\sigma_i^{-1}$ a negative one.
+\par\centerline{\input{fig/oriented.tex}\quad{\color{black}$\xrightarrow{\text{定向光滑化}}$}\quad\input{fig/circles.tex}}
+Orient $K$ as shown. The crossings are numbered $1,\ldots,8$ in the order we meet them along the middle Seifert
+circle (see below). The crossings $1,5$ are negative and $2,3,4,6,7,8$ are positive. Smoothing all crossings along
+the arrows gives three Seifert circles. The middle one meets the top one at $1,5$ and the inner one at the other
+six crossings.
+
+\textbf{The diagram is already a closed braid on the sphere.} View the diagram on $S^2$. The middle circle
+separates the top circle from the inner circle. The inner and middle circles run counterclockwise. The top circle
+lies outside the middle one and runs clockwise. So all three run in the same direction around the axis that meets
+$S^2$ once inside the inner circle and once inside the top circle. Hence $K$ is the closure of a braid with three
+strands, one for each circle. Let the top circle be strand $1$, the middle one strand $2$ and the inner one strand
+$3$. Then crossings $1,5$ are $\sigma_1^{\pm1}$, the other crossings are $\sigma_2^{\pm1}$, and the exponent is the
+sign of the crossing. Along the middle circle we meet, in the direction of the arrow,
+\[
+ 1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 7,\ 8,
+ \qquad\text{that is}\qquad
+ \sigma_1^{-1},\ \sigma_2,\ \sigma_2,\ \sigma_2,\ \sigma_1^{-1},\ \sigma_2,\ \sigma_2,\ \sigma_2 .
+\]
+
+\textbf{The same isotopy in pictures.} In (1) the top arc is moved around the back of the sphere. The other steps
+are planar isotopies, and no crossing changes.
+\input{fig/eightfive.tex}
+In (4) start at the dashed cut, follow the arrows (counterclockwise) and number the strands from the outside in.
+This gives (5), which is the same word. The writhe is $4$ and the determinant is $21$.
+
+\answer{$\beta=\sigma_1^{-1}\sigma_2^3\sigma_1^{-1}\sigma_2^3=(\sigma_1^{-1}\sigma_2^3)^2\in B_3$ has closure $K=8_5$.}
+
+\clearpage
+\pdfbookmark[1]{A6. Two-strand braids and positive closures}{pa6}
+\problem{A6}{Additional}{
+\textbf{(a)} Prove that there is a group isomorphism $B_2\cong\mathbb Z$
+without invoking any results on the group presentation for $B_n$.
+(Hint: you can use knot theory.)
+
+\textbf{(b)} Show that $\cl:\langle\sigma_1^m\mid m\in\mathbb Z^+\rangle
+\longrightarrow\{\text{links}\}$ is injective.
+(Hint: consider $\Delta_{K_m}$ for $K_m=\cl(\sigma_1^m)=T_{2,m}$.
+You can use the formula for the Alexander polynomial of a torus link.)}
+\idea{两股辫只有一个交叉槽位。把辫子平方后闭合，用链环数读出指数。正幂闭包再按奇偶分类，偶数用链环数绝对值，奇数用结行列式。}
+
+\parthead{(a) One generator of infinite order}
+In a generic projection of a geometric two-strand braid, the crossings occur
+at distinct heights. Cut between consecutive heights. A crossing-free strip
+straightens to the trivial braid. At each height slide both points linearly to the
+standard positions. They never meet, because the projected points stay in strict
+left-to-right order throughout. In a strip with a single crossing, straighten the
+pieces above and below the crossing in the same way, keeping its overpass in front.
+What remains is either $\sigma_1$ or $\sigma_1^{-1}$. These deformations preserve
+height order and never make the strands meet.
+
+Thus every braid is a product of these two elementary braids. Adjacent
+inverse pairs cancel by a braid $R_2$ move. This proves surjectivity of
+the homomorphism $\phi:\mathbb Z\to B_2$, $m\mapsto\sigma_1^m$.
+
+To detect the exponent geometrically, close the square of $\phi(m)$.
+The permutation is the identity, hence the closure has two components,
+oriented by the downward strands. All $2|m|$ crossings are between them,
+and the sum of their signs is $2m$. Therefore
+\[
+ \lk\bigl(\cl(\phi(m)^2)\bigr)=\frac{2m}{2}=m .
+\]
+This includes $m=0$, the unlink. Equal braids have isotopic oriented
+closures after squaring, so equal powers have equal exponents. This proves
+injectivity without a presentation.
+
+\parthead{(b) Recovering a positive exponent from the link}
+Read the domain as the \key{set of positive powers} in the question.
+The permutation $(12)^m$ gives one component for odd $m$ and two for even
+$m$. Hence the number of components already distinguishes the two cases.
+
+For even $m$ the same signed crossing count gives $|\lk|=m/2$, independent
+of the chosen orientations after taking absolute value. For odd $m$,
+$\gcd(2,m)=1$ and the torus-knot formula gives
+\[
+ \Delta_{K_m}(t)\doteq
+ \frac{(t^{2m}-1)(t-1)}{(t^2-1)(t^m-1)}
+ =\frac{t^m+1}{t+1}
+ =1-t+t^2-\cdots+t^{m-1}.
+\]
+Here $\doteq$ allows a factor $\pm t^k$. Evaluate the \emph{polynomial}
+at $-1$ to get $\det K_m=m$, including the unknot at $m=1$.
+Thus $m$ is determined even for unoriented links.
+
+For a uniform check using the hint, let $D_m$ denote the Conway-normalized
+polynomial with the braid orientation. Switching one crossing cancels a pair
+and oriented smoothing deletes one letter. Here is $m=3$.
+\par\centerline{\input{fig/skein.tex}}
+Hence for $m\ge2$,
+\[
+ D_m=D_{m-2}+(t^{-1/2}-t^{1/2})D_{m-1},\qquad
+ D_0=0,\quad D_1=1 .
+\]
+Applying the skein relation to an unknot curl gives $D_0=0$.
+The recurrence gives by induction
+\[
+ D_m=t^{(1-m)/2}\sum_{j=0}^{m-1}(-t)^j .
+\]
+For even $m$ the half-integer shift matters. For every $m>0$ the difference
+between the largest and smallest exponents is $m-1$.
+
+\answer{$B_2\cong\mathbb Z$ via $\sigma_1\mapsto1$. On positive powers, recover $m$
+as $2|\lk|$ for two components or $\det K_m$ for one.}
+
+{\small\textbf{Notation.} If the angle brackets meant the subgroup generated by the
+positive powers, it would be all of $B_2$. On that domain the statement is false,
+since $\sigma_1$ and $\sigma_1^{-1}$ both close to the unknot.}
+
+\clearpage
+\pdfbookmark[0]{Checks}{data}
+\begingroup\small\renewcommand{\arraystretch}{1.01}
+\textbf{Checks.}
+$N$ and $w$ are the crossing count and writhe of the given diagram, using the nine-letter closure in 5(b).
+ID gives the table entry from the numerical exterior lookup. The two torus knots are identified by their two-strand closures.
+\begin{center}
+\begin{tabular}{@{}lrrcccl@{}}
+\toprule
+Diagram & $N$ & $w$ & Knot & ID & $\det$ & Normalized $\Delta(t)$\\ \midrule
+1(a)&3&3&$3_1$&\trc{[]}&3&$1-t+t^2$\\
+1(b)&5&5&$5_1$&\trc{[]}&5&$1-t+t^2-t^3+t^4$\\
+5(a) $K$&4&0&$4_1$&$4_1$&5&$1-3t+t^2$\\
+5(a) $K'$&7&7&$7_4$&$7_4$&15&$4-7t+4t^2$\\
+5(b) $J$&9&1&$6_1$&$6_1$&9&$2-5t+2t^2$\\
+A1&9&$-9$&$9_{35}$&$9_{35}$&27&$7-13t+7t^2$\\
+A3 $K$&6&$-2$&$6_1^m$&$6_1$&9&$2-5t+2t^2$\\
+A3 $J$&9&$-3$&$9_{46}$&$9_{46}$&9&$2-5t+2t^2$\\
+A5&8&4&$8_5$&$8_5$&21&$1-3t+4t^2-5t^3+4t^4-3t^5+t^6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exterior lookup does not select a mirror. The course $6_1$ and A3 $K$
+have matching projections after reflection and reversal of traversal.
+
+
+\textbf{Alexander and coloring matrices.}
+With columns for the arcs, form one row of $M(t)$ per crossing. In the
+columns $(g,h,k)$ for over, incoming under and outgoing under, put
+$(1-t,-1,t)$ at $+$ and $(1-t,t,-1)$ at $-$. Add entries sharing a column
+and put zeros elsewhere. Delete a row and a column. Normalize the resulting
+determinant up to $\pm t^j$ to have lowest power 0 and positive constant term.
+
+For the $4_1$ of 5(a), A2 and A4, use the crossings $1,2,3,4$ and the arcs of the table in A4.
+Delete row $4$ and column $x_4$, then expand along the first row.
+\[
+\matsep{4pt}
+ M(t)=\ \begin{blockarray}{c*{4}{c}}
+ & x_{1} & x_{2} & x_{3} & x_{4}\\
+\begin{block}{c(*{4}{c})}
+1\;\; & -1 & 1-t & 0 & t\\
+2\;\; & 1-t & -1 & t & 0\\
+3\;\; & -1 & 0 & t & 1-t\\
+4\;\; & 0 & -1 & 1-t & t\\
+\end{block}
+\end{blockarray},\qquad
+ \det M_{\widehat4,\widehat4}
+ =t-(1-t)\big[t(1-t)+t\big]=-t(t^2-3t+1).
+\]
+At $t=-1$ we obtain the full coloring system in A4. For an odd prime $p$
+a coloring is a nonconstant solution modulo $p$. The associated coloring
+matrix $A''$ is obtained by deleting a row and column of the full matrix.
+The course defines $\det K=|\det A''|$ and
+$\rank_p(K)=\dim_{\mathbb F_p}\ker A''$ (\emph{nullity}).
+Here $\det A''=5$ for the displayed deletion. Its upper left $2\times2$
+minor has determinant $-3$, so $\rank_5(4_1)=1$ and $\rank_p(4_1)=0$ for
+other odd primes.
+
+\textbf{Kauffman bracket and Jones polynomial.} At each crossing start on the incoming under-edge and go counterclockwise.
+For a tuple $(a,b,c,d)$, the $A$-smoothing pairs $ab,cd$ and the $B$-smoothing
+pairs $ad,bc$. Write $\delta=-A^2-A^{-2}$. A state with $b$ choices of the
+$B$-smoothing and $\ell$ resulting circles contributes
+$A^{N-2b}\delta^{\ell-1}$ since $\langle O\rangle=1$. For the RH trefoil
+in 1(a) the eight states group as follows.
+\[
+\begin{array}{c|rrrr}
+ b&0&1&2&3\\ \hline
+ \ell&2&1&2&3\\
+ \text{Multiplicity}&1&3&3&1\\
+ \text{Total contribution}&A^3\delta&3A&3A^{-1}\delta&A^{-3}\delta^2
+\end{array}
+\]
+Summing gives $\langle D\rangle=-A^5-A^{-3}+A^{-7}$. Thus
+\[
+ X=(-A^3)^{-3}\langle D\rangle=A^{-4}+A^{-12}-A^{-16},
+ \qquad V(t)=X(t^{-1/4})=t+t^3-t^4 .
+\]
+For every diagram below use $X=(-A^3)^{-w}\langle D\rangle$.
+Read a row as $V(t)=t^q(c_0+c_1t+\cdots+c_dt^d)$.\par\nopagebreak
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Diagram &$q$& $(c_0,\ldots,c_d)$\\
+\midrule
+1(a)&1&$(1,0,1,-1)$\\
+1(b)&2&$(1,0,1,-1,1,-1)$\\
+5(a) $K$&$-2$&$(1,-1,1,-1,1)$\\
+5(a) $K'$&1&$(1,-2,3,-2,3,-2,1,-1)$\\
+5(b) $J$&$-2$&$(1,-1,2,-2,1,-1,1)$\\
+A1&$-10$&$(-1,1,-3,4,-3,5,-4,3,-2,1)$\\
+A3 $K$&$-4$&$(1,-1,1,-2,2,-1,1)$\\
+A3 $J$&$-6$&$(1,-1,1,-2,1,-1,2)$\\
+A5&0&$(1,-1,3,-3,3,-4,3,-2,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Full matrices and state multiplicities are in \texttt{checks/results.txt}.
+Course references are weeks 1--5, pp.~14, 41, 45, 51--54, 60--61, and
+weeks 10--13, pp.~2, 7, 9, 12, 17, 19--21, 25--29, 32--35.}
+\endgroup
+\end{document}
+
