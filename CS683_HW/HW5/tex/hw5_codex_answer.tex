@@ -1,0 +1,247 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large COMPSCI 683 Assignment 5
+\end{center}
+
+\noindent
+A knowledge base $KB$ is a set of logical rules that model what the agent knows. These rules are written using a certain language (or \emph{syntax}) and use a certain truth model (or \emph{semantics} which say when a certain statement is true or false). In propositional logic sentences are defined as follows
+\begin{enumerate}[label=\arabic*.,itemsep=3pt,topsep=5pt]
+\item Atomic Boolean variables are sentences.
+\item If $S$ is a sentence, then so is $\neg S$.
+\item If $S_1$ and $S_2$ are sentences, then so is:
+\begin{enumerate}[itemsep=2pt,topsep=3pt]
+\item $S_1\land S_2$ ``$S_1$ and $S_2$''
+\item $S_1\lor S_2$ ``$S_1$ or $S_2$''
+\item $S_1\Rightarrow S_2$ ``$S_1$ implies $S_2$''
+\item $S_1\Leftrightarrow S_2$ ``$S_1$ holds if and only if $S_2$ holds''
+\end{enumerate}
+\end{enumerate}
+We say that a logical statement $a$ models $b$ ($a\models b$) if $b$ holds whenever $a$ holds. In other words, if $M(q)$ is the set of all value assignments to variables in $a$ for which $a$ holds true, then $M(a)\subseteq M(b)$.
+
+An inference algorithm $\mathcal A$ is one that takes as input a knowledge base $KB$ and a query $\alpha$ and decides whether $\alpha$ is derived from $KB$, written as $KB\vdash_{\mathcal A}\alpha$. $\mathcal A$ is sound if $KB\vdash_{\mathcal A}\alpha$ implies that $KB\models\alpha$; $\mathcal A$ is complete if $KB\models\alpha$ implies that $KB\vdash_{\mathcal A}\alpha$.
+
+\begin{enumerate}[label=\arabic*.,topsep=10pt]
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\item (30 points) Given the following logical statements, use truth-table enumeration to show that $KB\models\alpha$. In other words, write down all possible true/false assignments to the variables, the ones for which $KB$ is true and the one for which $\alpha$ is true, and see whether one is a subset of the other.
+\begin{enumerate}[itemsep=10pt]
+\item (15 points)
+\[
+\begin{aligned}
+ KB&=(x_1\lor x_2)\land(x_1\Rightarrow x_3)\land\neg x_2\\
+ \alpha&=x_3\lor x_2
+\end{aligned}
+\]
+\begin{solution}
+\[
+\begin{array}{ccc|ccc|cc}
+x_1&x_2&x_3&x_1\lor x_2&x_1\Rightarrow x_3&\neg x_2&KB&\alpha\\ \hline
+F&F&F&F&T&T&F&F\\
+F&F&T&F&T&T&F&T\\
+F&T&F&T&T&F&F&T\\
+F&T&T&T&T&F&F&T\\
+T&F&F&T&F&T&F&F\\
+T&F&T&T&T&T&T&T\\
+T&T&F&T&F&F&F&T\\
+T&T&T&T&T&F&F&T
+\end{array}
+\]
+Only $(x_1,x_2,x_3)=(T,F,T)$ satisfies $KB$. It also satisfies $\alpha$, so $M(KB)\subseteq M(\alpha)$ and $KB\models\alpha$.
+\end{solution}
+
+\item (15 points)
+\[
+\begin{aligned}
+ KB&=(x_1\lor x_3)\land(x_1\Rightarrow\neg x_2)\\
+ \alpha&=\neg x_2
+\end{aligned}
+\]
+\begin{solution}
+\[
+\begin{array}{ccc|cc|cc}
+x_1&x_2&x_3&x_1\lor x_3&x_1\Rightarrow\neg x_2&KB&\alpha\\ \hline
+F&F&F&F&T&F&T\\
+F&F&T&T&T&T&T\\
+F&T&F&F&T&F&F\\
+F&T&T&T&T&T&F\\
+T&F&F&T&T&T&T\\
+T&F&T&T&T&T&T\\
+T&T&F&T&F&F&F\\
+T&T&T&T&F&F&F
+\end{array}
+\]
+At $(F,T,T)$, $x_3$ makes the disjunction true and the false antecedent $x_1$ makes the implication true. But $\neg x_2$ is false. Thus $M(KB)\nsubseteq M(\alpha)$ and $KB\not\models\alpha$ as written. The reverse inclusion also fails, at $(F,F,F)$.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\itemsep}{13pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item (15 points) We have proven the following bound on the regret of the multiplicative weights update algorithm:
+\[
+ R_{\texttt{MWU}}(T)\le\frac{\log n}{\varepsilon T}+\varepsilon
+\]
+Suppose that we know $T$ in advance, and that $T>\log n$. Derive the value of $\varepsilon\in[0,1]$ that minimizes the regret. What is the regret bound obtained under this value of $\varepsilon$?
+\begin{solution}
+Let $a=(\log n)/T$. For $n>1$, $0<a<1$. The bound diverges as $\varepsilon\downarrow0$, and for $\varepsilon>0$,
+\[
+ \frac{a}{\varepsilon}+\varepsilon-2\sqrt a
+ =\frac{(\varepsilon-\sqrt a)^2}{\varepsilon}\ge 0.
+\]
+Equality holds exactly when $\varepsilon=\sqrt a$. Thus the choice minimizing the given bound and the resulting guarantee are
+\[
+ \varepsilon^*=\sqrt{\frac{\log n}{T}}\in(0,1),\qquad
+ R_{\texttt{MWU}}(T)\le 2\sqrt{\frac{\log n}{T}}.
+\]
+If $n=1$, MWU always plays the sole action, so regret is zero. The bound is $\varepsilon$ for $\varepsilon>0$ and extends to $0$ at $\varepsilon=0$.
+\end{solution}
+
+\item (25 points) Here are two sentences in the language of first-order logic:
+\begin{enumerate}[itemsep=2pt]
+\item $\forall x:\exists y:(x\ge y)$
+\item $\exists y:\forall x:(x\ge y)$
+\end{enumerate}
+\begin{enumerate}
+\item (7 points) Assume that the variables range over all the natural numbers $0,1,2,\ldots$ and that the ``$\ge$'' predicate means ``is greater than or equal to''. Under this interpretation, translate (a) and (b) into English.
+\begin{solution}
+(a) For every natural number $x$, there is a natural number $y$ no greater than $x$.\\
+(b) There is a natural number $y$ such that every natural number is greater than or equal to $y$.
+\end{solution}
+
+\item (8 points) Is (a) true under this interpretation? Is (b) true under this interpretation?
+\begin{solution}
+Both are true. For (a), take $y=x$ since $x\ge x$. For (b), take $y=0$ since every natural number is at least $0$.
+\end{solution}
+
+\item (10 points) Does (a) logically entail (b)? Does (b) logically entail (a)? Justify your answers.
+\begin{solution}
+(a) does not entail (b). On the domain $\{0,1\}$, interpret $\ge$ as the relation $\{(0,0),(1,1)\}$. Taking $y=x$ proves (a). For (b), $y=0$ fails at $x=1$ and $y=1$ fails at $x=0$.
+
+\smallskip
+(b) entails (a). In any model of (b), the same witness $y$ works for every $x$, so in particular each $x$ has a witness.
+\end{solution}
+\end{enumerate}
+
+\item (30 points) Two English sentences ``Anyone who takes an AI course is smart'' and ``Any course that teaches an AI topic is an AI course'' have been represented in first-order logic:
+\[
+\begin{gathered}
+ \forall x:(\exists y:\texttt{AI\_Course}(y)\land\texttt{Takes}(x,y))\Rightarrow\texttt{Smart}(x)\\
+ \forall x:(\exists y:\texttt{AI\_Topic}(y)\land\texttt{Teaches}(x,y))\Rightarrow\texttt{AI\_Course}(x)
+\end{gathered}
+\]
+\begin{enumerate}
+\item (10 points) It is known that Yvonne takes COMPSCI 683 and COMPSCI 683 teaches Inference, which is an AI topic. Represent these facts as first-order logic sentences.
+\begin{solution}
+Let $Y,C,I$ denote Yvonne, COMPSCI 683 and Inference, respectively. The facts are
+\[
+ (1)\ \texttt{Takes}(Y,C),\qquad (2)\ \texttt{Teaches}(C,I),\qquad (3)\ \texttt{AI\_Topic}(I).
+\]
+\end{solution}
+\item (10 points) Next, convert all first-order logic sentences into conjunctive normal form.
+\begin{solution}
+The facts (1)--(3) are unit clauses. In each rule, eliminate the implication and move the negation inward. Since $y$ does not occur in $D(x)$,
+\[
+ \begin{aligned}
+ &\bigl(\exists y:(A(y)\land B(x,y))\bigr)\Rightarrow D(x)\\
+ &\quad\equiv\bigl(\neg\exists y:(A(y)\land B(x,y))\bigr)\lor D(x)\\
+ &\quad\equiv\forall y:(\neg A(y)\lor\neg B(x,y)\lor D(x)).
+ \end{aligned}
+\]
+Standardizing the variables apart and leaving universal quantifiers implicit gives the remaining clauses
+\[
+\begin{aligned}
+ (4)\quad &\neg\texttt{AI\_Course}(y)\lor\neg\texttt{Takes}(x,y)\lor\texttt{Smart}(x),\\
+ (5)\quad &\neg\texttt{AI\_Topic}(v)\lor\neg\texttt{Teaches}(u,v)\lor\texttt{AI\_Course}(u).
+\end{aligned}
+\]
+\end{solution}
+\newpage
+\item (10 points) Use resolution to prove the statement ``Yvonne is smart.''
+
+Use the following table format to represent the steps you take. Here, sentences 1 and 2 are the ones you are resolving. $\theta=$ is the substitutions you are making to unify them (if any). The resolvent is (as its name suggests) the sentence that results from resolving the two sentences you picked. For brevity, you can use the number of the sentence instead of copying verbatim. For example, if my KB has two facts (1) and (4) as clauses I want to resolve, I can write (1) in sentence 1, (2) in sentence 2, and assign a new number to the resolvent (if I want to use it in the future).
+\begin{solution}
+Add the negated query $(6)\ \neg\texttt{Smart}(Y)$.
+\[
+\begin{array}{cccll}
+\text{Step \#}&\text{Sentence 1}&\text{Sentence 2}&\text{Resolvent}&\theta=\\ \hline
+1&(5)&(2)&(7)\ \neg\texttt{AI\_Topic}(I)\lor\texttt{AI\_Course}(C)&\{u\leftarrow C,v\leftarrow I\}\\
+2&(7)&(3)&(8)\ \texttt{AI\_Course}(C)&\varnothing\\
+3&(4)&(1)&(9)\ \neg\texttt{AI\_Course}(C)\lor\texttt{Smart}(Y)&\{x\leftarrow Y,y\leftarrow C\}\\
+4&(9)&(8)&(10)\ \texttt{Smart}(Y)&\varnothing\\
+5&(10)&(6)&(11)\ \text{empty clause}&\varnothing
+\end{array}
+\]
+The empty clause makes $KB\land\neg\texttt{Smart}(Y)$ unsatisfiable. Hence $KB\models\texttt{Smart}(Y)$.
+\end{solution}
+\end{enumerate}
+
+\setlength{\itemsep}{9pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item (Bonus points) In what follows, we will prove that 3-CNF formulas with a small number of clauses will always have a satisfying assignment. Recall that a 3-CNF formula $\phi$ comprises of clauses of 3 literals each. For example,
+\[
+ \phi(\vec{x})=(x_1\lor\neg x_2\lor\neg x_3)\land(x_2\lor\neg x_3\lor\neg x_5)
+ \land(x_2\lor x_4\lor\neg x_5)\land(x_1\lor\neg x_4\lor x_5)
+\]
+is a 3-CNF formula with four clauses of size 3 each. We assume that \emph{each clause has exactly three different variables in it}. For example, we will not have clauses of the form $(x_2\lor x_2\lor x_3)$ or $(x_7\lor\neg x_8\lor\neg x_7)$. Suppose that we choose the truth value of each varibable i.i.d.\ uniformly at random. In other words, we set
+\[
+ x_i=\begin{cases}
+ \mathit{True}&\text{with probability }\frac12\\
+ \mathit{False}&\text{otherwise.}
+ \end{cases}
+\]
+We call this a \emph{uniform random assignment of variables}.
+\begin{enumerate}[itemsep=6pt,topsep=5pt]
+\item (Bonus points) Consider a 3-CNF formula with $m$ clauses and $n$ variables. What is the probability that a clause $C$ in $\phi$ is satisfied under the uniform random assignment?
+\begin{solution}
+Each literal is false with probability $1/2$. These events are independent since the variables are distinct. The clause fails exactly when all three literals are false, so $\Pr(C\text{ is satisfied})=1-(1/2)^3=7/8$.
+\end{solution}
+
+\item (Bonus points) What is the expected number of satisfied clauses under the uniform random assignment? Does this number depend on the number of variables? Does it depend on the number of clauses?
+\begin{solution}
+Let $X_j$ be $1$ if clause $j$ is satisfied and $0$ otherwise. Then $X=\sum_{j=1}^m X_j$ counts the satisfied clauses. By linearity of expectation and (a),
+\[
+ \mathbb E[X]=\sum_{j=1}^m\mathbb E[X_j]
+ =\sum_{j=1}^m\Pr(X_j=1)=\sum_{j=1}^m\frac78=\frac{7m}{8}.
+\]
+The mean grows linearly with the number of clauses $m$ and does not depend on the number of variables $n$.
+\end{solution}
+
+\item (Bonus points) Let $\phi$ be an $m$-clause 3-CNF formula with distinct variables in each clause. Conclude from (b) that if $m<8$ then there is at least one satisfying assignment for $\phi$.
+
+\smallskip
+\textbf{Hint:}\quad Recall that if a random variable $X$ has $\mathbb E[X]=\mu$, there exists at least one realization in the domain of $X$ whose value is at least $\mu$.
+\begin{solution}
+By the hint, some assignment has $X\ge\mathbb E[X]=m-m/8>m-1$ since $m<8$. As $X$ is an integer at most $m$, this gives $X=m$, so the assignment satisfies $\phi$.
+\end{solution}
+
+\item (Bonus points) Let $\mu(\phi)$ be the expected number of satisfied clauses you derived in (b). Show that the probability that a randomly chosen variable assignment satisfies at least $\mu(\phi)$ clauses is at least $\frac{1}{8m}$.
+\begin{solution}
+Let $m\ge1$ and $p=\Pr(X\ge 7m/8)$. On this event $8X\le 8m$. On its complement $8X<7m$, so $8X\le 7m-1$ by integrality. Taking expectations gives
+\[
+ 7m=\mathbb E[8X]\le 8mp+(7m-1)(1-p)=7m-1+(m+1)p.
+\]
+Thus $(m+1)p\ge1$, so $\Pr(X\ge\mu(\phi))=p\ge 1/(m+1)\ge 1/(8m)$ since $m\ge1$.
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

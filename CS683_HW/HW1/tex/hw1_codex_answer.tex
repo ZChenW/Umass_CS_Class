@@ -1,0 +1,196 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\usepackage{tikz}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large COMPSCI 683 Assignment 1
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\setlength{\itemsep}{16pt}
+\item (20 points) A boolean satisfiability problem is given by a set of variables $x_1,\ldots,x_n$ (or their negations), organized into \emph{OR clauses}. The clauses are connected by ANDs. This structure is known as Conjunctive Normal Form (CNF).
+
+\medskip
+Consider the following example ($\vee$ stands for logical OR, and $\wedge$ stands for logical AND) that is a CNF formula with two clauses: $C_1=(x_1\vee x_3\vee x_4)$ and $C_2=(\neg x_1\vee x_2\vee\neg x_3)$:
+\[
+  \phi(x_1,x_2,x_3,x_4)=C_1\wedge C_2=(x_1\vee x_3\vee x_4)\wedge(\neg x_1\vee x_2\vee\neg x_3).
+\]
+In order for the formula $\phi$ to be true, both clauses must be true. In order for $C_1$ to be true, we must have that $x_1=\mathtt{true}$, $x_3=\mathtt{true}$ or $x_4=\mathtt{true}$; in order for $C_2$ to be true, we must have that $x_1=\mathtt{false}$, $x_2=\mathtt{true}$ or $x_3=\mathtt{false}$.
+
+\medskip
+A \emph{truth assignment} is a setting of all the variables $x_1,\ldots,x_n$ to either \texttt{true} or \texttt{false}. A \emph{partial} truth assignment is one where some variables \emph{unspecified}, i.e. they do not have a \texttt{true} or \texttt{false} value. In the example above, setting $x_1=\mathtt{true}$, $x_2=\mathtt{false}$ with $x_3,x_4$ not set is a partial truth assignment.
+
+\smallskip
+A truth assignment is \emph{satisfying} if every clause has at least one \emph{literal} (that is, either $x_i$ or $\neg x_i$) that evaluates to \texttt{true}. In that case, the formula evaluates to \texttt{true}. Our objective is to find a satisfying, complete (i.e. not partial) truth assignment to a general $n$-variable boolean formula $\phi$ by searching. We start with all variables unspecified. At each iteration, we select some \emph{unspecified} variable, and set its value to either \texttt{true} or \texttt{false}.
+\begin{enumerate}
+\item (5 points) Give the representation of a state in this problem;
+\begin{solution}
+A state is a vector $s=(s_1,\ldots,s_n)\in\{*,\mathtt{true},\mathtt{false}\}^n$, where $s_i$ records the value of $x_i$ and $*$ means unspecified.
+\end{solution}
+
+\item (5 points) Using the state representation defined above, specify the initial state and goal states.
+\begin{solution}
+The initial state is $s_0=(*,\ldots,*)$. The goals are exactly the vectors $s\in\{\mathtt{true},\mathtt{false}\}^n$ with $\phi(s)=\mathtt{true}$.
+\end{solution}
+
+\item (5 points) Define its actions and transition model.
+\begin{solution}
+For each $i$ with $s_i=*$ and each $v\in\{\mathtt{true},\mathtt{false}\}$, the action $x_i\gets v$ has successor
+\[
+  (s_1,\ldots,s_{i-1},v,s_{i+1},\ldots,s_n).
+\]
+\end{solution}
+
+\item (5 points) What is the size of the search space when there are $n$ variables? That is, how many states does it have?
+\begin{solution}
+There are $3^n$ states. Each coordinate has three choices, and every vector is reachable by setting exactly the specified variables. The order in which they are set does not change the state.
+\end{solution}
+\end{enumerate}
+
+\item (20 points) We are given a search problem where the minimal goal depth is $d$ and the branching factor is a finite value $b\ge 2$. Formally prove that the BFS algorithm terminates in at most $\mathcal{O}(b^d)$ time. We assume that the only operations that take time is exploring a node (not placing it in the frontier), and that each such action takes one time step. You must prove this claim from first principles; in other words, you may not simply say that we have argued this in class and therefore the claim is true.
+\begin{solution}
+Initially the FIFO queue contains only the root. When BFS processes a level, it appends the children behind all remaining nodes of that level. Hence, by induction, BFS finishes each level before exploring any node of the next one.
+
+\smallskip
+Let $N_i$ be the number of nodes at depth $i$. Since $N_0=1$ and $N_{i+1}\le bN_i$, induction gives $N_i\le b^i$. Thus each level is finite, and BFS reaches a goal by the end of level $d$. Even if the goal is last, BFS explores at most $M=1+b+\cdots+b^d$ nodes.
+
+\smallskip
+Subtracting $M$ from $bM$ cancels all terms except $b^{d+1}$ and $-1$. Since $b\ge 2$, the running time satisfies
+\[
+  T\le M=\frac{b^{d+1}-1}{b-1}
+  \le \frac{b}{b-1}\,b^d\le 2b^d.
+\]
+Children of depth-$d$ nodes may enter the frontier, but placing them there costs no time. Hence $T=\mathcal{O}(b^d)$.
+\end{solution}
+
+\newpage
+\setlength{\itemsep}{9pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item (20 points) Iterative lengthening search is an iterative analogue of uniform-cost search (UCS). We set an increasing limit $\ell$ on path cost. Initially, $\ell=0$. We explore nodes in the same way we would under UCS. At iteration $t$, if a node is explored whose path cost exceeds the current limit, it is immediately discarded (we add it to a list of discarded nodes $D_t$). For each new iteration, the limit $\ell$ is set to the lowest path cost of any node discarded in the previous iteration, i.e., $\ell=\min\{g(n):n\in D_t\}$, if $D_t\ne\emptyset$, and remains the same otherwise.
+\begin{enumerate}
+\item (6 points) Show that iterative lengthening search is optimal for general path costs. You may assume that all costs are integers (this is not a loss of generality if the search space is finite). You may wish to consider the minimal path cost $C$; what happens when we set the limit to be $\ell<C$?
+\begin{solution}
+Let $C$ be the minimum solution cost. With positive integer step costs and finite branching, each iteration is finite since nodes within the limit have depth at most $\ell$. If $\ell<C$, no goal passes the cost test. On an optimal path let $n$ be the first node above the limit. All preceding nodes are within the limit, so the search reaches and discards $n$. Hence
+\[
+  \ell<\min_{u\in D_t}g(u)\le g(n)\le C.
+\]
+The integer limits increase strictly without skipping $C$, so they reach $C$. At this limit an entire optimal path is available and every accepted goal has cost $C$.
+\end{solution}
+
+\item (7 points) Consider a uniform tree with branching factor $b$, solution depth $d$, and unit step costs (each action costs one unit). How many iterations will iterative lengthening require in the worst case?
+\begin{solution}
+Cost equals depth, so the next limit after $i<d$ is $i+1$. The limits $0,1,\ldots,d$ give $d+1$ iterations.
+\end{solution}
+
+\item (7 points) Now consider the case where each step cost is a randomly chosen real number from the interval $[\varepsilon,1]$ for some $0<\varepsilon<1$. How many iterations are required in the worst case? Try to derive the best estimate you can.
+\begin{solution}
+Fix the edge costs. Only finitely many nodes cost at most $C$, since their depths are at most $C/\varepsilon$. For $\ell<C$, a cheapest node above $\ell$ has its parent within the limit, so it is discarded and sets the next limit. Thus there is one iteration per distinct cost below $C$, plus one at $C$.
+
+\smallskip
+Let $P$ lead to a depth-$d$ goal. Group nodes costing less than $C$ by their last common vertex $v$ with $P$. If $r$ edges of $P$ remain at $v$, they cost at most $r$. A node in this group $k$ edges below $v$ costs less than the goal on $P$, so subtracting the shared prefix gives $k\varepsilon<r$. Thus $r\ge1$ and $k\le m_r=\lceil r/\varepsilon\rceil-1$.
+
+\smallskip
+Allow one node for $v$. There are $b-1$ choices to leave $P$ and $b$ per step thereafter, giving at most $1+\sum_{k=1}^{m_r}(b-1)b^{k-1}=b^{m_r}$ nodes in the group. Including the final iteration gives the upper bound
+\[
+  1+\sum_{r=1}^d b^{\,\lceil r/\varepsilon\rceil-1}.
+\]
+This gives one iteration for $d=0$. For $b\ge2$ and $d\ge1$ the bound is $\Theta(b^{m_d})$, since $m_{r+1}\ge m_r+1$ and the sum lies between $b^{m_d}$ and $2b^{m_d}$.
+
+\smallskip
+To attain the bound for $d\ge1$, take a full $b$-ary tree through depth $m_d$ with this sole goal. Set costs to $1$ on $P$ and $\varepsilon$ elsewhere. All counted nodes cost strictly less than the goal since $m_r\varepsilon<r$. Small perturbations into $(\varepsilon,1)$ preserve these finitely many strict inequalities. Working level by level, choose each incoming edge cost so the new path cost differs from all previous ones. Each counted node then requires its own iteration.
+\end{solution}
+\end{enumerate}
+
+\item (20 points) We have seen various search strategies, and analyzed their worst-case running time. Prove that \emph{any deterministic search algorithm} will, in the worst case, search the entire state space. More formally, we define a search problem by a \emph{finite} set of states $S$, a set of actions $A$, and a cost function $c:S\times A\times S\to\{1,\infty\}$ (i.e. the cost is uniform, but some states cannot be reached from some others, or equivalently have a cost of $\infty$), and a starting state $s_0\in S$. We assume that every state $s\in S$ is reachable from $s_0$, i.e. that there is a sequence of actions one can take from state $s_0$ such that one reaches the state $s$ after performing this sequence of actions, and such that the cost of reaching $s$ is finite. Prove the following theorem.
+
+\medskip
+\textbf{Theorem 1.} \emph{Let \texttt{Alg} be a complete, deterministic uninformed search algorithm. Then for any search problem, there exists some choice of a state $s^*\in S$ such that \texttt{Alg} checks every state in $S$.}
+\begin{solution}
+In the goal-test model, \texttt{Alg} gets goal information only by testing states and returns a goal only after a successful test. Fix the search problem and answer every test negatively. If some $s$ were never checked, making $s$ the sole goal would give the same answers. By determinism the run would be identical, so \texttt{Alg} would miss a reachable goal, contradicting completeness.
+
+\smallskip
+Since $S$ is finite, choose the last state $s^*$ to be checked for the first time. Make it the sole goal. All earlier answers remain negative, so the run is unchanged through the choice of $s^*$. By then every state has been checked.
+\end{solution}
+
+\newpage
+\begin{center}
+\begin{tikzpicture}[vertex/.style={circle,draw,minimum size=8mm,inner sep=0pt,font=\large}]
+  \node[vertex] (S) at (-2.65,0) {S};
+  \node[vertex] (A) at (0,2.1) {A};
+  \node[vertex] (B) at (0,0) {B};
+  \node[vertex] (C) at (0,-2.1) {C};
+  \node[vertex] (G) at (2.65,0) {G};
+  \draw (S) -- node[above left] {1} (A);
+  \draw (A) -- node[above right] {10} (G);
+  \draw (S) -- node[above] {5} (B);
+  \draw (B) -- node[above] {5} (G);
+  \draw (S) -- node[below left] {15} (C);
+  \draw (C) -- node[below right] {5} (G);
+\end{tikzpicture}
+
+\medskip
+Figure 1: Graph of routes between S and G.
+\end{center}
+
+\item (20 points) Consider the graph shown in Figure 1. Let S be the initial state and G be the goal state. The cost of each action is as indicated.
+\begin{enumerate}
+\item (8 points) Give a trace of uniform-cost search, assuming we run a graph search; you may implement UCS and submit the program trace.
+\begin{solution}
+List the frontier entries $\langle s,g\rangle$ in increasing order of path cost $g$, keeping the cheapest entry for each state $s$.
+\[
+  \renewcommand{\arraystretch}{1.3}
+  \begin{array}{ccl}
+    \text{Removed} & \text{Expanded so far} & \text{Frontier after the step}\\
+    - & \emptyset & [\langle S,0\rangle]\\
+    \langle S,0\rangle & \{S\} & [\langle A,1\rangle,\langle B,5\rangle,\langle C,15\rangle]\\
+    \langle A,1\rangle & \{S,A\} & [\langle B,5\rangle,\langle G,11\rangle,\langle C,15\rangle]\\
+    \langle B,5\rangle & \{S,A,B\} & [\langle G,10\rangle,\langle C,15\rangle]\\
+    \langle G,10\rangle & \{S,A,B\} & [\langle C,15\rangle]
+  \end{array}
+\]
+The edges back to $S$ are ignored since $S$ has already been expanded. Expanding $A$ gives $g(G)=1+10=11$. Expanding $B$ lowers it to $5+5=10$ and changes the parent of $G$ to $B$. The goal test succeeds on removal of $G$, so UCS returns $S\to B\to G$ with cost $10$.
+\end{solution}
+
+\item (12 points) When UCS generates $G$ which is the goal with a path cost of 11, why doesn’t the algorithm halt and return the search result since the goal has been found? Using this observation, prove the following claim (also shown in class)
+
+\smallskip
+\textbf{Theorem 2.} \emph{For any search problem, UCS returns an optimal goal state.}
+\begin{solution}
+When $G$ is generated at cost $11$, $B$ is still on the frontier at cost $5$ and leads to $G$ at cost $10$. UCS therefore tests for a goal on minimum-cost removal.
+
+\smallskip
+We prove by induction on removals that the state $u$ about to be removed costs at most as much as any path from $s_0$ to an unexpanded state. This holds initially since $g(s_0)=0$ and step costs are positive.
+
+\smallskip
+For a later removal, take any such path $P$ and let $v$ be its first unexpanded state. Its predecessor $w$ was expanded earlier, since $s_0$ was expanded first. By induction, $g(w)$ at removal was at most the cost of the prefix to $w$. Adding the next edge therefore offered a path to $v$ no more expensive than the prefix to $v$. Since UCS keeps the cheapest entry for $v$ and removes a minimum,
+\[
+   g(u)\le g(v)\le \text{cost of the prefix to }v\le \text{cost of }P.
+\]
+Just before the first goal is removed, every goal is unexpanded. Applying the bound to every solution path proves optimality.
+
+\smallskip
+With finite branching and step costs at least $\varepsilon>0$, UCS also terminates if a solution of cost $K$ exists. Until success it removes only nodes with $g\le K$, hence of depth at most $\lfloor K/\varepsilon\rfloor$, of which there are finitely many.
+
+\smallskip
+Positivity alone does not ensure termination. Give $s_0$ a direct edge of cost $1$ to the sole goal $G$ and an infinite chain with edge costs $2^{-1},2^{-2},\ldots$. Every chain prefix costs $1-2^{-i}<1$ after $i$ steps, so UCS never removes $G$.
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

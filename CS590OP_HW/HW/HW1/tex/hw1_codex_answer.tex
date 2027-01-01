@@ -1,0 +1,93 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large COMPSCI 590OP Homework 1
+\end{center}
+
+\begin{enumerate}[label=\arabic* (10pts).,leftmargin=*]
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\itemsep}{12pt}
+\item Show that the convex hull of a set $S$ is the intersection of all convex sets that contain $S$.
+\begin{solution}
+Let $H$ be the set of all finite convex combinations of points in $S$ and $I$ the given intersection. Clearly $S\subseteq H$ by taking weight $1$. Mixing two such combinations with weights $\theta$ and $1-\theta$ for $\theta\in[0,1]$ gives another, since the new weights are nonnegative and sum to $1$. Thus $H$ is convex, so $I\subseteq H$.
+
+\smallskip
+Conversely, let $C$ be any convex set containing $S$. We show $H\subseteq C$ by induction on the number of positive weights. A single positive weight gives a point in $S$. Otherwise, choose a term $\lambda x$ with $0<\lambda<1$. Dividing the remaining weights by $1-\lambda$ gives a convex combination $y\in C$ by induction. The original point $\lambda x+(1-\lambda)y$ lies in $C$ by convexity. Hence $H\subseteq I$ and $H=I$.
+\end{solution}
+
+\item Show that the $\ell_1$-norm ball, i.e., $B_r=\{\mathbf{x}\mid\|\mathbf{x}\|_1\le r\}$, is a convex set.\newline
+The $\ell_1$-norm is defined as $\|\mathbf{x}\|_1=\sum_{i=1}^N|x_i|$ for $\mathbf{x}\in\mathbb R^N$.
+\begin{solution}
+Let $\mathbf{x},\mathbf{y}\in B_r$ and $\theta\in[0,1]$. By the triangle inequality for absolute values,
+\[
+   \|\theta\mathbf{x}+(1-\theta)\mathbf{y}\|_1
+   =\sum_{i=1}^N|\theta x_i+(1-\theta)y_i|
+   \le\theta\|\mathbf{x}\|_1+(1-\theta)\|\mathbf{y}\|_1
+   \le\theta r+(1-\theta)r=r.
+\]
+Thus $\theta\mathbf{x}+(1-\theta)\mathbf{y}\in B_r$, so $B_r$ is convex.
+\end{solution}
+
+\item Show that if $\mathbf{A}$ is a positive semidefinite matrix, then the function $f(\mathbf{x})=\mathbf{x}^T\mathbf{A}\mathbf{x}$ is convex.
+\begin{solution}
+For any $\mathbf{x},\mathbf{y}$ and $\theta\in[0,1]$, expanding the quadratic form gives
+\[
+   \theta f(\mathbf{x})+(1-\theta)f(\mathbf{y})-f(\theta\mathbf{x}+(1-\theta)\mathbf{y})
+   =\theta(1-\theta)(\mathbf{x}-\mathbf{y})^T\mathbf{A}(\mathbf{x}-\mathbf{y})\ge0.
+\]
+The inequality follows from $\mathbf{A}\succeq0$ and $\theta(1-\theta)\ge0$. This proves convexity.
+\end{solution}
+
+\item Show that the function $f(x)=h(g(x))$ is convex if $g(x)$ is convex and $h(x)$ is convex and nondecreasing.
+\begin{solution}
+Take $x,y\in\operatorname{dom}(g)$ and $\theta\in[0,1]$, with $h$ defined on the range of $g$. By convexity of $g$,
+\[
+  g(\theta x+(1-\theta)y)\le\theta g(x)+(1-\theta)g(y).
+\]
+Applying the nondecreasing function $h$ to both sides and then using its convexity gives
+\[
+  \begin{aligned}
+  f(\theta x+(1-\theta)y)=h(g(\theta x+(1-\theta)y))
+   &\le h(\theta g(x)+(1-\theta)g(y))\\
+   &\le \theta h(g(x))+(1-\theta)h(g(y))=\theta f(x)+(1-\theta)f(y).
+  \end{aligned}
+\]
+\end{solution}
+
+\item Prove that $\mathbf{x}=(1,-1,2)^T$ is optimal for the optimization problem
+\[
+   \operatorname{minimize}_{\mathbf{x}}\quad 1/2\mathbf{x}^T\mathbf{P}\mathbf{x}+\mathbf{q}^T\mathbf{x}+r
+\]
+where
+\[
+   \mathbf{P}=\begin{pmatrix}2&-1&0\\-1&3&-1\\0&-1&2\end{pmatrix},\quad
+   \mathbf{q}=\begin{pmatrix}-3\\6\\-5\end{pmatrix},\quad r=1.
+\]
+\begin{solution}
+Let $f$ denote the objective. Since $\mathbf{P}$ is symmetric, $\nabla f(\mathbf{x})=\mathbf{P}\mathbf{x}+\mathbf{q}$ and $\nabla^2 f(\mathbf{x})=\mathbf{P}$. For every $\mathbf{z}\in\mathbb R^3$,
+\[
+   \mathbf{z}^T\mathbf{P}\mathbf{z}
+   =z_1^2+z_2^2+z_3^2+(z_1-z_2)^2+(z_2-z_3)^2\ge0.
+\]
+Thus $f$ is convex. At $\mathbf{x}^*=(1,-1,2)^T$ we have
+\[
+   \nabla f(\mathbf{x}^*)=(3,-6,5)^T+(-3,6,-5)^T=\mathbf{0}.
+\]
+By convexity, $f(\mathbf{y})\ge f(\mathbf{x}^*)+\nabla f(\mathbf{x}^*)^T(\mathbf{y}-\mathbf{x}^*)=f(\mathbf{x}^*)$ for all $\mathbf{y}$. Hence $\mathbf{x}^*$ is optimal.
+\end{solution}
+\end{enumerate}
+\end{document}

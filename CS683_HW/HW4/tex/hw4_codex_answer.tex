@@ -1,0 +1,253 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\usepackage{tikz}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large COMPSCI 683 Assignment 4
+\end{center}
+
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+A Markov Decision Process (MDP) is given by a set of \emph{states} $\mathcal S$, a set of \emph{actions} $\mathcal A$ and a \emph{reward function} $r:\mathcal S\times\mathcal A\to\mathbb R$. When we take the action $a$ at the state $s$, we \emph{transition} to the next state according to the function $\delta:\mathcal S\times\mathcal A\to\mathcal S$. Thus, $\delta(s,a)\in\mathcal S$ is the state we reach when we take the action $a$ in the state $s$. The transition function $\delta$ can be probabilistic, in which case $\delta(s,a)$ is a probability distribution over $\mathcal S$.
+
+Not all actions can be taken in all states. Given a state $s\in\mathcal S$, we let $A(s)\subseteq\mathcal A$ be the set of actions that can be taken in the state $s$. We say that a state is a \emph{terminal state} if $A(s)=\emptyset$. In this case, one does not transition out of $s$, nor can one accrue additional reward.
+
+We say that a policy $\pi$ is \emph{deterministic} if, given the current state $s_t$ and the sequence of actions/states/rewards from time $0$ to $t-1$, the action chosen next, $\pi(s_t)$, is not randomized. In other words, an adversary observing what the agent does at times $0,\ldots,t-1$ can completely predict what their action will be in time $t$. A policy $\pi$ is randomized if we allow an agent to follow a distribution over actions, rather than a single action.
+
+Given a deterministic policy $\pi$, let
+\[
+ V^\pi(s)=\sum_{t=0}^\infty\gamma^t r_\pi(s_t).
+\]
+Here, $s_0=s$, $a_t$ is the action taken at time $t$ according to the policy $\pi$, $s_t$ is the state reached at time $t$, and $r_\pi(s_t)$ is the reward of the policy $\pi$ at time $t$. More formally, $r_\pi(s)=r(s,\pi(s))$, where $\pi(s)\in A(s)$ is the action selected by the policy $\pi$.
+
+If a policy is not deterministic, then we write $\pi(a\mid s)$ to be the probability of choosing the action $a\in A(s)$ at the state $s$ according to the policy $\pi$. In this case the reward of $\pi$ is simply
+\[
+ r_\pi(s)=\sum_{a\in A(s)}\pi(a\mid s)r(s,a).
+\]
+The optimal policy is one that maximizes $V^\pi(s)$ over all policies $\pi$ and over all states, i.e. for every state $s$ we have that
+\[
+ V^*(s)=\max_{a\in A(s)}\{r(s,a)+\gamma V^*(\delta(s,a))\}.
+\]
+
+\begin{enumerate}[label=\arabic*.,topsep=5pt,itemsep=12pt]
+\item (15 points) Let $G=(V,E)$ be an \emph{arbitrary} directed graph with weighted vertices. Every vertex $v\in V$ has a weight $w_v\geq 0$. A \emph{prefix} of $G$ is a subset of vertices $P\subseteq V$ such that there is no edge $u\to v$ where $u\notin P$ but $v\in P$. In other words, $P\subseteq V$ is a valid prefix if for every edge $u\to v\in E$, if $v\in P$ then $u\in P$. An instance of the Exact $a$-$b$ Prefix problem consists of finding a prefix that has exactly $a$ vertices and whose weight is exactly $b$, i.e., the number of vertices in $P$ is $a$ and the sum of the weights of vertices in $P$ is exactly $b$. In what follows, you may \textbf{only} use binary variables of the form $x_v$ where $x_v=1$ if vertex $v\in V$ is part of the prefix, and $0$ otherwise. Write the constraints describing a general instance of the Exact $a$-$b$ Prefix problem. You may only use basic arithmetic symbols, standard logical operators ($\forall,\exists,\wedge,\vee,\neg$, etc), and standard set operators ($\in,\subseteq,\notin,\cap,\cup$, etc) when defining the constraints.
+\begin{solution}
+Impose the constraints
+\[
+ x_v\in\{0,1\}\quad(v\in V),\qquad
+ x_v\le x_u\quad((u,v)\in E),\qquad
+ \sum_{v\in V}x_v=a,\qquad \sum_{v\in V}w_v x_v=b.
+\]
+For $P=\{v\in V:x_v=1\}$, the inequality on $u\to v$ excludes exactly the case $v\in P$ and $u\notin P$. Thus the inequalities are equivalent to the prefix condition. The two sums count the vertices of $P$ and give their total weight, respectively.
+\end{solution}
+
+\item (15 points) Consider the CSP where there are four variables $x,y,z,w$ with domain $D=\{1,2,3\}$ and they have the following constraints.
+\[
+\begin{aligned}
+ x+y&\ge 2 &\qquad\qquad x+w&\le 3\\
+ y+z&\le 4 & z+w&\ge 2\\
+ y+w&\le 5
+\end{aligned}
+\]
+\begin{enumerate}
+\item (3 points) Draw the constraint graph for this CSP
+\begin{solution}
+Each constraint gives one edge between its two variables. The only missing pair is $x,z$.
+\[
+\begin{tikzpicture}[blue, every node/.style={circle,draw,inner sep=1pt,minimum size=15pt}]
+ \node (x) at (-1.6,0) {$x$};
+ \node (y) at (0,.68) {$y$};
+ \node (z) at (1.6,0) {$z$};
+ \node (w) at (0,-.68) {$w$};
+ \draw (x)--(y)--(z)--(w)--(x) (y)--(w);
+\end{tikzpicture}
+\]
+\end{solution}
+
+\newpage
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\item (12 points) Before starting our backtracking search for a solution, we run the \texttt{AC3} Algorithm on this instance, with the initial edge queue below:
+\[
+ [(x,y),(x,w),(y,x),(y,z),(y,w),(z,y),(z,w),(w,x),(w,y),(w,z)]
+\]
+Describe the run of the algorithm for this instance: state what domains are reduced (write \texttt{none} if unchanged) and what edges are added to the end of the queue in every iteration. You may write your answer by filling a table like this one.
+\[
+\begin{array}{ccc}
+\text{Edge}&\text{Reduced domain}&\text{Edges added to queue}\\
+(x,y) & &\\
+(x,w) & &\\
+\vdots & &
+\end{array}
+\]
+\begin{solution}
+On $(i,j)$ we remove each value in $D_i$ with no support in $D_j$. If $D_i$ shrinks, we append $(h,i)$ for each neighbor $h\ne j$ of $i$, even if the arc is already in the queue. Thus $(y,x)$ occurs twice.
+\renewcommand{\arraystretch}{1.09}
+\[
+\begin{array}{rccc}
+\text{Step}&\text{Edge}&\text{Reduced domain}&\text{Edges added to queue}\\
+1&(x,y)&\text{none}&\text{none}\\
+2&(x,w)&D_x=\{1,2\}&(y,x)\\
+3&(y,x)&\text{none}&\text{none}\\
+4&(y,z)&\text{none}&\text{none}\\
+5&(y,w)&\text{none}&\text{none}\\
+6&(z,y)&\text{none}&\text{none}\\
+7&(z,w)&\text{none}&\text{none}\\
+8&(w,x)&D_w=\{1,2\}&(y,w),\ (z,w)\\
+9&(w,y)&\text{none}&\text{none}\\
+10&(w,z)&\text{none}&\text{none}\\
+11&(y,x)&\text{none}&\text{none}\\
+12&(y,w)&\text{none}&\text{none}\\
+13&(z,w)&\text{none}&\text{none}
+\end{array}
+\]
+In $x+w\le 3$, the value $3$ on either side has no support since $3+1>3$. The values $1$ and $2$ both have support $1$ since $2+1\le 3$. On every other arc, $1$ supports all three values since $2\le 1+d\le 4$ for $d\in D$. Thus $D_x=D_w=\{1,2\}$ and $D_y=D_z=\{1,2,3\}$.
+\end{solution}
+\end{enumerate}
+
+\setlength{\itemsep}{16pt}
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\item (25 points) Consider the MDP graph: states are nodes, and there is a directed edge of the form $(s,s')$ if there is some action $a$ such that $\Pr[\delta(s,a)=s']>0$. In other words, there is an edge from $s$ to $s'$ if some action leads from $s$ to $s'$ with positive probability. Note that under this definition, terminal states do not have any outgoing edges.
+
+\smallskip
+Suppose that the MDP graph is acyclic. Present an algorithm for computing the optimal policy for acyclic MDPs. What is the runtime of your algorithm?
+\begin{solution}
+For a finite MDP, let $p_{sas'}=\Pr[\delta(s,a)=s']$. Process the states in reverse topological order. Set $V^*(s)=0$ at each terminal state. At each nonterminal state, compute
+\[
+ Q^*(s,a)=r(s,a)+\gamma\sum_{s':\,p_{sas'}>0}p_{sas'}V^*(s'),\qquad
+ \pi^*(s)\in\arg\max_{a\in A(s)}Q^*(s,a),\qquad
+ V^*(s)=Q^*(s,\pi^*(s)).
+\]
+Return $\pi^*$. Terminal states have no further reward. Every successor of $s$ has already been processed, so by induction the policy attains its optimal value there. Conditioning on the successor gives the best expected return starting with $a$. A maximizing action attains the largest of these returns, and no randomized choice can exceed it.
+
+\smallskip
+Let $m$ count the listed positive transitions $(s,a,s')$. Build one arc per entry, allowing parallel arcs. Topological sorting and the value computation each visit every state and arc once. Each available action has at least one entry, so the total time is $O(|\mathcal S|+m)$, or $O(|\mathcal S|+|\mathcal S|^2|\mathcal A|)$ for a dense transition table.
+\end{solution}
+
+\newpage
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item (35 points) Tammy is training for a marathon, which takes place in three weeks. She needs to train for the marathon, however, she's recovering from an injury. Each week, she can either train or rest.
+\begin{itemize}[parsep=0pt,itemsep=3pt,topsep=6pt,label=\textbullet]
+\item If she trains while injured, she gets a reward of $1$.
+\item If she trains while fully recovered, she gets a reward of $2$.
+\item If she rests, she gets a reward of $0$.
+\end{itemize}
+When Tammy trains while injured, she has a $50\%$ chance of being fully recovered the following week. If she decides to rest instead, this probability increases to $80\%$. Suppose that once she recovers, she does not get injured again. Tammy does not earn any additional rewards after week $3$, regardless of her being fully recovered or not.
+\begin{enumerate}[itemsep=9pt,topsep=6pt]
+\item (10 points) Describe this problem as an MDP. Describe the states, actions at each state, and transition model. Indicate which states are terminal nodes, and the reward function in each state.\newline
+\textbf{Hint:} When modeling the problem, it is useful to have states representing Tammy being recovered or not on each week (except for week 1, she cannot be recovered then), and one terminal state for the marathon itself.
+\begin{solution}
+Let $I_j$ and $H_j$ denote injured and fully recovered at the start of week $j$, respectively. The state space is
+\[
+ \mathcal S=\{I_1,I_2,H_2,I_3,H_3,M\}.
+\]
+Start at $I_1$. Only the marathon $M$ is terminal, with $A(M)=\emptyset$ and value $0$. Elsewhere Tammy can train or rest. In the table for weeks 1 and 2, $j$ is the week of state $s$, so $j=2$ in both $H_2$ rows.
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{ccccc}
+ s & a & r(s,a) & \Pr[I_{j+1}\mid s,a] & \Pr[H_{j+1}\mid s,a]\\
+ I_j & \text{train} & 1 & 1/2 & 1/2\\
+ I_j & \text{rest}  & 0 & 1/5 & 4/5\\
+ H_2 & \text{train} & 2 & 0 & 1\\
+ H_2 & \text{rest}  & 0 & 0 & 1
+\end{array}
+\]
+Week 3 uses the same rewards as week 2. From $I_3$ and $H_3$, both actions lead to $M$ with probability $1$.
+\end{solution}
+
+\item (5 points) What are the possible (deterministic) policies are there for this MDP?
+\begin{solution}
+In state order $(I_1,I_2,H_2,I_3,H_3)$, the policies are all tuples in $\{\text{train},\text{rest}\}^5$. Each of the five nonterminal states admits two independent choices, giving $2^5=32$ policies.
+\end{solution}
+
+\item (10 points) Suppose Tammy decides to train every week. What is Tammy's value at every state for this policy as a function of the discount factor $\gamma$?
+\begin{solution}
+Write $V=V^\pi$ for the expected discounted return. Working backwards gives
+\[
+\begin{aligned}
+ V(M)&=0,\qquad V(I_3)=1,\qquad V(H_3)=2,\\
+ V(H_2)&=2+\gamma V(H_3)=2+2\gamma,\\
+ V(I_2)&=1+\frac{\gamma}{2}\bigl(V(I_3)+V(H_3)\bigr)=1+\frac32\gamma,\\
+ V(I_1)&=1+\frac{\gamma}{2}\bigl(V(I_2)+V(H_2)\bigr)
+       =1+\frac32\gamma+\frac74\gamma^2.
+\end{aligned}
+\]
+\end{solution}
+
+\item (10 points) Compare the reward of the policy of training every week, to the policy of resting on the first week, and then training on weeks $2$ and $3$. For what values of the discount factor $\gamma$ is one policy better than the other?
+\begin{solution}
+Let $\rho$ be the policy of resting first and then training. The policies agree from week 2 on, so
+\[
+ V^\rho(I_1)=0+\gamma\left(\frac15 V(I_2)+\frac45 V(H_2)\right)
+ =\frac95\gamma+\frac{19}{10}\gamma^2.
+\]
+For $0\le\gamma\le 1$,
+\[
+ V(I_1)-V^\rho(I_1)
+ =1-\frac3{10}\gamma-\frac3{20}\gamma^2
+ \ge 1-\frac3{10}-\frac3{20}=\frac{11}{20}>0.
+\]
+Thus training every week is strictly better at $I_1$ for every discount factor.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\item (10 points) Consider the following modification of the greedy algorithm for learning a regret-minimizing policy in the expert systems domain. Instead of picking an action out of the set of best-performing actions so far (as is the case for the simple greedy algorithm), we pick the best performing action in the previous $k$ time-steps; if there is more than one $k$-best performing action, we pick the one with the lowest index. For example, if $k=1$, we simply pick any one of the actions that offered the highest reward in the previous round; if $k=3$, we pick the action that had the highest cumulative reward in the last three rounds, etc. More formally, the $k$-greedy algorithm works as follows. At time $t$, let $S_t$ be the set of actions that had maximal total reward at time steps $t-k,...,t-1$; we pick the action with the lowest index out of $S_t$ (if $t\le k$ we run the original greedy algorithm). What is the worst-case regret of the $k$-greedy algorithm? You must provide a formal proof of its regret guarantees with respect to the best action.
+\begin{solution}
+Let $n$ be the number of actions. For $n=1$ regret is zero. For every $k\ge 1$ and $n\ge 2$, the worst-case average regret is $\Theta(1)$, or $\Theta(T)$ cumulatively. With $0/1$ rewards the average regret is at most $1$.
+
+\smallskip
+In each round give the action chosen by $k$-greedy reward $0$ and every other action reward $1$. Past rewards and the tie rule determine the choice even in the first $k$ rounds, so we can construct the whole sequence in advance. The algorithm earns $0$. The $n$ fixed actions earn $(n-1)T$ in total, so the best earns at least their average rounded up. Thus
+\[
+ \frac{V_{\rm best}^T-V_{k\text{-greedy}}^T}{T}
+ \ge \frac{\lceil(n-1)T/n\rceil}{T}\ge 1-\frac1n\ge\frac12.
+\]
+Allowing $n$ to vary, the worst-case average regret is exactly $1$. Take $n=k+2$. At most $k$ distinct actions were chosen in the rounds being scored, so some action among the first $k+1$ earned $1$ in every such round. The tie rule therefore never selects action $k+2$, which earns $T$.
+\end{solution}
+
+\item (bonus points) Consider the no regret learning setting we have studied in class. We saw that in order to achieve a low regret, we need a sufficiently large number of rounds. What happens when the number of rounds is small? Prove that if there are $n$ experts and $T$ time steps, such that $T<\lfloor\log_2 n\rfloor$, then for any randomized algorithm $\mathcal A$, there is some randomized assignment of losses\footnote{Here we consider losses instead of rewards, but the idea is similar.} in $\{0,1\}$ to the experts (which can depend on what $\mathcal A$ does) such that
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item $\mathcal A$ incurs a loss of at least $\frac T2$.
+\item There exists at least one action that has a loss of $0$.
+\end{enumerate}
+You may assume (with not much loss of generality) that $n=2^k$ for some positive integer $k$.
+\begin{solution}
+Let $n=2^k$ and start with all experts in $S_0$. In round $t$, split $S_{t-1}$ uniformly at random into two equal halves. Keep as $S_t$ the half with smaller total probability under $\mathcal A$'s distribution $p^t$, breaking ties by a fair coin. Give loss $0$ to $S_t$ and $1$ to everyone else.
+
+\smallskip
+Write $\ell_i^t$ for expert $i$'s loss. The two halves have combined probability at most $1$, so
+\[
+ \sum_{i=1}^n p_i^t\ell_i^t
+ =1-\sum_{i\in S_t}p_i^t\ge 1-\frac12=\frac12.
+\]
+Thus the total expected loss is at least $T/2$. Each round halves the number of survivors, so $|S_T|=2^{k-T}\ge 2$. Since $S_T\subseteq S_t$ for every $t$, every survivor has total loss $0$.
+
+\smallskip
+If losses may depend on the sampled action itself, keep a half excluding it. At most one half contains it, so the same count holds and $\mathcal A$ loses $1$ every round.
+\end{solution}
+\end{enumerate}
+\end{document}

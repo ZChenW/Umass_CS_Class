@@ -1,0 +1,238 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\usepackage{tikz}
+\begin{document}
+\begin{center}
+\Large COMPSCI 683 Assignment 3
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\itemsep}{14pt}
+
+\item (25 points) Let $Y$ be the set of possible worlds. Recall that $F_i$ is player $i$'s partition of $Y$ into disjoint information sets, and that for a given world $\omega\in Y$, $F_i(\omega)$ is the information set in $F_i$ that contains $\omega$. Recall that given an event $A\subseteq Y$, the set of all worlds where player $i$ knows $A$ is defined as:
+\[
+ K_i(A)=\{\omega\in Y:F_i(\omega)\subseteq A\}.
+\]
+Prove the following statements.
+\begin{enumerate}
+\item (5 points) For any two events $A,B\subseteq Y$,
+\[
+ K_i(A)\cap K_i(B)=K_i(A\cap B).
+\]
+In words, if player $i$ knows $A$ and $B$, then they know $A\cap B$.
+\begin{solution}
+For any $\omega\in Y$,
+\[
+\begin{aligned}
+ \omega\in K_i(A)\cap K_i(B)
+ &\iff F_i(\omega)\subseteq A\ \text{and}\ F_i(\omega)\subseteq B\\
+ &\iff F_i(\omega)\subseteq A\cap B
+ \iff \omega\in K_i(A\cap B).
+\end{aligned}
+\]
+\end{solution}
+
+\item (5 points) $K_i(A)\subseteq A$: if player $i$ knows $A$ then $A$ occurs.
+\begin{solution}
+If $\omega\in K_i(A)$, then $\omega\in F_i(\omega)\subseteq A$, since $F_i(\omega)$ is the cell containing $\omega$.
+\end{solution}
+
+\item (5 points) $K_i(K_i(A))=K_i(A)$: player $i$ knows $A$ if and only if they know that they know $A$.
+\begin{solution}
+Let $\omega\in K_i(A)$. For every $\omega'\in F_i(\omega)$, the partition gives $F_i(\omega')=F_i(\omega)\subseteq A$. Thus $F_i(\omega)\subseteq K_i(A)$, so $\omega\in K_i(K_i(A))$. The reverse inclusion follows from (b) applied to $K_i(A)$.
+\end{solution}
+
+\item (5 points) Let $(K_i(A))^c$ be $Y\setminus K_i(A)$ be the set of worlds where $i$ does not know $A$; then
+\[
+ (K_i(A))^c=K_i\big((K_i(A))^c\big):
+\]
+player $i$ does not know $A$ if and only if they know that they don't know $A$.
+\begin{solution}
+If $\omega\notin K_i(A)$, then every $\omega'\in F_i(\omega)$ has $F_i(\omega')=F_i(\omega)\nsubseteq A$. Thus $F_i(\omega)\subseteq (K_i(A))^c$, so $\omega\in K_i((K_i(A))^c)$. The reverse inclusion follows from (b) applied to $(K_i(A))^c$.
+\end{solution}
+
+\item (5 points) Let $A,B\subseteq Y$ be two events. If $A\subseteq B$, then for any player $i$,
+\[
+ K_i(A)\subseteq K_i(B).
+\]
+\begin{solution}
+If $\omega\in K_i(A)$, then $F_i(\omega)\subseteq A\subseteq B$, so $\omega\in K_i(B)$.
+\end{solution}
+\end{enumerate}
+
+\item (10 points) Three people are standing in a row. Amirmahdi (Player A) can only see the heads of players B and C. Ben (Player B) can only see Player C. Chang (Player C) cannot see anyone's heads. Yair holds three red hats and two blue hats\footnote{These are the only hats around, no other hats magically appear during the course of this activity.}. He asks each player in the order A, B, C whether they know the color of their hat. Both A and B say ``no.''
+
+\smallskip
+Assume that players' information sets are common knowledge, e.g., Chang knows that Ben can only see the hat on Chang's head, he also knows that Ben knows that Amirmahdi can only see the hats on Ben and Chang's heads and so on.
+\begin{enumerate}
+\item (5 points) What will player C say? Present your answer using information sets and player beliefs.
+\begin{solution}
+Assume everyone hears the truthful answers. In A, B, C order, all triples of red ($r$) and blue ($b$) except $bbb$ are possible. A's information set fixes the last two colors. Only $bb$ forces A's color, so A's ``no'' rules out $rbb$.
+
+\smallskip
+After this announcement, B's information sets according to C's color are
+\[
+ C=b:\quad\{rrb,brb\},\qquad C=r:\quad\{rrr,brr,rbr,bbr\}.
+\]
+In the first set B knows their hat is red. In the second B considers both colors possible. B's ``no'' therefore leaves C with exactly the second set. C says ``Yes, my hat is red.''
+\end{solution}
+
+\item (5 points) Is it true that for any assignment of hats to the players some player will know the color of their hat? Explain your answer using information sets and player beliefs.
+\begin{solution}
+Yes. In $rbb$, A knows. In $rrb$ and $brb$, B knows after A's answer. In the four remaining worlds, C knows after both answers, by (a). These cases exhaust all seven assignments.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item (30 points) Awesome Soda (A) and Best Soda (B) are two competing manufacturers of soda. Each manufacturer $i\in\{A,B\}$ can produce a certain amount of soda $q_i\ge 0$. The firms have a unit cost for producing soda $c_A,c_B>0$. The price of soda is a decreasing function of the total amount of soda produced:
+\[
+ p(q_A,q_B)=\max\{0,\alpha-(q_A+q_B)\},
+\]
+where $\alpha>0$. The utility of a firm is the amount of soda it produces times the profit it makes, i.e.,
+\[
+\begin{aligned}
+ u_A(q_A,q_B)&=q_A\times\big(p(q_A,q_B)-c_A\big),\\
+ u_B(q_A,q_B)&=q_B\times\big(p(q_A,q_B)-c_B\big).
+\end{aligned}
+\]
+\begin{enumerate}[itemsep=8pt]
+\item (15 points) What is the Nash equilibrium of this game? You should find a pair of quantities $q_A$ and $q_B$ so that no manufacturer wants to change the amount of soda it produces.
+\begin{solution}
+Write $d_i=\alpha-c_i$ and $[x]_+=\max\{0,x\}$. Against any $q_j\ge 0$, revenue $q[\alpha-q_j-q]_+$ is nonincreasing for $q\ge\alpha/2$. Indeed, its derivative where the price is positive is $\alpha-q_j-2q\le 0$, and it stays zero once the price reaches zero. Since cost strictly increases, every $q>\alpha/2$ is worse than $\alpha/2$.
+
+\smallskip
+Hence we may restrict both firms to $[0,\alpha/2]$, where $q_A+q_B\le\alpha$. Firm $i$ maximizes $q_i(d_i-q_j-q_i)$, a strictly concave quadratic with derivative $d_i-q_j-2q_i$. The vertex occurs at $(d_i-q_j)/2<\alpha/2$, so the best responses are
+\[
+ q_A=\tfrac12[d_A-q_B]_+,\qquad q_B=\tfrac12[d_B-q_A]_+.
+\]
+Both stay out exactly when $d_A,d_B\le 0$. If only firm $i$ produces, its output is $d_i/2>0$ and firm $j$ stays out exactly when $d_j\le d_i/2$. If both produce, solve $2q_A+q_B=d_A$ and $q_A+2q_B=d_B$ and require both outputs to be positive. Thus the equilibrium is
+\[
+ (q_A,q_B)=
+ \begin{cases}
+ (0,0) & d_A\le 0,\ d_B\le 0,\\[1pt]
+ (d_A/2,0) & d_A>0,\ 2d_B\le d_A,\\[1pt]
+ (0,d_B/2) & d_B>0,\ 2d_A\le d_B,\\[1pt]
+ \big((2d_A-d_B)/3,(2d_B-d_A)/3\big) & 2d_A>d_B,\ 2d_B>d_A.
+ \end{cases}
+\]
+\end{solution}
+
+\item (15 points) Suppose next that manufacturer A has different possible production costs: low $c_L$ or high $c_H$, where $0<c_L<c_H$. Manufacturer A knows their costs, but manufacturer B does not. Manufacturer B does, however, believe that the manufacturing cost for A is $c_L$ with probability $p$. What is the resulting Bayes-Nash equilibrium?
+\begin{solution}
+Put $d_L=\alpha-c_L$, $d_H=\alpha-c_H$ and $\bar d=pd_L+(1-p)d_H$. Let $q_L,q_H$ be A's outputs by type and let $b$ be B's output. The bound in (a) holds for each realization of the other firm's output. Thus B's expected profit from $x\in[0,\alpha/2]$ is
+\[
+ p x(d_B-q_L-x)+(1-p)x(d_B-q_H-x)
+ =x\big(d_B-pq_L-(1-p)q_H-x\big).
+\]
+As in (a), the unique best responses are
+\[
+ q_L=\tfrac12[d_L-b]_+,\qquad q_H=\tfrac12[d_H-b]_+,\qquad
+ b=\tfrac12[d_B-pq_L-(1-p)q_H]_+.
+\]
+Substitute A's two responses into B's and set
+\[
+ g(x)=2x+\tfrac p2[d_L-x]_++\tfrac{1-p}{2}[d_H-x]_+
+ =\begin{cases}
+ (3x+\bar d)/2 & x\le d_H,\\
+ ((4-p)x+p d_L)/2 & d_H<x\le d_L,\\
+ 2x & x>d_L.
+ \end{cases}
+\]
+Then $b=0$ exactly when $d_B\le g(0)$. Otherwise $g(b)=d_B$. Since $g$ is continuous, has positive slopes and tends to infinity, there is exactly one positive solution in this case. Inverting each piece gives
+\[
+ q_B=b=\begin{cases}
+ 0 & d_B\le g(0),\\[2pt]
+ (2d_B-\bar d)/3 & g(0)<d_B\le g(d_H),\\[2pt]
+ (2d_B-pd_L)/(4-p) & d_B>g(0),\quad g(d_H)<d_B\le g(d_L),\\[2pt]
+ d_B/2 & d_B>g(0),\quad d_B>g(d_L).
+ \end{cases}
+\]
+Together with $q_L$ and $q_H$ above, this gives the Bayes-Nash equilibrium. In both parts, random rival output in $[0,\alpha/2]$ enters expected profit only through its mean. Strict concavity on this interval gives each type a unique best response, ruling out mixing.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item (35 points) Two bears encounter each other in the forest. Each bear can choose to be either passive (P) or aggressive (A).
+\begin{itemize}[leftmargin=2.1em,topsep=6pt,itemsep=3pt,parsep=0pt]
+\item If both bears choose to be aggressive, they fight, in which case the stronger bear wins. The winner gets a utility of $3$, and the loser gets a utility of $-2$.
+\item If both bears choose to be passive, they both leave and get a utility of $0$.
+\item If one bear chooses to be aggressive and the other chooses to be passive, the aggressive bear gets a utility of $4$, and the passive bear gets a utility of $-1$.
+\end{itemize}
+Intuitively, it's better to get the other bear to simply retreat without a fight, but if the other bear refuses to retreat, then being aggressive is only a good idea if one believes they are likely to win the fight.
+\begin{enumerate}[itemsep=7pt]
+\item (15 points) Suppose that Bear 1 chooses their strategy first.\footnote{Bears show aggression by slapping the ground, blowing air forcefully through their nose or mouth, or by snapping their teeth together. Source: \texttt{https://www.nps.gov/articles/bearattacks.htm}} Bear 2 observes this. In addition, the fact that Bear 1 is stronger than Bear 2 is common knowledge. Write this as an extensive form game; what is the subgame-perfect Nash equilibrium?
+\begin{solution}
+Payoffs are in the order (Bear 1, Bear 2). Each decision node is a singleton information set.
+\[
+\begin{tikzpicture}[x=1.45cm,y=.94cm,inner sep=1.5pt]
+ \node (r) at (0,0) {Bear 1};
+ \node (a) at (-2,-1) {Bear 2};
+ \node (p) at (2,-1) {Bear 2};
+ \draw (r) -- node[above left=2pt] {$A$} (a)
+       (r) -- node[above right=2pt] {$P$} (p);
+ \draw (a) -- node[above left=2pt] {$A$} (-3,-2) node[below] {$(3,-2)$}
+       (a) -- node[above right=2pt] {$P$} (-1,-2) node[below] {$(4,-1)$}
+       (p) -- node[above left=2pt] {$A$} (1,-2) node[below] {$(-1,4)$}
+       (p) -- node[above right=2pt] {$P$} (3,-2) node[below] {$(0,0)$};
+\end{tikzpicture}
+\]
+After $A$, Bear 2 chooses $P$ since $-1>-2$. After $P$, Bear 2 chooses $A$ since $4>0$. Bear 1 therefore gets $4$ from $A$ and $-1$ from $P$. The unique subgame-perfect Nash equilibrium is $s_1=A$, $s_2(A)=P$, $s_2(P)=A$, with payoffs $(4,-1)$.
+\end{solution}
+
+\item (20 points) Suppose that both bears can be of type weak (W) or strong (S). If both bears are of the same type, then a fight between them results in a draw, and both are weakened, which results in both getting a utility of $-1$. If one is strong and one is weak, then the strong bear always wins. Each bear is of type W or S with probability $\frac12$. Each bear knows their own type, but not the other bear's type. Bear 1 chooses their action first. Bear 2 observes Bear 1's action and then chooses their own. Model this scenario as an extensive form game with imperfect information. What is the resulting Bayes-Nash equilibrium?
+\begin{solution}
+The given probabilities are marginals. Assume independent types, so Nature draws each pair $(t_1,t_2)$ with probability $1/4$. Nodes with the same label form one information set. Bear 1 knows $t_1$ and Bear 2 knows $(t_2,a_1)$, where $a_1$ is Bear 1's action.
+\[
+\begin{tikzpicture}[x=1.08cm,y=1.09cm,inner sep=1pt,font=\small]
+ \node (n) at (0,0) {Nature};
+ \foreach \x/\i/\j/\u/\v in {-6/W/W/-1/-1,-2/W/S/-2/3,2/S/W/3/-2,6/S/S/-1/-1}{
+  \node (b\i\j) at (\x,-1.15) {$1_{\i}$};
+  \draw (n) -- node[pos=.67,sloped,above] {$(\i,\j)$} (b\i\j);
+  \node (a\i\j) at (\x-1,-2.2) {$2_{\j,A}$};
+  \node (p\i\j) at (\x+1,-2.2) {$2_{\j,P}$};
+  \draw (b\i\j) -- node[left=3pt] {$A$} (a\i\j)
+        (b\i\j) -- node[right=3pt] {$P$} (p\i\j);
+  \draw (a\i\j) -- node[left=3pt] {$A$} (\x-1.5,-3.1) node[below,font=\scriptsize] {$(\u,\v)$}
+        (a\i\j) -- node[right=3pt] {$P$} (\x-.5,-3.1) node[below,font=\scriptsize] {$(4,-1)$}
+        (p\i\j) -- node[left=3pt] {$A$} (\x+.5,-3.1) node[below,font=\scriptsize] {$(-1,4)$}
+        (p\i\j) -- node[right=3pt] {$P$} (\x+1.5,-3.1) node[below,font=\scriptsize] {$(0,0)$};
+ }
+\end{tikzpicture}
+\]
+A strong Bear 1 gets $4$ if Bear 2 retreats and either $3$ or $-1$ in a fight. Thus $A$ gives at least $\tfrac12(3)+\tfrac12(-1)=1$, while $P$ gives at most $0$. A strong Bear 1 always chooses $A$.
+
+\smallskip
+After $A$, a weak Bear 2 assigns positive probability to a strong Bear 1. Fighting gives $-2$ against $S$ and $-1$ against $W$, so retreating for $-1$ is strictly better in expectation. Thus a weak Bear 1 gets at least $\tfrac12(4)+\tfrac12(-2)=1$ from $A$ and at most $0$ from $P$.
+
+\smallskip
+Both types of Bear 1 choose $A$, so observing $A$ leaves the two types equally likely. A strong Bear 2 gets $\tfrac12(3)+\tfrac12(-1)=1$ from fighting and $-1$ from retreating. Thus a Bayes-Nash equilibrium is
+\[
+ s_1(W)=s_1(S)=A,\qquad s_2(W,A)=P,\quad s_2(S,A)=A,\qquad s_2(W,P)=s_2(S,P)=A.
+\]
+After $P$, either type would prefer $A$ since $4>0$. This history is never reached, so any responses there also give a Bayes-Nash equilibrium. The strict comparisons above force all other choices.
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

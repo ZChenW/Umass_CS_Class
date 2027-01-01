@@ -1,0 +1,178 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\usepackage{tikz}
+
+% #1 is the information set after A, #2 the information set after C.
+\newcommand{\caketree}[2]{%
+\begin{tikzpicture}[x=1.15cm,y=.86cm,blue,semithick,
+  every node/.style={font=\small,inner sep=2pt}]
+  \node (n) at (0,0) {Nature};
+  \node (l) at (-4,-1.15) {Bo};
+  \node (r) at (4,-1.15) {Bo};
+  \draw (n) -- node[above,sloped] {$I_1,\ \tfrac12$} (l)
+        (n) -- node[above,sloped] {$I_2,\ \tfrac12$} (r);
+  \foreach \x/\id/\h in {-6/a/#1,-2/b/#2,2/c/#1,6/d/#2}
+    \node (\id) at (\x,-2.4) {Alexandra $(\h)$};
+  \draw (l) -- node[above left] {$A$} (a)
+        (l) -- node[above right] {$C$} (b)
+        (r) -- node[above left] {$A$} (c)
+        (r) -- node[above right] {$C$} (d);
+  \foreach \x/\id/\u/\v in {-6/a/{(\frac12,1)}/{(1,0)},-2/b/{(0,2)}/{(\frac52,3)},2/c/{(\frac M2,1)}/{(M,0)},6/d/{(0,2)}/{(\frac M2+2,3)}}{
+    \draw (\id.south) -- node[above left,inner sep=1.2pt] {$A$} (\x-1,-3.7) node[below] {$\u$}
+          (\id.south) -- node[above right,inner sep=1.2pt] {$C$} (\x+1,-3.7) node[below] {$\v$};
+  }
+\end{tikzpicture}}
+\begin{document}
+\begin{center}
+\Large COMPSCI 683 Bonus Assignment 2
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item (30 points) Provide a formal proof that the resolution inference algorithm is a sound and complete inference method. More formally, we are given a knowledge base $KB$ represented in conjunctive normal form (and ``AND of ORs''), and a query $\alpha$, whose negation is also given in CNF form (i.e.\ it is another ``AND of ORs'').
+\begin{enumerate}
+\item (10 points) Prove that resolution in propositional logic is sound. 1z1
+\begin{solution}
+Suppose an assignment satisfies $C\vee x$ and $D\vee\neg x$. If $x$ is false, $C$ must hold. If $x$ is true, $D$ must hold. Either way the resolvent $C\vee D$ holds. By induction every model of the input satisfies every derived clause. Since the empty clause $\bot$ is always false, deriving it from $KB\wedge\neg\alpha$ rules out any model of $KB$ falsifying $\alpha$. Hence $KB\models\alpha$.
+\end{solution}
+
+\item (20 points) Prove that resolution in propositional logic is complete, assuming that the query $\alpha$ is a single binary variable. You need to show that if applying the resolution algorithm to $KB\wedge\neg\alpha$ results in an empty resolvent then $KB\models\alpha$. You may assume that the knowledge base $KB$ is internally consistent, i.e.\ it does not contain any contradictory statements, or statements that resolve to an empty resolvent $\bot$. Intuitively, it is the addition of $\neg\alpha$ that ``causes'' the empty resolvent.
+\begin{solution}
+For $\alpha=x$, (a) proves the stated implication. For the converse, suppose $\bot$ is neither present in $KB\wedge\neg x$ nor derived. With $n$ variables each clause is a subset of $2n$ literals. Hence resolving all pairs until no new clause appears gives a finite set $S$ closed under resolution.
+
+Assign one variable at a time so that no clause of $S$ is falsified, i.e., has all its literals assigned and false. Initially this holds since $\bot\notin S$. If neither value of the next variable $y$ works, setting $y$ false falsifies some $C\vee y$, and setting it true falsifies some $D\vee\neg y$. All literals of $C$ and $D$ were already false. But then the resolvent $C\vee D$ belongs to $S$ and was already falsified, a contradiction.
+
+The final assignment satisfies $S$, hence satisfies $KB$ and makes $x$ false. Hence if $KB\models x$, resolution must find $\bot$.
+\end{solution}
+
+\item (bonus points) Prove that resolution in propositional logic is complete for an arbitrary query $\alpha$.
+\begin{solution}
+If $KB\models\alpha$, then $KB\wedge\neg\alpha$ has no model. An input clause $\bot$ is already a refutation. Otherwise resolution must derive $\bot$, since (b) would give a model of all the CNF clauses if it did not.
+\end{solution}
+\end{enumerate}
+
+\item (20 points) Consider the adversarial regret minimization framework we studied in class. Provide a formal proof of the following claim. You may consult Chapter 4 ``Learning, Regret Minimization, and Equilibria'' from the Algorithmic Game Theory book for your solution, but use your own words and reasoning. We are given a two-player zero-sum game, where player 1's actions are $a_1,\ldots,a_n$, and player 2's actions are $b_1,\ldots,b_m$. The utility is given by an $n\times m$ matrix of values: $A\in\mathbb R^{n\times m}$, where $A_{i,j}$ is player 1's payoff if they play action $i$ and player 2 plays action $j$. Since the game is zero-sum, player 2's utility is then $-A_{i,j}$. A strategy by player 1 is a distribution over $[n]$, and a strategy for player 2 is a distribution over $[m]$. Given a strategy by player 2, $\vec q=(q_1,\ldots,q_m)$, we let $u_1(i,\vec s_2)$ be player 1's expected utility from playing action $i$, i.e.
+\[
+  u_1(i,\vec q)=\sum_{j=1}^m q_j A_{i,j}.
+\]
+Player 1's maximin value is
+\[
+  v_+=\max_{i=1,\ldots,n}\min_{\vec q\in\Delta([m])}u_1(i,\vec q).
+\]
+Prove that if player 1 selects actions using a randomized policy with regret $\le R$, then their expected utility after $T$ rounds is at least $v_+-\frac{R}{T}$. See Theorem 4.9 in Chapter 4 of Algorithmic Game Theory.
+\begin{solution}
+Let $i^*$ attain the maximum. Taking $\vec q$ concentrated on column $j$ gives $A_{i^*,j}\ge v_+$ for every $j$. Hence for every sequence of columns $j_1,\ldots,j_T$, the best fixed row earns
+\[
+  V_{\rm best}^T=\max_i\sum_{t=1}^T A_{i,j_t}\ge\sum_{t=1}^T A_{i^*,j_t}\ge Tv_+.
+\]
+Let $V_\pi^T$ be the policy's expected total reward. With expected cumulative regret $\mathbb E[V_{\rm best}^T]-V_\pi^T\le R$ and $T\ge1$,
+\[
+  V_\pi^T\ge \mathbb E[V_{\rm best}^T]-R\ge Tv_+-R,
+  \qquad \text{expected average utility}=\frac{V_\pi^T}{T}\ge v_+-\frac RT.
+\]
+If $R$ bounds average regret as in lecture, cumulative regret is at most $TR$, giving $v_+-R$. For $A=(1,0)^{\mathsf T}$, play each row with probability $1/2$ in each of two rounds. Then $v_+=1$, $V_{\rm best}^2=2$ and $V_\pi^2=1$. Average regret is $R=1/2$, yet average utility is $1/2<3/4=v_+-R/T$.
+\end{solution}
+
+\newpage
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\item (40 points) Bo (player 1) and Alexandra (player 2) are negotiating on how to split a cake. The negotiation works as follows. Each player $i$ values the cake at a certain amount $v_i$. Each player can choose to either argue ($A$) or concede ($C$).
+\begin{itemize}[topsep=3pt,itemsep=2pt,parsep=0pt]
+\item If both players choose to argue, they get half of the cake for a utility of $\frac{v_i}{2}$ for player $i$.
+\item If one player argues while the other concedes, the player $i$ who argues gets all the cake (for a utility of $v_i$) and the player who concedes gets a utility of $0$.
+\item If both players concede, each gets half the cake, with an additional utility of $2$ for feeling better about not arguing. Thus, the utility of player $i$ is $\frac{v_i}{2}+2$ in this scenario.
+\end{itemize}
+\begin{enumerate}
+\item (20 points) Suppose that Bo has one of two types. If Bo is of Type $I_1$, then his utility $v_1=1$. If he is of Type $I_2$ then his utility is $v_1=M$, where $M>4$. Alexandra has one type, and her utility is $v_2=2$. \textbf{First}, nature picks Bo's type (and, trivially, Alexandra's type): with probability $\frac12$ Bo is of Type $I_1$ and with probability $\frac12$ he is of Type $I_2$. Bo observes his type; Alexandra does not know Bo's type. \textbf{Second}, Bo chooses his action $A$ or $C$; Alexandra does not observe Bo's choice. \textbf{Third}, Alexandra picks her action $A$ or $C$ and payoffs are determined. Model this as an extensive form game, mark the information sets, and compute the Bayes-Nash equilibrium of this game. Note that since payoffs are determined right after Alexandra picks her action, it does not matter very much whether Bo observes Alexandra's actions or not. For the purpose of this analysis you may assume that he observes her choice. You will receive 6 points for correctly writing the extensive form game tree + information sets, and 14 points for the equilibrium analysis.
+\begin{solution}
+Bo's nodes are singletons. Alexandra has one information set $H$. Payoffs are ordered (Bo, Alexandra).
+\[
+  \caketree{H}{H}
+\]
+Let $x,y,q$ be the probabilities of $A$ for $I_1,I_2$ and Alexandra, respectively. For $v=v_1$, Bo's gain from $A$ over $C$ is
+\[
+  q\frac v2+(1-q)v-(1-q)\left(\frac v2+2\right)=\frac v2-2+2q.
+\]
+Since $M>4$, type $I_2$ strictly prefers $A$, so $y=1$. For type $I_1$ the gain is $2q-3/2$. Thus $x=0$ if $q<3/4$, $x=1$ if $q>3/4$, and any $x$ is optimal at equality.
+
+Alexandra gains $1$ by arguing against $A$ and loses $1$ against $C$. Bo argues with probability $r=(x+1)/2$, so her expected gain is $2r-1=x$. If $x>0$, she must play $q=1$, which in turn forces $x=1$. If $x=0$, she is indifferent, and type $I_1$ is willing to concede exactly when $q\le 3/4$. Hence all equilibria $((x,y),q)$ are
+\[
+   ((1,1),1)\qquad\text{and}\qquad ((0,1),q),\quad 0\le q\le\tfrac34.
+\]
+\end{solution}
+
+\item (20 points) Suppose that Alexandra does not observe Bo's type, but \textbf{does} observe Bo's action, i.e.\ before Alexandra chooses whether to play $A$ or $C$, she sees whether Bo chose $A$ or $C$, but does not observe Bo's type. All other rules are the same. Model this as an extensive form game, mark the information sets, and compute the Bayes-Nash equilibrium in this case. You will receive 4 points for correctly writing the extensive form game tree + information sets, and 16 points for the equilibrium analysis.
+\begin{solution}
+Bo's nodes remain singletons. Alexandra has one information set $H_A$ after $A$ and another $H_C$ after $C$.
+\[
+  \caketree{H_A}{H_C}
+\]
+\newpage
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+Let $q_A,q_C$ be Alexandra's probabilities of arguing after $A,C$, respectively. After Bo plays $A$ she gets $1$ from $A$ and $0$ from $C$. After $C$ she gets $2$ from $A$ and $3$ from $C$. Thus $q_A=1$ whenever $A$ occurs with positive probability, and $q_C=0$ whenever $C$ does. At an unreached information set her choice has no effect on her expected payoff.
+
+If both actions occur, $(q_A,q_C)=(1,0)$. Each type of Bo would get $v/2$ by arguing and $v/2+2$ by conceding. Both would strictly prefer $C$, a contradiction. Hence both types choose the same action with certainty.
+
+If both concede, $q_C=0$. For each $v\in\{1,M\}$, Bo is willing to concede exactly when
+\[
+   \frac v2+2\ge q_A\frac v2+(1-q_A)v
+   \quad\Longleftrightarrow\quad q_A\ge 1-\frac4v.
+\]
+The stronger condition is at $v=M$. If both argue, $q_A=1$, and neither type gains by conceding exactly when
+\[
+   \frac v2\ge (1-q_C)\left(\frac v2+2\right)
+   \quad\Longleftrightarrow\quad q_C\ge\frac4{v+4}.
+\]
+The stronger condition is at $v=1$. Thus the complete list of Bayes-Nash equilibria, in the order $((x,y),(q_A,q_C))$, is
+\[
+  ((0,0),(q_A,0)),\quad 1-\frac4M\le q_A\le1,
+  \qquad
+  ((1,1),(1,q_C)),\quad \frac45\le q_C\le1.
+\]
+Only $((0,0),(1,0))$ prescribes an optimal reply for Alexandra after either observation.
+\end{solution}
+
+\item (bonus points) Suppose that nature sets Bo to be of Type $I_1$ with probability $p$ and of Type $I_2$ with probability $1-p$. How does the equilibrium analysis change as a function of $p$ ? Analyze the setting where Bo's choice of action is \textbf{not} observed by Alexandra, i.e.\ Part (a).
+\begin{solution}
+As in (a), $y=1$, and now $r=px+1-p$. If $q>3/4$, then $x=1$, so $r=1$ and Alexandra strictly prefers $A$. This gives $((1,1),1)$ for every $p$.
+
+If $q<3/4$, then $x=0$, so Alexandra's gain is $1-2p$. For $p<1/2$ this forces $q=1$, a contradiction. For $p=1/2$ she is indifferent, and for $p>1/2$ she must choose $q=0$.
+
+If $q=3/4$, Alexandra mixes, so $r=1/2$. Thus $p(1-x)=1/2$, which is feasible exactly when $p\ge 1/2$. Then $x=1-1/(2p)$, and type $I_1$ is indifferent as required. Combining the cases gives
+\[
+\begin{array}{c|l}
+  p & \text{All equilibria }((x,y),q)\\ \hline
+  0\le p<1/2 & ((1,1),1)\\[3pt]
+  p=1/2 & ((1,1),1),\quad ((0,1),q)\ \text{for }0\le q\le 3/4\\[3pt]
+  1/2<p\le1 & ((1,1),1),\quad ((0,1),0),\quad
+    \bigl((1-\tfrac{1}{2p},1),\tfrac34\bigr).
+\end{array}
+\]
+At $p=0,1$ we still require each type to best respond, as in the definition in class. The absent type has no effect on $r$.
+\end{solution}
+\end{enumerate}
+
+\item (10 points) In this question I would like you to reflect on what you have learned in class. Please describe \textbf{at least one} topic we have studied in class. How did this topic influence your understanding of AI? How will you apply this topic in your future endeavors (research, work, teaching etc.)? There are no ``wrong'' answers here, but trivial/one sentence answers will be marked as 0 (e.g., don't just write ``I thought heuristic search was useful'').
+\begin{solution}
+Learning about information sets changed how I think about what an AI agent can do. A strategy assigns a choice to each situation the agent can distinguish. In the cake game, Alexandra would like to argue after an argument and concede after a concession. When the four nodes belong to one information set, she has to use the same probability at all four. Giving her a separate choice at each node would let her respond to a move she never saw.
+
+I would use this distinction when building a card-playing agent. I would keep the full deal in the simulator and pass only the player's hand and the public history to the policy. To test that separation, I would swap two unseen cards while keeping the player's observations and the policy's random seed fixed. I would compare the action probabilities in the two deals. If the probabilities changed, I would look for a way the hidden cards had entered the policy's inputs.
+\end{solution}
+\end{enumerate}
+\end{document}

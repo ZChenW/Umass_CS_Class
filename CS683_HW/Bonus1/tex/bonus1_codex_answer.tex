@@ -1,0 +1,207 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\usepackage{tikz}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large COMPSCI 683 Bonus Assignment 1
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\itemsep}{14pt}
+\item (20 points) Bidirectional Breadth-First Search (BBFS) works as follows. We are given a search problem with a set of states $\mathcal S$, a set of actions $A$, a transition function $T:\mathcal S\times A\to\mathcal S$ and a cost function $c_s:A\to\mathbb R_{\ge 0}$ for each state $s\in\mathcal S$.
+
+\smallskip
+We are given a starting state $s\in\mathcal S$ and a goal state $t\in\mathcal S$ and want to find a shortest path between them. We initialize two frontiers, i.e., lists of nodes (encoding the state plus some other stuff), called $L_s$ and $L_t$. Initially, $L_s$ only contains a node encoding the starting state $s$, and $L_t$ contains a node encoding the goal state $t$.
+
+\smallskip
+At every iteration $i$, we first check whether $L_s$ and $L_t$ have any nodes that represent states that have been expanded by the other list. If they do, then we terminate the search. Otherwise, we pick a node in $L_s$, expand it, and add its neighbors to the list $L_s$; then, we pick a node in $L_t$, expand it, and add its neighbors to the list $L_t$. We use a BFS mechanic to select nodes, i.e., the frontier lists use a queue data structure. There are two important points here.
+\begin{enumerate}[label=(\roman*)]
+\item When adding elements to the goal frontier $L_t$, we do not check whether a node $v\in L_t$ can reach each neighbors. Rather, the neighbors of nodes in $v\in L_t$ are the nodes that can reach $v$. When adding nodes to the frontier $L_s$, on the other hand, when adding the neighbors of $v\in L_s$, we add all nodes that can be reached from $v$ by performing a single action. More formally, we define
+\[
+\begin{aligned}
+ N(v)&=\{s\in\mathcal S:\exists a\in A(v.\mathtt{state}),T(v.\mathtt{state},a)=s\}\\
+ N^{-1}(v)&=\{s\in\mathcal S:\exists a\in A(s),T(s,a)=v.\mathtt{state}\}.
+\end{aligned}
+\]
+So, when selecting a node $v\in L_s$, we add $N(v)$ to $L_s$, whereas we add $N^{-1}(v)$ to $L_t$. We assume that we can compute both $N(v)$ and $N^{-1}(v)$ in constant time (in other words, ignore the time it takes to compute these sets in your analysis).
+\item We do not perform goal checks; instead, we check whether the two frontiers intersect at any point and terminate once they do.
+\end{enumerate}
+\begin{enumerate}
+\item (10 points) Assume that all transition costs are 1, i.e., that $c(s,a)=1$. Prove that BBFS finds the shortest path from $s$ to $t$.
+\begin{solution}
+The claim is false under either stopping rule. In each example the graph consists of just the two directed paths shown. Queue heads are on the left.
+
+\smallskip
+For the frontier intersection in (ii), take
+\[
+ s\to a\to b\to c\to t,\qquad s\to x\to y\to t.
+\]
+Expanding $s,t$ gives $L_s=[a,x]$ and $L_t=[c,y]$, which are disjoint. Expanding $a,c$ gives
+\[
+ L_s=[x,b],\qquad L_t=[y,b].
+\]
+The only meeting is at $b$, of length $2+2=4$. The second path has length $3$. Neither $x$ nor $y$ has been expanded.
+
+\smallskip
+For the test against previously expanded states, take
+\[
+ s\to a\to b\to t,\qquad s\to x\to t.
+\]
+After expanding $s,t$, the queues $[a,x]$ and $[b,x]$ contain neither expanded state. Expanding $a,b$ gives $L_s=[x,b]$ and $L_t=[x,a]$. Now $b$ was expanded backward and $a$ forward. Both matches give length $3$. The length-$2$ path meets at $x$, which neither search has expanded.
+\end{solution}
+
+\item (10 points) Next, assume that transition costs are arbitrary. Bidirectional Uniform Cost Search works like BBFS, but instead of a queue, we implement a priority queue where the nodes with lowest path cost are expanded first. Prove that BUCS finds the shortest path from $s$ to $t$.
+\begin{solution}
+This is false even with positive costs. Take just the directed paths
+\[
+ s\xrightarrow{1}a\xrightarrow{6}t,\qquad
+ s\xrightarrow{2}x\xrightarrow{1}y\xrightarrow{1}z\xrightarrow{2}t.
+\]
+Writing subscripts for path costs, expanding $s,t$ gives $L_s=[a_1,x_2]$ and $L_t=[z_2,a_6]$. Rule (ii) stops at $a$ with cost $7$. The expanded-state test has no match yet. It expands $a,z$ next, giving $L_s=[x_2,t_7]$ and $L_t=[y_3,a_6]$. Both matches ($t$ and $a$) cost $7$. The second path costs $2+1+1+2=6$ and is shortest.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\itemsep}{10pt}
+\item (20 points) We assume that our search space is over a finite set of states that are represented as vectors in $\mathbb R^n$. We assume that there is a unique goal state $\vec t\in\mathbb R^n$. Given two points $\vec x,\vec y\in\mathbb R^n$, let $|\vec x-\vec y|$ be the vector $(|x_1-y_1|,\ldots,|x_n-y_n|)$. Given a vector $\vec q\in\mathbb R^n_+$, we define the \emph{harmonic function} as follows:
+\[
+ H(\vec q)=\begin{cases}
+ \dfrac{1}{\sum_{i=1}^n\frac{1}{q_i}}&\text{if }q_i>0\text{ for all }i\\[4pt]
+ 0&\text{otherwise.}
+ \end{cases}
+\]
+\begin{enumerate}
+\item (10 points) We define a heuristic over the search space as follows: given a state $\vec x\in\mathbb R^n$, let $h_1(\vec x)=H(|\vec x-\vec t|)$. Determine whether this heuristic is consistent, admissible or neither.
+\begin{solution}
+Neither is guaranteed. Take two states $\vec x=(4,4)$ and $\vec t=(0,0)$ with just one edge $\vec x\to\vec t$ of cost $1$. Then
+\[
+ h_1(\vec x)=\frac{1}{1/4+1/4}=2>1=h^*(\vec x)=1+h_1(\vec t).
+\]
+Thus $h_1$ overestimates the true cost and violates the consistency inequality on this edge.
+\end{solution}
+\item (10 points) Consider the heuristic $h_2(\vec x)=\min_i|x_i-t_i|$. Which of the following is true: $h_1$ dominates $h_2$, $h_2$ dominates $h_1$, or neither? Explain your answer.
+\begin{solution}
+Put $q_i=|x_i-t_i|$ and $m=\min_i q_i$. If $m=0$, both values are zero. Otherwise $\sum_i 1/q_i\ge 1/m$, so $h_1(\vec x)\le m=h_2(\vec x)$. Thus $h_2$ dominates $h_1$ whenever both are admissible, as the lecture definition requires. This hypothesis is not guaranteed. In the example in (a), $h_1(\vec x)=2<4=h_2(\vec x)$ and both overestimate. Raising the edge cost to $4$ makes both admissible with the same strict inequality.
+\end{solution}
+\end{enumerate}
+
+\item (20 points) The $k$-coloring problem is defined as follows. We are given an undirected graph $G$ with a vertex set $V$ of $n$ vertices, and an edge set $E$. We can assign one of $k$ colors to each one of the nodes, with the requirement that two adjacent vertices cannot be the same color.
+\begin{enumerate}
+\item (20 points) Describe a dynamic programming algorithm that computes a valid $k$ coloring for a given graph $G$. The algorithm can run in time exponential in $n$. \textbf{Hint:} given a subset of vertices $S\subseteq N$, let $C(S,i)$ be a boolean variable which corresponds to ``the subgraph induced by the set $S$ can be colored with $i$ colors''. Can you derive a formula for $C(S,i)$ as a function of $C(T,j)$ for all $T\subset S$?
+\begin{solution}
+We may cap $k$ at $n$ since $n$ vertices use at most $n$ colors. For $S\subseteq V$, set $C(\varnothing,i)=\mathrm{true}$ for all $i\ge0$ and $C(S,0)=\mathrm{false}$ for $S\ne\varnothing$. For $i=1,\ldots,k$ and nonempty $S$, compute
+\[
+ C(S,i)=\bigvee_{\substack{\varnothing\ne I\subseteq S\\ I\text{ independent}}} C(S\setminus I,i-1).
+\]
+In a coloring with at most $i$ colors, relabel a nonempty color class as color $i$. This class $I$ is independent and its removal leaves at most $i-1$ colors. Conversely, any such coloring of $S\setminus I$ extends by giving $I$ the unused color $i$.
+
+\smallskip
+Store one witness $I$ per true nonempty entry. If $C(V,k)$ is false, report failure. Otherwise start at $(V,k)$, give $I$ color $i$ and continue at $(S\setminus I,i-1)$ until $S$ is empty. There are at most $3^n$ pairs per layer, since each vertex lies in $I$, in $S\setminus I$ or outside $S$. Testing independence by scanning the edges gives time $O(k(n+|E|)3^n)$.
+\end{solution}
+
+\item (bonus points) Prove that the $k$-coloring problem is NP complete when $k\ge3$.
+\begin{solution}
+A coloring can be verified in polynomial time by checking each vertex and edge, so the decision problem is in NP. Reduce from the NP-complete problem 3-SAT. For $k=3$ make a triangle $T,F,B$ naming the colors. Join each pair $x,\neg x$ to each other and to $B$, forcing them to take opposite truth values.
+
+\smallskip
+For inputs $p,q$ and output $r$, make a triangle $u,v,r$ with fresh $u,v$ and add edges $pu,qv$. Equal inputs force $u,v$ to use the other two colors in either order, so $r$ has the common color. For inputs $T,F$ we can give $u,v,r$ colors $F,B,T$ respectively, interchanging $u,v$ for inputs $F,T$. Thus we can always choose $r=p\vee q$ for Boolean inputs.
+
+\smallskip
+For each clause $(a\vee b\vee c)$ use two such triangles, with $(p,q,r)=(a,b,w)$ and $(w,c,T)$ for a fresh $w$. Three false literals force $w$ and then $T$ to be false, a contradiction. Conversely, a satisfying assignment extends by choosing $w=a\vee b$ and then $w\vee c=T$ in each clause. The construction has constant size per variable and clause.
+
+\smallskip
+For fixed $k>3$, add a clique of $k-3$ vertices adjacent to every original vertex. These use $k-3$ colors forbidden to the old vertices, and any 3-coloring extends by giving the clique fresh colors. This polynomial reduction proves NP-completeness for every fixed $k\ge3$.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\item (30 points) Let us consider a simplified version of poker. We have two players and four cards with the numbers $1,2,3,4$ on them. The four cards are shuffled uniformly, i.e., we select an ordering of the cards uniformly at random. Player 1 draws a card, and then player 2 draws a card (in particular, players can't draw the same card). Players can see their own card, but not the other player's card. Players can choose to either call or fold, and do so one at a time: player 1 speaks first, and then player 2. Gameplay works as follows:
+\begin{enumerate}[label=(\Roman*),itemsep=2pt]
+\item If player 1 folds, then the game ends. Player 2 gets 1 point and player 1 gets 0 points.
+\item If player 1 calls, then it's player 2's turn.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt,topsep=2pt]
+\item If player 2 calls as well, then the player whose card has a higher value gets 2 points and the player whose card has a lower value gets $-1$ points.
+\item If player 2 folds, then player 1 gets 1 point and player 2 gets 0 points.
+\end{enumerate}
+\end{enumerate}
+\begin{enumerate}
+\item (10 points) Draw the game subtree for this game, when player 1 receives a card whose value is 2 and player 2 gets a card whose value is 3. You should indicate both players' information sets; for example, you should include nodes that signify that the player 1 did not receive a card whose value is 2. However, you don't have to write down their subtrees (this would be extremely tedious!).
+\begin{solution}
+Each ordered deal $(t_1,t_2)$ with $t_1\ne t_2$ has probability $\frac14\cdot\frac13=\frac1{12}$. The dashed lines join the nodes where player 1 sees $2$ and those where player 2 sees $3$ after a call. Only deals in these two information sets are shown. Payoffs are $(u_1,u_2)$.
+\par\smallskip{\centering\begin{tikzpicture}[x=1cm,y=.9cm,blue,decision/.style={circle,draw,inner sep=1pt,minimum size=5mm,font=\small},move/.style={->,>=stealth},every node/.style={text=blue}]
+ \node (root) at (0,0) {Nature};
+ \foreach \i/\xx in {1/-6,2/-3,3/0,4/3,5/6}{
+   \node[decision] (p\i) at (\xx,-1.55) {1};
+   \draw[move] (root.south) -- (p\i.north);
+ }
+ \node at (-6.15,-.87) {$(2,1)$};
+ \node at (-3.54,-1.18) {$(2,4)$};
+ \node at (-.57,-.98) {$(2,3)$};
+ \node at (3.54,-1.18) {$(1,3)$};
+ \node at (6.15,-.87) {$(4,3)$};
+ \draw[dashed] (p1)--(p2) (p2)--(p3);
+ \foreach \i/\xx in {3/0,4/3,5/6}{
+   \node[decision] (q\i) at (\xx,-2.87) {2};
+   \draw[move] (p\i) -- node[right]{Call} (q\i);
+ }
+ \draw[dashed] (q3)--(q4) (q4)--(q5);
+ \draw[move] (p3) -- node[above left,pos=.54]{Fold} (-2.25,-2.87) node[left] {$(0,1)$};
+ \draw[move] (q3) -- node[above left]{Fold} (-1.35,-3.97) node[below] {$(1,0)$};
+ \draw[move] (q3) -- node[above right]{Call} (1.35,-3.97) node[below] {$(-1,2)$};
+\end{tikzpicture}\par}
+\end{solution}
+
+\item (10 points) Write down the utility function of Player 2 from calling/folding, for every possible card type they get.
+\begin{solution}
+Let $\alpha_i=\Pr(\text{player 1 calls}\mid t_1=i)$ and $D_j=\sum_{i\ne j}\alpha_i$. Given $t_2=j$, each $i\ne j$ has prior probability $1/3$. After a call, its probability is $(\alpha_i/3)/(D_j/3)=\alpha_i/D_j$ if $D_j>0$. Calling pays $2$ for $i<j$ and $-1$ for $i>j$, so
+\[
+\begin{array}{c|cccc}
+ j & 1 & 2 & 3 & 4\\ \hline
+ \noalign{\vskip 2pt}
+ u_2(\text{Call}\mid j,\text{call}) & -1 & (2\alpha_1-\alpha_3-\alpha_4)/D_2
+ & (2\alpha_1+2\alpha_2-\alpha_4)/D_3 & 2\\
+ u_2(\text{Fold}\mid j,\text{call}) & 0&0&0&0
+\end{array}
+\]
+Before player 1 acts, plan $a$ gives $1-D_j/3+(D_j/3)u_2(a\mid j,\text{call})$, since a fold by player 1 pays $1$. If $D_j=0$, player 1 always folds against $j$ and either plan earns $1$.
+\end{solution}
+
+\item (10 points) What is the equilibrium strategy for player 1, given that the card they got has a value of 1?
+\begin{solution}
+Any call probability $\alpha_1\in[0,1/2]$ is possible. Let $\delta_j$ be player 2's call probability with $j$ after a call. Player 1 calls with $3$ or $4$, since even with $3$ the two lower cards pay at least $1$ each and the higher card at least $-1$, averaging at least $1/3>0$. With $4$ the payoff is at least $1$. Thus $\alpha_3=\alpha_4=1$, all $D_j>0$, and (b) gives $\delta_1=0$, $\delta_4=1$.
+
+\smallskip
+Calling earns $1$ if player 2 holds $1$ and $(1-\delta_j)-\delta_j$ against a higher card $j$. Averaging gives
+\[
+ u_1(\text{Call}\mid 1)=\frac{1-2\delta_2-2\delta_3}{3},\qquad
+ u_1(\text{Call}\mid 2)=\frac{1-2\delta_3}{3},\qquad
+ u_1(\text{Fold}\mid i)=0.
+\]
+If $\delta_3<1/2$, player 1 must call with $2$, so $2(\alpha_1+\alpha_2)-1>0$ forces $\delta_3=1$ by (b). If $\delta_3>1/2$, both low cards must fold, forcing $\delta_3=0$. Thus $\delta_3=1/2$. Indifference with $3$ requires $2(\alpha_1+\alpha_2)-1=0$, so $\alpha_1\le1/2$ and $2\alpha_1-2<0$ forces $\delta_2=0$.
+
+\smallskip
+Conversely, for $0\le p\le1/2$, the strategies $\alpha=(p,1/2-p,1,1)$ and $\delta=(0,0,1/2,1)$ make both low cards of player 1 and player 2's $3$ indifferent. All other types play their strict best responses as shown above.
+\end{solution}
+\item (10 points) Identify one pure strategy Bayes-Nash equilibrium of this game if one exists, or explain why no pure strategy Bayes-Nash equilibrium exists.
+\begin{solution}
+None exists. Part (c) requires $\delta_3=1/2$, whereas a pure strategy has $\delta_3\in\{0,1\}$.
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

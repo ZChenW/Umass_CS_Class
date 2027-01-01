@@ -1,0 +1,91 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large COMPSCI 466 Homework 1
+\end{center}
+
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+
+\textbf{Problem 1.}\quad (100 points.)\par
+Let $\mathbb Z_{10}=\{0,1,\ldots,9\}$. Consider the encryption scheme
+$\mathsf{SE}=(\mathcal K,\mathcal E,\mathcal D)$ with message space
+$(\mathbb Z_{10})^4$ (that is, messages consist of exactly four decimal digits), defined as follows.\par
+The key-generation algorithm $\mathcal K$ outputs a uniformly random
+$\pi\in\mathsf{Perm}(\mathbb Z_{10})$, where $\mathsf{Perm}(\mathbb Z_{10})$ denotes the set of all permutations on $\mathbb Z_{10}$.\par
+The encryption algorithm $\mathcal E$ is defined by:\par
+\smallskip
+\makebox[\linewidth]{\begin{tabular}{@{}l@{}}
+\textbf{Algorithm} $\mathcal E_\pi(M)$:\\
+\quad Parse $M$ as $M[1]M[2]M[3]M[4]$ where each $M[i]\in\mathbb Z_{10}$\\
+\quad For $i=1$ to $4$ do:\\
+\qquad $P[i]\gets (M[i]+i)\bmod 10$\\
+\qquad $C[i]\gets\pi(P[i])$\\
+\quad Return $C[1]C[2]C[3]C[4]$
+\end{tabular}}
+
+\medskip
+\textbf{Part A (20 points).} Finish the description of $\mathsf{SE}$ by specifying a decryption algorithm such that $\mathsf{SE}$ is a \emph{correct} symmetric-key encryption scheme. Here, \emph{correct} means that for all keys $\pi$ in $\mathcal K$ and all messages $M$ in the message space,
+\[
+  \mathcal D_\pi(\mathcal E_\pi(M))=M.
+\]
+Your answer should be in pseudocode with the same format as the encryption algorithm above. No justification is necessary.
+\begin{solution}
+\makebox[\linewidth]{\begin{tabular}{@{}l@{}}
+\textbf{Algorithm} $\mathcal D_\pi(C)$:\\
+\quad Parse $C$ as $C[1]C[2]C[3]C[4]$ where each $C[i]\in\mathbb Z_{10}$\\
+\quad For $i=1$ to $4$ do:\\
+\qquad $P[i]\gets\pi^{-1}(C[i])$\\
+\qquad $M[i]\gets(P[i]-i)\bmod 10$\\
+\quad Return $M[1]M[2]M[3]M[4]$
+\end{tabular}}
+\end{solution}
+
+\bigskip
+\textbf{Part B (50 points).} Is $\mathsf{SE}$ a substitution cipher as defined in class? \emph{Justify your answer.}\par
+Your justification must include:
+\begin{itemize}[leftmargin=2.5em,topsep=4pt,itemsep=3pt,parsep=0pt]
+\item a clear statement of the defining property of substitution ciphers used in class, and
+\item an argument that explicitly refers to how each ciphertext symbol $C[i]$ depends on the corresponding plaintext symbol $M[i]$ in this scheme (be explicit about the role of the index $i$).
+\end{itemize}
+Answers that only state ``yes'' or ``no'' will receive little or no credit.
+\begin{solution}
+No. In a substitution cipher the key specifies a single permutation $\sigma$ of the alphabet, and $C[i]=\sigma(M[i])$ for every $i$. Here
+\[
+  C[i]=\pi\bigl((M[i]+i)\bmod 10\bigr).
+\]
+Thus the image of a digit depends on its position. For example, if $M[1]=M[2]=0$, then $C[1]=\pi(1)$ and $C[2]=\pi(2)$. These are distinct since $\pi$ is a permutation.
+\end{solution}
+
+\bigskip
+\textbf{Part C (30 points).} Consider the following experiment. A key $\pi\gets^{\$}\mathsf{Perm}(\mathbb Z_{10})$ is chosen uniformly at random. A ciphertext $C$ is computed as $C\gets\mathcal E_\pi(M_b)$, where $b\gets^{\$}\{0,1\}$ and
+\[
+  M_0=0000\qquad\text{and}\qquad M_1=0001\,.
+\]
+The adversary is given $C$ and outputs a bit $b'\in\{0,1\}$. Can the adversary achieve
+\[
+  \Pr\bigl[\,b'=b\,\bigr]>\tfrac12
+\]
+over the random choice of $\pi$ and $b$? \emph{Justify your answer} by reasoning about the ciphertext distribution under each message. Your justification must explicitly use the fact that $P[i]=(M[i]+i)\bmod 10$ depends on the index $i$.
+\begin{solution}
+No. Adding $i$ to digit $i$ gives $P=1234$ for $M_0$ and $P=1235$ for $M_1$. In each case the four inputs to $\pi$ are distinct, so the ciphertext cannot contain a repeated digit. Each ordered quadruple of distinct digits fixes four values of $\pi$, leaving $6!$ choices for the rest. Thus each such quadruple has probability $6!/10!=1/5040$ under either message.\par
+Since the distributions are identical, the adversary outputs $1$ with the same probability $q$ in both cases. Hence
+\[
+  \Pr[b'=b]=\tfrac12(1-q)+\tfrac12 q=\tfrac12.
+\]
+\end{solution}
+\end{document}

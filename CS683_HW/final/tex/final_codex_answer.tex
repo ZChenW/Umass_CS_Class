@@ -1,0 +1,190 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\usepackage{tikz}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+
+% 0 = original tree, 1 = backward induction, 2 = pruning.
+\newcommand{\gametree}[1]{%
+\begin{tikzpicture}[baseline=(current bounding box.center),
+  x=1cm,y=.94cm,inner sep=0pt,minimum size=15pt,
+  maxnode/.style={circle,fill=black,text=white},
+  minnode/.style={circle,draw,fill=white},
+  leaf/.style={rectangle,draw,fill=white},
+  cross/.style={midway,fill=white,text=blue,font=\bfseries\small,minimum size=0pt,inner sep=.2pt},
+  pair/.style={font=\small,minimum size=0pt,inner sep=2.5pt}]
+  \ifnum#1=2 \tikzset{x=1.34cm,y=1.05cm}\fi
+  \node[maxnode] (a1) at (3.25,3) {$a_1$};
+  \node[minnode] (b1) at (1.5,2) {$b_1$};
+  \node[minnode] (b2) at (5,2) {$b_2$};
+  \node[maxnode] (a2) at (.5,1) {$a_2$};
+  \node[maxnode] (a3) at (2.5,1) {$a_3$};
+  \node[maxnode] (a4) at (4.5,1) {$a_4$};
+  \node[leaf] (z) at (5.5,1) {$3$};
+  \foreach \id/\x/\v in {l2/0/-1,r2/1/2,l3/2/3,r3/3/2,l4/4/1,r4/5/4}
+    \node[leaf] (\id) at (\x,0) {$\v$};
+  \foreach \u/\v in {a1/b1,a1/b2,b1/a2,b1/a3,b2/a4,b2/z,a2/l2,a2/r2,a3/l3,a3/r3,a4/l4,a4/r4}
+    \draw (\u)--(\v);
+  \ifnum#1=1
+    \foreach \u/\v in {a1/b2,b1/a2,b2/z,a2/r2,a3/l3,a4/r4}
+      \path (\u)--node[cross]{X}(\v);
+  \fi
+  \ifnum#1=2
+    \foreach \u/\v in {b1/a2,a4/l4}
+      \path (\u)--node[cross]{X}(\v);
+    \node[pair,right] at (a1.east) {$(3,+\infty)$};
+    \node[pair,left]  at (b1.west) {$(3,3)$};
+    \node[pair,right] at (b2.east) {$(-\infty,3)$};
+    \node[pair,left]  at (a3.west) {$(3,+\infty)$};
+    \node[pair,left]  at (a4.west) {$(4,3)$};
+    \node[pair,right] at (z.east) {$(-\infty,+\infty)$};
+    \foreach \id in {l3,r3}
+      \node[pair,below] at (\id.south) {$(3,+\infty)$};
+    \node[pair,below] at (r4.south) {$(-\infty,3)$};
+  \fi
+\end{tikzpicture}}
+\begin{document}
+\begin{center}
+\Large COMPSCI 683 Final Exam
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item (25 points) Consider a search problem with a start node $s$ and a single goal node $t$ (states, costs, actions and state transitions are defined in the standard manner).\par
+Let $C^*$ be the cost of the optimal path from the start node $s$ to the goal node $t$.\par
+We run $A^*$ graph search with the consistent heuristic $h$ on this search problem.
+\begin{enumerate}
+\item (10 points) Consider a node $n$ that was \textbf{not} explored during the search. We know that the cost to reach $n$ from the start node $s$, referred to as $g(n)$, was $\frac{C^*}{2}$. Is it possible that $h(n)<\frac{C^*}{2}$? Explain your answer.
+\begin{solution}
+No, for an unexplored state when $A^*$ selects $t$. On the given path to $n$, the first unexpanded state $u$ is on the frontier at no more than its prefix cost, since its predecessor was expanded optimally. Consistency makes $f=g+h$ nondecreasing along the path. Since $h(t)=0$, $C^*=f(t)\le f(u)\le C^*/2+h(n)$, giving $h(n)\ge C^*/2$.\par
+Otherwise yes. Let $h\equiv0$, $c(s,t)=4$, $c(s,n)=2$. An infinite chain from $s$ with costs $1/2,1/4,\ldots$ delays $n$ forever. With a cost-$1$ path $s\to u\to n$ instead, $A^*$ discards the cost-$2$ copy but explores the state.
+\end{solution}
+\item (10 points) Now, consider a node $n$ that was explored during the search. We know that the cost to reach $n$ from the start node $s$, referred to as $g(n)$, was $\frac{C^*}{3}$. Is it possible that $h(n)>\frac{2C^*}{3}$? Explain your answer.
+\begin{solution}
+No. When $n$ is selected, the first unexpanded state on an optimal path to $t$ is on the frontier with $f\le C^*+h(t)=C^*$ by the same argument. Thus $f(n)\le C^*$ and $h(n)\le C^*-C^*/3=2C^*/3$.
+\end{solution}
+\end{enumerate}
+
+\item \begin{minipage}[t]{.63\linewidth}(25 points) Consider the minimax search tree shown below. Black nodes are controlled by the MAX player, and white nodes are controlled by the MIN player. Payments (terminal nodes) are squares; the number within denotes the amount that the MIN player pays to the MAX player. MAX wants to maximize the amount they receive, and MIN wants to minimize the amount they pay.\par\smallskip
+Consider the tree described in the diagram below and answer the following questions.
+\end{minipage}\hfill
+\begin{minipage}[t]{.35\linewidth}\vspace{-.7\baselineskip}\centering\gametree{0}\end{minipage}
+\begin{enumerate}
+\item (5 points) Identify the subgame-perfect Nash equilibrium strategy of this game. Mark with an \textbf{X} every edge selected in an equilibrium strategy.
+\begin{solution}
+\begin{minipage}{.58\linewidth}
+By backward induction, MAX takes the larger payment at each of $a_2,a_3,a_4$, giving $2,3,4$, respectively. MIN then takes
+\[
+  V(b_1)=\min(2,3)=2,\qquad V(b_2)=\min(4,3)=3.
+\]
+Thus MAX chooses $b_2$ at $a_1$ and receives $\max(2,3)=3$. The marked moves are optimal in every subgame.
+\end{minipage}\hfill
+\begin{minipage}{.40\linewidth}\centering\gametree{1}\end{minipage}
+\end{solution}
+\item (10 points) Suppose that we run the $\alpha$-$\beta$ pruning algorithm on this tree. We check nodes from \textbf{right to left}. Mark with an \textbf{X} any branches that are pruned by the $\alpha$-$\beta$ pruning algorithm in the diagram below. In addition, write the final $\alpha$ and $\beta$ values of each node next to the node (do not write $\alpha$ and $\beta$ values for pruned branches).
+\begin{solution}
+\begin{minipage}{.435\linewidth}
+At $b_2$ the right leaf sets $\beta=3$. At $a_4$ the $4$ raises $\alpha$ to $4\ge3$, cutting off the $1$. Thus $b_2$ returns $3$, setting $\alpha=3$ at the root.\par\smallskip
+At $a_3$ we see $2$ and then $3$. Thus $b_1$ sets $\beta=3$. Since $\beta=\alpha$, we prune the entire subtree at $a_2$.\par\smallskip
+Pairs give the final $(\alpha,\beta)$ at each visited node. A leaf returns its payoff with its bounds unchanged.
+\end{minipage}\hfill
+\begin{minipage}{.55\linewidth}\centering\gametree{2}\end{minipage}
+\end{solution}
+\item (10 points) Suppose that we can modify the payoff of one of the nodes to whatever value we like. Which node's value should we modify, if our goal is to minimize the number of branches we prune?
+\begin{solution}
+Lower the $4$ at $a_4$ to $x<3$. We visit the $1$, so $b_2$ returns $\max(1,x)<3$. Thus $\beta=3>\alpha$ at $b_1$ and $\max(\alpha,2)<3$ at $a_2$, so nothing is pruned. The only other way to visit the $1$ is to raise the right payoff at $b_2$ above $4$. Then $\alpha=4$ at the root, so $b_1$ still cuts off $a_2$.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\item (25 points) We have two players, 1 and 2. Each player can choose to play either $L$ or $R$. Player 1 chooses first, followed by player 2. The payoffs to the players are as follows:
+\[
+(L,L)\to(1,1)\qquad (L,R)\to(4,0)\qquad (R,L)\to(2,1)\qquad (R,R)\to(3,2)
+\]
+\begin{enumerate}
+\item (10 points) Write this setting as an extensive form game. What is the subgame perfect Nash equilibrium?
+\begin{solution}
+\begin{minipage}{.5\linewidth}
+Player 2 observes player 1's move and chooses $L$ after $L$ since $1>0$, and $R$ after $R$ since $2>1$. Player 1 therefore chooses $R$ since $3>1$. The subgame perfect equilibrium is $(R,(L,R))$, with payoffs $(3,2)$.
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=1.15cm,y=.95cm,player/.style={circle,draw,inner sep=2pt}]
+\node[player] (p) at (0,2) {1};
+\node[player] (l) at (-2,1) {2};
+\node[player] (r) at (2,1) {2};
+\draw (p)--node[above left] {$L$} (l) (p)--node[above right] {$R$} (r);
+\foreach \id/\x/\u/\v in {ll/-3/1/1,lr/-1/4/0,rl/1/2/1,rr/3/3/2}
+  \node (\id) at (\x,0) {$(\u,\v)$};
+\foreach \id/\kidL/\kidR in {l/ll/lr,r/rl/rr}
+  \draw (\id)--node[left] {$L$} (\kidL) (\id)--node[right] {$R$} (\kidR);
+\end{tikzpicture}
+\end{minipage}
+\end{solution}
+
+\item (10 points) Suppose that player 2 cannot tell whether player 1 picked $L$ or $R$. What is the Nash equilibrium in that case?
+\begin{solution}
+Player 2's nodes form one information set. Each pure move has a unique best reply. Player 2 prefers to match and player 1 to differ, so both must mix. Let $p,q$ be their respective probabilities of $L$. Indifference gives
+\[
+\begin{aligned}
+u_1(L,q)&=q+4(1-q)=2q+3(1-q)=u_1(R,q) &&\Longrightarrow\quad q=\tfrac12,\\
+u_2(p,L)&=p+(1-p)=0p+2(1-p)=u_2(p,R) &&\Longrightarrow\quad p=\tfrac12.
+\end{aligned}
+\]
+Both actions are best responses for each player at these probabilities. The unique equilibrium gives payoffs $(5/2,1)$.
+\end{solution}
+\item (5 points) Is it better for player to know whether player 1 picked $L$ or $R$?
+\begin{solution}
+Yes. Player 2 receives $2$ with the information and $1$ in expectation without it, a gain of $1$.
+\end{solution}
+\end{enumerate}
+
+\item (25 points) To showcase the relevance of our course material, let us consider the following recent event. In the 2026 World Cup group stage, we know the following facts.
+\begin{enumerate}[label=C\arabic*:,itemsep=0pt,topsep=4pt]
+\item If it is not the case that team Iran beats team Egypt or team Croatia loses to team Ghana, or team DR Congo does not beat team Uzbekistan or team Algeria does not draw with team Austria, then team Iran does not advance.
+\item If the Iranian player is on offside and the VAR referee was used, then Team Iran does not beat team Egypt.
+\item The Iranian player was on offside.
+\item the VAR referee was used.
+\item Team Croatia did not lose to team Ghana
+\item Team Congo beat (did not lose or tie) team Uzbekistan
+\item Team Algeria tied with team Austria
+\end{enumerate}
+Write the conditions above as sentences in first order logic, using only the following variables:
+\begin{enumerate}[label=\arabic*.,itemsep=0pt,topsep=4pt]
+\item IA (team Iran advances)
+\item IwE (team Iran beats team Egypt)
+\item ClG (team Croatia loses to team Ghana)
+\item CwU (team DR Congo beats team Uzbekistan)
+\item AdA (team Algeria ties with team Austria)
+\end{enumerate}
+Using a first-order logic proof technique studied in class, prove that team Iran did not advance.
+\begin{solution}
+Use the five names as nullary predicates. C2--C4 are inexpressible individually since varying offside and VAR use can change each sentence while $\mathrm{IwE}$ stays true and all other atoms stay fixed. C2 says $(\text{C3}\land\text{C4})\Rightarrow\neg\mathrm{IwE}$, so modus ponens gives $\neg\mathrm{IwE}$. Conversely, given $\neg\mathrm{IwE}$ we can satisfy all three by taking C3 and C4 true.
+Taking the first negation in C1 over all four alternatives gives
+\[
+\begin{aligned}
+\text{C1}\quad &\neg(\mathrm{IwE}\lor\mathrm{ClG}\lor\neg\mathrm{CwU}\lor\neg\mathrm{AdA})\Rightarrow\neg\mathrm{IA},\\
+\text{C2--C4}\quad &\neg\mathrm{IwE},\qquad
+\text{C5}\quad \neg\mathrm{ClG},\qquad \text{C6}\quad \mathrm{CwU},\qquad\text{C7}\quad \mathrm{AdA}.
+\end{aligned}
+\]
+For resolution, assume $\mathrm{IA}$. Eliminating the implication in C1 gives the clause
+\[
+  \mathrm{IwE}\lor\mathrm{ClG}\lor\neg\mathrm{CwU}\lor\neg\mathrm{AdA}\lor\neg\mathrm{IA}.
+\]
+Resolve with C6 and C7 to obtain $\mathrm{IwE}\lor\mathrm{ClG}\lor\neg\mathrm{IA}$. Resolving with $\neg\mathrm{IwE}$ and then C5 leaves $\neg\mathrm{IA}$, which resolves with $\mathrm{IA}$ to give the empty clause. Hence team Iran did not advance.\par
+If the first negation ends at the comma, C1 instead has antecedent $\neg(\mathrm{IwE}\lor\mathrm{ClG})\lor\neg\mathrm{CwU}\lor\neg\mathrm{AdA}$. The CNF of C1 already contains $\mathrm{IwE}\lor\mathrm{ClG}\lor\neg\mathrm{IA}$, so the same proof works without C6 and C7.
+\end{solution}
+\end{enumerate}
+\end{document}

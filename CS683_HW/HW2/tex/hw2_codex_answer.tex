@@ -1,0 +1,214 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\usepackage{tikz}
+\begin{document}
+\begin{center}
+\Large COMPSCI 683 Assignment 2
+\end{center}
+
+\begin{enumerate}[label=\arabic*.,itemsep=9pt]
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\item (15 points) Suppose that we are given an admissible heuristic function $h$. Consider the following function
+\[
+ h'(n)=\begin{cases}
+ h(n) & \text{if $n$ is the initial state $s$}\\
+ \max\{h(n),h'(n')-c(n',n)\} & \text{where $n'$ is the predecessor node of $n$}
+ \end{cases}
+\]
+where $c(n',n)\triangleq\min_a c(n',a,n)$. Prove that $h'$ is consistent.
+\begin{solution}
+Use the predecessor of each search tree node, so different paths to the same state need not give the same $h'$. For any child $n$ generated from $n'$ by action $a$, the maximum gives
+\[
+ h'(n')\le c(n',n)+h'(n)\le c(n',a,n)+h'(n).
+\]
+This proves consistency. Also $h'\le h^*$ by induction on depth. At the root $h'(s)=h(s)\le h^*(s)$. For the step, $h'(n')\le h^*(n')\le c(n',n)+h^*(n)$ by going first to $n$, so both terms in the maximum are at most $h^*(n)$. Thus at a goal $t$, $0=h(t)\le h'(t)\le h^*(t)=0$.
+\end{solution}
+
+\item (25 points) Consider a search problem over a graph $G=(N,E,C)$, where $N$ are nodes, $E$ are directed edges between nodes, and the weight of an edge $e\in E$ is given by $c(e)$, where $c(e)>1$, for all $e\in E$. We assume that there is a unique goal state $g$.
+\begin{enumerate}
+\item (5 points) Consider the heuristic $h_1$ that counts the number of edges between a given state $s$ and the goal state $g$. Show that $h_1$ is consistent.
+\begin{solution}
+Let $h_1(s)$ count the fewest edges to $g$ ($\infty$ if unreachable). Then $h_1(g)=0$. Going first along $(s,t)$ gives $h_1(s)\le 1+h_1(t)\le c(s,t)+h_1(t)$, trivially true if $h_1(t)=\infty$.
+\end{solution}
+
+\item (4 points) Find a consistent heuristic $h_2$ that dominates the heurisic $h_1$. The heuristic $h_2$ cannot be equal to $h_1$, nor can it be the optimal heuristic $h^*$ that computes the true cost of reaching $g$ from the state $s$.
+\begin{solution}
+Set $d(e)=(1+c(e))/2$ and let $h_2$ be the distance to $g$ under $d$ (the infimum of path costs). Since $1<d(e)<c(e)$, comparing costs on every path gives $h_1\le h_2\le h^*$. Also $h_2(g)=0$ and, as in (a),
+\[
+ h_2(s)\le d(s,t)+h_2(t)\le c(s,t)+h_2(t).
+\]
+To distinguish the functions, let $m$ be the infimum of costs of edges entering $g$ from non-goals. Pick such an edge $(u,g)$ of cost $b<m+1$. Any indirect path from $u$ first reaching $g$ costs at least $1+m$ and uses at least two edges, so the direct edge is cheapest under both costs. Hence $1=h_1(u)<h_2(u)=(1+b)/2<b=h^*(u)$. If no such edge enters $g$, then $h_1=h^*$ everywhere and the requested distinction is impossible.
+\end{solution}
+
+\item (8 points) Suppose that we add edges between states in the graph $G$, but keep the heuristic $h_1$ unchanged. Is $h_1$ still admissible and consistent? Prove this claim or give a counterexample.
+\begin{solution}
+No to both. Start with just $s\to x\to y\to g$ and add $s\to g$. All arcs cost $2$ and $g$ is the sole goal. The old $h_1(s)=3$ exceeds both the new optimal cost $2$ and $2+h_1(g)=2$.
+\end{solution}
+
+\item (8 points) Suppose that we remove edges from the graph $G$, but keep the heuristic $h_1$ unchanged. Is the heuristic still admissible and consistent? Prove this claim or give a counterexample.
+\begin{solution}
+Yes to both. Every remaining edge still satisfies the inequality in (a). Every remaining path from $s$ to $g$ was an old path, so its cost is at least its edge count, which is at least $h_1(s)$. If none remains, the new cost is $\infty$.
+\end{solution}
+\end{enumerate}
+
+\item (20 points) Answer the following questions.
+\begin{enumerate}
+\item (10 points) Prove that if $h$ is consistent, then it must be admissible (remember that for any goal state $t$, $h(t)=0$).
+\begin{solution}
+On any path $n=n_0\to\cdots\to n_k=t$ to a goal, let $c_i$ be the cost of step $i$. Summing consistency gives
+\[
+ h(n)=h(n_0)-h(t)=\sum\nolimits_{i=1}^k\bigl(h(n_{i-1})-h(n_i)\bigr)\le\sum\nolimits_{i=1}^k c_i.
+\]
+Thus $h(n)\le h^*(n)$, also true if no goal is reachable since then $h^*(n)=\infty$.
+\end{solution}
+
+\item (10 points) Suppose that $h,h'$ are heuristics such that $h$ dominates $h'$. Show that if $h$ is admissible, then so is $h'$; does the same claim hold for consistent heuristics? I.e. if $h$ is consistent and dominates a heuristic $h'$, is $h'$ consistent as well? Prove or provide a counterexample.
+\begin{solution}
+For every $n$, $h'(n)\le h(n)\le h^*(n)$, so $h'$ is admissible. Consistency need not follow. Take just $s\to x\to t$ with unit costs and sole goal $t$. In this order let $h=(2,1,0)$ and $h'=(2,0,0)$. Both edge inequalities for $h$ hold with equality, and $h'\le h$. But $h'(s)=2>1+h'(x)=1$.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\itemsep}{12pt}
+\item (20 points) You have learned before that $\mathrm{A}^*$ using graph search is optimal if $h(n)$ is consistent. Does this optimality still hold if $h(n)$ is admissible but inconsistent? Using the graph in Figure 1, let us now show that $\mathrm{A}^*$ using graph search returns a sub-optimal solution path $(S,B,G)$ from start node $S$ to goal node $G$ with an admissible but inconsistent $h(n)$. We assume that $h(G)=0$.
+
+\smallskip
+Give nonnegative integer values for $h(A)$ and $h(B)$ such that $\mathrm{A}^*$ using graph search returns the non-optimal solution path $(S,B,G)$ from $S$ to $G$ with an admissible but inconsistent $h(n)$, and tie-breaking is not needed in $\mathrm{A}^*$.
+\begin{center}
+\begin{tikzpicture}[vertex/.style={circle,draw,inner sep=0pt,minimum size=7mm}]
+ \node[vertex] (S) at (0,0) {$S$};
+ \node[vertex] (A) at (2,1.8) {$A$};
+ \node[vertex] (B) at (4,0) {$B$};
+ \node[vertex] (G) at (7,0) {$G$};
+ \draw (S) -- node[above left] {$2$} (A) -- node[above right] {$1$} (B)
+       (S) -- node[below] {$4$} (B) -- node[below] {$4$} (G);
+\end{tikzpicture}\par\smallskip
+Figure 1: Graph for heuristic search.
+\end{center}
+\begin{solution}
+No. Take $h(A)=5$, $h(B)=0$, and $h(S)=h(G)=0$. Every path to $G$ from the other nodes ends with $BG$ of cost $4$. The cheapest ways to reach $B$ from $A$ and $S$ cost $1$ and $\min\{4,2+1\}=3$, respectively. Thus
+\[
+ (h^*(S),h^*(A),h^*(B),h^*(G))=(7,5,4,0).
+\]
+The heuristic is admissible, but $h(A)=5>1+h(B)=1$.
+
+\smallskip
+After expanding $S$, we have $f(B)=4+0=4<7=2+5=f(A)$. Hence $\mathrm{A}^*$ closes $B$ and puts $G$ on the frontier with $f(G)=4+4=8$. Since $7<8$, it next expands $A$. The new path to $B$ costs $2+1=3$, but graph search discards it because $B$ is already explored. Only $G$ remains. The returned path $(S,B,G)$ costs $8$, whereas $(S,A,B,G)$ costs $7$. Neither comparison required a tie-break.
+\end{solution}
+
+\item (20 points) Consider the minimax search tree below (Figure 2). In the figure, black nodes are controlled by the MAX player, and white nodes are controlled by the MIN player. Payments (terminal nodes) are squares; the number within denotes the amount that the MIN player pays to the MAX player (an amount of 0 means that MIN pays nothing to MAX). Naturally, MAX wants to maximize the amount they receive, and MIN wants to minimize the amount they pay.
+
+\smallskip
+Suppose that we use the $\alpha$-$\beta$ pruning algorithm. Consider the minimax tree given in Figure 2.
+\begin{center}
+\begin{tikzpicture}[
+  choice/.style={draw,circle,minimum size=7.2mm,inner sep=0pt},
+  maxnode/.style={choice,fill=black,text=white},
+  payoff/.style={draw,minimum size=7.2mm,inner sep=0pt}]
+ \node[maxnode] (s) at (0,0) {$s$};
+ \node[choice] (u1) at (-3,-.98) {$u_1$};
+ \node[choice] (u2) at (2,-.98) {$u_2$};
+ \node[maxnode] (v1) at (-5,-2.2) {$v_1$};
+ \node[maxnode] (v2) at (-2,-2.2) {$v_2$};
+ \node[maxnode] (v3) at (1,-2.2) {$v_3$};
+ \node[maxnode] (v4) at (3.8,-2.2) {$v_4$};
+ \node[payoff] (ten) at (6,-2.2) {$10$};
+ \draw (u1) -- (s) -- (u2)
+       (v1) -- (u1) -- (v2) (v3) -- (u2) -- (v4) (u2) -- (ten);
+ \foreach \parentname/\pos/\valueleaf in
+  {v1/-5.8/2,v1/-4.6/4,v2/-3.1/8,v2/-2/3,v2/-.9/0,
+   v3/.2/3,v3/1.3/7,v3/2.4/9,v4/3.7/0,v4/5.1/12}{
+   \node[payoff] (leaf) at (\pos,-3.5) {$\valueleaf$};
+   \draw (\parentname) -- (leaf);
+ }
+\end{tikzpicture}\par\smallskip
+Figure 2: A minimax search tree.
+\end{center}
+\begin{enumerate}
+\item (10 points) \textbf{Assume that we iterate over nodes from right to left}; what are the arcs that are pruned by $\alpha$-$\beta$ pruning, if any?
+\begin{solution}
+At $u_2$, the leaf $10$ sets $\beta=10$. At $v_4$, seeing $12\ge 10$ cuts off $v_4\to 0$. Next $v_3$ gives $\max\{9,7,3\}=9$, so $u_2$ gives $\min\{10,12,9\}=9$ and $s$ sets $\alpha=9$.
+
+\smallskip
+At $u_1$, the first child $v_2$ gives $\max\{0,3,8\}=8$. Since $8\le 9$, we prune $u_1\to v_1$, skipping both $v_1\to 4$ and $v_1\to 2$. The root keeps $9$.
+\end{solution}
+
+\item (10 points) Does you answer change if we iterate over nodes from \textbf{left to right}?
+\begin{solution}
+Yes. At $u_1$, $v_1$ gives $\max\{2,4\}=4$, setting $\beta=4$. The first leaf of $v_2$ gives $8\ge 4$, so we prune $v_2\to 3$ and $v_2\to 0$. Thus $u_1$ returns $4$ and $s$ sets $\alpha=4$.
+
+\smallskip
+At $u_2$, $v_3$ gives $\max\{3,7,9\}=9$, setting $\beta=9$. At $v_4$, the first leaf gives $0<9$, and the cutoff $12\ge 9$ comes at the last leaf. Since $\min\{9,12\}=9>4$, we still visit $10$. No other arcs are pruned, and the root value is $\max\{4,\min\{9,12,10\}\}=9$.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\item (Optional, bonus points) In this question, we will formally prove that the minimax algorithm described in class produces an equilibrium. An extensive form game is defined by a set of nodes $V$ and a set of directed edges $E$, defining a tree. The root of the tree is the node $r$. Let $V_{\max}$ be the set of nodes controlled by the MAX player and $V_{\min}$ be the set of nodes controlled by the MIN player. We often refer to the MAX player as player 1, and to the MIN player as player 2. Furthermore, let $desc(v)$ be the descendants of a node $v$ in the search tree. A \emph{strategy} for the MAX player is a mapping $s_1:V_{\max}\to V$; similarly, a strategy for the MIN player is a mapping $s_2:V_{\min}\to V$. In both cases, $s_i(v)\in chld(v)$ is the choice of child node that will be taken at node $v$. We let $\mathcal S_1,\mathcal S_2$ be the set of strategies for the MAX and MIN player, respectively.
+
+\medskip
+The leaves of the minimax tree are \emph{payoff nodes}. There is a payoff $a(v)$ associated with each payoff node $v$, where $a(v)$ is the amount that the MAX player receives and $-a(v)$ is the amount that the MIN player receives if the node $v$ is reached. The MAX player wants to maximize their payoff, and the MIN player wants to minimize the amount that they pay. More formally, the utility of the MAX player from $v$ is $u_{\max}(v)=a(v)$ and the utility of the MIN player is $u_{\min}(v)=-a(v)$. The utility of a player from a pair of strategies $s_1\in\mathcal S_1,s_2\in\mathcal S_2$ is simply the utility they receive by the leaf node reached when the strategy pair $(s_1,s_2)$ is played.
+
+\medskip
+\textbf{Definition 1} (Nash Equilibrium)\textbf{.} A pair of strategies $s_1^*\in\mathcal S_1,s_2^*\in\mathcal S_2$ for the MAX player and the MIN player, respectively, is a \emph{Nash equilibrium} if no player can get a strictly higher utility by switching their strategy. In other words:
+\[
+ \begin{aligned}
+ \forall s\in\mathcal S_1:\ u_1(s_1^*,s_2^*)&\ge u_1(s,s_2^*);\\
+ \forall s'\in\mathcal S_2:\ u_2(s_1^*,s_2^*)&\ge u_2(s_1^*,s')
+ \end{aligned}
+\]
+\textbf{Definition 2} (Subgame)\textbf{.} Given an extensive form game $\langle V,E,r,V_{\max},V_{\min},\vec a\rangle$, a subgame is a subtree of the original game, defined by some arbitrary node $v$ set to be the root node, and all of its descendants (i.e. its children, its children's children etc.), denoted by $desc(v)$. Leaf nodes and node control are the same as in the original extensive form game.
+
+\medskip
+\textbf{Definition 3} (Subgame-Perfect Nash Equilibrium (SPNE))\textbf{.} A pair of strategies $s_1^*\in\mathcal S_1,s_2^*\in\mathcal S_2$ is a sub-perfect Nash equilibrium if it is a Nash equilibrium for any subtree of the original game tree.
+\begin{enumerate}[topsep=9pt,itemsep=11pt]
+\item Prove that the minimax algorithm shown in class outputs a subgame-perfect Nash equilibrium.
+\begin{solution}
+On the finite game tree, minimax computes values from the leaves up.
+\[
+ M(v)=\begin{cases}
+ a(v) & \text{if $v$ is a leaf},\\
+ \max_{w\in chld(v)}M(w) & \text{if $v\in V_{\max}$},\\
+ \min_{w\in chld(v)}M(w) & \text{if $v\in V_{\min}$}.
+ \end{cases}
+\]
+At every decision node let $s_i^*$ choose a child attaining the indicated extremum. Fix any subgame rooted at $v$. Under $(s_1^*,s_2^*)$ each move preserves $M$, so the leaf pays $M(v)$ to MAX and $-M(v)$ to MIN.
+
+\smallskip
+If MAX alone deviates, each MAX move goes to a child of value at most the current value, and each MIN move still preserves it. Thus the final payoff to MAX is at most $M(v)$. If MIN alone deviates, each MIN move goes to a child of value at least the current value, and each MAX move preserves it. Thus MAX receives at least $M(v)$, so MIN receives at most $-M(v)$.
+
+\smallskip
+Neither player can gain by any unilateral change of strategy. Since $v$ was arbitrary, this is a Nash equilibrium in every subgame.
+\end{solution}
+
+\item Consider a node $v$ in an adversarial search problem. Assume that $v$ is controlled by the MAX player (Player 1). Prove that $\alpha$-$\beta$ pruning only removes subtrees of $v$ that offer Player 1 a payoff that is weakly lower than their payoff in the subtree rooted in $v$ under a subgame-perfect Nash equilibrium.
+\begin{solution}
+By (a), MAX can guarantee at least $M(x)$ in any subgame rooted at $x$, and MIN can hold MAX to at most $M(x)$. Hence every SPNE pays MAX exactly $M(x)$ there, since otherwise one player could profitably deviate.
+
+\smallskip
+When the running maximum at $v$ reaches or exceeds $\beta$, the algorithm skips the remaining children. For each skipped child $w$, the SPNE payoffs satisfy
+\[
+ M(w)\le \max_{x\in chld(v)}M(x)=M(v),
+\]
+since $v$ is a MAX node. The maximum is over all children, including the skipped ones.
+
+\smallskip
+The restriction to cuts at $v$ matters. If the claim includes cuts anywhere below $v$, it is false. Let MAX at $v$ have, from left to right, a leaf $1$ and a MIN node with leaves $0,2$ in that order. Searching left to right sets $\alpha=1$, then $0\le 1$ cuts off the leaf $2$. Yet $M(v)=\max\{1,\min\{0,2\}\}=1<2$.
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}
