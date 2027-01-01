@@ -1,0 +1,156 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 534H Homework Set 9
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\itemsep}{9pt}
+\item Additional Problem 1\quad Separate variables to solve the following problem for the heat equation with zero Neumann boundary conditions: $u_t-5u_{xx}=0$ in $0<x<2$ with boundary conditions $u_x(0,t)=u_x(2,t)=0$
+\begin{solution}
+For a nonzero separated solution $u=XT$ we have
+\[
+  \frac{T'}{5T}=\frac{X''}{X}=-\lambda,\qquad
+  -X''=\lambda X,\qquad X'(0)=X'(2)=0.
+\]
+Multiplying by $\overline X$ and integrating by parts gives
+$\lambda\int_0^2|X|^2\,dx=\int_0^2|X'|^2\,dx$. Thus $\lambda\ge0$, with equality precisely for constant $X$. For $\beta=\sqrt\lambda>0$, $X'(0)=0$ leaves $X=C\cos\beta x$, and $X'(2)=0$ gives $\sin 2\beta=0$, i.e., $\beta=n\pi/2$, $n\ge1$. Since $T'=-5\lambda T$, superposition gives
+\[
+  u(x,t)=\frac{A_0}{2}+\sum_{n=1}^\infty A_n e^{-5(n\pi/2)^2t}\cos\frac{n\pi x}{2}.
+\]
+No initial temperature is given. For bounded $A_n$, exponential decay permits termwise differentiation for $t>0$.
+\end{solution}
+
+\item Additional Problem 2\quad Separate variables to solve the following problem for the wave equation with zero Neumann boundary conditions: $u_{tt}-9u_{xx}=0$ in $0<x<5$ with boundary conditions $u_x(0,t)=u_x(5,t)=0$
+\begin{solution}
+Putting $u=XT$ gives $T''+9\lambda T=0$ and the same spatial problem as in (1) with length $5$. Thus $X_n(x)=\cos(n\pi x/5)$ and $\lambda_n=(n\pi/5)^2$ for $n\ge0$. For $n=0$, $T''=0$ gives a linear function of $t$. For $n\ge1$ the frequency is $3n\pi/5$. Hence
+\[
+  u(x,t)=\frac{A_0}{2}+\frac{B_0}{2}t+
+  \sum_{n=1}^\infty\left(A_n\cos\frac{3n\pi t}{5}+B_n\sin\frac{3n\pi t}{5}\right)\cos\frac{n\pi x}{5}.
+\]
+No initial data are given. By the $M$-test, $\sum_{n\ge1}n^2(|A_n|+|B_n|)<\infty$ suffices to differentiate twice term by term.
+\end{solution}
+
+\item Strauss 5.1 \#2.\quad Let $\phi(x)=x^2$ on $0\le x\le 1=\ell$.
+\begin{enumerate}
+\item Find the Fourier sine series of $\phi$.
+\begin{solution}
+For $k=n\pi$, $n\ge1$, two integrations by parts give
+\[
+  A_n=2\int_0^1 x^2\sin kx\,dx
+  =2\left[-\frac{x^2\cos kx}{k}+\frac{2x\sin kx}{k^2}+\frac{2\cos kx}{k^3}\right]_0^1
+  =-\frac{2(-1)^n}{k}+\frac{4((-1)^n-1)}{k^3}.
+\]
+Since $x^2$ is smooth on $[0,1]$, the pointwise convergence theorem gives
+\[
+  x^2=\sum_{n=1}^\infty\left(\frac{2(-1)^{n+1}}{n\pi}
+  +\frac{4((-1)^n-1)}{(n\pi)^3}\right)\sin n\pi x,\qquad 0<x<1.
+\]
+The sine series vanishes at both endpoints.
+\end{solution}
+\item Find the Fourier cosine series of $\phi$.
+\begin{solution}
+We have $A_0/2=\int_0^1 x^2\,dx=1/3$. Again integrating by parts twice gives
+\[
+  A_n=2\int_0^1 x^2\cos kx\,dx
+  =2\left[\frac{x^2\sin kx}{k}+\frac{2x\cos kx}{k^2}-\frac{2\sin kx}{k^3}\right]_0^1
+  =\frac{4(-1)^n}{k^2}.
+\]
+The even $2$-periodic extension is continuous and piecewise smooth, so by pointwise convergence
+\[
+  x^2=\frac13+\frac4{\pi^2}\sum_{n=1}^\infty\frac{(-1)^n}{n^2}\cos n\pi x,\qquad 0\le x\le1.
+\]
+\end{solution}
+\end{enumerate}
+
+\item Strauss 5.1 \#9.\quad Solve $u_{tt}=c^2u_{xx}$ on $0<x<\pi$ with $u_x(0,t)=u_x(\pi,t)=0$, $u(x,0)=0$ and $u_t(x,0)=\cos^2 x$.
+\par\nobreak Hint for 9: Use the trig. identities $\cos(2x)=\cos^2(x)-\sin^2(x)=2\cos^2(x)-1$ to re-express the initial velocity and immediately obtain its cosine \textquotedblleft expansion''.
+\begin{solution}
+Since $\cos^2x=\tfrac12+\tfrac12\cos 2x$ and the initial displacement is zero, Strauss (4.2.7) gives $u(x,t)=at+b\sin(2ct)\cos 2x$. Matching $u_t(x,0)=a+2cb\cos 2x$ with the given velocity yields
+\[
+  u(x,t)=\frac{t}{2}+\frac{\sin(2ct)}{4c}\cos 2x.
+\]
+\end{solution}
+
+\newpage
+\item Strauss 5.2 \#3.\quad For $\phi$ integrable on $[-\ell,\ell]$, prove that the integral over $[-\ell,\ell]$ is zero for odd $\phi$ and twice the integral over $[0,\ell]$ for even $\phi$ (formula (5)).
+\par\nobreak (Recall the definitions of even and odd functions in page 114, formulas (3) and (4)).
+\begin{solution}
+Substitute $x=-s$ on the left half of the interval. Then
+\[
+  \int_{-\ell}^\ell\phi(x)\,dx
+  =\int_0^\ell\phi(-s)\,ds+\int_0^\ell\phi(s)\,ds
+  =\int_0^\ell\bigl(\phi(-s)+\phi(s)\bigr)\,ds.
+\]
+For odd $\phi$ the integrand is zero, and for even $\phi$ it is $2\phi(s)$.
+\end{solution}
+
+\item Strauss 5.3 \#2(a),(b).\quad Use the inner product on $[-1,1]$.
+\begin{enumerate}
+\item Prove that $x$ is orthogonal to every constant.
+\begin{solution}
+For any real constant $C$, $(x,C)=C\int_{-1}^1 x\,dx=0$ by oddness.
+\end{solution}
+\item Give a quadratic polynomial orthogonal to $1$ and $x$.
+\begin{solution}
+Take $q(x)=x^2-a$. Then $(q,x)=0$ since $xq(x)$ is odd. Also $(q,1)=\int_{-1}^1(x^2-a)\,dx=\tfrac23-2a$, so $q(x)=x^2-\tfrac13$ works.
+\end{solution}
+\end{enumerate}
+
+\item Strauss 5.3 \#3$^\dagger$.\quad Find an explicit series solution of $u_{tt}=c^2u_{xx}$ on $0<x<\ell$.
+\par\nobreak Problem 3$^\dagger$ Do this problem for zero Neumann boundary conditions instead of the mixed ones. That is consider instead the given wave equations with $u_x(0,t)=0=u_x(\ell,t)$ and the same initial data $u(x,0)=x$ and $u_t(x,0)=0$.
+\begin{solution}
+The Neumann eigenfunctions are $\cos(n\pi x/\ell)$, $n\ge0$. Since the initial velocity is zero, all $B_n$ in Strauss (4.2.7) vanish, including $B_0$. The constant term is $A_0/2=\ell^{-1}\int_0^\ell x\,dx=\ell/2$. For $k=n\pi/\ell$, $n\ge1$, we have
+\[
+  A_n=\frac2\ell\int_0^\ell x\cos kx\,dx
+  =\frac2\ell\left[\frac{x\sin kx}{k}+\frac{\cos kx}{k^2}\right]_0^\ell
+  =\frac{2\ell}{n^2\pi^2}\bigl((-1)^n-1\bigr).
+\]
+Only odd indices remain in the sum. Thus
+\[
+  u(x,t)=\frac\ell2-\frac{4\ell}{\pi^2}
+  \sum_{\substack{n\ge1\\n\ \mathrm{odd}}}
+  \frac{1}{n^2}\cos\frac{n\pi x}{\ell}\cos\frac{n\pi ct}{\ell}.
+\]
+Let $F$ be the even $2\ell$-periodic extension of $x$ from $[0,\ell]$. It is continuous and piecewise linear, so its Fourier series sums to $F$ everywhere. The cosine product identity gives d'Alembert's formula $u(x,t)=\tfrac12[F(x-ct)+F(x+ct)]$. This equals $x$ for $0\le ct<\min(x,\ell-x)$, giving both initial conditions. Even reflection about each end gives $u_x=0$ there whenever $ct\notin\ell\mathbb Z$. The reflected waves give a weak solution. The initial slope $1$ rules out a $C^1$ solution up to the corners.
+\end{solution}
+
+\item \textit{Bonus Problem}\quad Let $\phi:\mathbb R\to\mathbb R$ be a periodic function with period $p$; that is $\phi(x+p)=\phi(x)$, $\forall x\in\mathbb R$. Assume that $\phi$ is integrable on any finite interval.
+\begin{enumerate}
+\item Prove that for any $a,b\in\mathbb R$
+\[
+  \int_a^b\phi(x)dx=\int_{a+p}^{b+p}\phi(x)dx=\int_{a-p}^{b-p}\phi(x)dx
+\]
+\begin{solution}
+For $h=\pm p$, put $x=y+h$. Periodicity gives $\int_{a+h}^{b+h}\phi(x)\,dx=\int_a^b\phi(y+h)\,dy=\int_a^b\phi(y)\,dy$.
+\end{solution}
+\item Prove that for any $a\in\mathbb R$
+\[
+  \int_{-p/2}^{p/2}\phi(x+a)dx=\int_{-p/2+a}^{p/2+a}\phi(x)dx=\int_{-p/2}^{p/2}\phi(x)dx
+\]
+\begin{solution}
+Put $y=x+a$ for the first equality. By additivity, the middle integral minus the last is
+\[
+  \int_{p/2}^{p/2+a}\phi(x)\,dx-\int_{-p/2}^{-p/2+a}\phi(x)\,dx=0
+\]
+by (a), since the limits of the first integral are those of the second shifted by $p$.
+\end{solution}
+\end{enumerate}
+Note then that for any $a\in\mathbb R$, $\int_{-p/2}^{p/2}\phi(x+a)dx=\int_{-p/2}^{p/2}\phi(x)dx$ and thus in particular that $\int_a^{a+p}\phi(x)\,dx$ does not depend on $a$, as we discussed in class (section 5.2, Strauss).
+\end{enumerate}
+\end{document}

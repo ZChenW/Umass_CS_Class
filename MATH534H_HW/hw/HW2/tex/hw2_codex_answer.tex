@@ -1,0 +1,146 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{decorations.markings}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 534H Homework Set 2
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\setlength{\itemsep}{16pt}
+\item Strauss 1.1 \#11. Show that $u(x,y)=f(x)g(y)$ satisfies $u u_{xy}=u_xu_y$ for any differentiable functions $f$ and $g$ of one variable.
+\begin{solution}
+Differentiating the product gives
+\[
+  u_x=f'(x)g(y),\qquad u_y=f(x)g'(y),\qquad u_{xy}=f'(x)g'(y).
+\]
+Thus $u u_{xy}=f(x)g(y)f'(x)g'(y)=u_xu_y$.
+\end{solution}
+
+\item Strauss 1.1 \#12. For each $n>0$, check by substitution that $u_n(x,y)=\sin(nx)\sinh(ny)$ satisfies $u_{xx}+u_{yy}=0$.
+\begin{solution}
+Differentiating twice in each variable, we get
+\[
+  (u_n)_{xx}=-n^2\sin(nx)\sinh(ny),\qquad
+  (u_n)_{yy}=n^2\sin(nx)\sinh(ny).
+\]
+Adding gives $(u_n)_{xx}+(u_n)_{yy}=0$.
+\end{solution}
+
+\item Strauss 1.2 \#1. Find $u(x,t)$ satisfying $2u_t+3u_x=0$ and $u(x,0)=\sin x$.
+\begin{solution}
+The characteristic through $(\xi,0)$ is $x=\xi+\frac32t$. Along this line,
+\[
+  \frac{d}{dt}u\left(\xi+\tfrac32t,t\right)=\tfrac32u_x+u_t=0.
+\]
+Since $\xi=x-\frac32t$, we have $u(x,t)=u(\xi,0)=\sin\left(x-\frac32t\right)$.
+\end{solution}
+
+\item Strauss 1.2 \#2. Find the general solution of $3u_y+u_{xy}=0$.
+\begin{solution}
+Put $v=u_y$. Then $v_x+3v=0$, so $(e^{3x}v)_x=0$. It follows that $u_y=e^{-3x}h(y)$. Integrating in $y$ gives
+\[
+  u(x,y)=e^{-3x}f(y)+g(x),
+\]
+where $f'=h$ and the constant of integration may depend on $x$. Both $f$ and $g$ are arbitrary differentiable functions.
+\end{solution}
+
+\item Strauss 1.2 \#3. Solve $(1+x^2)u_x+u_y=0$ and sketch several characteristics.
+\begin{solution}
+The characteristic curves satisfy
+\[
+   \frac{dy}{dx}=\frac{1}{1+x^2},\qquad y=\arctan x+C.
+\]
+Along each curve, $\frac{d}{dx}u(x,\arctan x+C)=u_x+u_y/(1+x^2)=0$. Thus $u$ is constant on the curve. Its value $f(C)=u(0,C)$ is an arbitrary differentiable function of $C$, so
+\[
+   u(x,y)=f(y-\arctan x).
+\]
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.7cm,blue,>=stealth,font=\small]
+  \draw[->] (-5.4,0) -- (5.6,0) node[right] {$x$};
+  \draw[->] (0,-3.7) -- (0,3.8) node[above] {$y$};
+  \foreach \k in {-2,0,2}{
+    \draw[thick,decoration={markings,mark=at position 0.67 with {\arrow{>}}},
+          postaction={decorate}]
+      plot[domain=-5:5,samples=101] (\x,{\k+rad(atan(\x))})
+      node[right] {$C=\k$};
+  }
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+\newpage
+\item Strauss 1.2 \#4. Verify that (7), $u(x,y)=f(e^{-x}y)$, satisfies (4), $u_x+yu_y=0$, for any differentiable $f$.
+\begin{solution}
+Let $s=e^{-x}y$. By the chain rule,
+\[
+   u_x=-e^{-x}y f'(s),\qquad u_y=e^{-x}f'(s).
+\]
+Consequently $u_x+yu_y=-e^{-x}y f'(s)+ye^{-x}f'(s)=0$.
+\end{solution}
+
+\item Strauss 1.2 \#5. Determine the general solution of $xu_x+yu_y=0$.
+\begin{solution}
+Write $x=r\cos\theta$, $y=r\sin\theta$. For $r>0$,
+\[
+   \frac{\partial}{\partial r}u(r\cos\theta,r\sin\theta)
+   =\cos\theta\,u_x+\sin\theta\,u_y=\frac{xu_x+yu_y}{r}=0.
+\]
+Thus $u$ is constant on each ray from the origin. On the punctured plane the general solution is
+\[
+   u(r\cos\theta,r\sin\theta)=f(\theta),
+\]
+where $f$ is an arbitrary differentiable $2\pi$-periodic function. On each half-plane $x>0$ or $x<0$ we can write $u=g(y/x)$, with possibly different functions on the two sides. On the whole plane, continuity at the origin gives $f(\theta)=u(0,0)$ along every ray, so $u$ is constant.
+\end{solution}
+
+\item Strauss 1.2 \#6. Find the solution of $\sqrt{1-x^2}\,u_x+u_y=0$ with $u(0,y)=y$.
+\begin{solution}
+For $-1<x<1$ the characteristic through $(0,C)$ is given by
+\[
+   \frac{dy}{dx}=\frac{1}{\sqrt{1-x^2}},\qquad
+   y-C=\int_0^x\frac{ds}{\sqrt{1-s^2}}=\arcsin x.
+\]
+Since $u$ is constant on this curve,
+\[
+   u(x,y)=u(0,C)=C=y-\arcsin x.
+\]
+Indeed, $u_x=-1/\sqrt{1-x^2}$ and $u_y=1$, so the two terms cancel. The solution extends continuously to $x=\pm1$, but $u_x$ is unbounded there.
+\end{solution}
+
+\item \underline{Additional Problem 1}: Solve the transport equation $5u_x-6u_y=0$ together with the auxiliary condition that $u(x,0)=4x^3$.
+\begin{solution}
+The characteristic lines have direction $(5,-6)$, so $x+\frac56 y=C$ on the line through $(C,0)$. Since $u$ is constant on this line,
+\[
+   u(x,y)=u(C,0)=4C^3=4\left(x+\frac56 y\right)^3.
+\]
+\end{solution}
+
+\item \underline{Additional Problem 2}: Solve the inhomogeneous transport equation $2u_x+3u_y=1$.
+\begin{solution}
+A particular solution is $x/2$. Subtracting it, we see that $v=u-x/2$ satisfies
+\[
+   2v_x+3v_y=2u_x+3u_y-1=0.
+\]
+Thus $v$ is constant on the lines $3x-2y=C$. The general solution is
+\[
+   u(x,y)=\frac{x}{2}+f(3x-2y),
+\]
+where $f$ is an arbitrary differentiable function.
+\end{solution}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,149 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 534H Homework Set 8
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\setlength{\itemsep}{16pt}
+\item Strauss 3.2 \#5. Solve $u_{tt}=4u_{xx}$ on $x>0$, $u(0,t)=0$, $u(x,0)=1$, $u_t(x,0)=0$ by reflection. Locate the singularity.
+\begin{solution}
+With odd extensions $\phi_{\rm odd}(x)=\operatorname{sgn}x$ ($\operatorname{sgn}0=0$) and $\psi_{\rm odd}=0$, d'Alembert's formula ($c=2$) gives for $x>0$, $t\in\mathbb R$
+\[
+ u(x,t)=\frac{\phi_{\rm odd}(x+2t)+\phi_{\rm odd}(x-2t)}{2}
+ =\begin{cases}
+ 0,&0<x<2|t|,\\
+ \tfrac12,&x=2|t|,\\
+ 1,&x>2|t|.
+ \end{cases}
+\]
+At $x=0$ the terms cancel. For each $x>0$, $u=1$ near $t=0$, so $u_t(x,0)=0$. The mismatch at the origin produces a jump along $x=2|t|$ ($x=2t$ for $t>0$). The solution is classical away from the jump.
+\end{solution}
+
+\item Strauss 3.4 \#2. On the whole line solve $u_{tt}=c^2u_{xx}+e^{ax}$ with $c>0$ and $u(x,0)=u_t(x,0)=0$.
+\begin{solution}
+Only the integral over the characteristic triangle remains in the solution formula. For $a\ne0$,
+\[
+ \begin{aligned}
+ u(x,t)&=\frac{1}{2c}\int_0^t\int_{x-c(t-s)}^{x+c(t-s)}e^{ay}\,dy\,ds\\
+ &=\frac{e^{ax}}{ac}\int_0^t\sinh\big(ac(t-s)\big)\,ds
+ =\frac{e^{ax}}{a^2c^2}\big(\cosh(act)-1\big).
+ \end{aligned}
+\]
+If $a=0$, the inner integral is $2c(t-s)$, so $u(x,t)=\int_0^t(t-s)\,ds=t^2/2$.
+\end{solution}
+
+\item Additional Problem 1 (wave with a source) Find the solution to the following inhomogeneous wave equation on $\mathbb R$. Evaluate all the integrals to obtain a nice formula for the solution
+\[
+ u_{tt}-9u_{xx}=x\,t \qquad u(x,0)=\sin(x) \qquad u_t(x,0)=1+x
+\]
+\begin{solution}
+Here $c=3$. Since each interval of integration in $y$ is centered at $x$, the average of $y$ is $x$. Thus
+\[
+ \begin{aligned}
+ u(x,t)&=\frac{\sin(x+3t)+\sin(x-3t)}{2}
+ +\frac16\int_{x-3t}^{x+3t}(1+y)\,dy
+ +\frac16\int_0^t\int_{x-3(t-s)}^{x+3(t-s)}ys\,dy\,ds\\
+ &=\sin x\cos(3t)+t(1+x)+x\int_0^t s(t-s)\,ds\\
+ &=\sin x\cos(3t)+t(1+x)+\frac{xt^3}{6}.
+ \end{aligned}
+\]
+\end{solution}
+
+\item Strauss 4.1 \#2. A metal rod $0<x<\ell$, insulated along its sides, starts at temperature $1$. At $t=0$ both ends are plunged into a bath at temperature $0$. State the PDE, boundary and initial conditions. Find $u(x,t)$ for $t>0$ assuming
+\[
+ 1=\frac4\pi\sum_{m=0}^\infty\frac{1}{2m+1}\sin\frac{(2m+1)\pi x}{\ell},\qquad 0<x<\ell.
+\]
+\begin{solution}
+With thermal diffusivity $k>0$, the problem is
+\[
+ u_t=ku_{xx}\quad(0<x<\ell,\ t>0),\qquad
+ u(0,t)=u(\ell,t)=0\quad(t>0),\qquad u(x,0)=1\quad(0<x<\ell).
+\]
+For $u=X(x)T(t)$ we have $-X''=\lambda X$, $X(0)=X(\ell)=0$ and $T'=-k\lambda T$. The Dirichlet eigenfunctions are $\sin(n\pi x/\ell)$ with $\lambda_n=(n\pi/\ell)^2$. Multiplying each term of the given series by $e^{-k\lambda_n t}$ for $n=2m+1$ gives
+\[
+ u(x,t)=\frac4\pi\sum_{m=0}^\infty
+ \frac{e^{-k((2m+1)\pi/\ell)^2t}}{2m+1}\sin\frac{(2m+1)\pi x}{\ell}.
+\]
+Exponential decay permits termwise differentiation for $t\ge\delta>0$. At fixed $0<x<\ell$ the odd sines have bounded partial sums by the geometric sum formula and $e^{-k\lambda_n t}/n\downarrow0$ uniformly for $t\ge0$. Thus Dirichlet's test gives uniform convergence in $t$, so $u(x,t)\to1$ as $t\downarrow0$.
+\end{solution}
+
+\newpage
+\item Strauss 4.1 \#3. A particle is confined to $0<x<\ell$ by an infinite potential outside the interval. Separate variables in $u_t=i u_{xx}$ with $u(0,t)=u(\ell,t)=0$ and use (8) of Section 4.1 to obtain a series for $u$.
+\begin{solution}
+Substituting $u=XT$ gives $XT'=iX''T$, so $T'/(iT)=X''/X=-\lambda$. By (8), the conditions $X(0)=X(\ell)=0$ give $X_n(x)=\sin(n\pi x/\ell)$ and $\lambda_n=(n\pi/\ell)^2$. Solving $T'=-i\lambda_n T$ gives
+\[
+ u(x,t)=\sum_{n=1}^\infty A_n e^{-i(n\pi/\ell)^2t}\sin\frac{n\pi x}{\ell}.
+\]
+No initial wave function is prescribed, so the $A_n$ are free complex constants, assuming the series converges and can be differentiated term by term.
+\end{solution}
+
+\medskip
+\noindent The following problems are on Section 4.1. Separate variables to solve the following:
+
+\item Additional Problem 2 \quad $u_{tt}-u_{xx}=0$ in $0<x<3$ with boundary conditions $u(0,t)=u(3,t)=0$
+\begin{solution}
+Writing $u=XT$ gives $-T''/T=-X''/X=\lambda$ with $X(0)=X(3)=0$. Thus $X_n(x)=\sin(n\pi x/3)$ and $\lambda_n=(n\pi/3)^2$. Solving $T''+\lambda_n T=0$ and superposing gives
+\[
+ u(x,t)=\sum_{n=1}^\infty
+ \left(A_n\cos\frac{n\pi t}{3}+B_n\sin\frac{n\pi t}{3}\right)\sin\frac{n\pi x}{3}.
+\]
+Here and in Additional Problem 3 the coefficients are free since no initial data are given. We assume the series may be differentiated term by term.
+\end{solution}
+
+\item Additional Problem 3 \quad $u_t=u_{xx}$ in $0<x<\pi$ with boundary conditions $u(0,t)=u(\pi,t)=0$
+\begin{solution}
+Putting $u=X(x)T(t)$ gives $T'/T=X''/X=-\lambda$ with $X(0)=X(\pi)=0$. Thus $X_n(x)=\sin(nx)$, $\lambda_n=n^2$ and $T_n'=-n^2T_n$. Hence
+\[
+ u(x,t)=\sum_{n=1}^\infty A_n e^{-n^2t}\sin(nx).
+\]
+\end{solution}
+
+\item Additional Problem 4 Let $g$ be a smooth function on $[0,1]$, $g(0)=g(1)=0$. Consider the Dirichlet BIVP:
+\[
+ u_t-u_{xx}+3u=0\ \text{ in } 0<x<1 \text{ with } u(0,t)=u(1,t)=0 \text{ and } u(x,0)=g(x)
+ \tag{$\oplus$}
+\]
+\begin{enumerate}[label=\alph*)]
+\item Consider the change of variables $u(x,t)=e^{-3t}v(x,t)$ and prove that $v$ solves
+\[
+ v_t-v_{xx}=0\ \text{ in } 0<x<1 \text{ with } v(0,t)=v(1,t)=0 \text{ and } v(x,0)=g(x).
+ \tag{$\dagger$}
+\]
+\begin{solution}
+By the product rule, $0=u_t-u_{xx}+3u=e^{-3t}(v_t-3v-v_{xx}+3v)=e^{-3t}(v_t-v_{xx})$. Hence $v_t=v_{xx}$. Since $v=e^{3t}u$, both boundary values remain zero and $v(x,0)=g(x)$.
+\end{solution}
+\item Use the method of separation of variables to find $v$, the solution to $(\dagger)$.
+\begin{solution}
+For $v=XT$, $-X''=\lambda X$, $X(0)=X(1)=0$ and $T'=-\lambda T$. Thus $X_n(x)=\sin(n\pi x)$ and $\lambda_n=n^2\pi^2$. Expanding $g$ in these sines gives
+\[
+ v(x,t)=\sum_{n=1}^\infty A_n e^{-n^2\pi^2t}\sin(n\pi x),\qquad
+ A_n=2\int_0^1 g(y)\sin(n\pi y)\,dy.
+\]
+The factor $2$ follows from orthogonality and $\int_0^1\sin^2(n\pi x)\,dx=1/2$. Since $g\in C^1[0,1]$ and $g(0)=g(1)=0$, its sine series converges uniformly to $g$ on $[0,1]$. For $t\ge\delta>0$ exponential decay permits termwise differentiation.
+\end{solution}
+\item Use a) and b) to find $u$, the solution to $(\oplus)$.
+\begin{solution}
+Substituting the series from b) into a) gives
+\[
+ u(x,t)=e^{-3t}v(x,t)=\sum_{n=1}^\infty A_n e^{-(n^2\pi^2+3)t}\sin(n\pi x).
+\]
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

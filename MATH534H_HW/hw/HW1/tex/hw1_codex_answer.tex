@@ -1,0 +1,114 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 534H Homework Set 1
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\setlength{\itemsep}{16pt}
+\item Strauss 1.1 \#2. Determine which of the following operators are linear.
+\begin{enumerate}
+\item $\mathcal L u=u_x+xu_y$
+\begin{solution}
+Linear. For constants $a,b$, we have
+$(au+bv)_x+x(au+bv)_y=a(u_x+xu_y)+b(v_x+xv_y)$.
+\end{solution}
+
+\item $\mathcal L u=u_x+uu_y$
+\begin{solution}
+Nonlinear. Taking $u=y$ gives $\mathcal L(2y)=4y$, whereas $2\mathcal L(y)=2y$.
+\end{solution}
+
+\item $\mathcal L u=u_x+u_y^2$
+\begin{solution}
+Nonlinear. Again take $u=y$. Then $\mathcal L(2y)=4\ne 2=2\mathcal L(y)$.
+\end{solution}
+
+\item $\mathcal L u=u_x+u_y+1$
+\begin{solution}
+Nonlinear. The operator is affine, with $\mathcal L(0)=1$, whereas every linear operator maps $0$ to $0$.
+\end{solution}
+
+\item $\mathcal L u=\sqrt{1+x^2}\,(\cos y)u_x+u_{yxy}-[\arctan(x/y)]u$
+\begin{solution}
+Linear on $y\ne 0$. Differentiation and multiplication by a fixed function of $x,y$ are linear, so each term is linear in $u$.
+\end{solution}
+\end{enumerate}
+
+\item Strauss 1.1 \#3. Justify each PDE's order and type (linear homogeneous, linear inhomogeneous, or nonlinear).
+\begin{enumerate}
+\item $u_t-u_{xx}+1=0$
+\begin{solution}
+Second order, linear inhomogeneous. We have $u_t-u_{xx}=-1$.
+\end{solution}
+
+\item $u_t-u_{xx}+xu=0$
+\begin{solution}
+Second order, linear homogeneous. The coefficient $x$ is independent of $u$ and the right side is zero.
+\end{solution}
+
+\item $u_t-u_{xxt}+uu_x=0$
+\begin{solution}
+Third order because of $u_{xxt}$. The product $uu_x$ is nonlinear since replacing $u$ by $2u$ gives $4uu_x$.
+\end{solution}
+
+\item $u_{tt}-u_{xx}+x^2=0$
+\begin{solution}
+Second order, linear inhomogeneous. We have $u_{tt}-u_{xx}=-x^2$, with $-x^2\not\equiv 0$.
+\end{solution}
+
+\item $iu_t-u_{xx}+u/x=0$
+\begin{solution}
+Second order, linear homogeneous. On $x\ne 0$, the coefficients $i,-1,1/x$ are independent of $u$ and the right side is zero.
+\end{solution}
+
+\item $u_x(1+u_x^2)^{-1/2}+u_y(1+u_y^2)^{-1/2}=0$
+\begin{solution}
+First order, nonlinear. For $u=x$ the left side is $1/\sqrt{2}$, while for $u=2x$ it is $2/\sqrt{5}\ne 2/\sqrt{2}$.
+\end{solution}
+
+\item $u_x+e^y u_y=0$
+\begin{solution}
+First order, linear homogeneous. The coefficient $e^y$ depends only on $y$ and the right side is zero.
+\end{solution}
+
+\item $u_t+u_{xxxx}+\sqrt{1+u}=0$
+\begin{solution}
+Fourth order because of $u_{xxxx}$. The equation is nonlinear since $\sqrt{1+u}$ cannot be written as $a(x,t)u+b(x,t)$.
+\end{solution}
+\end{enumerate}
+
+\item Strauss 1.1 \#4. Let $\mathcal L$ be linear. If $\mathcal L u_1=\mathcal L u_2=g$ for the same $g\not\equiv 0$, show that $u_1-u_2$ solves $\mathcal L u=0$.
+\begin{solution}
+By linearity, $\mathcal L(u_1-u_2)=\mathcal L u_1-\mathcal L u_2=g-g=0$.
+\end{solution}
+
+\item (Extra) Prove the \emph{Second Vanishing Theorem} in A.1 page 416
+\par Let $f$ be continuous in a domain $D_0\subset\mathbb R^3$. If $\iiint_D f(\mathbf x)\,d\mathbf x=0$ for every subdomain $D\subset D_0$, then $f\equiv 0$ in $D_0$.
+\begin{solution}
+Fix $\mathbf a\in D_0$ and let $\varepsilon>0$. By openness of $D_0$ and continuity of $f$ at $\mathbf a$, choose a ball $B\subset D_0$ centered at $\mathbf a$ so small that $|f(\mathbf x)-f(\mathbf a)|<\varepsilon$ throughout $B$. Write $|B|$ for its volume. Since the integral of $f$ over $B$ is zero,
+\[
+  |f(\mathbf a)|
+  =\left|\frac{1}{|B|}\iiint_B \bigl(f(\mathbf a)-f(\mathbf x)\bigr)\,d\mathbf x\right|
+  \le \frac{1}{|B|}\iiint_B |f(\mathbf a)-f(\mathbf x)|\,d\mathbf x
+  \le \varepsilon.
+\]
+Thus $f(\mathbf a)=0$ since $\varepsilon$ is arbitrary. This holds at every point of $D_0$.
+\end{solution}
+\end{enumerate}
+\end{document}

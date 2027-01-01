@@ -1,0 +1,190 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\usepackage{tikz}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 534H Homework Set 3
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\setlength{\itemsep}{16pt}
+\item Strauss 1.2 \#7
+\begin{enumerate}
+\item Solve the equation $yu_x+xu_y=0$ with $u(0,y)=e^{-y^2}$.
+\begin{solution}
+The characteristic equations are $\dot x=y$, $\dot y=x$. Along each characteristic,
+\[
+  \frac{d}{dt}u(x(t),y(t))=yu_x+xu_y=0,\qquad
+  \frac{d}{dt}(y^2-x^2)=2yx-2xy=0.
+\]
+On the characteristic through $(0,\eta)$ we have $y^2-x^2=\eta^2$ and $u=e^{-\eta^2}$. One solution on the whole plane is therefore
+\[
+  u(x,y)=e^{x^2-y^2}.
+\]
+Indeed, $u_x=2xu$ and $u_y=-2yu$, so $yu_x+xu_y=0$ everywhere, and $u(0,y)=e^{-y^2}$.
+\end{solution}
+
+\item In which region of the $xy$ plane is the solution uniquely determined?
+\begin{solution}
+\begin{minipage}[c]{0.70\linewidth}
+For $y\ne 0$ the characteristic equation is $dy/dx=x/y$. If $y^2-x^2=c>0$, each branch $y=\pm\sqrt{x^2+c}$ satisfies this equation and meets the $y$-axis exactly once, at $(0,\pm\sqrt c)$. Thus the data determine $u$ uniquely for $|y|>|x|$. By continuity, $u=1$ on both lines $y=\pm x$ as well.
+
+\smallskip
+For $|x|>|y|$ the characteristics (dashed) miss the $y$-axis. Put
+\[
+   h(s)=(\max\{s,0\})^2.
+\]
+Since $h$ is $C^1$ and $x^2-y^2$ is constant along characteristics, adding $h(x^2-y^2)$ gives another solution with the same data. It differs from the first at every point with $|x|>|y|$. Thus the region of uniqueness is exactly $|y|\ge |x|$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.28\linewidth}
+\centering
+\begin{tikzpicture}[scale=.87,blue,font=\small]
+  \draw[->] (-2.25,0)--(2.35,0) node[right] {$x$};
+  \draw[->] (0,-2.28)--(0,2.35) node[above] {$y$};
+  \draw (-2,-2)--(2,2) node[above] {$y=x$};
+  \draw (-2,2) node[above] {$y=-x$} --(2,-2);
+  \foreach \s in {-1,1}{
+    \foreach \a in {.65,1.35}{
+      \draw[semithick,domain=-1.65:1.65,samples=65,variable=\t]
+        plot (\t,{\s*sqrt(\t*\t+\a*\a)});
+      \fill (0,{\s*\a}) circle (1.35pt);
+      \draw[dashed,domain=-1.65:1.65,samples=65,variable=\t]
+        plot ({\s*sqrt(\t*\t+\a*\a)},\t);
+    }
+  }
+\end{tikzpicture}
+\end{minipage}
+\end{solution}
+\end{enumerate}
+
+\item Additional Problem 1: Solve the linear homogeneous equation $u_x-u_y=10$.
+\begin{solution}
+Since the right hand side is $10\ne 0$, the equation as written is inhomogeneous. Along a characteristic $x+y=c$,
+\[
+  \frac{d}{dx}u(x,c-x)=u_x-u_y=10.
+\]
+Integrating from $0$ to $x$ gives $u(x,c-x)=10x+u(0,c)$. Hence the general solution is
+\[
+  u(x,y)=10x+f(x+y),
+\]
+where $f$ is an arbitrary differentiable function on $\mathbb R$.
+\end{solution}
+
+\item Additional Problem 2: Solve the linear homogeneous equation $u_x-u_y+u=0$.
+\par Specify what method you are using and explain step by step your work. Show all your work.
+\begin{solution}
+Use the coordinate method. Set $x'=x-y$, $y'=-x-y$ and write $u(x,y)=v(x',y')$. The Jacobian is $-2$, so the change of variables is invertible. By the chain rule,
+\[
+  u_x=v_{x'}-v_{y'},\qquad u_y=-v_{x'}-v_{y'},\qquad u_x-u_y=2v_{x'}.
+\]
+Thus $2v_{x'}+v=0$. Holding $y'$ fixed and multiplying by $\tfrac12 e^{x'/2}$ gives
+\[
+  \frac{\partial}{\partial x'}(e^{x'/2}v)=0,\qquad e^{x'/2}v=f(y').
+\]
+The constant of integration may depend on $y'$. Returning to $x,y$, we obtain
+\[
+   u(x,y)=e^{-(x-y)/2}f(-x-y),
+\]
+where $f$ is an arbitrary differentiable function on $\mathbb R$.
+\end{solution}
+
+\newpage
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\itemsep}{12pt}
+\item Additional Problem 3:
+\begin{enumerate}[label=\alph*)]
+\item Find the general solution to
+\[
+  2u_x+5u_y+29u=0
+\]
+Specify what method you are using and explain step by step your work. Show all your work.
+\begin{solution}
+Use the coordinate method with $x'=2x+5y$, $y'=5x-2y$. The Jacobian is $-4-25=-29\ne 0$. Writing $u(x,y)=v(x',y')$ and applying the chain rule, we get
+\[
+   u_x=2v_{x'}+5v_{y'},\qquad u_y=5v_{x'}-2v_{y'}.
+\]
+Consequently,
+\[
+  2u_x+5u_y=2(2v_{x'}+5v_{y'})+5(5v_{x'}-2v_{y'})=29v_{x'}.
+\]
+The equation becomes $29v_{x'}+29v=0$. Divide by $29$ and multiply by $e^{x'}$. Then
+\[
+   \frac{\partial}{\partial x'}(e^{x'}v)=e^{x'}(v_{x'}+v)=0.
+\]
+Integrating in $x'$ with $y'$ fixed gives $e^{x'}v=f(y')$. Thus the general solution is
+\[
+   u(x,y)=e^{-2x-5y}f(5x-2y),
+\]
+where $f$ is an arbitrary differentiable function on $\mathbb R$.
+\end{solution}
+
+\item Find the solution $u(x,y)$ to part a) that also satisfies $u(x,0)=e^{-3x}$.
+\begin{solution}
+Setting $y=0$ gives $e^{-2x}f(5x)=e^{-3x}$, so $f(5x)=e^{-x}$. Putting $s=5x$, we have $f(s)=e^{-s/5}$. Hence
+\[
+  u(x,y)=e^{-2x-5y}e^{-(5x-2y)/5}=e^{-3x-23y/5}.
+\]
+\end{solution}
+\end{enumerate}
+
+\item Additional Problem 4:
+\begin{enumerate}[label=\alph*)]
+\item Check that
+\[
+   u(x,y)=\frac14(e^{x+2y}-e^{x-2y})
+\]
+solves the inhomogeneous equation
+\[
+   u_x+u_y+u=e^{x+2y}.
+\]
+\begin{solution}
+We have $u_x=u$ and $u_y=\tfrac12(e^{x+2y}+e^{x-2y})$. Thus
+\[
+  u_x+u_y+u=\tfrac12(e^{x+2y}-e^{x-2y})+\tfrac12(e^{x+2y}+e^{x-2y})=e^{x+2y}.
+\]
+\end{solution}
+
+\item Next use first the same method used for Additional Problem 2 (but suitably change the coefficients) to then write the \underline{general form} of the solutions to
+\[
+  u_x+u_y+u=e^{x+2y}.
+\]
+\begin{solution}
+Let $p$ be the solution in part a). By linearity, $w=u-p$ satisfies $w_x+w_y+w=0$. Use the coordinate method with $x'=x+y$, $y'=x-y$ and $w(x,y)=v(x',y')$. Then
+\[
+  w_x=v_{x'}+v_{y'},\qquad w_y=v_{x'}-v_{y'},\qquad 2v_{x'}+v=0.
+\]
+As in Additional Problem 2, $e^{x'/2}v=f(y')$. Adding $p$ back gives the general solution
+\[
+  u(x,y)=\tfrac14(e^{x+2y}-e^{x-2y})+e^{-(x+y)/2}f(x-y),
+\]
+where $f$ is an arbitrary differentiable function on $\mathbb R$.
+\end{solution}
+
+\item Find the solution to $u_x+u_y+u=e^{x+2y}$ that also satisfies $u(x,0)=1$.
+\begin{solution}
+Since $p(x,0)=0$, we need $e^{-x/2}f(x)=1$, or $f(x)=e^{x/2}$. Therefore
+\[
+  u(x,y)=\tfrac14(e^{x+2y}-e^{x-2y})+e^{-(x+y)/2}e^{(x-y)/2}
+        =\tfrac14(e^{x+2y}-e^{x-2y})+e^{-y}.
+\]
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

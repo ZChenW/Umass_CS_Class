@@ -1,0 +1,200 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 534H Homework Set 6
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\itemsep}{9pt}
+
+\item Strauss 2.1 \#9. Find $u$ on the line satisfying $u_{xx}-3u_{xt}-4u_{tt}=0$ with $u(x,0)=x^2$ and $u_t(x,0)=e^x$.
+\begin{solution}
+Factor the operator as $(\partial_x-4\partial_t)(\partial_x+\partial_t)$. In the characteristic coordinates
+$\xi=x+t/4$, $\eta=x-t$, the equation becomes $\frac{25}{4}u_{\xi\eta}=0$. Integrating twice gives
+$u=f(\xi)+g(\eta)$. The initial conditions give
+\[
+ f(x)+g(x)=x^2,\qquad \tfrac14 f'(x)-g'(x)=e^x.
+\]
+Differentiating the first equation and adding the second gives $\tfrac54 f'(x)=2x+e^x$. Hence
+$f(x)=\tfrac45(x^2+e^x)+C$ and $g(x)=x^2-f(x)$. Thus
+\[
+ u(x,t)=\tfrac45\xi^2+\tfrac15\eta^2+\tfrac45(e^\xi-e^\eta)
+       =x^2+\tfrac14t^2+\tfrac45(e^{x+t/4}-e^{x-t}).
+\]
+\end{solution}
+
+\item Strauss 2.1 \#10. Solve $u_{xx}+u_{xt}-20u_{tt}=0$ on the line with initial displacement $\phi(x)$ and initial velocity $\psi(x)$ at $t=0$.
+\begin{solution}
+For a classical solution take $\phi\in C^2(\mathbb R)$ and $\psi\in C^1(\mathbb R)$.
+Factoring as $(\partial_x-4\partial_t)(\partial_x+5\partial_t)$ gives
+$u=f(\xi)+g(\eta)$ with $\xi=x+t/4$ and $\eta=x-t/5$. At $t=0$,
+\[
+ f+g=\phi,\qquad \tfrac14 f'-\tfrac15 g'=\psi,
+ \qquad\text{so}\qquad f'=\tfrac49\phi'+\tfrac{20}{9}\psi.
+\]
+Since $g(\eta)=\phi(\eta)-f(\eta)$, we obtain
+\[
+ u(x,t)=\phi(\eta)+\int_\eta^\xi f'(s)\,ds
+ =\frac49\phi(x+t/4)+\frac59\phi(x-t/5)
+ +\frac{20}{9}\int_{x-t/5}^{x+t/4}\psi(s)\,ds.
+\]
+\end{solution}
+
+\item Strauss 2.1 \#11. Determine all solutions of $3u_{tt}+10u_{xt}+3u_{xx}=\sin(x+t)$.
+\par\nobreak Hint for 11: $-\frac1{16}\sin(x+t)$ is a particular solution. Check it!.
+\begin{solution}
+For $v=-\frac1{16}\sin(x+t)$ we have $v_{tt}=v_{xt}=v_{xx}=\frac1{16}\sin(x+t)$, and $3+10+3=16$.
+Thus $u-v$ satisfies the homogeneous equation with operator
+$(\partial_t+3\partial_x)(3\partial_t+\partial_x)$. Its characteristic variables are $x-3t$ and $x-t/3$. Hence
+\[
+ u(x,t)=f(x-3t)+g(x-t/3)-\tfrac1{16}\sin(x+t)
+\]
+for arbitrary twice differentiable functions $f$ and $g$.
+\end{solution}
+
+\item Additional Problem 1: Find the general solution to $u_{xx}+u_{xt}-10u_{tt}=0$ (check whether is hyperbolic first).
+\begin{solution}
+Since $\Delta=a_{11}a_{22}-a_{12}^2=(1)(-10)-(1/2)^2=-41/4<0$, the equation is hyperbolic.
+The roots of $1+\lambda-10\lambda^2=0$ are $\lambda_\pm=(1\pm\sqrt{41})/20$. The operator factors as
+$-10(\partial_t-\lambda_+\partial_x)(\partial_t-\lambda_-\partial_x)$. Thus the general solution is
+\[
+ u(x,t)=f\left(x+\frac{1+\sqrt{41}}{20}t\right)
+       +g\left(x+\frac{1-\sqrt{41}}{20}t\right),
+\]
+where $f$ and $g$ are arbitrary twice differentiable functions.
+\end{solution}
+
+\item Additional Problem 2: Find the solution the IVP
+\[
+ \begin{cases}
+ u_{xx}-6u_{xt}+5u_{tt}=0, & x\in\mathbb R,\ t>0\\
+ u(x,0)=x^2\\
+ u_t(x,0)=0
+ \end{cases}
+\]
+Check first whether the second order PDE is hyperbolic.
+\begin{solution}
+Since $\Delta=a_{11}a_{22}-a_{12}^2=(1)(5)-(-3)^2=-4<0$, the equation is hyperbolic.
+The factors $(\partial_x-\partial_t)(\partial_x-5\partial_t)$ give
+\mbox{$u=f(x+t)+g(x+t/5)$}. At $t=0$,
+\[
+ f(x)+g(x)=x^2,\qquad f'(x)+\tfrac15g'(x)=0.
+\]
+Thus $f'+g'=2x$ and $5f'+g'=0$, so $f'=-x/2$ and $g'=5x/2$. The constants of integration cancel, giving
+\[
+ u(x,t)=-\tfrac14(x+t)^2+\tfrac54(x+t/5)^2=x^2-\tfrac15t^2.
+\]
+\end{solution}
+
+\item Strauss 2.2 \#1. Use energy conservation to prove that $u_{tt}=c^2u_{xx}$ with $\phi=\psi=0$ on the line forces $u=0$.
+\begin{solution}
+The zero data have compact support, so energy conservation applies. Since $\phi'=\psi=0$,
+\[
+ E(t)=\tfrac12\int_{-\infty}^{\infty}\bigl(u_t^2+c^2u_x^2\bigr)\,dx=E(0)=0.
+\]
+The continuous nonnegative integrand must vanish everywhere. Thus $u_t=0$ and $u(x,t)=u(x,0)=0$.
+\end{solution}
+
+\newpage
+\setlength{\itemsep}{12pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\item Strauss 2.2 \#2. For $\rho=T=c=1$, let $u$ solve $u_{tt}=u_{xx}$. Write $e=\tfrac12(u_t^2+u_x^2)$ for the energy density and $p=u_tu_x$ for the momentum density.
+\begin{enumerate}
+\item Prove that $e_t=p_x$ and $p_t=e_x$.
+\begin{solution}
+By the product rule and the wave equation,
+\[
+ \begin{aligned}
+ e_t&=u_tu_{tt}+u_xu_{xt}=u_tu_{xx}+u_xu_{tx}=(u_tu_x)_x=p_x,\\
+ p_t&=u_{tt}u_x+u_tu_{xt}=u_{xx}u_x+u_tu_{tx}
+     =\tfrac12(u_x^2+u_t^2)_x=e_x.
+ \end{aligned}
+\]
+\end{solution}
+\item Show that $e$ and $p$ themselves solve the wave equation.
+\begin{solution}
+For $u\in C^3$, differentiate the identities in (a) and commute mixed derivatives to get
+\[
+ e_{tt}=(p_x)_t=(p_t)_x=e_{xx},\qquad
+ p_{tt}=(e_x)_t=(e_t)_x=p_{xx}.
+\]
+\end{solution}
+\end{enumerate}
+
+\item Strauss 2.2 \#3. Suppose $u_{tt}=c^2u_{xx}$. Show that each of the following is also a solution.
+\begin{enumerate}
+\item The translate $v(x,t)=u(x-y,t)$ for fixed $y$.
+\begin{solution}
+Writing $L=\partial_t^2-c^2\partial_x^2$, we have $Lv(x,t)=(Lu)(x-y,t)=0$.
+\end{solution}
+\item Any derivative of $u$, for instance $u_x$.
+\begin{solution}
+For $u\in C^{m+2}$ and any partial derivative $D$ of order $m$, constant coefficients give $L(Du)=D(Lu)=0$.
+\end{solution}
+\item The dilation $v(x,t)=u(ax,at)$ for any constant $a$.
+\begin{solution}
+The chain rule gives $v_{tt}=a^2u_{tt}(ax,at)$ and $v_{xx}=a^2u_{xx}(ax,at)$. Hence $Lv=a^2(Lu)(ax,at)=0$.
+\end{solution}
+\end{enumerate}
+
+\item Additional Problem 3: Let $u=u(\mathbf{x},t)$ be a solution to the wave equation $u_{tt}-\Delta u=0$ in $\mathbb R^2$. Assuming that $|\nabla u|\to0$ fast enough as $|\mathbf{x}|\to\infty$ prove that
+\[
+ E(t)=\int_{\mathbb R^2}|u_t|^2+|\nabla u|^2\,dxdy
+\]
+is constant in $t$ for all time $t$.
+\begin{solution}
+Put $e=u_t^2+|\nabla u|^2$ and $q=2u_t\nabla u$. Then
+$e_t=2u_t\Delta u+2\nabla u_t\cdot\nabla u=\nabla\cdot q$ and $|q|\le e$.
+On the disk $B_{R-s}$, differentiation in polar coordinates and the divergence theorem give
+\[
+ \frac{d}{ds}\int_{B_{R-s}} e(\mathbf{x},t_0\pm s)\,dx\,dy
+ =\int_{\partial B_{R-s}}(\pm q\cdot n-e)(\mathbf{x},t_0\pm s)\,d\sigma\le0
+ \qquad (0\le s<R).
+\]
+Here $n$ is the outward unit normal. Take $s=|t-t_0|$ with $t_0\pm s=t$ and let $R\to\infty$.
+Thus $E(t)\le E(t_0)$, and interchanging the times gives equality.
+For a finite constant we need $E(0)<\infty$ since $u(\mathbf{x},t)=t$ has $\nabla u=0$ but infinite energy.
+\end{solution}
+
+\item Additional Problem 4 Consider the wave equation in 1D with \emph{damping}
+\[
+ u_{tt}=c^2u_{xx}-ku-ru_t\qquad k,r>0
+\]
+show that the \emph{energy functional}
+\[
+ E(t)=\frac12\int_{-\infty}^{\infty}|u_t|^2+c^2|u_x|^2+k|u|^2\,dx
+\]
+satisfies $dE/dt\le0$; that is \emph{energy decreases}. Assume $u$ and its derivatives vanish as $x\to\pm\infty$.
+\begin{solution}
+Start at any time $a$ with $E(a)<\infty$, since pointwise decay alone need not give finite energy.
+Set $e=\tfrac12(u_t^2+c^2u_x^2+ku^2)$ and $q=c^2u_tu_x$. Multiplication by $u_t$ gives
+$e_t=q_x-ru_t^2$. Adding back the energy lost to damping gives
+\[
+ h(x,t)=e(x,t)+r\int_a^t u_t(x,s)^2\,ds,\qquad h_t=q_x,\qquad |q|\le |c|e\le |c|h\quad(t\ge a).
+\]
+The preceding argument with intervals $|x|<R-|c|s$ in place of disks now gives
+\[
+ E(a)=\int_{\mathbb R}h(x,t)\,dx=E(t)+r\int_a^t K(s)\,ds,\qquad K(t)=\int_{\mathbb R}u_t(x,t)^2\,dx.
+\]
+The tail of $K(t)$ on $|x|>R$ is bounded by $2(E(a)-\int_{-R}^R h(x,t)\,dx)$.
+This bound is continuous in $t$ and can be made arbitrarily small near any fixed time by taking $R$ large.
+Thus $K$ is continuous, so $E'(t)=-rK(t)\le0$.
+\end{solution}
+\end{enumerate}
+\end{document}

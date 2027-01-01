@@ -1,0 +1,140 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 534H Homework Set 4
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\setlength{\itemsep}{16pt}
+\item Strauss 1.3 \#6. In a long circular cylinder the temperature depends only on time $t$ and distance $r=\sqrt{x^2+y^2}$ from the axis. Starting with the three-dimensional heat equation, derive $u_t=k(u_{rr}+u_r/r)$.
+\begin{solution}
+Write $U(x,y,z,t)=u(r,t)$. Since $U$ is independent of $z$, we have $U_{zz}=0$. For $r>0$ the chain rule gives
+\[
+  U_x=\frac{x}{r}u_r,\qquad U_y=\frac{y}{r}u_r.
+\]
+Differentiating once more and using $r^2-x^2=y^2$ and $r^2-y^2=x^2$, we obtain
+\[
+  U_{xx}=\frac{x^2}{r^2}u_{rr}+\frac{y^2}{r^3}u_r,\qquad
+  U_{yy}=\frac{y^2}{r^2}u_{rr}+\frac{x^2}{r^3}u_r.
+\]
+Thus the heat equation becomes
+\[
+  u_t=U_t=k(U_{xx}+U_{yy}+U_{zz})
+  =k\left(\frac{x^2+y^2}{r^2}u_{rr}+\frac{x^2+y^2}{r^3}u_r\right)
+  =k\left(u_{rr}+\frac{1}{r}u_r\right).
+\]
+At the axis, smoothness and the evenness of $U(x,0,z,t)$ in $x$ give $u_r(0,t)=0$. Hence $u_r(r,t)/r\to u_{rr}(0,t)$ as $r\to 0^+$.
+\end{solution}
+
+\item Strauss 1.3 \#8. For the hydrogen atom, let $u$ be a complex-valued solution of
+\[
+  -ih u_t=\frac{h^2}{2m}\Delta u+\frac{e^2}{r}u,\qquad
+  r=|\mathbf{x}|,\quad \mathbf{x}\in\mathbb R^3.
+\]
+Assume that $u$ and $\nabla u$ decay sufficiently fast as $|\mathbf{x}|\to\infty$. Show that if $\int_{\mathbb R^3}|u|^2\,d\mathbf{x}=1$ at $t=0$, then it remains $1$ for all later times.
+\begin{solution}
+For $r>0$, the real potential $e^2/r$ cancels when we use the equation and its complex conjugate. Thus
+\[
+  \frac{\partial}{\partial t}|u|^2
+  =\bar u u_t+u\overline{u_t}
+  =\frac{ih}{2m}(\bar u\Delta u-u\Delta\bar u)
+  =\frac{ih}{2m}\nabla\cdot(\bar u\nabla u-u\nabla\bar u).
+\]
+On the shell $D=\{\varepsilon<r<R\}$ the flux is $C^1$ up to the boundary, so the divergence theorem gives
+\[
+  \frac{d}{dt}\int_D |u|^2\,d\mathbf{x}
+  =\frac{ih}{2m}\int_{\partial D}
+  (\bar u\nabla u-u\nabla\bar u)\cdot\mathbf n\,dS.
+\]
+The outer flux tends to zero by decay. For a regular wave function, $u$ and $\nabla u$ are bounded near the nucleus, so the inner flux is $O(\varepsilon^2)$. With these bounds uniform on $[0,t]$, integrate in time and let $R\to\infty$ and $\varepsilon\to0$ to get
+\[
+  \int_{\mathbb R^3}|u(\mathbf{x},t)|^2\,d\mathbf{x}
+  =\int_{\mathbb R^3}|u(\mathbf{x},0)|^2\,d\mathbf{x}=1.
+\]
+\end{solution}
+
+\item Strauss 1.4 \#1. By trial and error, find a solution of $u_t=u_{xx}$ with $u(x,0)=x^2$.
+\begin{solution}
+Since $(x^2)''=2$, try $u(x,t)=x^2+at$. Then $u_t=a$ and $u_{xx}=2$, so $a=2$. Thus
+\[
+  u(x,t)=x^2+2t,
+\]
+which also gives $u(x,0)=x^2$.
+\end{solution}
+
+\newpage
+\item Strauss 1.5 \#1. For $u''+u=0$ with $u(0)=u(L)=0$, determine whether the zero solution is unique and how the answer depends on $L$.
+\begin{solution}
+The general solution is $u(x)=A\cos x+B\sin x$. The boundary conditions give
+\[
+  0=u(0)=A,\qquad 0=u(L)=B\sin L.
+\]
+If $L\notin\pi\mathbb Z$, then $\sin L\ne0$, so $B=0$ and $u\equiv0$ is unique. If $L=n\pi$, then every $u(x)=B\sin x$ satisfies both conditions, so there are infinitely many solutions.
+\end{solution}
+
+\item Strauss 1.5 \#5. Consider $u_x+yu_y=0$ with $u(x,0)=\phi(x)$.
+\begin{enumerate}
+\item Show that there is no solution for $\phi(x)=x$.
+\begin{solution}
+The line $y=0$ is itself a characteristic. In fact, on this line the equation gives
+\[
+  \phi'(x)=\frac{d}{dx}u(x,0)=u_x(x,0)=0.
+\]
+Thus $\phi$ must be constant, whereas $\phi(x)=x$ has derivative $1$.
+\end{solution}
+\item Show that there are many solutions for $\phi(x)\equiv1$.
+\begin{solution}
+The characteristics satisfy $dy/dx=y$, so $y=Ce^x$. Along each one,
+\[
+  \frac{d}{dx}u(x,Ce^x)=u_x+Ce^xu_y=0.
+\]
+Thus $u(x,y)=f(ye^{-x})$, where $f$ is an arbitrary differentiable function. The boundary condition requires only $f(0)=1$. For example, the functions
+\[
+  u(x,y)=1+a ye^{-x},\qquad a\in\mathbb R,
+\]
+are distinct solutions.
+\end{solution}
+\end{enumerate}
+
+\item Strauss 1.5 \#6 (modified): Solve the equation $u_x+2x\,y^2\,u_y=0$ and find a solution that satisfies the auxiliary condition $u(0,y)=y$.
+\begin{solution}
+Along a characteristic $y=y(x)$ we have
+\[
+  \frac{dy}{dx}=2xy^2,\qquad
+  \frac{d}{dx}u(x,y(x))=u_x+2xy^2u_y=0.
+\]
+For $y\ne0$, separating variables gives $-1/y=x^2-C$. Hence the general solution locally is
+\[
+  u(x,y)=f\left(x^2+\frac1y\right)
+\]
+with $f$ arbitrary and differentiable. The line $y=0$ is also a characteristic, so $u$ is constant there.
+
+On the characteristic through $(0,s)$ with $s\ne0$, we have $C=1/s$. Thus
+\[
+  y=\frac{s}{1-sx^2},\qquad s=\frac{y}{1+x^2y}.
+\]
+These formulas also hold for $s=0$. The branch through $(0,s)$ has $1-sx^2>0$, equivalently $1+x^2y=1/(1-sx^2)>0$. In this region $u(x,y)=g(s)$, where $g(s)=u(0,s)$. The data give $g(s)=s$, so
+\[
+  u(x,y)=\frac{y}{1+x^2y}.
+\]
+Indeed, $u_x=-2xy^2/(1+x^2y)^2$ and $u_y=1/(1+x^2y)^2$, so the equation holds wherever $1+x^2y\ne0$, and $u(0,y)=y$.
+
+For fixed $x\ne0$ this solution tends to $-\infty$ as $y\downarrow-1/x^2$. Hence no classical solution with the given data exists on the whole plane.
+\end{solution}
+\end{enumerate}
+\end{document}

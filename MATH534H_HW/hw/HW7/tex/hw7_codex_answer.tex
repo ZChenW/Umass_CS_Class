@@ -1,0 +1,247 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 534H Homework Set 7
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\setlength{\itemsep}{16pt}
+\item Strauss 2.3 \#2. Let $u_t=u_{xx}$ on $0\le x\le\ell$, $0\le t<\infty$. On the closed rectangle $R_T=[0,\ell]\times[0,T]$, let $M(T)$ and $m(T)$ be the maximum and minimum of $u$, respectively.
+\begin{enumerate}
+\item How does $M(T)$ vary as $T$ increases?
+\begin{solution}
+If $T_1<T_2$, then $R_{T_1}\subset R_{T_2}$. Thus $M(T_1)\le M(T_2)$, so $M$ is nondecreasing.
+\end{solution}
+\item How does $m(T)$ vary as $T$ increases?
+\begin{solution}
+The same inclusion gives $m(T_1)\ge m(T_2)$, so $m$ is nonincreasing. Both can be constant, as for $u\equiv 0$.
+\end{solution}
+\end{enumerate}
+
+\item Strauss 2.3 \#4. Let $u_t=u_{xx}$ for $0<x<1$, $t>0$, with $u(0,t)=u(1,t)=0$ and $u(x,0)=4x(1-x)$.
+\begin{enumerate}
+\item Prove that $0<u(x,t)<1$ for $0<x<1$, $t>0$.
+\begin{solution}
+Since $4x(1-x)=1-(2x-1)^2$, the initial values lie in $[0,1]$. Both ends are held at zero. The maximum and minimum principles on $[0,1]\times[0,T]$ give $0\le u\le 1$. If either bound were attained at an interior point with $0<t<T$, the strong maximum principle applied to $u$ or $-u$ would force $u$ to be constant up to that time, contrary to the initial data. Take $T$ arbitrarily large.
+\end{solution}
+\item Prove that $u(x,t)=u(1-x,t)$ for $0\le x\le 1$, $t\ge 0$.
+\par\nobreak Hint for 4b): Do not solve explicitly. Rather prove that $u(1-x,t)$ also solves the equation and then apply the uniqueness theorem.
+\begin{solution}
+Put $v(x,t)=u(1-x,t)$. Differentiating twice in $x$ gives
+\[
+ v_t(x,t)=u_t(1-x,t)=u_{xx}(1-x,t)=v_{xx}(x,t).
+\]
+Also $v(0,t)=u(1,t)=0$, $v(1,t)=u(0,t)=0$ and $v(x,0)=4(1-x)x=u(x,0)$. Uniqueness for the Dirichlet problem gives $v=u$.
+\end{solution}
+\item Show by the energy method that $\int_0^1 u^2\,dx$ decreases strictly with $t$.
+\begin{solution}
+Integrating by parts and using the boundary conditions, we obtain
+\[
+ \frac{d}{dt}\int_0^1 u^2\,dx
+ =2\int_0^1 u u_{xx}\,dx
+ =2[uu_x]_0^1-2\int_0^1 u_x^2\,dx
+ =-2\int_0^1 u_x^2\,dx.
+\]
+If the derivative vanished at some $t>0$, then $u_x(\cdot,t)\equiv 0$, so the zero ends would give $u(\cdot,t)\equiv 0$, contradicting (a). Thus the derivative is negative for $t>0$, and continuity at $t=0$ gives strict decrease on $[0,\infty)$.
+\end{solution}
+\end{enumerate}
+
+\item Strauss 2.3 \#5. Consider the equation $u_t=xu_{xx}$ on $[-2,2]\times[0,1]$.
+\begin{enumerate}
+\item Check that $u=-2xt-x^2$ solves the equation and locate its maximum on the closed rectangle.
+\begin{solution}
+We have $u_t=-2x$ and $u_{xx}=-2$, so $u_t=xu_{xx}$. Completing the square gives
+\[
+ u(x,t)=t^2-(x+t)^2\le t^2\le 1.
+\]
+Equality holds only for $t=1$, $x=-t$. Thus the maximum is $1$ at $(-1,1)$, on the top edge alone.
+\end{solution}
+\item Where does the proof of the maximum principle fail?
+\begin{solution}
+For $v=u+\epsilon x^2$, $\epsilon>0$, Strauss uses $v_t-kv_{xx}=-2\epsilon k<0$. Here we get
+\[
+ v_t-xv_{xx}=-2\epsilon x,
+\]
+which is positive for $x<0$ and zero at $x=0$. At a top-edge maximum with $-2<x<0$, we have $v_t\ge 0$ and $v_{xx}\le 0$, so $xv_{xx}\ge 0$. There is no contradiction.
+\end{solution}
+\end{enumerate}
+
+\item Strauss 2.3 \#6. Suppose $u$ and $v$ solve the diffusion equation $u_t=ku_{xx}$, $k>0$, for $0<x<\ell$, $t>0$. If $u\le v$ at $t=0$ and at $x=0,\ell$, prove that $u\le v$ on $[0,\ell]\times[0,\infty)$.
+\begin{solution}
+For any $T>0$, $w=u-v$ is continuous on $[0,\ell]\times[0,T]$, solves $w_t=kw_{xx}$ inside and is nonpositive on the bottom and both sides. By the maximum principle $w\le 0$ throughout the rectangle. Thus $u\le v$ for all $t\ge 0$.
+\end{solution}
+
+\newpage
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\itemsep}{10pt}
+\item Strauss 2.4 \#2. Solve $u_t=ku_{xx}$ on $\mathbb R$ for $t>0$ in terms of $\mathcal E\mathrm{rf}$ if $u(x,0)=1$ for $x>0$ and $3$ for $x<0$.
+\begin{solution}
+Let $Q$ be the solution with initial value $1$ for $x>0$ and $0$ for $x<0$. By superposition and Strauss (5),
+\[
+ u(x,t)=3-2Q(x,t)=3-2\left(\frac12+\frac{1}{\sqrt\pi}\int_0^{x/\sqrt{4kt}}e^{-p^2}\,dp\right)
+ =2-\mathcal{E}\mathrm{rf}\!\left(\frac{x}{\sqrt{4kt}}\right).
+\]
+\end{solution}
+
+\item Strauss 2.4 \#3. Use formula (8) to solve $u_t=ku_{xx}$ on $\mathbb R$ for $t>0$ with $u(x,0)=e^{3x}$.
+\begin{solution}
+Complete the square and set $p=(y-x-6kt)/\sqrt{4kt}$. Then (8) gives
+\[
+ \begin{aligned}
+ u(x,t)&=\frac{1}{\sqrt{4\pi kt}}\int_{-\infty}^\infty e^{-(x-y)^2/(4kt)+3y}\,dy
+ =\frac{e^{3x+9kt}}{\sqrt{4\pi kt}}\int_{-\infty}^\infty e^{-(y-x-6kt)^2/(4kt)}\,dy\\
+ &=\frac{e^{3x+9kt}}{\sqrt{\pi}}\int_{-\infty}^\infty e^{-p^2}\,dp=e^{3x+9kt}.
+ \end{aligned}
+\]
+\end{solution}
+
+\item Strauss 2.4 \#4. Solve $u_t=ku_{xx}$ on $\mathbb R$ for $t>0$ with $u(x,0)=e^{-x}$ for $x>0$ and $u(x,0)=0$ for $x<0$.
+\begin{solution}
+Only $y>0$ contributes to (8). Completing the square and putting $p=(y+2kt-x)/\sqrt{4kt}$ gives
+\[
+ \begin{aligned}
+ u(x,t)&=\frac{1}{\sqrt{4\pi kt}}\int_0^\infty e^{-(x-y)^2/(4kt)-y}\,dy
+ =\frac{e^{kt-x}}{\sqrt{4\pi kt}}\int_0^\infty e^{-(y+2kt-x)^2/(4kt)}\,dy\\
+ &=\frac{e^{kt-x}}{\sqrt{\pi}}\int_{(2kt-x)/\sqrt{4kt}}^\infty e^{-p^2}\,dp
+ =\frac{e^{kt-x}}{2}\left[1+\mathcal{E}\mathrm{rf}\!\left(\frac{x-2kt}{\sqrt{4kt}}\right)\right].
+ \end{aligned}
+\]
+Here we used $\int_0^\infty e^{-p^2}\,dp=\sqrt\pi/2$ and the oddness of the error function.
+\end{solution}
+
+\item Strauss 2.4 \#8. For any fixed $\delta>0$, show that the source function $S$ satisfies $\max_{|x|\ge\delta}S(x,t)\to 0$ as $t\downarrow 0$.
+\begin{solution}
+The Gaussian decreases as $|x|$ increases. Since $s=\delta^2/(4kt)\to\infty$ and $e^s\ge s$,
+\[
+ \max_{|x|\ge\delta} S(x,t)=S(\delta,t)
+ =\frac{e^{-\delta^2/(4kt)}}{\sqrt{4\pi kt}}
+ =\frac{\sqrt{s}\,e^{-s}}{\delta\sqrt{\pi}}\longrightarrow 0.
+\]
+\end{solution}
+
+\item Strauss 2.4 \#9. Solve $u_t=ku_{xx}$ on $\mathbb R$ for $t>0$ with $u(x,0)=x^2$. Show that $u_{xxx}$ solves the heat equation with zero initial data, use uniqueness and integrate three times.
+\begin{solution}
+Seek a smooth solution with $w=u_{xxx}$ bounded on each strip $\mathbb R\times[0,T]$. Differentiating three times in $x$ gives $w_t=kw_{xx}$ and $w(x,0)=(x^2)'''=0$. By uniqueness for bounded solutions, $w\equiv 0$. Integrating three times in $x$ gives
+\[
+ u(x,t)=A(t)x^2+B(t)x+C(t),\qquad A(0)=1,\quad B(0)=C(0)=0.
+\]
+Comparing coefficients in $A'x^2+B'x+C'=2kA$ gives $A'=B'=0$ and $C'=2kA$. Hence $u(x,t)=x^2+2kt$.
+\end{solution}
+
+\item Strauss 2.4 \#11(a). For $u_t=ku_{xx}$ on $\mathbb R$, show that if $u(x,0)=\phi(x)$ is odd, then $u(\cdot,t)$ is odd for every $t>0$.
+\begin{solution}
+For the solution given by (8), change $y$ to $-y$. Since $S$ is even in its space variable and $\phi$ is odd,
+\[
+ u(-x,t)=\int_{-\infty}^\infty S(-x+y,t)\phi(-y)\,dy
+ =-\int_{-\infty}^\infty S(x-y,t)\phi(y)\,dy=-u(x,t).
+\]
+\end{solution}
+
+\item Strauss 2.4 \#13. Let $Q$ solve $Q_t=kQ_{xx}$ on $\mathbb R$ for $t>0$ with $Q(x,0)=1$ for $x>0$ and $0$ for $x<0$.
+\begin{enumerate}
+\item Assuming uniqueness, show that $Q(x,t)=Q(\sqrt a\,x,at)$ for every $a>0$, $x\in\mathbb R$, $t>0$.
+\begin{solution}
+For $V(x,t)=Q(\sqrt a\,x,at)$ the chain rule gives $V_t-kV_{xx}=a(Q_t-kQ_{xx})(\sqrt a\,x,at)=0$. Since $\sqrt a\,x$ has the sign of $x$, $V$ has the same step data as $Q$. By uniqueness $V=Q$.
+\end{solution}
+\item Take $a=1/(4kt)$ to obtain the form (4).
+\begin{solution}
+\[
+ Q(x,t)=Q\!\left(\frac{x}{\sqrt{4kt}},\frac{1}{4k}\right)
+ =g\!\left(\frac{x}{\sqrt{4kt}}\right),\qquad g(p)=Q\!\left(p,\frac{1}{4k}\right).
+\]
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\itemsep}{16pt}
+\item Strauss 2.4 \#15. Use the energy method to prove uniqueness for the Neumann problem
+\[
+ u_t-ku_{xx}=f(x,t)\quad(0<x<\ell,\ t>0),\qquad
+ u(x,0)=\phi(x),\quad u_x(0,t)=g(t),\quad u_x(\ell,t)=h(t).
+\]
+\begin{solution}
+The difference $w$ of two solutions satisfies $w_t=kw_{xx}$, $w(x,0)=0$ and $w_x(0,t)=w_x(\ell,t)=0$. Thus
+\[
+ \frac{d}{dt}\frac12\int_0^\ell w^2\,dx
+ =k\int_0^\ell ww_{xx}\,dx
+ =k[ww_x]_0^\ell-k\int_0^\ell w_x^2\,dx
+ =-k\int_0^\ell w_x^2\,dx\le 0.
+\]
+The energy is nonnegative and initially zero, so it stays zero. By continuity $w\equiv 0$, proving uniqueness.
+\end{solution}
+
+\item Strauss 2.4 \#16. Solve $u_t-ku_{xx}+bu=0$ for $x\in\mathbb R$, $t>0$, with $u(x,0)=\phi(x)$ and $b>0$ constant.
+\begin{solution}
+Set $u=e^{-bt}v$. Then $0=u_t-ku_{xx}+bu=e^{-bt}(v_t-kv_{xx})$ and $v(x,0)=\phi(x)$. Whenever (8) applies to $\phi$, we get
+\[
+ u(x,t)=\frac{e^{-bt}}{\sqrt{4\pi kt}}\int_{-\infty}^{\infty}e^{-(x-y)^2/(4kt)}\phi(y)\,dy.
+\]
+For example, if $\phi$ is bounded and continuous, then $v(x,t)\to\phi(x)$ as $t\downarrow 0$, so $e^{-bt}v(x,t)\to\phi(x)$.
+\end{solution}
+
+\item Additional Problem 1
+\begin{enumerate}[label=\alph*)]
+\item Show that the function $u(x,t)=e^{-kt}\sin(x)$ solves the heat equation $u_t-ku_{xx}=0$.
+\begin{solution}
+Since $u_t=-ke^{-kt}\sin x$ and $u_{xx}=-e^{-kt}\sin x$, we have $u_t-ku_{xx}=0$.
+\end{solution}
+\item Find a relationship between the constants $a$ and $b$ so that $u(x,t)=e^{-at}\cos(bx)$ is a solution to $u_t-ku_{xx}=0$ (assume $\cos(bx)\ne 0$).
+\begin{solution}
+We have $u_t=-au$ and $u_{xx}=-b^2u$. Thus $u_t-ku_{xx}=(kb^2-a)e^{-at}\cos(bx)$, which vanishes precisely when $a=kb^2$.
+\end{solution}
+\end{enumerate}
+
+\item Bonus Problem (optional): This problem pertains the heat equation on the whole real line.\newline Recall the Gaussian \emph{error function}
+\[
+ \mathcal{E}\mathrm{rf}(x):=\frac{2}{\sqrt{\pi}}\int_0^x e^{-z^2}\,dz.
+\]
+Prove that all solutions to the heat equation $u_t-ku_{xx}=0$ of the form $u(x,t)=v\bigl(\frac{x}{\sqrt t}\bigr)$, for $x\in\mathbb R$ and $t>0$ have the form
+\[
+ (\dagger)\qquad u(x,t)=C_1+C_2\,\mathcal{E}\mathrm{rf}(x)\bigl(\dfrac{x}{\sqrt{4kt}}\bigr).
+\]
+Hint. First change variables $y:=\frac{x}{\sqrt t}$, whence
+\[
+ \frac{\partial y}{\partial t}=-\frac{x}{2t\sqrt t},\qquad
+ \frac{\partial y}{\partial x}=\frac{1}{\sqrt t},\qquad\text{and}\qquad
+ \frac{\partial^2 y}{\partial x^2}=0.
+\]
+Then prove that if $u(x,t)$ is a solution as above then $v(y)$ solves the ODE:
+$\frac{y}{2k}v'(y)+v''(y)=0$, which can be viewed as a \emph{first order} ODE for $w=v'(y)$.
+Solve then first $\frac{y}{2k}w(y)+w'(y)=0$ and then by further integration find $v(y)$ expressed in terms of the Gaussian \emph{error function}. Recall finally that $u(x,t)=v\bigl(\frac{x}{\sqrt t}\bigr)$.
+\begin{solution}
+With $y=x/\sqrt t$, the chain rule gives $u_t=-yv'(y)/(2t)$ and $u_{xx}=v''(y)/t$. Thus the heat equation is equivalent to
+\[
+ v''+\frac{y}{2k}v'=0,\qquad\text{or}\qquad
+ \left(e^{y^2/(4k)}w\right)'=0,\quad w=v'.
+\]
+Hence $v'(y)=A e^{-y^2/(4k)}$. Integrating and putting $z=s/\sqrt{4k}$ gives
+\[
+ v(y)=C_1+A\int_0^y e^{-s^2/(4k)}\,ds
+ =C_1+A\sqrt{\pi k}\,\mathcal{E}\mathrm{rf}\!\left(\frac{y}{\sqrt{4k}}\right).
+\]
+Therefore, with arbitrary constants $C_1,C_2$,
+\[
+ u(x,t)=C_1+C_2\,\mathcal{E}\mathrm{rf}\!\left(\frac{x}{\sqrt{4kt}}\right).
+\]
+The extra $(x)$ in $(\dagger)$ is a misprint. Along $x=\sqrt t$, the printed right side varies with $t$ if $C_2\ne 0$, whereas $v(1)$ is fixed.
+\end{solution}
+\end{enumerate}
+\end{document}

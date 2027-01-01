@@ -1,0 +1,247 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 534H Take-Home Final
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item[] \textbf{Problem 1.}\newline
+Consider the \emph{initial value problem for the wave equation} on $\mathbb R$:
+\[
+  \begin{cases}
+  u_{tt}-u_{xx}=0\\
+  u(x,0)=\phi(x)\\
+  u_t(x,0)=\psi(x)
+  \end{cases}
+\]
+where $\phi,\psi:\mathbb R\to\mathbb R$ are two smooth given functions (data). Let $x_0\in\mathbb R$ and $t_0>0$ be fixed and \underline{suppose} that $\phi(x)$ and $\psi(x)$ vanish for all $x$ in the interval $[x_0-t_0,x_0+t_0]$.
+
+\smallskip
+\underline{\emph{Finite Propagation Speed Theorem.}} The solution $u(x,t)$ to the initial value problem above vanishes for all $(x,t)$ within $\mathcal C$, the domain of dependence of $(x_0,t_0)$. Recall
+\[
+  \mathcal C:=\{(x,t):0\le t\le t_0\text{ and }x_0-(t_0-t)\le x\le x_0+(t_0-t)\}.
+\]
+\textbf{Remark:} The Theorem above is also valid in higher dimensions but for simplicity above we consider it only in one (space) dimension. In one dimension, one can trivially prove the above theorem directly using the representation formulas for the solution $u(x,t)$ in terms of the initial data which are available in one dimension. Or, one could prove it \underline{without} using this explicit representation of $u$, but by using the \underline{\emph{energy method}} instead --as we have seen in class-. This proof is a bit harder but the advantage of the method is that it also works in higher dimensions. This Problem is then to \textbf{prove the Finite Propagation Speed Theorem using the energy method. You must follow the steps below:}
+
+\smallskip
+First for each $0\le t\le t_0$, let $I_t:=[x_0-(t_0-t),x_0+(t_0-t)]$. Note that $I_t\subseteq I_0=[x_0-t_0,x_0+t_0]$.\newline
+Next define the modified energy:
+\[
+  \widetilde E(t)=\frac12\int_{I_t}\bigl(|u_t|^2+|u_x|^2\bigr)\,dx.
+\]
+Note that $\widetilde E(t)\ge0$ for $0\le t\le t_0$ and that $\mathcal C=\bigcup_{0\le t\le t_0}(I_t\times\{t\})$.
+
+\smallskip
+\textbf{The goal is to show that for each $0\le t\le t_0$, $u(x,t)=0$ for all $x\in I_t$. Do so by \underline{proving} the following:}
+\begin{enumerate}[label=(\arabic*)]
+\item Prove that $\widetilde E(t)$ is nonincreasing by showing that $\dfrac{d\widetilde E}{dt}\le 0$.\newline
+To compute the derivative in time \underline{use}: (see A.3 Theorem 3 in Strauss's book p.421).
+\[
+  \frac{d}{dt}\int_{a(t)}^{b(t)} F(x,t)\,dx
+  =\int_{a(t)}^{b(t)}\frac{\partial F}{\partial t}(x,t)\,dx
+  +[F(b(t),t)b'(t)-F(a(t),t)a'(t)]
+\]
+\begin{solution}
+Put $a=x_0-t_0+t$, $b=x_0+t_0-t$ and $F=\frac12(u_t^2+u_x^2)$. Since $u_{tt}=u_{xx}$,
+\[
+  F_t=u_tu_{tt}+u_xu_{xt}=u_tu_{xx}+u_xu_{tx}=(u_tu_x)_x.
+\]
+Since $F,F_t$ are continuous on $I_0\times[0,t_0]$, the given rule with $a'=1$ and $b'=-1$ gives
+\[
+  \begin{aligned}
+  \widetilde E'(t)
+    &=\int_a^b (u_tu_x)_x\,dx-F(b,t)-F(a,t)=[u_tu_x]_a^b-F(b,t)-F(a,t)\\
+    &=-\tfrac12(u_t-u_x)^2(b,t)-\tfrac12(u_t+u_x)^2(a,t)\le0.
+  \end{aligned}
+\]
+\end{solution}
+\item Show that $\widetilde E(0)=0$
+\begin{solution}
+Since $\phi=0$ on $I_0$, we have $\phi'=0$ in its interior and, by continuity, at its endpoints. Also $\psi=0$ on $I_0$. Hence
+\[
+  \widetilde E(0)=\frac12\int_{x_0-t_0}^{x_0+t_0}\bigl(\psi(x)^2+\phi'(x)^2\bigr)\,dx=0.
+\]
+\end{solution}
+\item By (1), $\widetilde E(t)\le\widetilde E(0)$, so (2) and nonnegativity give $\widetilde E(t)=0$ for $0\le t\le t_0$. \underline{Prove} that this implies $u(x,t)=0$ for every $x\in I_t$ and every $0\le t\le t_0$.
+\begin{solution}
+By (1) and (2), $0\le\widetilde E(t)\le\widetilde E(0)=0$. For $t<t_0$ the continuous nonnegative integrand must vanish everywhere on $I_t$, so $u_t=u_x=0$ there. If $x\in I_t$, then $x\in I_s$ for every $0\le s\le t$. Hence
+\[
+  u(x,t)=\phi(x)+\int_0^t u_t(x,s)\,ds=0.
+\]
+At $t=t_0$ the interval reduces to $\{x_0\}$, and $u(x_0,t_0)=0$ by continuity.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\setlength{\itemsep}{16pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item[] \textbf{Problem 2}
+\begin{enumerate}[label=\alph*)]
+\item Consider the initial value problem for the diffusion equation on the whole real line $\mathbb R$ with $k=1$:
+\[
+  (*)\qquad
+  \begin{cases}
+  u_t-u_{xx}=0,\qquad x\in\mathbb R,\ \ t>0\\
+  u(x,0)=e^{2x},\quad x\in\mathbb R
+  \end{cases}
+\]
+Use the fact that the solution $u(x,t)$ is obtained by the convolution of the fundamental solution with the initial data; that is, use that:
+\[
+  u(x,t)=\frac1{\sqrt{4\pi kt}}\int_{-\infty}^{\infty}e^{-\frac{(x-y)^2}{4kt}}\,e^{2y}\,dy
+\]
+to find the function that $u(x,t)$ equals to. You must follow the following steps:
+\begin{enumerate}[label=\roman*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt]
+\item Develop the square in $e^{-\frac{(x-y)^2}{4kt}}$, and collect all the exponents of the exponentials and \textbf{complete the square in the} $y$ variable. Note that terms that have only $x$ and $t$ in the exponents can come out of the integral.
+\begin{solution}
+With $k=1$ the exponent is
+\[
+  \begin{aligned}
+  -\frac{(x-y)^2}{4t}+2y
+  &=-\frac{y^2-2xy+x^2-8ty}{4t}
+   =-\frac{y^2-2(x+4t)y+x^2}{4t}\\
+  &=-\frac{(y-(x+4t))^2}{4t}+\frac{(x+4t)^2-x^2}{4t}
+   =-\frac{(y-(x+4t))^2}{4t}+2x+4t.
+  \end{aligned}
+\]
+Thus
+\[
+  u(x,t)=\frac{e^{2x+4t}}{\sqrt{4\pi t}}\int_{-\infty}^{\infty}
+  e^{-\frac{(y-(x+4t))^2}{4t}}\,dy.
+\]
+\end{solution}
+\item Change of variables by letting $p:=\frac{y-(x+4t)}{\sqrt{4t}}$. Use that $\int_{-\infty}^\infty e^{-p^2}\,dp=\sqrt\pi$.
+\begin{solution}
+Since $dy=\sqrt{4t}\,dp$ and the limits remain $-\infty$ and $\infty$,
+\[
+  u(x,t)=\frac{e^{2x+4t}\sqrt{4t}}{\sqrt{4\pi t}}\int_{-\infty}^\infty e^{-p^2}\,dp
+  =\frac{e^{2x+4t}}{\sqrt\pi}\sqrt\pi=e^{2x+4t}.
+\]
+\end{solution}
+\end{enumerate}
+\item Verify that the solution $u(x,t)$ you found in a) satisfies the equation $(*)$.
+\begin{solution}
+We have $u_t=4e^{2x+4t}$, $u_x=2e^{2x+4t}$ and $u_{xx}=4e^{2x+4t}$. Thus $u_t-u_{xx}=0$ and $u(x,0)=e^{2x}$.
+\end{solution}
+\end{enumerate}
+
+\newpage
+\item[] \textbf{Problem 3}\newline
+Let $u_1(x,t)$ and $u_2(x,t)$ be solutions to the heat equation $u_t=k\,u_{xx}$, $k>0$, with initial and boundary conditions:
+\[
+  u_1(x,0)=f_1(x),\qquad u_1(0,t)=g_1(t),\qquad u_1(L,t)=h_1(t)
+\]
+and
+\[
+  u_2(x,0)=f_2(x),\qquad u_2(0,t)=g_2(t),\qquad u_2(L,t)=h_2(t)
+\]
+\underline{respectively}.\newline
+Assume that $f_1\ge f_2$, \quad $g_1\ge g_2$ and that $h_1\ge h_2$.\newline
+Prove then that $u_1\ge u_2$ in the region $\mathcal R=[0,L]\times[0,\infty)$.
+
+\smallskip
+\underline{Hint:} Consider $w=u_1-u_2$, set up an appropriate boundary-initial value problem for $w$ and use the (weak) max or the min principle (specify) to prove that $w\ge0$ on $\mathcal R$.
+\begin{solution}
+Fix $T>0$. As usual, the solutions are classical and continuous on the closed rectangle $[0,L]\times[0,T]$. Their difference $w=u_1-u_2$ satisfies
+\[
+  \begin{cases}
+  w_t-k w_{xx}=0, &0<x<L,\quad 0<t\le T,\\
+  w(x,0)=f_1(x)-f_2(x)\ge0, &0\le x\le L,\\
+  w(0,t)=g_1(t)-g_2(t)\ge0, &0\le t\le T,\\
+  w(L,t)=h_1(t)-h_2(t)\ge0, &0\le t\le T.
+  \end{cases}
+\]
+By the weak minimum principle, $w$ attains its minimum on the bottom $t=0$ or a side $x=0,L$. There $w\ge0$, so $w\ge0$ throughout the rectangle. Since $T$ was arbitrary, $u_1\ge u_2$ on $\mathcal R$.
+\end{solution}
+
+\newpage
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\item[] \textbf{Problem 4}
+\begin{enumerate}[label=\alph*),itemsep=10pt]
+\item Find the Fourier \underline{cosine} series of $\phi(x)=x^2$ for $x\in[0,1]$
+\begin{solution}
+The constant term is $\frac12 A_0=\int_0^1 x^2\,dx=\frac13$. For $n\ge1$, put $\beta=n\pi$. Integrating twice by parts gives
+\[
+  \begin{aligned}
+  A_n&=2\int_0^1 x^2\cos\beta x\,dx
+  =\left[\frac{2x^2\sin\beta x}{\beta}\right]_0^1-\frac4\beta\int_0^1 x\sin\beta x\,dx\\
+  &=\frac4{\beta^2}\left[x\cos\beta x\right]_0^1
+  -\frac4{\beta^3}\left[\sin\beta x\right]_0^1
+  =\frac{4(-1)^n}{n^2\pi^2}.
+  \end{aligned}
+\]
+The even $2$-periodic extension is continuous and piecewise smooth. The pointwise Fourier convergence theorem therefore applies at both endpoints as well as in the interior, giving
+\[
+  x^2=\frac13+\frac4{\pi^2}\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos n\pi x,\qquad 0\le x\le1.
+\]
+\end{solution}
+\item Use separation of variables and the superposition principle to find the general solution to the following boundary value problem for the heat equation on an interval:
+\[
+  (H)\qquad
+  \begin{cases}
+  u_t-u_{xx}=0,\qquad 0<x<1,\ \ t>0\\
+  u_x(0,t)=0=u_x(1,t)\quad t>0
+  \end{cases}
+\]
+using separation of variables, that is set $u(x,t)=X(x)T(t)$ and fully solve the problem of finding $X(x)$ and $T(t)$.\newline
+In the course of your proof analyze all three cases ($\lambda>0$, $\lambda=0$, $\lambda<0$) for the eigenvalue problem
+\[
+  \begin{cases}
+  X''+\lambda X(x)=0\qquad 0<x<1\\
+  X'(0)=0=X'(1)
+  \end{cases}
+\]
+\begin{solution}
+Substitution gives $XT'=X''T$. For a nontrivial product, choose $t_*$ with $T(t_*)\ne0$. Setting $-\lambda=T'(t_*)/T(t_*)$ gives $X''=-\lambda X$ everywhere. Substituting back where $X\ne0$ and using the boundary conditions yields
+\[
+  T'+\lambda T=0,\qquad T(t)=Ce^{-\lambda t},\qquad
+  X''+\lambda X=0,\qquad X'(0)=X'(1)=0.
+\]
+If $\lambda=\beta^2>0$, $\beta>0$, then $X=A\cos\beta x+B\sin\beta x$. Now $X'(0)=\beta B=0$ gives $B=0$, so $A\ne0$. Thus $X'(1)=-A\beta\sin\beta=0$ gives $\beta=n\pi$, $n=1,2,\ldots$, with modes $e^{-n^2\pi^2t}\cos n\pi x$.
+
+\smallskip
+If $\lambda=0$, then $X(x)=A+Bx$. The condition $X'(0)=0$ gives $B=0$, so $X$ and $T$ are constant.
+
+\smallskip
+If $\lambda=-\beta^2<0$, $\beta>0$, then $X=A\cosh\beta x+B\sinh\beta x$. Now $X'(0)=\beta B=0$ gives $B=0$, and $X'(1)=A\beta\sinh\beta=0$ gives $A=0$. Hence there are no negative eigenvalues.
+
+\smallskip
+By superposition the general solution is
+\[
+  u(x,t)=\frac12 A_0+\sum_{n=1}^{\infty} A_n e^{-n^2\pi^2t}\cos n\pi x.
+\]
+Take any constants with $|A_n|e^{-n^2\pi^2 s}\le C_s$ for each $s>0$. For $t\ge 2s$, the terms and their required derivatives are bounded for $n\ge1$ by $C_s n^2\pi^2 e^{-n^2\pi^2 s}$, a summable bound. Thus we may differentiate termwise.
+
+\smallskip
+Conversely, for a classical solution smooth up to the ends for $t>0$, expand $u(\cdot,t)$ as in a). Its coefficients $a_n(t)=2\int_0^1 u(x,t)\cos n\pi x\,dx$ obey $a_n'=-n^2\pi^2 a_n$ by $u_t=u_{xx}$ and two integrations by parts ($u_x$ and $\sin n\pi x$ vanish at both ends). Thus $a_n(t)=A_n e^{-n^2\pi^2t}$ for $n\ge0$, bounded in $n$ by $2\max_x|u(x,t)|$.
+\end{solution}
+\item Find the particular solution to $(H)$ that also satisfies the initial condition that $u(x,0)=x^2$, for $0<x<1$.
+\begin{solution}
+Choosing the coefficients from a) in the expansion from b) gives
+\[
+  u(x,t)=\frac13+\frac4{\pi^2}\sum_{n=1}^{\infty}
+  \frac{(-1)^n}{n^2}e^{-n^2\pi^2t}\cos n\pi x.
+\]
+Comparison with $\sum 1/n^2$ gives uniform convergence for $t\ge0$, so $u(x,t)\to x^2$ as $t\downarrow0$. By b), $(H)$ holds for $t>0$. Although $\phi'(1)=2$, the Neumann condition is required only for $t>0$.
+\end{solution}
+\end{enumerate}
+\end{enumerate}
+\end{document}

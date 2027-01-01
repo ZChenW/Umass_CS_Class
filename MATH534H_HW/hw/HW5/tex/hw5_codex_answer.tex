@@ -1,0 +1,190 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[vmargin=2cm,hmargin=1cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor}
+\usepackage{tikz}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Log}{Log}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.5em,itemsep=9pt,parsep=0pt,topsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.1em,itemsep=6pt,parsep=0pt,topsep=5pt}
+\newenvironment{solution}{\par\nobreak\smallskip\color{blue}\ignorespaces}{\par}
+\newcommand{\hint}{\par\nobreak [Hint: }
+\raggedbottom
+\begin{document}
+\begin{center}
+\Large MATH 534H Homework Set 5
+\end{center}
+
+\begin{enumerate}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\item Strauss 1.6 \#1. Classify the following equations.
+\begin{enumerate}
+\item $u_{xx}-u_{xy}+2u_y+u_{yy}-3u_{yx}+4u=0$.
+\begin{solution}
+For the second-order terms $a_{11}u_{xx}+2a_{12}u_{xy}+a_{22}u_{yy}$ we use the discriminant $\mathfrak D=a_{12}^2-a_{11}a_{22}$.
+Since $u_{yx}=u_{xy}$, the mixed terms give $-4u_{xy}$. Thus $\mathfrak D=(-2)^2-1\cdot1=3>0$, so the equation is hyperbolic.
+\end{solution}
+\item $9u_{xx}+6u_{xy}+u_{yy}+u_x=0$.
+\begin{solution}
+Here $\mathfrak D=3^2-9\cdot1=0$, so the equation is parabolic.
+\end{solution}
+\end{enumerate}
+
+\item Strauss 1.6 \#2. Determine and sketch the elliptic, hyperbolic and parabolic regions of
+$(1+x)u_{xx}+2xyu_{xy}-y^2u_{yy}=0$ in the $xy$-plane.
+\begin{solution}
+\begin{minipage}{.59\linewidth}
+The discriminant is
+\[
+ \mathfrak D=(xy)^2+(1+x)y^2=y^2\left[\left(x+\tfrac12\right)^2+\tfrac34\right].
+\]
+Thus the equation is hyperbolic for $y\ne0$ and nowhere elliptic. On $y=0$ it reduces to $(1+x)u_{xx}=0$, so it is parabolic except at $(-1,0)$. At that point all three coefficients vanish, so the classification does not apply.
+\end{minipage}\hfill
+\begin{minipage}{.39\linewidth}
+\centering
+\begin{tikzpicture}[x=1.1cm,y=1cm,blue,>=stealth]
+  \draw[->] (0,-1.16) -- (0,1.16) node[above] {$y$};
+  \draw[thick] (-2.85,0) -- (-1.08,0);
+  \draw[thick,->] (-.92,0) -- (2.85,0) node[right] {$x$};
+  \draw[thick] (-1,0) circle[radius=.088cm] node[below=2pt] {$-1$};
+  \node at (1.42,.9) {hyperbolic};
+  \node at (1.42,-.9) {hyperbolic};
+  \node[above] at (-1.93,0) {parabolic};
+  \node[above] at (1.42,0) {parabolic};
+\end{tikzpicture}
+\end{minipage}
+\end{solution}
+
+\item Strauss 1.6 \#4. Classify $u_{xx}-4u_{xy}+4u_{yy}=0$ and verify by substitution that $u(x,y)=f(y+2x)+xg(y+2x)$ solves it for arbitrary twice differentiable $f,g$.
+\begin{solution}
+Since $\mathfrak D=(-2)^2-1\cdot4=0$, the equation is parabolic. Put $s=y+2x$. Then
+\[
+ (\partial_x-2\partial_y)u=2f'(s)+g(s)+2xg'(s)-2[f'(s)+xg'(s)]=g(s).
+\]
+Hence $u_{xx}-4u_{xy}+4u_{yy}=(\partial_x-2\partial_y)^2u=2g'(s)-2g'(s)=0$.
+\end{solution}
+
+\item Strauss 1.6 \#6. Consider $3u_y+u_{xy}=0$.
+\begin{enumerate}
+\item Determine its type.
+\begin{solution}
+Since $2a_{12}=1$ and $a_{11}=a_{22}=0$, we have $\mathfrak D=\tfrac14>0$. The equation is hyperbolic.
+\end{solution}
+\item Find the general solution. [Hint: Set $v=u_y$.]
+\begin{solution}
+With $v=u_y$ we have $v_x+3v=0$, so $(e^{3x}v)_x=0$ and $v=e^{-3x}h(y)$. Integrating in $y$ gives
+\[
+ u(x,y)=f(x)+e^{-3x}g(y),\qquad g(y)=\int_0^y h(s)\,ds.
+\]
+Here $f\in C^2$ and $h\in C^1$ are arbitrary. Conversely, $u_y=e^{-3x}h(y)$ gives $u_{xy}=-3u_y$.
+\end{solution}
+\item For $u(x,0)=e^{-3x}$ and $u_y(x,0)=0$, decide whether a solution exists and whether it is unique.
+\begin{solution}
+Taking $g(0)=0$ as above, the data give $f(x)=e^{-3x}$ and $g'(0)=0$. Both $g(y)=0$ and $g(y)=y^2$ work, giving the distinct solutions $e^{-3x}$ and $e^{-3x}(1+y^2)$. Thus a solution exists and is not unique.
+\end{solution}
+\end{enumerate}
+
+\item \underline{Additional Problem 1}: Find the regions in $\mathbb R^2$ where $x^2u_{xx}+4u_{xy}+y^2u_{yy}=0$ is respectively elliptic, parabolic, hyperbolic. Plot these regions.
+\begin{solution}
+\begin{minipage}{.51\linewidth}
+Since $a_{12}=2$, the discriminant is
+\[
+ \mathfrak D=4-x^2y^2=(2-xy)(2+xy).
+\]
+Thus the four regions $|xy|>2$ are elliptic. The two hyperbolas $xy=2$ and $xy=-2$ are parabolic. The region $|xy|<2$, marked $H$, is hyperbolic and contains both axes.
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}
+\centering
+\begin{tikzpicture}[scale=.66,blue,>=stealth]
+  \draw[->] (-5,0) -- (5,0) node[right] {$x$};
+  \draw[->] (0,-3.1) -- (0,3.1) node[above] {$y$};
+  \foreach \i in {-1,1}{
+    \foreach \j in {-1,1}{
+      \draw[thick,domain=.68:4.8,samples=70,smooth,variable=\s]
+        plot ({\i*\s},{\j*2/\s});
+      \node at ({\i*3.15},{\j*1.95}) {elliptic};
+      \node at ({\i*.78},{\j*.78}) {$H$};
+    }
+  }
+  \foreach \k in {-2,2}{
+    \draw (\k,.12) -- (\k,-.12) node[below,inner sep=1pt] {\small $\k$};
+    \draw (.12,\k) -- (-.12,\k) node[left,inner sep=1pt] {\small $\k$};
+  }
+\end{tikzpicture}
+\end{minipage}
+\end{solution}
+
+\newpage
+\setlength{\itemsep}{16pt}
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\item Strauss 2.1 \#1. Solve $u_{tt}=c^2u_{xx}$ on the real line with $u(x,0)=e^x$ and $u_t(x,0)=\sin x$.
+\begin{solution}
+For wave speed $c>0$, initial displacement $\phi$ and initial velocity $\psi$, d'Alembert's formula gives
+\[
+ u(x,t)=\frac12[\phi(x+ct)+\phi(x-ct)]+\frac1{2c}\int_{x-ct}^{x+ct}\psi(s)\,ds.
+\]
+Taking $\phi(x)=e^x$ and $\psi(x)=\sin x$, we obtain
+\[
+ \begin{aligned}
+ u(x,t)&=\frac{e^{x+ct}+e^{x-ct}}2+\frac{\cos(x-ct)-\cos(x+ct)}{2c}\\
+       &=e^x\cosh(ct)+\frac1c\sin x\sin(ct).
+ \end{aligned}
+\]
+\end{solution}
+
+\item Strauss 2.1 \#2. Solve $u_{tt}=c^2u_{xx}$ on the real line with $u(x,0)=\log(1+x^2)$ and $u_t(x,0)=4+x$.
+\begin{solution}
+The velocity term in d'Alembert's formula is
+\[
+ \frac1{2c}\int_{x-ct}^{x+ct}(4+s)\,ds
+ =\frac1{2c}\left[4s+\frac{s^2}2\right]_{x-ct}^{x+ct}
+ =\frac{8ct+2xct}{2c}=(4+x)t.
+\]
+Adding the average of the two translates of the initial displacement gives
+\[
+ u(x,t)=\frac12\log\bigl(1+(x+ct)^2\bigr)+\frac12\log\bigl(1+(x-ct)^2\bigr)+(4+x)t.
+\]
+\end{solution}
+
+\item Strauss 2.1 \#7. Suppose $u_{tt}=c^2u_{xx}$ on the real line and both $\phi(x)=u(x,0)$ and $\psi(x)=u_t(x,0)$ are odd. Prove that $u(\cdot,t)$ is odd for every $t$.
+\begin{solution}
+In the velocity term at $-x$, put $s=-r$. By oddness of $\psi$,
+\[
+ \int_{-x-ct}^{-x+ct}\psi(s)\,ds
+ =\int_{x-ct}^{x+ct}\psi(-r)\,dr
+ =-\int_{x-ct}^{x+ct}\psi(r)\,dr.
+\]
+Using also $\phi(-x\pm ct)=-\phi(x\mp ct)$, we get
+\[
+ u(-x,t)=-\frac12[\phi(x-ct)+\phi(x+ct)]-\frac1{2c}\int_{x-ct}^{x+ct}\psi(r)\,dr=-u(x,t).
+\]
+\end{solution}
+
+\item \underline{Additional Problem 2}\quad Find the solution to the wave equation $u_{tt}-4u_{xx}=0$, $x\in\mathbb R$, $t\ge 0$ with initial conditions $u(x,0)=\sin x$, $u_t(x,0)=10$. using D'Alambert's formula. Then calculate then $u_t(0,t)$.
+\begin{solution}
+Here $c=2$. By d'Alembert's formula,
+\[
+ u(x,t)=\frac{\sin(x+2t)+\sin(x-2t)}2+\frac14\int_{x-2t}^{x+2t}10\,ds
+ =\sin x\cos(2t)+10t.
+\]
+Thus $u_t(x,t)=-2\sin x\sin(2t)+10$, so $u_t(0,t)=10$ for all $t\ge0$.
+\end{solution}
+
+\item \underline{Additional Problem 3}\quad Show that if $u(x,t)$ is a solution to $u_{tt}-c^2u_{xx}=0$, $x,t\in\mathbb R$ then $u(x,-t)$ is also a solution to $u_{tt}-c^2u_{xx}=0$.\par
+\underline{Note}. This shows that solutions to the wave equation are \emph{time reversible}. So once you find the solution for $t>0$ you know what the solution should be for $t<0$ (assuming the initial conditions are given at $t=0$.)
+\begin{solution}
+Let $v(x,t)=u(x,-t)$. By the chain rule, $v_t(x,t)=-u_t(x,-t)$ and $v_{tt}(x,t)=u_{tt}(x,-t)$. Hence
+\[
+ v_{tt}(x,t)-c^2v_{xx}(x,t)=(u_{tt}-c^2u_{xx})(x,-t)=0.
+\]
+The initial displacement is unchanged, while the initial velocity changes sign since $v_t(x,0)=-u_t(x,0)$.
+\end{solution}
+\end{enumerate}
+\end{document}
